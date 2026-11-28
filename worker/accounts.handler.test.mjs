@@ -91,6 +91,32 @@ describe('a submit carries the device’s own streak for that city', () => {
     expect(r.streak).toEqual({ current: 5, best: 5 })
   })
 
+  it('the claim is for the SUBMIT’s city, whatever the body says', async () => {
+    const r = await submit({
+      clientId: COMPUTER,
+      streak: { ...mine(5), city: 'annarbor', last_played_date: '2999-01-01' },
+    })
+    expect(r.streak).toEqual({ current: 5, best: 5 })
+    // Ann Arbor got nothing: a first play there today starts at 1.
+    const other = await submit({ clientId: COMPUTER, city: 'annarbor' })
+    expect(other.streak).toEqual({ current: 1, best: 1 })
+  })
+
+  it('a late submit for yesterday with today’s streak keeps today’s', async () => {
+    // The sync resubmit: an older day handed over after today was played.
+    const r = await submit({
+      clientId: COMPUTER,
+      date: YESTERDAY,
+      streak: mine(5),
+    })
+    expect(r.streak).toEqual({ current: 5, best: 5 })
+    // Today's own submit then changes nothing.
+    expect((await submit({ clientId: COMPUTER })).streak).toEqual({
+      current: 5,
+      best: 5,
+    })
+  })
+
   it('never lowers what the server has, and ignores junk or an impossible streak', async () => {
     await submit({ clientId: COMPUTER, streak: mine(6) })
     const lower = await submit({ clientId: COMPUTER, streak: mine(1) })
