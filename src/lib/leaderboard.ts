@@ -240,11 +240,14 @@ interface LeaderboardData {
   total: number
   /** The day's scores, highest first, capped at the server's TOP_LIMIT. */
   scores: number[]
+  /** Parallel to `scores`: the player's current streak as of this day, 0
+   *  when they have none to show. Absent from a worker that predates it. */
+  streaks?: number[]
 }
 
 /**
  * Fetch the day's leaderboard (top scores + total) for a city. Read-only and
- * anonymous — the server returns scores only, never ids or names. Resolves
+ * anonymous — the server returns scores and streaks only, never ids or names. Resolves
  * `null` when the leaderboard is off/unavailable so the caller can show a
  * friendly empty state instead of breaking.
  */
@@ -278,9 +281,21 @@ export async function fetchLeaderboard(
       })
       return null
     }
+    // Keep score and streak paired: drop a malformed score WITH its streak.
+    const streaks = Array.isArray(data.streaks) ? data.streaks : []
+    const rows = data.scores
+      .map((score, i) => ({ score, streak: streaks[i] }))
+      .filter((r) => typeof r.score === 'number')
     return {
       total: data.total,
-      scores: data.scores.filter((s) => typeof s === 'number'),
+      scores: rows.map((r) => r.score),
+      streaks: rows.map((r) =>
+        typeof r.streak === 'number' &&
+        Number.isInteger(r.streak) &&
+        r.streak > 0
+          ? r.streak
+          : 0,
+      ),
     }
   } catch (e) {
     log.warn('leaderboard', 'read failed (network)', {
@@ -332,6 +347,8 @@ export interface LeaderboardRow {
   /** 1-based competition rank (ties share a rank). */
   rank: number
   score: number
+  /** The player's current streak in days; 0 when there is none to show. */
+  streak: number
   /** True for (the first occurrence of) the viewer's own score. */
   you: boolean
 }
@@ -344,25 +361,29 @@ export interface LeaderboardRow {
  * viewer's single best score. The function stays multiset-capable (each of
  * your scores flags ONE matching row) for safety; anonymous play can't
  * distinguish tied players, so among equal scores we just flag the first
- * unflagged ones. Pure.
+ * unflagged ones. `streaks` runs parallel to `scores`. Pure.
  */
 export function buildLeaderboardRows(
   scores: number[],
   yourScores: number[] = [],
+  streaks: number[] = [],
 ): LeaderboardRow[] {
-  const sorted = [...scores].sort((a, b) => b - a)
+  // Stable sort: each score keeps its own streak, ties keep the server's order.
+  const sorted = scores
+    .map((score, i) => ({ score, streak: streaks[i] ?? 0 }))
+    .sort((a, b) => b.score - a.score)
   // How many of each score are the viewer's, decremented as we flag rows.
   const mine = new Map<number, number>()
   for (const s of yourScores) mine.set(s, (mine.get(s) ?? 0) + 1)
   let prevScore: number | null = null
   let prevRank = 0
-  return sorted.map((score, i) => {
+  return sorted.map(({ score, streak }, i) => {
     const rank = prevScore !== null && score === prevScore ? prevRank : i + 1
     prevScore = score
     prevRank = rank
     const left = mine.get(score) ?? 0
     const you = left > 0
     if (you) mine.set(score, left - 1)
-    return { rank, score, you }
+    return { rank, score, streak, you }
   })
 }

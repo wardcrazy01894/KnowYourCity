@@ -123,6 +123,37 @@ describe('topScores board (deduped to per-device best)', () => {
     expect(scores).toEqual([104, 103, 102])
     expect(total).toBe(5)
   })
+
+  it("carries each player's current streak, only on the latest day they played", async () => {
+    const DAY = '2026-07-08'
+    const streak = (clientId, date) =>
+      updateStreak(db, { city: 'stpete', clientId, date }, 1_780_000_000_000)
+    // A: played yesterday and today → 2 today. B: today only → 1.
+    // C: on today's board but its streak row has moved on to tomorrow → 0
+    // (streak history is not kept). D: a score but no streak row → 0.
+    await submit('device-A', 400, 'aaaa')
+    await streak('device-A', '2026-07-07')
+    await streak('device-A', DAY)
+    await submit('device-B', 300, 'aaaa')
+    await streak('device-B', DAY)
+    await submit('device-C', 200, 'aaaa')
+    await streak('device-C', DAY)
+    await streak('device-C', '2026-07-09')
+    await submit('device-D', 100, 'aaaa')
+    // A replay row must not duplicate or change the player's streak, and
+    // another city's streak must not leak onto this board.
+    await submit('device-A', 350, 'bbbb')
+    await updateStreak(
+      db,
+      { city: 'tampa', clientId: 'device-D', date: DAY },
+      1_780_000_000_000,
+    )
+    expect(await topScores(db, 'stpete', DAY)).toEqual({
+      scores: [400, 300, 200, 100],
+      streaks: [2, 1, 0, 0],
+      total: 4,
+    })
+  })
 })
 
 describe('lazy prune (pruneIfDue — replaces the Cron Trigger)', () => {

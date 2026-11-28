@@ -135,8 +135,10 @@ score — one human = one competitor.)
 Request/response shape:
 
 - **Submit:** `POST { city, date, score, clientId, turnstileToken? }` → `{ ok, rank, total, streak? }` (`streak` = `{ current, best }`).
-- **View:** `GET ?city=&date=` → `{ ok, total, scores[] }` — the day's top 100
-  scores (desc), anonymous (scores only, no ids/names). Powers the "🏆 View
+- **View:** `GET ?city=&date=` → `{ ok, total, scores[], streaks[] }` — the day's
+  top 100 scores (desc), anonymous (scores and streaks only, no ids/names);
+  `streaks[i]` is that player's current streak when `date` is the latest day
+  they played, else `0`. Powers the "🏆 View
   leaderboard" button; rate-limited and city/date-validated like the POST.
 
 ## Try it locally first (no production resources)

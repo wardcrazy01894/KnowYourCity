@@ -292,14 +292,21 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * per DEVICE — its best score of the day — matching upsertAndRank's standing
  * semantics (a replayer's stored second row never occupies a second board
  * slot). The client assigns display ranks (ties share a rank) and highlights
- * the player's own row.
+ * the player's own row. `streaks` runs parallel to `scores`: the device's
+ * current streak, but only on the latest day it played — an older day's
+ * board, or a device with no streak row, gets 0, since streak history is not
+ * kept.
  */
 export async function topScores(db, city, date, limit = TOP_LIMIT) {
   const list = db
     .prepare(
-      `SELECT MAX(score) AS score FROM scores
-       WHERE city = ?1 AND date = ?2
-       GROUP BY client_id
+      `SELECT MAX(s.score) AS score,
+         COALESCE(MAX(CASE WHEN st.last_played_date = s.date
+                           THEN st.current END), 0) AS streak
+       FROM scores s LEFT JOIN streaks st
+         ON st.city = s.city AND st.client_id = s.client_id
+       WHERE s.city = ?1 AND s.date = ?2
+       GROUP BY s.client_id
        ORDER BY score DESC LIMIT ?3`,
     )
     .bind(city, date, limit)
@@ -313,5 +320,6 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
   return {
     total: Number(countRes.results[0].total) || 0,
     scores: listRes.results.map((r) => Number(r.score)),
+    streaks: listRes.results.map((r) => Number(r.streak) || 0),
   }
 }

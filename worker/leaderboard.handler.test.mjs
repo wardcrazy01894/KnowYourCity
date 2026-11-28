@@ -143,6 +143,8 @@ describe('leaderboard worker handler', () => {
       ok: true,
       total: 12,
       scores: [480, 455, 420],
+      // No streak row → 0 (the board shows a streak only above 1).
+      streaks: [0, 0, 0],
     })
   })
 

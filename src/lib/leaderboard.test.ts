@@ -251,10 +251,23 @@ describe('submitDailyScore', () => {
 describe('buildLeaderboardRows', () => {
   it('ranks highest-first with ties sharing a rank (competition ranking)', () => {
     expect(buildLeaderboardRows([420, 480, 480, 300])).toEqual([
-      { rank: 1, score: 480, you: false },
-      { rank: 1, score: 480, you: false },
-      { rank: 3, score: 420, you: false },
-      { rank: 4, score: 300, you: false },
+      { rank: 1, score: 480, streak: 0, you: false },
+      { rank: 1, score: 480, streak: 0, you: false },
+      { rank: 3, score: 420, streak: 0, you: false },
+      { rank: 4, score: 300, streak: 0, you: false },
+    ])
+  })
+
+  it('carries each streak on its row, in rank order', () => {
+    expect(
+      buildLeaderboardRows([420, 480, 300], [], [3, 12]).map((r) => [
+        r.score,
+        r.streak,
+      ]),
+    ).toEqual([
+      [480, 12],
+      [420, 3],
+      [300, 0],
     ])
   })
 
@@ -394,9 +407,30 @@ describe('fetchLeaderboard', () => {
       }),
     )
     const data = await fetchLeaderboard('stpete', '2026-06-15')
-    expect(data).toEqual({ total: 9, scores: [500, 480] })
+    // A worker from before board streaks sends none: every streak is 0.
+    expect(data).toEqual({ total: 9, scores: [500, 480], streaks: [0, 0] })
     expect(calledUrl).toContain('city=stpete')
     expect(calledUrl).toContain('date=2026-06-15')
+  })
+
+  it('keeps each streak paired with its score, and reads a malformed one as 0', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          total: 6,
+          scores: [500, 'junk', 480, 460, 440, 420],
+          streaks: [12, 99, 3, '7', -2, 2.5],
+        }),
+      })),
+    )
+    expect(await fetchLeaderboard('stpete', '2026-06-15')).toEqual({
+      total: 6,
+      scores: [500, 480, 460, 440, 420],
+      streaks: [12, 3, 0, 0, 0],
+    })
   })
 
   it('resolves null (never throws) on a failed request', async () => {

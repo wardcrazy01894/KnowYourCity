@@ -580,8 +580,10 @@ scores(city, date, client_id, lineup, score, user_id NULL, created_at, updated_a
   completion can't lower it or duplicate it (idempotent), while a
   changed-lineup replay still appends its stored row.
 - Two routes on the one worker: **POST** submits a score → `{rank, total}`;
-  **GET** `?city=&date=` views the board → `{total, scores[]}` (top 100, desc,
-  **scores only — no ids/names**). The "🏆 View leaderboard" button on the
+  **GET** `?city=&date=` views the board → `{total, scores[], streaks[]}` (top
+  100, desc, **scores and streaks only — no ids/names**; `streaks[i]` is that
+  player's current streak when `date` is the latest day they played, else 0,
+  and a row shows it as 🔥N from 2 days up). The "🏆 View leaderboard" button on the
   results screen opens it; the client assigns display ranks (ties share a rank)
   and highlights the viewer's own row. The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
