@@ -619,7 +619,13 @@ On each official submission the worker advances a **consecutive-day streak** for
 `(city, client_id)` in its own `streaks` table (migration `0002`) and returns
 `{ current, best }` in the response; the results screen shows the **server**
 streak when present, falling back to the existing local streak when the
-leaderboard is off. Kept in a separate table (not derived from `scores`) so a
+leaderboard is off. Each submit also carries the device's own streak for that
+city (`{ current, best, last }`, bounded by `validateStreakClaims`); the worker
+merges it into its row (`absorbStreak`, the account fold's `mergeStreaks`
+rule), so a day whose submit never arrived cannot leave the server's count —
+the one the board and this screen show — behind the device's. The claim is
+unverifiable, like the scores; signed in, a save last synced to a different
+account sends none (`submitClaim`). Kept in a separate table (not derived from `scores`) so a
 long streak **survives the 90-day retention prune**. Same logic as the client's
 nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1; a late submit for a day OLDER than the last one counted changes nothing, so it cannot rewind the streak)
 — keyed by the player key (the anonymous device id, or `acct:<id>`), per

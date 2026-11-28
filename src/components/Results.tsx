@@ -28,7 +28,7 @@ import {
   type Standing,
 } from '../lib/leaderboard'
 import { accountsEnabled, loadAccount } from '../lib/account'
-import { roundsOf } from '../lib/sync'
+import { roundsOf, submitClaim } from '../lib/sync'
 import { Leaderboard } from './Leaderboard'
 import { DayRecap } from './DayRecap'
 
@@ -151,6 +151,11 @@ export function Results({
         // devices show this finished day (lib/sync.ts).
         token: loadAccount()?.token,
         rounds: roundsOf(results),
+        // The local streak rides along so the server's count (the one the
+        // board shows) can never fall behind it after a failed submit.
+        streak: official
+          ? submitClaim(loadState(cityId), loadAccount()?.username)
+          : undefined,
       })
       if (!live || !s) return
       setStanding(s)

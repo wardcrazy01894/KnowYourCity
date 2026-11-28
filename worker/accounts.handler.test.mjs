@@ -68,6 +68,88 @@ const submit = (over) =>
 const board = (city = 'stpete') =>
   call(`/?city=${city}&date=${TODAY}`, null, 'GET')
 
+describe('a submit carries the device’s own streak for that city', () => {
+  const mine = (current, best = current, last = TODAY) => ({
+    current,
+    best,
+    last,
+  })
+  it('a streak the server missed days of is restored — and shows on the board', async () => {
+    // Five days running on the device, but only today's submit got through.
+    const r = await submit({ clientId: COMPUTER, streak: mine(5, 9) })
+    expect(r.streak).toEqual({ current: 5, best: 9 })
+    expect(await board()).toMatchObject({ scores: [400], streaks: [5] })
+    // Another city's board and streak are untouched.
+    expect((await board('annarbor')).scores).toEqual([])
+  })
+
+  it('yesterday’s local streak (sent before today was counted) continues it', async () => {
+    const r = await submit({
+      clientId: COMPUTER,
+      streak: mine(4, 4, YESTERDAY),
+    })
+    expect(r.streak).toEqual({ current: 5, best: 5 })
+  })
+
+  it('never lowers what the server has, and ignores junk or an impossible streak', async () => {
+    await submit({ clientId: COMPUTER, streak: mine(6) })
+    const lower = await submit({ clientId: COMPUTER, streak: mine(1) })
+    expect(lower.streak).toEqual({ current: 6, best: 6 })
+    for (const streak of [
+      'nope',
+      mine(99999), // longer than the game has existed
+      mine(3, 2), // best below current
+      mine(3, 3, '2999-01-01'), // the future
+    ]) {
+      const r = await submit({ clientId: PHONE, streak })
+      expect(r.status).toBe(200)
+      expect(r.streak).toEqual({ current: 1, best: 1 })
+    }
+  })
+
+  it('a failure while merging the claim keeps the streak the server already advanced', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const prepare = env.DB.prepare
+    let streakReads = 0
+    env.DB.prepare = (sql) => {
+      // 1st streak read = updateStreak's; the 2nd is the claim merge's.
+      if (/SELECT current, best, last_played_date\s+FROM streaks/.test(sql))
+        if (++streakReads === 2) throw new Error('D1 hiccup')
+      return prepare(sql)
+    }
+    const r = await submit({ clientId: COMPUTER, streak: mine(5) })
+    expect(r).toMatchObject({ status: 200, rank: 1, total: 1 })
+    expect(r.streak).toEqual({ current: 1, best: 1 })
+    expect(streakReads).toBe(2)
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it('a claim that adds nothing costs no extra write', async () => {
+    const prepare = env.DB.prepare
+    let streakWrites = 0
+    env.DB.prepare = (sql) => {
+      if (/INSERT INTO streaks/.test(sql)) streakWrites++
+      return prepare(sql)
+    }
+    const r = await submit({ clientId: COMPUTER, streak: mine(1) })
+    expect(r.streak).toEqual({ current: 1, best: 1 })
+    expect(streakWrites).toBe(1) // updateStreak's own
+  })
+
+  it('a signed-in submit folds the claim into the ACCOUNT’s streak', async () => {
+    const reg = await call('/register', { username: 'spicy_al', pass: PASS })
+    const r = await submit({
+      token: reg.token,
+      clientId: COMPUTER,
+      streak: mine(5),
+    })
+    expect(r.streak).toEqual({ current: 5, best: 5 })
+    const me = await call('/me', { token: reg.token })
+    expect(me.streaks).toMatchObject([{ city: 'stpete', current: 5, best: 5 }])
+  })
+})
+
 describe('register', () => {
   it('creates the account and signs this device in', async () => {
     const r = await call('/register', {

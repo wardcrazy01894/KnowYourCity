@@ -494,6 +494,11 @@ describe('signed-in submissions', () => {
     expect(p.rounds).toEqual(rounds)
   })
 
+  it('the payload carries the device’s own streak, for the server to reconcile', () => {
+    const streak = { current: 5, best: 9, last: '2026-11-12' }
+    expect(buildSubmitPayload({ ...args, streak }).streak).toEqual(streak)
+  })
+
   it('`force` re-posts past a cached standing (handing a day to the account)', async () => {
     vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example')
     const f = vi.fn(async () => ({

@@ -21,7 +21,7 @@
 import { log } from './log'
 import { STANDING_PREFIX } from './storage'
 // Type-only (erased at build), so no import cycle with account.ts.
-import type { RoundTuple } from './account'
+import type { RoundTuple, ServerStreak } from './account'
 
 const CLIENT_ID_KEY = 'kyc:clientId'
 const CACHE_PREFIX = STANDING_PREFIX
@@ -181,6 +181,10 @@ interface SubmitArgs {
   /** Each round's pin and points (sync.ts:roundsOf), so the account's other
    *  devices can show this finished day. */
   rounds?: RoundTuple[]
+  /** The device's own local streak for this city (sync.ts:submitClaim). The
+   *  server merges it into its count, so a day whose submit failed cannot
+   *  leave the server — and the board — behind the streak this device has. */
+  streak?: ServerStreak
   /** Submit even when a standing is cached for this day + lineup (sync.ts
    *  handing a day played before signing in to the account). */
   force?: boolean
@@ -195,6 +199,7 @@ export function buildSubmitPayload(args: SubmitArgs) {
     clientId: getClientId(),
     lineup: args.lineup,
     rounds: args.rounds,
+    streak: args.streak,
     token: args.token,
     turnstileToken: args.turnstileToken,
   }
