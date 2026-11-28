@@ -143,10 +143,13 @@ score — one human = one competitor.)
 
 Request/response shape:
 
-- **Submit:** `POST { city, date, score, clientId, lineup?, rounds?, token?, turnstileToken? }`
+- **Submit:** `POST { city, date, score, clientId, lineup?, rounds?, streak?, token?, turnstileToken? }`
   → `{ ok, rank, total, streak? }` (`streak` = `{ current, best }`). `rounds`
   is the per-round detail `[[lat, lng, score] × 5]` (must add up to `score`);
-  with a valid session `token` the score is the account's. A token that no
+  with a valid session `token` the score is the account's. `streak` is the
+  device's own local streak for that city `{ current, best, last }`; a
+  plausible one is merged into the server's row, so a day whose submit never
+  arrived cannot leave the server's streak behind the player's. A token that no
   longer resolves is not an error — the day counts for the anonymous device.
 - **View:** `GET ?city=&date=` → `{ ok, total, scores[], names[], streaks[] }` —
   the day's top 100 scores (desc; equal scores in a stable order). `names[i]`

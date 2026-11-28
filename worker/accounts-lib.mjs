@@ -389,6 +389,46 @@ export function mergeStreaks(a, b) {
   }
 }
 
+/**
+ * Merge `incoming` (a validated streak claim for `city`) into the streak
+ * stored for player `key` (mergeStreaks) and write the result. Runs on every
+ * submit that carries the device's own local streak — so a day whose submit
+ * never reached the server (offline, rate-limited, an outage) cannot leave
+ * the server's count behind the player's real one. Unverifiable, like the
+ * scores; bounded by validateStreakClaims. Returns `{ current, best }`.
+ */
+export async function absorbStreak(db, city, key, incoming, now) {
+  const stored = await db
+    .prepare(
+      `SELECT current, best, last_played_date
+       FROM streaks WHERE city = ?1 AND client_id = ?2`,
+    )
+    .bind(city, key)
+    .first()
+  const next = mergeStreaks(stored, incoming)
+  // The usual case on a submit: the claim adds nothing — skip the write.
+  if (
+    stored &&
+    stored.current === next.current &&
+    stored.best === next.best &&
+    stored.last_played_date === next.last_played_date
+  )
+    return { current: next.current, best: next.best }
+  await db
+    .prepare(
+      `INSERT INTO streaks (city, client_id, current, best, last_played_date, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+       ON CONFLICT(city, client_id) DO UPDATE SET
+         current = excluded.current,
+         best = excluded.best,
+         last_played_date = excluded.last_played_date,
+         updated_at = excluded.updated_at`,
+    )
+    .bind(city, key, next.current, next.best, next.last_played_date, now)
+    .run()
+  return { current: next.current, best: next.best }
+}
+
 const streakRows = (db, clientId) =>
   db
     .prepare(
