@@ -1,9 +1,10 @@
 /**
  * Leaderboard — the day's top scores for one city.
  *
- * Anonymous: the server returns scores and streaks only (no names, no ids). We
- * rank them (ties share a rank), show a current streak of 2+ days as 🔥N next
- * to the rank, and highlight the viewer's own score. If the viewer placed
+ * A signed-in player's row carries their display name; an anonymous one shows
+ * the rank, streak and score only (the server never returns ids). We rank
+ * them (ties share a rank), show a current streak of 2+ days as 🔥N next to
+ * the rank, and highlight the viewer's own score. If the viewer placed
  * outside the shown top-N, their standing is shown as a separate line so they can
  * always see where they landed. Read-only and best-effort: a load failure shows a
  * friendly empty state, never an error that blocks the results screen.
@@ -20,6 +21,7 @@ import {
   type LeaderboardRow,
   type Standing,
 } from '../lib/leaderboard'
+import { loadAccount } from '../lib/account'
 
 export interface LeaderboardProps {
   cityId: string
@@ -78,7 +80,14 @@ export function Leaderboard({
       const own = yourScores ?? (yourScore !== undefined ? [yourScore] : [])
       setState({
         phase: 'ready',
-        rows: buildLeaderboardRows(data.scores, own, data.streaks),
+        rows: buildLeaderboardRows(
+          data.scores,
+          own,
+          data.streaks,
+          data.names,
+          // Signed in: among tied scores, the row with our own name is ours.
+          loadAccount()?.name,
+        ),
         total: data.total,
         you,
       })
@@ -164,6 +173,7 @@ export function Leaderboard({
                       🔥{r.streak}
                     </span>
                   )}
+                  {r.name && <span> · {r.name}</span>}
                   {r.you && <span style={{ color: '#7fb2ff' }}> · you</span>}
                 </span>
                 <span>

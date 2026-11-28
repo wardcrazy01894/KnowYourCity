@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, vi, afterEach } from 'vitest'
-import { render, cleanup, screen } from '@testing-library/react'
+import { render, cleanup, screen, fireEvent } from '@testing-library/react'
 
 /**
  * DOM-level test for the standing shown after a changed-set REPLAY that scored
@@ -49,6 +49,68 @@ function result(score: number): RoundResult {
     score,
   }
 }
+
+const view = (props: object = {}) =>
+  render(
+    <Results
+      cityId="t"
+      cityShort="T"
+      dateKey="2026-07-08"
+      timeZone="America/New_York"
+      bounds={[
+        [27.62, -82.79],
+        [27.87, -82.58],
+      ]}
+      results={[result(70), result(70), result(70), result(70), result(70)]}
+      totalScore={350}
+      lineup="bbbb"
+      streak={{ current: 12, best: 12 }}
+      official={true}
+      {...props}
+    />,
+  )
+
+it('a signed-out player is offered an account next to the streak; a signed-in one is not', async () => {
+  vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example')
+  const onOpenAccount = vi.fn()
+  try {
+    view({ onOpenAccount })
+    fireEvent.click(
+      screen.getByRole('button', { name: 'keep it on all your devices' }),
+    )
+    expect(onOpenAccount).toHaveBeenCalled()
+    cleanup()
+    view({ onOpenAccount, signedIn: true })
+    expect(
+      screen.queryByRole('button', { name: 'keep it on all your devices' }),
+    ).toBeNull()
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})
+
+it('signed in, a standing from before signing in never hides the account’s longer streak', async () => {
+  // The submit answers with the anonymous device's old count (1); the local
+  // streak is the account's (12, merged by sync).
+  submitDailyScore.mockResolvedValueOnce({
+    rank: 1,
+    total: 2,
+    streak: { current: 1, best: 1 },
+  } as never)
+  view({ signedIn: true })
+  await screen.findByText(/of 2 today/)
+  expect(screen.getByText(/Streak 12 \(best 12\)/)).toBeTruthy()
+})
+
+it('anonymous, the server streak is still the one shown (unchanged)', async () => {
+  submitDailyScore.mockResolvedValueOnce({
+    rank: 1,
+    total: 2,
+    streak: { current: 3, best: 4 },
+  } as never)
+  view()
+  expect(await screen.findByText(/Streak 3 \(best 4\)/)).toBeTruthy()
+})
 
 it('a lower-scoring replay still shows the standing of the device’s BEST entry', async () => {
   // History: first play 400 (old lineup), replay 350 (changed lineup).

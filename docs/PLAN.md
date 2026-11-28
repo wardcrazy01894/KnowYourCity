@@ -22,11 +22,11 @@ credit card).
   persist locally.
 
 **Explicitly OUT of v1** (designed-for, not built): photo rounds, accounts. The
-data schema and a `photoUrl` field leave clean seams for these. (Multi-city was
-originally deferred too, but shipped in v1 — see §9. An **anonymous daily
+data schema and a `photoUrl` field leave a clean seam for photo rounds.
+(Multi-city was originally deferred too, but shipped in v1 — see §9. A **daily
 leaderboard** also shipped post-v1 — see §11; it adds the project's first
-persistent storage, Cloudflare D1, and is built with an `user_id` seam for the
-still-deferred accounts.)
+persistent storage, Cloudflare D1. **Optional accounts** followed on top of
+it — §11.7.)
 
 ---
 
@@ -113,9 +113,11 @@ KnowYourCity/
 │   │                           · cities · search · report · analytics · blurbs · tiles
 │   │                           (+ co-located *.test.ts; locations.test.ts guards data)
 │   └─ components/              Game · MapGuess · Results · DayRecap · RecapMap ·
-│                               CityPicker · DatasetSearch · BugReport (+ tests)
+│                               CityPicker · DatasetSearch · BugReport ·
+│                               AccountDialog (+ tests)
 ├─ worker/                      Cloudflare Workers: bug report → GitHub issue;
-│                               leaderboard → D1 (leaderboard.mjs + migrations/)
+│                               leaderboard + accounts → D1 (leaderboard.mjs,
+│                               accounts-lib.mjs + migrations/)
 ├─ .github/                     workflows/ci.yml · workflows/deploy.yml · pull_request_template.md
 ├─ .claude/                     settings.json · hooks/ · skills/
 └─ docs/
@@ -546,12 +548,14 @@ set after enrichment — see §5.1 and `docs/DATA-SOURCING.md` §4c.)
 Resolved decisions are recorded in `docs/QUESTIONS-FOR-ALEX.md`. Still open:
 must-include / banned lists per city, and growing each city to ~200 places.
 
-## 11. Anonymous daily leaderboard (shipped post-v1)
+## 11. Daily leaderboard + optional accounts (shipped post-v1)
 
 Each finished **official** daily challenge tells the player where they placed:
-"🏆 You placed 3rd of 47 today" (+ "top X%" once the field is ≥ 20). Anonymous —
-**no accounts, no names, no PII** — and **independent per city** (a 500 in State
-College is never ranked against a 415 in St. Pete).
+"🏆 You placed 3rd of 47 today" (+ "top X%" once the field is ≥ 20). Anonymous
+by default — **no account needed, no PII** — and **independent per city** (a
+500 in State College is never ranked against a 415 in St. Pete). An optional
+account (§11.7) adds a display name on the board and keeps streaks and today's
+result in step across devices.
 
 ### Architecture
 
@@ -560,7 +564,8 @@ This is the project's **first persistent storage**. A second Cloudflare Worker
 fronts a **Cloudflare D1** (serverless SQLite) table:
 
 ```
-scores(city, date, client_id, lineup, score, user_id NULL, created_at, updated_at,
+scores(city, date, client_id, lineup, score, rounds NULL, user_id NULL,
+       created_at, updated_at,
        PRIMARY KEY(city, date, client_id, lineup))   + INDEX(city, date, score)
 ```
 
@@ -580,28 +585,35 @@ scores(city, date, client_id, lineup, score, user_id NULL, created_at, updated_a
   completion can't lower it or duplicate it (idempotent), while a
   changed-lineup replay still appends its stored row.
 - Two routes on the one worker: **POST** submits a score → `{rank, total}`;
-  **GET** `?city=&date=` views the board → `{total, scores[], streaks[]}` (top
-  100, desc, **scores and streaks only — no ids/names**; `streaks[i]` is that
-  player's current streak when `date` is the latest day they played, else 0,
-  and a row shows it as 🔥N from 2 days up). The "🏆 View leaderboard" button on the
+  **GET** `?city=&date=` views the board → `{total, scores[], names[],
+streaks[]}` (top 100, desc, equal scores in a stable order so the three
+  lists stay paired; **never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to the username); `names[i]` is a
+  signed-in player's display name, `''` for an anonymous device — §11.7;
+  `streaks[i]` is that player's current streak when `date` is the latest day
+  they played, else 0, and a row shows it as 🔥N from 2 days up). The account
+  routes (`POST /register`, `/login`, `/logout`, `/me`, `/name`, `/password`)
+  are on the same worker — §11.7. The "🏆 View leaderboard" button on the
   results screen opens it; the client assigns display ranks (ties share a rank)
   and highlights the viewer's own row. The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
   `batch()` is atomic, and the relational shape is the natural home for the
-  future accounts table. KV can't rank without scanning; a DO-per-day is overkill
+  accounts tables (§11.7). KV can't rank without scanning; a DO-per-day is overkill
   and complicates cross-day/account queries.
 
-### Identity & the accounts seam
+### Identity
 
-Identity is an anonymous random UUID minted in `localStorage` (`kyc:clientId`) —
-the seam a future login would link to via the reserved `scores.user_id` column
-(NULL today). Honest caveat: that migration is **lossy** — a player who cleared
-localStorage has no `client_id` to reattach, so some pre-account history can't be
-linked. Accepted tradeoff of anonymous-first.
+Identity is an anonymous random UUID minted in `localStorage` (`kyc:clientId`)
+— or, for a signed-in player, the account (`client_id = acct:<id>`, §11.7).
+Signing in sends the device id so the account adopts what the device already
+played. Honest caveat: that adoption is **lossy** — a player who cleared
+localStorage has no `client_id` to reattach, so some pre-account history can't
+be linked. Accepted tradeoff of anonymous-first. (The `user_id` columns
+reserved in migrations 0001/0002 were the original seam; accounts use the
+player key instead and they stay NULL.)
 
-### Per-player streak (server-side, accounts-ready)
+### Per-player streak (server-side)
 
 On each official submission the worker advances a **consecutive-day streak** for
 `(city, client_id)` in its own `streaks` table (migration `0002`) and returns
@@ -610,8 +622,8 @@ streak when present, falling back to the existing local streak when the
 leaderboard is off. Kept in a separate table (not derived from `scores`) so a
 long streak **survives the 90-day retention prune**. Same logic as the client's
 nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1; a late submit for a day OLDER than the last one counted changes nothing, so it cannot rewind the streak)
-and the same accounts seam — keyed by the anonymous device id with a reserved
-NULL `user_id`, per city. Best-effort: a streak hiccup never fails the score
+— keyed by the player key (the anonymous device id, or `acct:<id>`), per
+city. Best-effort: a streak hiccup never fails the score
 submission.
 
 ### Integrity (only the official challenge counts)
@@ -651,3 +663,121 @@ game, or any error → the standing line is simply omitted; the game never block
 The returned `{rank,total}` is cached under `kyc:lb:v1:<city>:<date>` so a reload
 doesn't re-POST (and the UPSERT is idempotent if one races through). Local-first
 testing flow (local D1, `wrangler dev`) is in `worker/README.md`.
+
+### 11.7 Accounts + cross-device sync (optional)
+
+`worker/accounts-lib.mjs`, `src/lib/account.ts`, `src/lib/sync.ts`,
+`AccountDialog` — ported from CampusPinShowdown, reshaped for per-city boards
+(YourSchoolAllStars' list shape for `/me`). An account is a **username, a
+password and a display name — no email** (so there is no reset link; the
+owner resets a forgotten password by hand, below, and the dialog says so).
+Anonymous device play is unchanged: an account is never required. It lives in
+the leaderboard worker, so it is offered only when
+`VITE_LEADERBOARD_ENDPOINT` is set: a "👤 sign in / create account" link in
+the header and on the city picker, and a "keep it on all your devices" link
+next to the streak on the results screen. The sign-up form states that the
+username is **not an email**, and both the form (`usernameProblem`) and the
+worker (`validateUsername`) refuse anything with an `@`.
+
+- **What signing in changes.** The device keeps a session token
+  (`kyc:account` in `localStorage`); its daily scores are submitted with it
+  and become the **account's** — one row per city board across all its
+  devices, under the display name (2–20 Latin letters, digits, space,
+  `_ . - '`; a short blocklist; changeable any time). Anonymous rows stay
+  nameless. A board read returns `names[]` parallel to `scores[]` and
+  `streaks[]` (`''` for an anonymous row) and **never** ids, usernames or
+  tokens; with names available the viewer's own row is flagged by name among
+  tied scores (`buildLeaderboardRows`).
+- **Storage model.** No new score tables: an account's rows are ordinary
+  `scores`/`streaks` rows whose `client_id` is `acct:<id>`. A device id cannot
+  contain `:`, so the key cannot be forged and every leaderboard query treats
+  an account as one competitor unchanged. Migration `0005`: `accounts` holds
+  username, name and the password hash; `sessions` holds the SHA-256 of each
+  token (newest 10 per account); `scores.rounds` holds each round's
+  `[lat, lng, score]` for the stored score — the detail another device needs
+  to show the day. The `user_id` columns reserved in 0001/0002 stay unused.
+- **Inheriting streaks (the owner's rule), city by city.** People had streaks
+  before accounts existed, and the server's own streak table missed part of
+  them (every failed submit). So on register/sign-in the server folds in the
+  device's anonymous rows **in every city** (`foldIntoAccount`: scores move
+  to the account, the better score wins a clash, the anonymous twin
+  disappears from the board), and on every sync the device **vouches for its
+  local streaks**, one per city (`streakClaims` → `/me`), which the server
+  merges into the account's (`mergeStreaks`): the later last-played day
+  decides, **the same day → the longer streak**, consecutive days → the run
+  continues (earlier count + 1 at least), and a streak that had already
+  lapsed does not come back (its `best` does). A computer on 12 and a phone
+  on 5 become 12 on both. This is consistent with `advanceStreak`'s guard
+  (a day older than the last one counted changes nothing): the side with the
+  older last day never moves the date back or lowers the count, and the
+  fold's write is refused if a submit advanced the row in between. A claim is
+  unverifiable, like the scores — it is only bounded
+  (`validateStreakClaims`: a known city, a real day inside that city's
+  submission window, not before `EPOCH_DATE_KEY`, not longer than the game
+  has existed, one per city).
+- **Sync (`syncProgress`, signed in).** On load, on sign-in, on picking a
+  city and whenever the tab becomes visible, the app POSTs `/me` (all of the
+  device's streak claims) and applies the answer: **every city's streak**
+  becomes the merged one, and for the **city in play, on its official daily**,
+  `planSync` also handles today's game — a daily **finished on another device
+  replaces today's game here** (also one only in progress) and the results
+  screen shows it (score, recap map, rows) rebuilt from `rounds`
+  (`gameFromDay`; the row must be for this city, this day and this lineup and
+  add up, else it is ignored; the distance shown is recomputed the way a
+  round is scored, so a polygon location still reads "0 m" inside); a day
+  finished **here** that the account lacks is handed over once per page load.
+  A day this device finished is never swapped out. Another city's finished
+  day is picked up when that city is opened (its lineup is only loaded then).
+  App remounts the Game when the game was replaced (`gameEpoch`) and has it
+  re-read the streak otherwise (`syncEpoch`), so a pin being placed is never
+  disturbed by a streak-only update. `?shuffle` / `?date=` / `?reset`
+  sessions do not sync. Not synced: a game in progress, the history, the
+  chosen city, the mute setting.
+- **Signing out** first syncs once more, so the account gets whatever only
+  this device has; if the server can't be reached the dialog says the
+  progress isn't saved and signs out only on a second, explicit "Sign out
+  anyway". It then returns the device to a fresh anonymous player **in every
+  city** (`resetForSignOut`): the streak and today's game are dropped locally
+  (they are the account's and return on the next sign-in), along with that
+  day's history row so an anonymous replay is recorded normally; the rest of
+  the history stays.
+- **Whose save it is.** A synced save is stamped with its account
+  (`PersistedState.owner`, per city). A session the **server** ended (`/me` → 401) only clears the token and keeps the saves, so the same player signing
+  back in loses nothing — and if a _different_ account signs in on that
+  device, `syncProgress` sees the stamp, resets those saves first, and claims
+  nothing of the previous player's.
+- **The streak shown.** Anonymous play is as before (the server streak when a
+  submit returned one, else the local one). Signed in, the results screen
+  shows the larger of the local (synced) streak and the submit's
+  (`mergeStreak`), so a standing cached from before signing in cannot hide
+  the account's longer streak.
+- **Passwords** use a split KDF: the browser stretches the password
+  (PBKDF2-SHA256, 150k iterations, salted with `kyc:v1:` + the username) and
+  sends only that key; the worker stretches it again (1,000 iterations,
+  random per-account salt) and stores that. The plaintext never leaves the
+  device. Login answers one error for every failure, burns the same hashing
+  for an unknown username, and sits with register behind a 5/min limiter
+  (`LOGIN_LIMITER`: per IP + username for login and password change, per IP
+  for register) that **fails closed** when unbound.
+- **Changing and resetting a password.** Signed in, 👤 → **Change password**
+  takes the current password and a new one (`POST /password`) and signs every
+  other device out. A **forgotten** password has no self-service reset —
+  there is no email to prove ownership with — so the owner sets a temporary
+  one from their own machine: `npm run account:reset-password -- <username>`
+  (`scripts/reset-password.mjs`; `docs/OPERATIONS.md`). It reproduces both
+  halves of the split KDF (`clientKey` mirrors the browser's `derivePass`; a
+  test pins them together), writes the new hash straight to D1 with the
+  owner's Cloudflare login, and deletes the account's sessions. Streaks,
+  scores and name are untouched. Nothing in the worker exposes it.
+- **Worker and site ship separately.** The site deploys on merge, the worker
+  by hand, so each tolerates the other's older version: an old worker answers
+  account routes with `unknown city` (the dialog says accounts aren't on yet;
+  sync does nothing) and ignores the `rounds`/`token` a new page sends, and a
+  page cached from before accounts still reads the board (`scores` and
+  `streaks` kept their shape).
+- **Trust model:** unchanged — scores and streaks are client-computed, so
+  anti-cheat stays a non-goal. The controls stop accidents, drive-by abuse
+  and account takeover. Known, accepted: two accounts cannot be merged;
+  display names are not unique (usernames are, and the board never shows
+  them); sessions do not expire (a session ends by signing out, by changing
+  the password elsewhere, by an eleventh sign-in, or by an owner reset).

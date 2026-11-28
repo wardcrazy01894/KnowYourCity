@@ -37,6 +37,14 @@ export interface GameProps {
   locations: Location[]
   /** True only for the official daily challenge — gates leaderboard submission. */
   official: boolean
+  /** Bumped by App when account sync (lib/sync.ts) changed the save under
+   *  this mounted game — the streak is re-read from storage. (A REPLACED game
+   *  remounts instead: App changes the key.) */
+  syncEpoch?: number
+  /** True when signed in to an account. */
+  signedIn?: boolean
+  /** Opens the account dialog; Results offers it to a signed-out player. */
+  onOpenAccount?: () => void
 }
 
 // Clues are kept in the dataset but hidden by default for more challenge.
@@ -51,6 +59,9 @@ export function Game({
   bounds,
   locations,
   official,
+  syncEpoch = 0,
+  signedIn = false,
+  onOpenAccount,
 }: GameProps) {
   // One read of saved state at mount, shared by both the game + streak init.
   const [initial] = useState(() => loadState(cityId))
@@ -59,6 +70,13 @@ export function Game({
   )
   const [guess, setGuess] = useState<Guess | null>(null)
   const [streak, setStreak] = useState(initial.streak)
+  // Account sync wrote a new streak to storage while this game is mounted:
+  // adopt it (state adjusted during render — no effect, no extra paint).
+  const [seenEpoch, setSeenEpoch] = useState(syncEpoch)
+  if (seenEpoch !== syncEpoch) {
+    setSeenEpoch(syncEpoch)
+    setStreak(loadState(cityId).streak)
+  }
 
   useEffect(() => {
     const resumed = game.phase !== 'guessing' || game.results.length > 0
@@ -100,6 +118,8 @@ export function Game({
       setStreak(st)
     }
     saveState(cityId, {
+      // Keep whatever else the save carries (e.g. `owner`, lib/sync.ts).
+      ...p,
       version: STORAGE_VERSION,
       current: next,
       history,
@@ -164,6 +184,8 @@ export function Game({
         lineup={lineupHash(game.locations)}
         streak={streak}
         official={official}
+        signedIn={signedIn}
+        onOpenAccount={onOpenAccount}
       />
     )
   }

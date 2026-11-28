@@ -1,10 +1,12 @@
 /**
- * Anonymous daily leaderboard — client side.
+ * Daily leaderboard — client side.
  *
  * On finishing the OFFICIAL daily challenge, the app submits the day's total to
  * the leaderboard Worker (see worker/leaderboard.mjs) and shows "you placed Xth
- * of Y today". No accounts, no names: identity is an anonymous random UUID kept
- * in localStorage (`kyc:clientId`) — the seam a future login would link to.
+ * of Y today". Identity is an anonymous random UUID kept in localStorage
+ * (`kyc:clientId`) — or, when signed in (src/lib/account.ts), the account: the
+ * submission then carries the session token and the score is the account's,
+ * one row across all its devices, shown under its display name.
  *
  * INTEGRITY: only the official daily challenge counts. Shuffle mode (?shuffle)
  * and date overrides (?date=) are NOT submitted — their scores would pollute the
@@ -17,12 +19,15 @@
  */
 
 import { log } from './log'
+import { STANDING_PREFIX } from './storage'
+// Type-only (erased at build), so no import cycle with account.ts.
+import type { RoundTuple } from './account'
 
 const CLIENT_ID_KEY = 'kyc:clientId'
-const CACHE_PREFIX = 'kyc:lb:v1'
+const CACHE_PREFIX = STANDING_PREFIX
 
 /** A per-player streak, computed and stored server-side (keyed by the anonymous
- *  device id; the accounts-ready record). */
+ *  device id, or by the account when signed in). */
 export interface Streak {
   current: number
   best: number
@@ -35,6 +40,21 @@ export interface Standing {
   total: number
   /** The player's server-side streak after this submission, when available. */
   streak?: Streak
+}
+
+/**
+ * The streak to DISPLAY for a signed-in player, given the local one and
+ * (maybe) the one a submit returned: the larger of each field. The local
+ * streak is the account's as of the last sync (sync.ts merges the two the
+ * careful way); a standing cached from a submit made BEFORE signing in still
+ * carries the anonymous device's older count, and must not hide it. Pure.
+ */
+export function mergeStreak(local: Streak, server?: Streak | null): Streak {
+  if (!server) return local
+  return {
+    current: Math.max(local.current, server.current),
+    best: Math.max(local.best, server.best),
+  }
 }
 
 /**
@@ -53,8 +73,9 @@ function fallbackId(): string {
 }
 
 /**
- * The stable anonymous device id, created once and reused. This is what a future
- * account would adopt/link, so it lives at a top-level key (not per-city/day).
+ * The stable anonymous device id, created once and reused. Signing in sends it
+ * so the account adopts what this device already played (account.ts), so it
+ * lives at a top-level key (not per-city/day).
  */
 export function getClientId(): string {
   try {
@@ -154,6 +175,15 @@ interface SubmitArgs {
   official: boolean
   /** Cloudflare Turnstile token, when the widget is enabled (optional in v1). */
   turnstileToken?: string
+  /** Session token when signed in (account.ts) — the score is then the
+   *  account's rather than this device's. */
+  token?: string
+  /** Each round's pin and points (sync.ts:roundsOf), so the account's other
+   *  devices can show this finished day. */
+  rounds?: RoundTuple[]
+  /** Submit even when a standing is cached for this day + lineup (sync.ts
+   *  handing a day played before signing in to the account). */
+  force?: boolean
 }
 
 /** The JSON body POSTed to the leaderboard endpoint. Pure + testable. */
@@ -164,6 +194,8 @@ export function buildSubmitPayload(args: SubmitArgs) {
     score: args.score,
     clientId: getClientId(),
     lineup: args.lineup,
+    rounds: args.rounds,
+    token: args.token,
     turnstileToken: args.turnstileToken,
   }
 }
@@ -182,7 +214,9 @@ export async function submitDailyScore(
   const endpoint = import.meta.env.VITE_LEADERBOARD_ENDPOINT
   if (!endpoint) return null
 
-  const cached = readStanding(args.cityId, args.dateKey, args.lineup)
+  const cached = args.force
+    ? null
+    : readStanding(args.cityId, args.dateKey, args.lineup)
   if (cached) return cached
 
   try {
@@ -235,21 +269,25 @@ export async function submitDailyScore(
   }
 }
 
-interface LeaderboardData {
+export interface LeaderboardData {
   /** Total entries for the city + day. */
   total: number
   /** The day's scores, highest first, capped at the server's TOP_LIMIT. */
   scores: number[]
+  /** Parallel to `scores`: a signed-in player's display name, '' for an
+   *  anonymous one. Absent from a worker that predates accounts. */
+  names?: string[]
   /** Parallel to `scores`: the player's current streak as of this day, 0
    *  when they have none to show. Absent from a worker that predates it. */
   streaks?: number[]
 }
 
 /**
- * Fetch the day's leaderboard (top scores + total) for a city. Read-only and
- * anonymous — the server returns scores and streaks only, never ids or names. Resolves
- * `null` when the leaderboard is off/unavailable so the caller can show a
- * friendly empty state instead of breaking.
+ * Fetch the day's leaderboard (top scores + total, with the display names of
+ * signed-in players and everyone's streak) for a city. Read-only — the server
+ * never returns ids, usernames or tokens. Resolves `null` when the leaderboard
+ * is off/unavailable so the caller can show a friendly empty state instead of
+ * breaking.
  */
 export async function fetchLeaderboard(
   cityId: string,
@@ -281,14 +319,16 @@ export async function fetchLeaderboard(
       })
       return null
     }
-    // Keep score and streak paired: drop a malformed score WITH its streak.
+    // Keep score, name and streak paired: drop a malformed score WITH them.
+    const names = Array.isArray(data.names) ? data.names : []
     const streaks = Array.isArray(data.streaks) ? data.streaks : []
     const rows = data.scores
-      .map((score, i) => ({ score, streak: streaks[i] }))
+      .map((score, i) => ({ score, name: names[i], streak: streaks[i] }))
       .filter((r) => typeof r.score === 'number')
     return {
       total: data.total,
       scores: rows.map((r) => r.score),
+      names: rows.map((r) => (typeof r.name === 'string' ? r.name : '')),
       streaks: rows.map((r) =>
         typeof r.streak === 'number' &&
         Number.isInteger(r.streak) &&
@@ -347,43 +387,60 @@ export interface LeaderboardRow {
   /** 1-based competition rank (ties share a rank). */
   rank: number
   score: number
+  /** Display name of a signed-in player; '' for an anonymous one. */
+  name: string
   /** The player's current streak in days; 0 when there is none to show. */
   streak: number
-  /** True for (the first occurrence of) the viewer's own score. */
+  /** True for the viewer's own row. */
   you: boolean
 }
 
 /**
- * Turn a desc-sorted score list into ranked rows. Ties share a rank (standard
+ * Turn the board's score list into ranked rows. Ties share a rank (standard
  * competition ranking: 480, 480, 420 → ranks 1, 1, 3). `yourScores` are the
- * viewer's own totals for the day — the board is one row per device (its best;
- * see topScores in worker/leaderboard-lib.mjs), so Results passes at most the
- * viewer's single best score. The function stays multiset-capable (each of
- * your scores flags ONE matching row) for safety; anonymous play can't
- * distinguish tied players, so among equal scores we just flag the first
- * unflagged ones. `streaks` runs parallel to `scores`. Pure.
+ * viewer's own totals for the day — the board is one row per player (their
+ * best; see topScores in worker/leaderboard-lib.mjs), so Results passes at
+ * most the viewer's single best score. The function stays multiset-capable:
+ * each of your scores flags ONE matching row — the one that also carries
+ * `yourName` when the viewer is signed in and it is there (so a stranger tied
+ * with you is not highlighted in your place), else the first unflagged
+ * UNNAMED row with that score (anonymous play can't tell tied players apart;
+ * a row under another name is never the viewer's). `streaks`
+ * and `names` run parallel to `scores`. Pure.
  */
 export function buildLeaderboardRows(
   scores: number[],
   yourScores: number[] = [],
   streaks: number[] = [],
+  names: string[] = [],
+  yourName = '',
 ): LeaderboardRow[] {
-  // Stable sort: each score keeps its own streak, ties keep the server's order.
+  // Stable sort: each score keeps its own name and streak, and ties keep the
+  // server's order (earlier finisher first).
   const sorted = scores
-    .map((score, i) => ({ score, streak: streaks[i] ?? 0 }))
+    .map((score, i) => ({
+      score,
+      name: names[i] ?? '',
+      streak: streaks[i] ?? 0,
+    }))
     .sort((a, b) => b.score - a.score)
-  // How many of each score are the viewer's, decremented as we flag rows.
-  const mine = new Map<number, number>()
-  for (const s of yourScores) mine.set(s, (mine.get(s) ?? 0) + 1)
   let prevScore: number | null = null
   let prevRank = 0
-  return sorted.map(({ score, streak }, i) => {
+  const rows: LeaderboardRow[] = sorted.map(({ score, name, streak }, i) => {
     const rank = prevScore !== null && score === prevScore ? prevRank : i + 1
     prevScore = score
     prevRank = rank
-    const left = mine.get(score) ?? 0
-    const you = left > 0
-    if (you) mine.set(score, left - 1)
-    return { rank, score, streak, you }
+    return { rank, score, name, streak, you: false }
   })
+  for (const mine of yourScores) {
+    const free = rows.filter((r) => !r.you && r.score === mine)
+    // Under the viewer's own name if it is there; otherwise an UNNAMED tied
+    // row (anonymous, or finished before signing in / renaming). A row under
+    // another name is someone else, whoever the viewer is.
+    const row =
+      (yourName && free.find((r) => r.name === yourName)) ||
+      free.find((r) => r.name === '')
+    if (row) row.you = true
+  }
+  return rows
 }

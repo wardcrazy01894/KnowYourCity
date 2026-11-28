@@ -9,10 +9,16 @@ export function CityPicker({
   onPick,
   onSearch,
   onReport,
+  onAccount,
+  accountLabel,
 }: {
   onPick: (id: string) => void
   onSearch: () => void
   onReport: () => void
+  /** Opens the account dialog. Absent when accounts are off (no worker). */
+  onAccount?: () => void
+  /** The signed-in display name, or the sign-in invitation. */
+  accountLabel?: string
 }) {
   return (
     <main
@@ -63,7 +69,16 @@ export function CityPicker({
         ))}
       </div>
 
-      <div style={{ marginTop: 20, fontSize: 14, display: 'flex', gap: 16 }}>
+      <div
+        style={{
+          marginTop: 20,
+          fontSize: 14,
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: 16,
+        }}
+      >
         <button
           onClick={onSearch}
           style={{
@@ -88,6 +103,20 @@ export function CityPicker({
         >
           🐛 Report a bug
         </button>
+        {onAccount && (
+          <button
+            onClick={onAccount}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#7fb2ff',
+              cursor: 'pointer',
+              font: 'inherit',
+            }}
+          >
+            👤 {accountLabel}
+          </button>
+        )}
       </div>
     </main>
   )

@@ -47,13 +47,13 @@ The site is a static client bundle, so all of its config is **public** (it ships
 in the JS). It's injected at build time from repo **Variables** (Settings →
 Secrets and variables → Actions → **Variables** tab — _not_ Secrets):
 
-| Variable                    | Current value                                                       | Purpose                                                                                          |
-| --------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `VITE_BUG_ENDPOINT`         | `https://kyc-bug.wardcrazy01894.workers.dev`                        | bug-report worker (one-click GitHub issues)                                                      |
-| `VITE_TURNSTILE_SITEKEY`    | `0x4AAAAAADgHt68jxl4onK-C`                                          | public Turnstile site key for the bug form's bot check                                           |
-| `VITE_MAPBOX_TOKEN`         | _(unset, on purpose)_                                               | optional Mapbox satellite tiles; unset → free keyless **Esri** tiles                             |
-| `VITE_CF_BEACON_TOKEN`      | `38e507931236442a83feeb410f152878`                                  | Cloudflare Web Analytics beacon — cookieless page-view tracking                                  |
-| `VITE_LEADERBOARD_ENDPOINT` | the `kyc-leaderboard` worker URL (`…workers.dev` or a custom route) | anonymous daily leaderboard + per-player streak worker; **unset → the leaderboard UI is hidden** |
+| Variable                    | Current value                                                       | Purpose                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `VITE_BUG_ENDPOINT`         | `https://kyc-bug.wardcrazy01894.workers.dev`                        | bug-report worker (one-click GitHub issues)                                                                       |
+| `VITE_TURNSTILE_SITEKEY`    | `0x4AAAAAADgHt68jxl4onK-C`                                          | public Turnstile site key for the bug form's bot check                                                            |
+| `VITE_MAPBOX_TOKEN`         | _(unset, on purpose)_                                               | optional Mapbox satellite tiles; unset → free keyless **Esri** tiles                                              |
+| `VITE_CF_BEACON_TOKEN`      | `38e507931236442a83feeb410f152878`                                  | Cloudflare Web Analytics beacon — cookieless page-view tracking                                                   |
+| `VITE_LEADERBOARD_ENDPOINT` | the `kyc-leaderboard` worker URL (`…workers.dev` or a custom route) | daily leaderboard, per-player streak and optional accounts; **unset → the leaderboard and account UI are hidden** |
 
 If `VITE_BUG_ENDPOINT` is unset, the bug form falls back to opening a prefilled
 GitHub "new issue" page (no worker needed). If `VITE_LEADERBOARD_ENDPOINT` is
@@ -109,11 +109,12 @@ Turnstile, server-side Origin allowlist). Worker secrets (`GH_TOKEN`,
 ## Leaderboard worker (`kyc-leaderboard`)
 
 A **separate** Cloudflare Worker (`worker/leaderboard.mjs`, config
-`worker/wrangler.leaderboard.toml`) backs the anonymous daily leaderboard (#92)
-and the server-side per-player streak (#95). It is backed by a **Cloudflare D1**
+`worker/wrangler.leaderboard.toml`) backs the daily leaderboard (#92), the
+server-side per-player streak (#95) and the optional accounts (username,
+display name, password hash, sessions — PLAN §11.7). It is backed by a **Cloudflare D1**
 database (`kyc-leaderboard`) and shares the bug worker's CORS/origin helpers, so
-keep both worker files together. Submissions are anonymous (a browser-generated
-`client_id`, no PII), size-capped, origin-allowlisted, per-IP rate-limited
+keep both worker files together. Submissions are anonymous by default (a
+browser-generated `client_id`, no PII) or an account's when signed in, size-capped, origin-allowlisted, per-IP rate-limited
 (30/60s), and fail-closed; scores are pruned after **90 days**, lazily from a
 submit at most once per day (no cron — the free plan's 5 cron slots are
 spoken for; PLAN §11 Retention).
@@ -136,6 +137,49 @@ wrangler deploy -c worker/wrangler.leaderboard.toml
 wrangler d1 migrations apply kyc-leaderboard --local    # local dev
 wrangler d1 migrations apply kyc-leaderboard --remote   # production
 ```
+
+**Accounts (migration `0005_accounts.sql`, `LOGIN_LIMITER`).** Shipping
+accounts is those same two commands, **migration first, then deploy**:
+
+```bash
+wrangler d1 migrations apply kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml
+wrangler deploy -c worker/wrangler.leaderboard.toml
+```
+
+The migration adds the `accounts` and `sessions` tables and `scores.rounds`,
+and the new worker code reads them on every submit and board read — deployed
+ahead of the migration it answers 503 to everything (scores are not recorded
+until the migration lands); the migration alone is harmless to the old worker.
+The site can deploy before either: until the worker is updated the account
+dialog says "Accounts aren't switched on yet" and everything else works as
+before. `LOGIN_LIMITER` (5/min, namespace `2002`) is declared in
+`wrangler.leaderboard.toml` and needs no account resource; `/register`,
+`/login` and `/password` answer 503 `accounts disabled` without it. To look
+at, rename or remove an account (its board rows are keyed `acct:<id>`):
+
+```bash
+wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command "SELECT id, username, name, created_at FROM accounts ORDER BY id DESC LIMIT 20"
+wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command "UPDATE accounts SET name = 'Player' WHERE id = 12"
+# Remove account 12 entirely:
+wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command "DELETE FROM sessions WHERE account_id = 12; DELETE FROM scores WHERE client_id = 'acct:12'; DELETE FROM streaks WHERE client_id = 'acct:12'; DELETE FROM accounts WHERE id = 12"
+```
+
+**Forgotten password.** There is no self-service reset (accounts have no
+email). The owner sets a temporary password from their own machine:
+
+```bash
+npm run account:reset-password -- their_username          # production
+npm run account:reset-password -- their_username --local  # local dev D1
+```
+
+It checks the account exists, sets a random temporary password (printed
+once, like `k7mq-x2hd-9pwe`), and signs the account out on every device.
+Streaks, scores and display name are untouched. Send the password to the
+player privately; they sign in with it and pick their own under 👤 →
+**Change password**. It runs `wrangler d1 execute` with your Cloudflare login
+(`wrangler login`), so nobody else can run it and nothing in the worker
+exposes a reset. Do **not** delete the account to "reset" it: that removes
+its streaks and scores.
 
 The first deploy also needs the D1 database created once
 (`wrangler d1 create kyc-leaderboard`, then paste the printed `database_id` into

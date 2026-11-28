@@ -23,6 +23,13 @@ export interface PersistedState {
   /** Completed days, newest last. */
   history: DayRecord[]
   streak: { current: number; best: number; lastPlayedDateKey: string | null }
+  /**
+   * Username of the account this save was last synced to (lib/sync.ts).
+   * Absent for a device that has never signed in. It stops one player's
+   * streak and finished day being offered to a DIFFERENT account that signs
+   * in on the same device later.
+   */
+  owner?: string
 }
 
 /** Returns persisted state for a city, or a fresh default on miss/corruption. */
@@ -78,6 +85,48 @@ export function clearState(cityId: string): void {
   } catch (e) {
     log.warn('storage', 'clear failed', { error: String(e), cityId })
   }
+}
+
+/** localStorage prefix of the cached leaderboard standings
+ *  (`<prefix>:<city>:<date>:<lineup>`, written by lib/leaderboard.ts). It lives
+ *  here so the sign-out reset below can clear them without importing that
+ *  module. */
+export const STANDING_PREFIX = 'kyc:lb:v1'
+
+/**
+ * Signing out hands the device back to a fresh anonymous player: the streak
+ * and today's game belong to the ACCOUNT (they are safe on the server and
+ * return on the next sign-in), so they are dropped here — otherwise the next
+ * person to sign in on this device would inherit them (sync.ts sends each
+ * city's local streak to the account as a claim). The history stays — it
+ * never leaves the device — except the dropped game's own day: left in, a
+ * replay of that day would count as "already recorded"
+ * (progress.ts:recordCompletion) and finish with no history row and a streak
+ * of 0. Called once per city (App: every city's save is the account's); a
+ * city with no save is left without one.
+ */
+export function resetForSignOut(cityId: string): void {
+  try {
+    // The cached leaderboard standings for this city were the account's too.
+    // Left behind, whoever plays here next would be shown that rank and —
+    // since a cached standing short-circuits the submit — never post a score.
+    const prefix = `${STANDING_PREFIX}:${cityId}:`
+    const stale: string[] = []
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k?.startsWith(prefix)) stale.push(k)
+    }
+    for (const k of stale) localStorage.removeItem(k)
+    if (localStorage.getItem(keyFor(cityId)) === null) return
+  } catch {
+    return
+  }
+  const state = loadState(cityId)
+  const dropped = state.current?.dateKey
+  saveState(cityId, {
+    ...defaultState(),
+    history: state.history.filter((h) => h.dateKey !== dropped),
+  })
 }
 
 /**

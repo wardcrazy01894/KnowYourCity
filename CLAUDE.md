@@ -41,24 +41,27 @@ never in a follow-up. The PR template has the checklist; the relevant targets:
 **Docs map — when you touch the left, check the right (before opening the PR,
 and again in every PR review):**
 
-| Change touches…                                                | Update / verify                                                                                       |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `src/lib/daily.ts`, `src/data/dailyOverrides.ts`               | PLAN §5.1 (selection + overrides), §5.2 (pin-day integrity rule)                                      |
-| `src/lib/scoring.ts`, `src/lib/geo.ts`                         | PLAN §5.4 (constants, polygon rules)                                                                  |
-| `src/components/MapGuess.tsx` (+ its render test)              | PLAN §6 (map integration)                                                                             |
-| `DayRecap.tsx`, `RecapMap.tsx`, `lib/blurbs.ts`                | PLAN §5.13 (day recap) + DATA-SOURCING §4f (`public/blurbs.*.json` schema, authoring, status)         |
-| `scripts/{gen,apply,sync}-blurbs*.mjs`, `public/blurbs.*.json` | DATA-SOURCING §4f (sync mechanism, `--accept` flow) + the blurb guard test if the file shape changes  |
-| `src/lib/version.ts`, `src/lib/mode.ts`, App shell             | PLAN §5.12 (auto-reload + midnight rollover)                                                          |
-| `src/lib/leaderboard.ts`, `worker/leaderboard*`                | PLAN §11 (leaderboard) + `worker/README.md` (schema, rank/board semantics)                            |
-| `worker/bug-report.mjs`                                        | `worker/README.md` hardening list + PLAN §5.10b (defang vectors)                                      |
-| `.github/workflows/*`, `scripts/protect-main.sh`               | `docs/OPERATIONS.md` §Deploy + this file's CI-checks list                                             |
-| `.github/dependabot.yml`, `package-lock.json`                  | `docs/OPERATIONS.md` §Dependency updates (policy). Routine lockfile bumps: verify only, no doc change |
-| `public/locations.*.json`, fame caches                         | Counts in DATA-SOURCING (status/caps/§-table), PLAN (M2 + bucket example), BACKLOG, QUESTIONS         |
-| `data/<city>-manual.json` (manual must-includes)               | DATA-SOURCING §4 (manual entries) + the counts targets above if entries were added/removed            |
-| `cities.json` (bounds, playCap, timeZone, new city)            | PLAN §5.1 (playCap example) + DATA-SOURCING §4c + worker `CITY_TZ` (leaderboard-lib.mjs)              |
-| `eslint.config.js` (rules, ignores, files blocks)              | This file's §Lint rule policy (staged/downgraded rules need a why)                                    |
-| `package.json` scripts / engines                               | README + this file's command lists + DATA-SOURCING §1 (it cites `engines` for the Node baseline)      |
-| `scripts/*.mjs` pipeline behavior                              | DATA-SOURCING §§1–4 (the step that script implements)                                                 |
+| Change touches…                                                                                                | Update / verify                                                                                                           |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/daily.ts`, `src/data/dailyOverrides.ts`                                                               | PLAN §5.1 (selection + overrides), §5.2 (pin-day integrity rule)                                                          |
+| `src/lib/scoring.ts`, `src/lib/geo.ts`                                                                         | PLAN §5.4 (constants, polygon rules)                                                                                      |
+| `src/components/MapGuess.tsx` (+ its render test)                                                              | PLAN §6 (map integration)                                                                                                 |
+| `DayRecap.tsx`, `RecapMap.tsx`, `lib/blurbs.ts`                                                                | PLAN §5.13 (day recap) + DATA-SOURCING §4f (`public/blurbs.*.json` schema, authoring, status)                             |
+| `scripts/{gen,apply,sync}-blurbs*.mjs`, `public/blurbs.*.json`                                                 | DATA-SOURCING §4f (sync mechanism, `--accept` flow) + the blurb guard test if the file shape changes                      |
+| `src/lib/version.ts`, `src/lib/mode.ts`, App shell                                                             | PLAN §5.12 (auto-reload + midnight rollover)                                                                              |
+| `src/lib/leaderboard.ts`, `worker/leaderboard*`                                                                | PLAN §11 (leaderboard) + `worker/README.md` (schema, rank/board semantics)                                                |
+| `worker/accounts-lib.mjs`, `src/lib/account.ts`, `src/lib/sync.ts`, `AccountDialog.tsx`, account wiring in App | PLAN §11.7 (accounts + sync) + `worker/README.md` (routes) + OPERATIONS §Leaderboard worker                               |
+| `worker/migrations/*.sql`, `worker/wrangler.leaderboard.toml`                                                  | `worker/README.md` + OPERATIONS §Leaderboard worker (migrate-then-deploy steps; limiter namespace ids)                    |
+| `scripts/reset-password*.mjs`                                                                                  | OPERATIONS §Leaderboard worker (forgotten password) + PLAN §11.7; keep `clientKey` in step with `account.ts` `derivePass` |
+| `worker/bug-report.mjs`                                                                                        | `worker/README.md` hardening list + PLAN §5.10b (defang vectors)                                                          |
+| `.github/workflows/*`, `scripts/protect-main.sh`                                                               | `docs/OPERATIONS.md` §Deploy + this file's CI-checks list                                                                 |
+| `.github/dependabot.yml`, `package-lock.json`                                                                  | `docs/OPERATIONS.md` §Dependency updates (policy). Routine lockfile bumps: verify only, no doc change                     |
+| `public/locations.*.json`, fame caches                                                                         | Counts in DATA-SOURCING (status/caps/§-table), PLAN (M2 + bucket example), BACKLOG, QUESTIONS                             |
+| `data/<city>-manual.json` (manual must-includes)                                                               | DATA-SOURCING §4 (manual entries) + the counts targets above if entries were added/removed                                |
+| `cities.json` (bounds, playCap, timeZone, new city)                                                            | PLAN §5.1 (playCap example) + DATA-SOURCING §4c + worker `CITY_TZ` (leaderboard-lib.mjs)                                  |
+| `eslint.config.js` (rules, ignores, files blocks)                                                              | This file's §Lint rule policy (staged/downgraded rules need a why)                                                        |
+| `package.json` scripts / engines                                                                               | README + this file's command lists + DATA-SOURCING §1 (it cites `engines` for the Node baseline)                          |
+| `scripts/*.mjs` pipeline behavior                                                                              | DATA-SOURCING §§1–4 (the step that script implements)                                                                     |
 
 Two habits make the rule stick: (1) PR bodies written via `gh pr create
 --body-file` bypass the template checklist — walk the table yourself before
@@ -103,9 +106,10 @@ downgraded it, why the violations weren't fixed in that PR, and that fixing
 them is a follow-up. Never set a rule to `off` to make an upgrade land.
 
 An **inline** `eslint-disable-line` / `eslint-disable-next-line` is allowed for
-a one-off, and must carry a comment saying why — see the eight
+a one-off, and must carry a comment saying why — see the
 `react-hooks/exhaustive-deps` disables across `App.tsx`, `Game.tsx`,
-`MapGuess.tsx`, `Leaderboard.tsx` and `Results.tsx`, each of which does. Prefer
+`MapGuess.tsx`, `Leaderboard.tsx`, `Results.tsx`, `DayRecap.tsx` and
+`RecapMap.tsx`, each of which does. Prefer
 an inline disable with a reason over downgrading a rule repo-wide.
 
 Currently staged (from `eslint-plugin-react-hooks` v5 → v7, which ESLint 10
@@ -142,6 +146,7 @@ npm run pin-day      # freeze a city's live day BEFORE any dataset edit (owner r
 npm run sync-blurbs  # reconcile a city's blurb sidecar with its dataset (--accept <id> after re-reading)
 npm run gen-blurbs   # emit the blurb-research Workflow script for a city (web only, no Google spend)
 npm run apply-blurbs # merge a research run's results into the sidecar (+ snapshots)
+npm run account:reset-password -- <username>  # owner: temporary password for a player who forgot theirs (OPERATIONS)
 ```
 
 Run `npm run typecheck && npm run lint && npm run format:check && npm test &&

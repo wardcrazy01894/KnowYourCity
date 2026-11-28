@@ -24,6 +24,7 @@
   },
   "include": [
     "worker/leaderboard-lib.mjs",
+    "worker/accounts-lib.mjs",
     "worker/bug-report.mjs",
     "worker/leaderboard.mjs"
   ]

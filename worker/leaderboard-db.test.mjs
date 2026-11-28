@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { readFileSync, readdirSync } from 'node:fs'
-// node:sqlite needs Node >= 22.5 (package.json `engines` enforces this).
-import { DatabaseSync } from 'node:sqlite'
+import { freshDb } from './d1-test-helper.mjs'
 import {
   upsertAndRank,
   topScores,
@@ -21,38 +19,6 @@ import {
  * replay keeps its own stored row — but rank/total/board are computed over each
  * DEVICE's best score for the day, so one human = one competitor.
  */
-
-/** Minimal D1-shaped adapter over node:sqlite for the lib's query helpers. */
-function d1(db) {
-  const wrap = (sql, args) => ({
-    sql,
-    args,
-    all: () => db.prepare(sql).all(...args),
-    run: () => {
-      const info = db.prepare(sql).run(...args)
-      return { meta: { changes: Number(info.changes) } }
-    },
-    first: () => db.prepare(sql).all(...args)[0] ?? null,
-  })
-  return {
-    // Like real D1, an unbound statement can run directly (pruneIfDue's
-    // marker read has no params) or be bound first.
-    prepare: (sql) => ({
-      ...wrap(sql, []),
-      bind: (...args) => wrap(sql, args),
-    }),
-    batch: async (stmts) => stmts.map((s) => ({ results: s.all() })),
-  }
-}
-
-function freshDb() {
-  const raw = new DatabaseSync(':memory:')
-  const dir = new URL('./migrations/', import.meta.url)
-  for (const f of readdirSync(dir).sort()) {
-    raw.exec(readFileSync(new URL(f, dir), 'utf8'))
-  }
-  return d1(raw)
-}
 
 let db
 beforeEach(() => {
@@ -150,6 +116,8 @@ describe('topScores board (deduped to per-device best)', () => {
     )
     expect(await topScores(db, 'stpete', DAY)).toEqual({
       scores: [400, 300, 200, 100],
+      // Anonymous devices have no name ('' → the board shows none).
+      names: ['', '', '', ''],
       streaks: [2, 1, 0, 0],
       total: 4,
     })
