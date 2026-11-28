@@ -12,6 +12,10 @@
 /** Perfect day = 5 rounds × 100. Kept in step with the client's
  *  ROUNDS_PER_DAY × MAX_ROUND_SCORE (src/lib/daily.ts, src/lib/scoring.ts). */
 export const MAX_TOTAL = 500
+/** Rounds in a day and the most one is worth (client: ROUNDS_PER_DAY,
+ *  MAX_ROUND_SCORE). */
+export const ROUNDS_PER_DAY = 5
+export const MAX_ROUND_SCORE = 100
 
 /**
  * City → IANA timezone. The worker recomputes the city-local date itself to
@@ -52,7 +56,9 @@ export function isValidScore(score) {
   return Number.isInteger(score) && score >= 0 && score <= MAX_TOTAL
 }
 
-/** Anonymous device id shape: UUID-ish, kept short and charset-safe. */
+/** Anonymous device id shape: UUID-ish, kept short and charset-safe. It can
+ *  never contain ':', so it can never be an account's player key
+ *  (accounts-lib.mjs: accountKey). */
 export function isValidClientId(id) {
   return typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id)
 }
@@ -65,6 +71,33 @@ export function isValidClientId(id) {
  */
 export function isValidLineup(v) {
   return typeof v === 'string' && /^[0-9a-z]{0,16}$/.test(v)
+}
+
+/**
+ * The per-round detail behind a score: `[[lat, lng, score], …]`, one entry per
+ * round — the guess pin and the round's points. It is what lets an account's
+ * OTHER device show the finished day (src/lib/sync.ts). Optional (clients from
+ * before accounts send none → `null`); when present it must be well-formed
+ * and add up to `score`. Returns the normalised JSON text to store.
+ */
+export function validateRounds(raw, score) {
+  if (raw == null) return { ok: true, value: null }
+  const bad = { ok: false, status: 400, error: 'invalid rounds' }
+  if (!Array.isArray(raw) || raw.length !== ROUNDS_PER_DAY) return bad
+  const out = []
+  let sum = 0
+  for (const r of raw) {
+    if (!Array.isArray(r) || r.length !== 3) return bad
+    const [lat, lng, pts] = r
+    if (typeof lat !== 'number' || !(lat >= -90 && lat <= 90)) return bad
+    if (typeof lng !== 'number' || !(lng >= -180 && lng <= 180)) return bad
+    if (!Number.isInteger(pts) || pts < 0 || pts > MAX_ROUND_SCORE) return bad
+    // ~0.1 m: finer than a tap on a city map can be.
+    out.push([+lat.toFixed(6), +lng.toFixed(6), pts])
+    sum += pts
+  }
+  if (sum !== score) return bad
+  return { ok: true, value: JSON.stringify(out) }
 }
 
 /** True if `key` is a REAL calendar date in YYYY-MM-DD form (mirrors the
@@ -121,15 +154,27 @@ export function validateSubmission(body, now = new Date()) {
   if (!isValidLineup(lineup))
     return { ok: false, status: 400, error: 'invalid lineup' }
 
-  return { ok: true, value: { city, date, score, clientId, lineup } }
+  const rounds = validateRounds(body?.rounds, score)
+  if (!rounds.ok) return rounds
+
+  return {
+    ok: true,
+    value: { city, date, score, clientId, lineup, rounds: rounds.value },
+  }
 }
 
 /**
- * UPSERT the device's score for a (city, date, client_id, LINEUP) and read back
+ * UPSERT the player's score for a (city, date, client_id, LINEUP) and read back
  * the standing in one atomic D1 batch. Keying on `lineup` means a replay against
  * a CHANGED official set inserts its OWN row (a device can hold more than one
  * stored entry that day), while a reload of the SAME completion keeps-max in
  * place — a replay can't lower a given lineup's stored score.
+ *
+ * `clientId` is the PLAYER KEY: an anonymous device id, or `acct:<id>` for a
+ * signed-in player (accounts-lib.mjs: accountKey) — so an account on several
+ * devices is one competitor. `rounds` always describes the stored score: it
+ * is replaced when the score rises, and filled in when an equal score arrives
+ * for a row that had none.
  *
  * The STANDING, though, treats one human as one competitor (scan fix): rank and
  * `total` are computed over each device's BEST score for the day, not raw rows —
@@ -140,18 +185,22 @@ export function validateSubmission(body, now = new Date()) {
  */
 export async function upsertAndRank(
   db,
-  { city, date, clientId, score, lineup = '' },
+  { city, date, clientId, score, lineup = '', rounds = null },
   now,
 ) {
   const upsert = db
     .prepare(
-      `INSERT INTO scores (city, date, client_id, lineup, score, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
+      `INSERT INTO scores (city, date, client_id, lineup, score, rounds, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?7, ?6, ?6)
        ON CONFLICT(city, date, client_id, lineup) DO UPDATE SET
+         rounds = CASE
+           WHEN excluded.score > score THEN excluded.rounds
+           WHEN rounds IS NULL AND excluded.score = score THEN excluded.rounds
+           ELSE rounds END,
          score = MAX(score, excluded.score),
          updated_at = excluded.updated_at`,
     )
-    .bind(city, date, clientId, lineup, score, now)
+    .bind(city, date, clientId, lineup, score, now, rounds)
   const standing = db
     .prepare(
       `WITH best AS (
@@ -298,26 +347,29 @@ export async function updateStreak(db, { city, clientId, date }, now) {
 
 /**
  * Read the day's top scores (desc, capped at TOP_LIMIT) plus the total entry
- * count for a city + date. Anonymous: scores only — no ids, no names. One row
- * per DEVICE — its best score of the day — matching upsertAndRank's standing
- * semantics (a replayer's stored second row never occupies a second board
- * slot). The client assigns display ranks (ties share a rank) and highlights
- * the player's own row. `streaks` runs parallel to `scores`: the device's
- * current streak, but only on the latest day it played — an older day's
- * board, or a device with no streak row, gets 0, since streak history is not
- * kept.
+ * count for a city + date. One row per PLAYER — their best score of the day —
+ * matching upsertAndRank's standing semantics (a replayer's stored second row
+ * never occupies a second board slot). The client assigns display ranks (ties
+ * share a rank) and highlights the player's own row. `names` runs parallel to
+ * `scores`: the display name of a signed-in player, '' for an anonymous
+ * device. Never ids, usernames or tokens. `streaks` runs parallel too: the
+ * player's current streak, but only on the latest day they played — an older
+ * day's board, or a player with no streak row, gets 0, since streak history
+ * is not kept. Equal scores keep a stable order (earlier finisher first), so
+ * the three lists stay paired the same way on every read.
  */
 export async function topScores(db, city, date, limit = TOP_LIMIT) {
   const list = db
     .prepare(
-      `SELECT MAX(s.score) AS score,
+      `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
          COALESCE(MAX(CASE WHEN st.last_played_date = s.date
                            THEN st.current END), 0) AS streak
-       FROM scores s LEFT JOIN streaks st
-         ON st.city = s.city AND st.client_id = s.client_id
+       FROM scores s LEFT JOIN accounts a ON s.client_id = 'acct:' || a.id
+         LEFT JOIN streaks st
+           ON st.city = s.city AND st.client_id = s.client_id
        WHERE s.city = ?1 AND s.date = ?2
        GROUP BY s.client_id
-       ORDER BY score DESC LIMIT ?3`,
+       ORDER BY score DESC, MIN(s.created_at), s.client_id LIMIT ?3`,
     )
     .bind(city, date, limit)
   const count = db
@@ -330,6 +382,9 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
   return {
     total: Number(countRes.results[0].total) || 0,
     scores: listRes.results.map((r) => Number(r.score)),
+    names: listRes.results.map((r) =>
+      typeof r.name === 'string' ? r.name : '',
+    ),
     streaks: listRes.results.map((r) => Number(r.streak) || 0),
   }
 }

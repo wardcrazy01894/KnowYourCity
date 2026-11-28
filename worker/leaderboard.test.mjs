@@ -203,6 +203,7 @@ describe('validateSubmission', () => {
       score: 420,
       clientId: '3f1a9c2e-7b4d-4e1a-9c2e-7b4d4e1a9c2e',
       lineup: '', // absent in payload → legacy '' bucket
+      rounds: null,
     })
   })
 
