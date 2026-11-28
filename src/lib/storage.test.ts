@@ -5,6 +5,7 @@ import {
   saveState,
   clearState,
   applyStartupReset,
+  resetForSignOut,
   STORAGE_VERSION,
   type PersistedState,
 } from './storage'
@@ -192,5 +193,46 @@ describe('applyStartupReset', () => {
     saveState('stpete', sample())
     expect(applyStartupReset(null)).toBe(false)
     expect(loadState('stpete')).not.toEqual(defaultState())
+  })
+})
+
+describe('resetForSignOut', () => {
+  const game = {
+    dateKey: '2026-11-12',
+    locations: [],
+    roundIndex: 0,
+    results: [],
+    phase: 'finished' as const,
+  }
+  it('drops the streak and today’s game (the account’s), keeps the history', () => {
+    const history = [{ dateKey: '2026-11-11', totalScore: 400, results: [] }]
+    saveState('stpete', {
+      version: STORAGE_VERSION,
+      history,
+      streak: { current: 12, best: 14, lastPlayedDateKey: '2026-11-12' },
+      current: game,
+    })
+    resetForSignOut('stpete')
+    expect(loadState('stpete')).toEqual({ ...defaultState(), history })
+  })
+
+  it('forgets the dropped day in the history too, and whose save it was', () => {
+    // Otherwise replaying that day anonymously would count as "already
+    // recorded": no history row, and a streak stuck at 0 after a finished day.
+    const older = { dateKey: '2026-11-11', totalScore: 400, results: [] }
+    saveState('stpete', {
+      version: STORAGE_VERSION,
+      owner: 'spicy_al',
+      history: [older, { dateKey: '2026-11-12', totalScore: 300, results: [] }],
+      streak: { current: 12, best: 14, lastPlayedDateKey: '2026-11-12' },
+      current: game,
+    })
+    resetForSignOut('stpete')
+    expect(loadState('stpete')).toEqual({ ...defaultState(), history: [older] })
+  })
+
+  it('leaves a city that was never played untouched (no save is created)', () => {
+    resetForSignOut('seattle')
+    expect(stub.map.size).toBe(0)
   })
 })

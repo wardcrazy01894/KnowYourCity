@@ -251,10 +251,10 @@ describe('submitDailyScore', () => {
 describe('buildLeaderboardRows', () => {
   it('ranks highest-first with ties sharing a rank (competition ranking)', () => {
     expect(buildLeaderboardRows([420, 480, 480, 300])).toEqual([
-      { rank: 1, score: 480, streak: 0, you: false },
-      { rank: 1, score: 480, streak: 0, you: false },
-      { rank: 3, score: 420, streak: 0, you: false },
-      { rank: 4, score: 300, streak: 0, you: false },
+      { rank: 1, score: 480, name: '', streak: 0, you: false },
+      { rank: 1, score: 480, name: '', streak: 0, you: false },
+      { rank: 3, score: 420, name: '', streak: 0, you: false },
+      { rank: 4, score: 300, name: '', streak: 0, you: false },
     ])
   })
 
@@ -407,8 +407,14 @@ describe('fetchLeaderboard', () => {
       }),
     )
     const data = await fetchLeaderboard('stpete', '2026-06-15')
-    // A worker from before board streaks sends none: every streak is 0.
-    expect(data).toEqual({ total: 9, scores: [500, 480], streaks: [0, 0] })
+    // A worker from before accounts sends no names: every row is anonymous.
+    // One from before board streaks sends none either: every streak is 0.
+    expect(data).toEqual({
+      total: 9,
+      scores: [500, 480],
+      names: ['', ''],
+      streaks: [0, 0],
+    })
     expect(calledUrl).toContain('city=stpete')
     expect(calledUrl).toContain('date=2026-06-15')
   })
@@ -429,7 +435,30 @@ describe('fetchLeaderboard', () => {
     expect(await fetchLeaderboard('stpete', '2026-06-15')).toEqual({
       total: 6,
       scores: [500, 480, 460, 440, 420],
+      names: ['', '', '', '', ''],
       streaks: [12, 3, 0, 0, 0],
+    })
+  })
+
+  it('keeps each display name paired with its score and its streak', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          total: 3,
+          scores: [500, 'junk', 480],
+          names: ['Spicy Al', 'Dropped', 7],
+          streaks: [12, 99, 3],
+        }),
+      })),
+    )
+    expect(await fetchLeaderboard('stpete', '2026-06-15')).toEqual({
+      total: 3,
+      scores: [500, 480],
+      names: ['Spicy Al', ''],
+      streaks: [12, 3],
     })
   })
 
@@ -442,5 +471,70 @@ describe('fetchLeaderboard', () => {
       }),
     )
     expect(await fetchLeaderboard('stpete', '2026-06-15')).toBeNull()
+  })
+})
+
+describe('signed-in submissions', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+  const args = {
+    cityId: 'stpete',
+    dateKey: '2026-06-15',
+    score: 420,
+    lineup: 'abc123',
+    official: true,
+  }
+
+  it('the payload carries the session token and the rounds', () => {
+    const rounds: [number, number, number][] = [[27.77, -82.63, 100]]
+    const p = buildSubmitPayload({ ...args, token: 'f'.repeat(48), rounds })
+    expect(p.token).toBe('f'.repeat(48))
+    expect(p.rounds).toEqual(rounds)
+  })
+
+  it('`force` re-posts past a cached standing (handing a day to the account)', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example')
+    const f = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ rank: 1, total: 1 }),
+    }))
+    vi.stubGlobal('fetch', f)
+    await submitDailyScore(args)
+    await submitDailyScore(args) // cached: no second POST
+    expect(f).toHaveBeenCalledTimes(1)
+    await submitDailyScore({ ...args, force: true })
+    expect(f).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('buildLeaderboardRows with names', () => {
+  it('carries each name and streak on its row, in rank order', () => {
+    expect(
+      buildLeaderboardRows([420, 480], [], [3, 12], ['Late Larry', 'Spicy Al']),
+    ).toEqual([
+      { rank: 1, score: 480, name: 'Spicy Al', streak: 12, you: false },
+      { rank: 2, score: 420, name: 'Late Larry', streak: 3, you: false },
+    ])
+  })
+  it('among tied scores, highlights the row with the viewer’s own name', () => {
+    const rows = buildLeaderboardRows(
+      [480, 480, 480],
+      [480],
+      [],
+      ['', 'Stranger', 'Spicy Al'],
+      'Spicy Al',
+    )
+    expect(rows.map((r) => r.you)).toEqual([false, false, true])
+  })
+  it('falls back to the first equal score when the name is not on the list', () => {
+    const rows = buildLeaderboardRows(
+      [480, 480],
+      [480],
+      [],
+      ['', ''],
+      'Spicy Al',
+    )
+    expect(rows.map((r) => r.you)).toEqual([true, false])
   })
 })
