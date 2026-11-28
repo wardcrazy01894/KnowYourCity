@@ -238,10 +238,20 @@ export function previousDateKey(dateKey) {
 /**
  * Advance a per-player streak to account for playing `dateKey`. Mirrors the
  * client's nextStreak: same-day replay keeps the count, the immediately previous
- * day increments, any other gap resets to 1; `best` is the running max. Pure —
+ * day increments, any other gap resets to 1; `best` is the running max. One
+ * server-only addition: a day older than the last one counted is ignored. Pure —
  * `prev` is the stored row (or null for a first-ever play).
  */
 export function advanceStreak(prev, dateKey) {
+  // An OLDER day than the last one counted (a late or replayed submit inside
+  // the accepted date window) must never rewind the streak: keep it as is.
+  // The client never hits this — it only ever completes its current day.
+  if (prev && dateKey < prev.last_played_date)
+    return {
+      current: prev.current,
+      best: prev.best,
+      last_played_date: prev.last_played_date,
+    }
   let current
   if (!prev) current = 1
   else if (prev.last_played_date === dateKey)
@@ -292,14 +302,21 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * per DEVICE — its best score of the day — matching upsertAndRank's standing
  * semantics (a replayer's stored second row never occupies a second board
  * slot). The client assigns display ranks (ties share a rank) and highlights
- * the player's own row.
+ * the player's own row. `streaks` runs parallel to `scores`: the device's
+ * current streak, but only on the latest day it played — an older day's
+ * board, or a device with no streak row, gets 0, since streak history is not
+ * kept.
  */
 export async function topScores(db, city, date, limit = TOP_LIMIT) {
   const list = db
     .prepare(
-      `SELECT MAX(score) AS score FROM scores
-       WHERE city = ?1 AND date = ?2
-       GROUP BY client_id
+      `SELECT MAX(s.score) AS score,
+         COALESCE(MAX(CASE WHEN st.last_played_date = s.date
+                           THEN st.current END), 0) AS streak
+       FROM scores s LEFT JOIN streaks st
+         ON st.city = s.city AND st.client_id = s.client_id
+       WHERE s.city = ?1 AND s.date = ?2
+       GROUP BY s.client_id
        ORDER BY score DESC LIMIT ?3`,
     )
     .bind(city, date, limit)
@@ -313,5 +330,6 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
   return {
     total: Number(countRes.results[0].total) || 0,
     scores: listRes.results.map((r) => Number(r.score)),
+    streaks: listRes.results.map((r) => Number(r.streak) || 0),
   }
 }

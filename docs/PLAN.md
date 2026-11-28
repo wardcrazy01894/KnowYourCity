@@ -580,8 +580,10 @@ scores(city, date, client_id, lineup, score, user_id NULL, created_at, updated_a
   completion can't lower it or duplicate it (idempotent), while a
   changed-lineup replay still appends its stored row.
 - Two routes on the one worker: **POST** submits a score → `{rank, total}`;
-  **GET** `?city=&date=` views the board → `{total, scores[]}` (top 100, desc,
-  **scores only — no ids/names**). The "🏆 View leaderboard" button on the
+  **GET** `?city=&date=` views the board → `{total, scores[], streaks[]}` (top
+  100, desc, **scores and streaks only — no ids/names**; `streaks[i]` is that
+  player's current streak when `date` is the latest day they played, else 0,
+  and a row shows it as 🔥N from 2 days up). The "🏆 View leaderboard" button on the
   results screen opens it; the client assigns display ranks (ties share a rank)
   and highlights the viewer's own row. The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
@@ -607,7 +609,7 @@ On each official submission the worker advances a **consecutive-day streak** for
 streak when present, falling back to the existing local streak when the
 leaderboard is off. Kept in a separate table (not derived from `scores`) so a
 long streak **survives the 90-day retention prune**. Same logic as the client's
-nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1)
+nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1; a late submit for a day OLDER than the last one counted changes nothing, so it cannot rewind the streak)
 and the same accounts seam — keyed by the anonymous device id with a reserved
 NULL `user_id`, per city. Best-effort: a streak hiccup never fails the score
 submission.

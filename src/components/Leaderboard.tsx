@@ -1,8 +1,9 @@
 /**
  * Leaderboard — the day's top scores for one city.
  *
- * Anonymous: the server returns scores only (no names, no ids). We rank them
- * (ties share a rank) and highlight the viewer's own score. If the viewer placed
+ * Anonymous: the server returns scores and streaks only (no names, no ids). We
+ * rank them (ties share a rank), show a current streak of 2+ days as 🔥N next
+ * to the rank, and highlight the viewer's own score. If the viewer placed
  * outside the shown top-N, their standing is shown as a separate line so they can
  * always see where they landed. Read-only and best-effort: a load failure shows a
  * friendly empty state, never an error that blocks the results screen.
@@ -77,7 +78,7 @@ export function Leaderboard({
       const own = yourScores ?? (yourScore !== undefined ? [yourScore] : [])
       setState({
         phase: 'ready',
-        rows: buildLeaderboardRows(data.scores, own),
+        rows: buildLeaderboardRows(data.scores, own, data.streaks),
         total: data.total,
         you,
       })
@@ -153,6 +154,16 @@ export function Leaderboard({
               >
                 <span style={{ opacity: 0.85 }}>
                   {medal(r.rank)} {ordinal(r.rank)}
+                  {/* A first day is not a streak yet: shown from 2 up. */}
+                  {r.streak > 1 && (
+                    <span
+                      style={{ whiteSpace: 'nowrap' }}
+                      title={`${r.streak}-day streak`}
+                    >
+                      {' '}
+                      🔥{r.streak}
+                    </span>
+                  )}
                   {r.you && <span style={{ color: '#7fb2ff' }}> · you</span>}
                 </span>
                 <span>

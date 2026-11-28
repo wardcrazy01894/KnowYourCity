@@ -173,6 +173,13 @@ describe('advanceStreak', () => {
       best: 7,
     })
   })
+  it('never rewinds for an OLDER day than the last one counted (a late submit inside the accepted window)', () => {
+    // Played the 14th and 15th (streak 5), then a stale submit for the 14th
+    // arrives: the streak and its date stay — the board shows it on the 15th.
+    const prev = { current: 5, best: 7, last_played_date: '2026-06-15' }
+    expect(advanceStreak(prev, '2026-06-14')).toEqual(prev)
+    expect(advanceStreak(prev, '2026-06-10')).toEqual(prev)
+  })
 })
 
 describe('validateSubmission', () => {
