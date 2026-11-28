@@ -88,22 +88,29 @@ issue tracker, add Turnstile before sharing widely.
 
 ---
 
-# Leaderboard worker (`leaderboard.mjs`)
+# Leaderboard + accounts worker (`leaderboard.mjs`)
 
 A **second** Cloudflare Worker — separate from the bug worker but in this same
 directory because it imports the bug worker's `cors`/origin helpers. It backs the
-**anonymous daily leaderboard**: store a keep-max score per
-`(city, date, device, lineup)` in
+**daily leaderboard** and the optional **accounts**: store a keep-max score per
+`(city, date, player, lineup)` in
 [Cloudflare **D1**](https://developers.cloudflare.com/d1/) (serverless SQLite)
 and answer "you placed **Xth of Y** today". (`lineup` — migration `0003` — lets a
 device hold a second stored row when it replays a _changed_ official set;
-keep-max per lineup. Rank/total/board are computed over each device's **best**
+keep-max per lineup. Rank/total/board are computed over each player's **best**
 score — one human = one competitor.)
 
-- **Anonymous.** Identity is a random UUID in the browser's `localStorage`
-  (`kyc:clientId`) — no accounts, no names, no PII. The `scores.user_id` column
-  is reserved (NULL) so a login can be linked later. (That future migration is
-  inherently lossy: a player who cleared localStorage has no id to link.)
+- **Anonymous by default.** Identity is a random UUID in the browser's
+  `localStorage` (`kyc:clientId`) — no account needed, no PII.
+- **Optional accounts** (`accounts-lib.mjs`, migration `0005`): username +
+  password + display name, **no email**. A signed-in player's rows are keyed
+  `acct:<id>` in the same `scores`/`streaks` tables (a device id can never
+  contain `:`), so one account on several devices is one competitor, in every
+  city, and its display name shows on the boards. Signing in folds the
+  device's anonymous scores and streaks — all cities — into the account.
+  Passwords arrive already stretched by the browser and are stretched again
+  with a per-account salt; session tokens are stored as SHA-256 only. Design:
+  `docs/PLAN.md` §11.7. (`user_id`, reserved in 0001/0002, stays unused.)
 - **Official games only.** The client submits **only** the real daily challenge.
   Shuffle (`?shuffle`) and date overrides (`?date=`) never submit, and the worker
   independently rejects unknown cities and any date outside a ±1-day window of
@@ -128,18 +135,61 @@ score — one human = one competitor.)
 
 - **Per-player streak.** Each submit also advances a consecutive-day streak for
   `(city, client_id)` in a separate `streaks` table (migration `0002`) and
-  returns it — anonymous and accounts-ready like the scores, and kept in its own
+  returns it — keyed by the same player key as the scores, and kept in its own
   table so it **survives** the retention prune. The UI shows the server streak
-  when present, else the local one.
+  when present, else the local one (signed in: the larger of the two). A day
+  older than the last one counted changes nothing (`advanceStreak`), and the
+  account fold's streak merge (`mergeStreaks`) follows the same rule.
 
 Request/response shape:
 
-- **Submit:** `POST { city, date, score, clientId, turnstileToken? }` → `{ ok, rank, total, streak? }` (`streak` = `{ current, best }`).
-- **View:** `GET ?city=&date=` → `{ ok, total, scores[], streaks[] }` — the day's
-  top 100 scores (desc), anonymous (scores and streaks only, no ids/names);
+- **Submit:** `POST { city, date, score, clientId, lineup?, rounds?, token?, turnstileToken? }`
+  → `{ ok, rank, total, streak? }` (`streak` = `{ current, best }`). `rounds`
+  is the per-round detail `[[lat, lng, score] × 5]` (must add up to `score`);
+  with a valid session `token` the score is the account's. A token that no
+  longer resolves is not an error — the day counts for the anonymous device.
+- **View:** `GET ?city=&date=` → `{ ok, total, scores[], names[], streaks[] }` —
+  the day's top 100 scores (desc; equal scores in a stable order). `names[i]`
+  is a signed-in player's display name, `''` for an anonymous one;
   `streaks[i]` is that player's current streak when `date` is the latest day
-  they played, else `0`. Powers the "🏆 View
+  they played, else `0`. **Never ids, usernames or tokens.** Powers the "🏆 View
   leaderboard" button; rate-limited and city/date-validated like the POST.
+- **Accounts** (all `POST`, JSON; the last path segment is the route; a token
+  never travels in a URL):
+  - `/register { username, pass, name?, clientId? }` → `{ ok, token, username, name }`
+  - `/login { username, pass, clientId? }` → `{ ok, token, username, name }`
+    (one `401 wrong username or password` for every failure)
+  - `/logout { token }` → `{ ok }`
+  - `/me { token, streaks? }` → `{ ok, username, name, streaks[], days[] }` —
+    `streaks` in is the device's local streaks, one per city
+    (`[{ city, current, best, last }]`), merged into the account's; the answer
+    is the account's streak in every city and its results inside the
+    submission window (`[{ city, date, lineup, score, rounds }]`)
+  - `/name { token, name }` → `{ ok, username, name }`
+  - `/password { token, pass, newPass }` → `{ ok, username, name }` — `pass`
+    is the current password's key (`401 wrong password` otherwise); every
+    other session of the account is ended. A _forgotten_ password is reset by
+    the owner with `npm run account:reset-password` (`docs/OPERATIONS.md`),
+    never through the worker.
+
+  `pass` is the 64-hex key the browser derives (PBKDF2), never the password.
+  `clientId` hands the device's anonymous scores and streaks to the account.
+  `/register`, `/login` and `/password` sit behind `LOGIN_LIMITER` (5/min) and
+  answer `503 accounts disabled` without that binding.
+
+> ⚠️ **Shipping accounts: migrate FIRST, then deploy.** The worker code reads
+> `scores.rounds` and joins `accounts` on every submit and every board read,
+> so deployed ahead of migration `0005_accounts.sql` it answers 503 to
+> everything (the game hides the leaderboard and carries on, but no score is
+> recorded until the migration lands). The migration alone is harmless to the
+> old worker. Commands: `docs/OPERATIONS.md` §Leaderboard worker.
+
+Tests: `leaderboard.test.mjs` (pure validation), `leaderboard-db.test.mjs`
+(board/standing SQL), `accounts.test.mjs` (validation, the streak merge, the
+account SQL) and `accounts.handler.test.mjs` (the account routes end to end) —
+the last three run against real SQLite with the real migrations
+(`d1-test-helper.mjs`); `leaderboard.handler.test.mjs` covers the abuse
+controls with a mocked D1.
 
 ## Try it locally first (no production resources)
 

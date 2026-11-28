@@ -34,9 +34,13 @@ close you got. Share your result Wordle-style.
   a recap: every guess and real spot on one satellite map, plus a short blurb
   per place (why it's famous, a fun fact, or at least what kind of place it
   is). Blurbs roll out city by city; spots nobody has researched yet say so.
-- 🏆 **Anonymous daily leaderboard** — finish the official daily and see "you
-  placed Xth of Y today", per city. No accounts, no names; optional (a Cloudflare
-  D1-backed Worker). See [`worker/`](worker/).
+- 🏆 **Daily leaderboard** — finish the official daily and see "you placed Xth
+  of Y today", per city. Anonymous by default; optional (a Cloudflare D1-backed
+  Worker). See [`worker/`](worker/).
+- 👤 **Optional accounts** — a username, a password and a display name (no
+  email). Signing in keeps your streaks and today's result in step across your
+  devices, in every city, and puts your name on the leaderboard. Playing
+  without one works exactly as before.
 
 > **Status:** **live** at <https://knowyourcity.gg/> —
 > auto-deploys on every push to `main` (see [`docs/OPERATIONS.md`](docs/OPERATIONS.md)).
@@ -98,6 +102,7 @@ npm run add-polygons            # backfill park/golf footprints from OSM (all ci
 npm run check-chains            # flag national chains that leaked past the fame pass
 npm run pin-day -- <city>       # freeze today's lineup BEFORE any dataset edit
 npm run sync-blurbs -- <city>   # reconcile the day-recap blurb sidecar with the dataset
+npm run account:reset-password -- <username>   # owner: temporary password for a player who forgot theirs (docs/OPERATIONS.md)
 npm run gen-blurbs -- <city> <out.js>   # blurb-research workflow script (web research, no Google spend)
 npm run apply-blurbs -- <city> <results.json>   # merge research results into the sidecar
 ```
@@ -139,7 +144,8 @@ site's public client config bakes in from repo **Variables** (Settings → Secre
 and variables → Actions → Variables): `VITE_BUG_ENDPOINT`,
 `VITE_TURNSTILE_SITEKEY`, optional `VITE_MAPBOX_TOKEN` (leave it unset to use the
 free, keyless Esri satellite tiles), optional `VITE_LEADERBOARD_ENDPOINT` (the
-anonymous daily leaderboard — unset just omits the standing line; see
+daily leaderboard and accounts — unset just omits the standing line and the
+account UI; see
 `worker/README.md`), and optional `VITE_CF_BEACON_TOKEN`
 (Cloudflare Web Analytics page views — see `docs/OPERATIONS.md`). If the bug vars are unset, the build still
 works and the bug form falls back to a prefilled issue. (If your account blocks
