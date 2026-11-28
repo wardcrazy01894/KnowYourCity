@@ -238,10 +238,20 @@ export function previousDateKey(dateKey) {
 /**
  * Advance a per-player streak to account for playing `dateKey`. Mirrors the
  * client's nextStreak: same-day replay keeps the count, the immediately previous
- * day increments, any other gap resets to 1; `best` is the running max. Pure —
+ * day increments, any other gap resets to 1; `best` is the running max. One
+ * server-only addition: a day older than the last one counted is ignored. Pure —
  * `prev` is the stored row (or null for a first-ever play).
  */
 export function advanceStreak(prev, dateKey) {
+  // An OLDER day than the last one counted (a late or replayed submit inside
+  // the accepted date window) must never rewind the streak: keep it as is.
+  // The client never hits this — it only ever completes its current day.
+  if (prev && dateKey < prev.last_played_date)
+    return {
+      current: prev.current,
+      best: prev.best,
+      last_played_date: prev.last_played_date,
+    }
   let current
   if (!prev) current = 1
   else if (prev.last_played_date === dateKey)

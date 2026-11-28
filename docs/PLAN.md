@@ -609,7 +609,7 @@ On each official submission the worker advances a **consecutive-day streak** for
 streak when present, falling back to the existing local streak when the
 leaderboard is off. Kept in a separate table (not derived from `scores`) so a
 long streak **survives the 90-day retention prune**. Same logic as the client's
-nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1)
+nextStreak (same-day replay = no change, previous-day = +1, any gap = reset to 1; a late submit for a day OLDER than the last one counted changes nothing, so it cannot rewind the streak)
 and the same accounts seam — keyed by the anonymous device id with a reserved
 NULL `user_id`, per city. Best-effort: a streak hiccup never fails the score
 submission.
