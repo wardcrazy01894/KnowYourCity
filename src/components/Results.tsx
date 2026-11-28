@@ -24,8 +24,11 @@ import {
   refreshStanding,
   formatStanding,
   readStanding,
+  mergeStreak,
   type Standing,
 } from '../lib/leaderboard'
+import { accountsEnabled, loadAccount } from '../lib/account'
+import { roundsOf } from '../lib/sync'
 import { Leaderboard } from './Leaderboard'
 import { DayRecap } from './DayRecap'
 
@@ -50,6 +53,11 @@ export interface ResultsProps {
   streak: { current: number; best: number }
   /** True only for the official daily challenge — gates leaderboard submission. */
   official: boolean
+  /** True when signed in to an account (lib/account.ts). */
+  signedIn?: boolean
+  /** Opens the account dialog. When given and signed out, the streak line
+   *  offers to keep the streak across devices. */
+  onOpenAccount?: () => void
 }
 
 // Re-exported for existing callers; the pure pieces live in lib/scoring and
@@ -77,6 +85,8 @@ export function Results({
   lineup,
   streak,
   official,
+  signedIn = false,
+  onOpenAccount,
 }: ResultsProps) {
   const [copied, setCopied] = useState(false)
   const [showRecap, setShowRecap] = useState(false)
@@ -114,9 +124,14 @@ export function Results({
     // official/dateKey/timeZone are fixed for this mounted results screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // Prefer the server-computed streak (authoritative, accounts-ready) when the
-  // submission returns one; otherwise fall back to the local streak.
-  const shownStreak = standing?.streak ?? streak
+  // Anonymous: prefer the server-computed streak when the submission returns
+  // one; otherwise fall back to the local streak. Signed in: the local streak
+  // is the account's (lib/sync.ts keeps it merged with the server's), and a
+  // standing cached from before signing in may still carry the anonymous
+  // device's older count — so show the larger of the two.
+  const shownStreak = signedIn
+    ? mergeStreak(streak, standing?.streak)
+    : (standing?.streak ?? streak)
   // Every standing computation must speak in the viewer's BEST score of the
   // day — the board is one-row-per-device (its best), so feeding a lower
   // replay's score to refreshStanding would count the viewer's own better row
@@ -132,6 +147,10 @@ export function Results({
         score: totalScore,
         lineup,
         official,
+        // Signed in → the score is the account's; the rounds let its other
+        // devices show this finished day (lib/sync.ts).
+        token: loadAccount()?.token,
+        rounds: roundsOf(results),
       })
       if (!live || !s) return
       setStanding(s)
@@ -268,6 +287,14 @@ export function Results({
       </p>
       <p style={{ opacity: 0.8, marginTop: 0 }}>
         🔥 Streak {shownStreak.current} (best {shownStreak.best})
+        {official && !signedIn && onOpenAccount && accountsEnabled() && (
+          <>
+            {' · '}
+            <button type="button" onClick={onOpenAccount} style={streakLink}>
+              keep it on all your devices
+            </button>
+          </>
+        )}
       </p>
       {standing && (
         <p
@@ -351,6 +378,16 @@ export function Results({
       </pre>
     </section>
   )
+}
+
+const streakLink: CSSProperties = {
+  background: 'transparent',
+  border: 'none',
+  color: '#7fb2ff',
+  cursor: 'pointer',
+  padding: 0,
+  font: 'inherit',
+  textDecoration: 'underline',
 }
 
 const recapButton: CSSProperties = {

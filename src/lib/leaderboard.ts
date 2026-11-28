@@ -42,6 +42,21 @@ export interface Standing {
 }
 
 /**
+ * The streak to DISPLAY for a signed-in player, given the local one and
+ * (maybe) the one a submit returned: the larger of each field. The local
+ * streak is the account's as of the last sync (sync.ts merges the two the
+ * careful way); a standing cached from a submit made BEFORE signing in still
+ * carries the anonymous device's older count, and must not hide it. Pure.
+ */
+export function mergeStreak(local: Streak, server?: Streak | null): Streak {
+  if (!server) return local
+  return {
+    current: Math.max(local.current, server.current),
+    best: Math.max(local.best, server.best),
+  }
+}
+
+/**
  * Only surface a "top X%" once the field is big enough for a percentile to mean
  * anything (below this, "3rd of 7" is clearer than "top 43%").
  */

@@ -24,7 +24,8 @@
     "pin-day": "node --experimental-strip-types scripts/pin-day.ts",
     "sync-blurbs": "node scripts/sync-blurbs.mjs",
     "gen-blurbs": "node scripts/gen-blurbs-workflow.mjs",
-    "apply-blurbs": "node scripts/apply-blurbs.mjs"
+    "apply-blurbs": "node scripts/apply-blurbs.mjs",
+    "account:reset-password": "node scripts/reset-password.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

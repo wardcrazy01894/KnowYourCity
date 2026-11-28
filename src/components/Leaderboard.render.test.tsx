@@ -37,3 +37,38 @@ it('shows a streak of 2 or more on its row, and none below that', async () => {
   // A first day is not a streak yet.
   expect(rows[2]).not.toContain('🔥')
 })
+
+it('shows a signed-in player’s display name, and flags the viewer’s own row among ties by name', async () => {
+  fetchLeaderboard.mockResolvedValueOnce({
+    total: 3,
+    scores: [480, 480, 300],
+    streaks: [0, 0, 0],
+    names: ['Stranger', 'Spicy Al', ''],
+  } as never)
+  localStorage.setItem(
+    'kyc:account',
+    JSON.stringify({ token: 'f'.repeat(48), username: 'al', name: 'Spicy Al' }),
+  )
+  try {
+    render(
+      <Leaderboard
+        cityId="stpete"
+        cityShort="St. Pete"
+        dateKey="2026-07-08"
+        yourScore={480}
+        onClose={() => {}}
+      />,
+    )
+    await screen.findByText(/3 players today/)
+    const rows = [...document.querySelectorAll('li')].map(
+      (li) => li.textContent,
+    )
+    expect(rows[0]).toContain('· Stranger')
+    expect(rows[0]).not.toContain('· you')
+    expect(rows[1]).toContain('· Spicy Al · you')
+    // An anonymous row stays nameless.
+    expect(rows[2]).toMatch(/3rd\s*300/)
+  } finally {
+    localStorage.clear()
+  }
+})
