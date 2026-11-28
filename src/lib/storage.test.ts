@@ -231,6 +231,19 @@ describe('resetForSignOut', () => {
     expect(loadState('stpete')).toEqual({ ...defaultState(), history: [older] })
   })
 
+  it('forgets that city’s cached leaderboard standings — they were the account’s', () => {
+    // Left behind, the next player on this device (or the same one, now
+    // anonymous) would be shown the old rank and never submit their own day.
+    saveState('stpete', { ...defaultState(), current: game })
+    stub.map.set('kyc:lb:v1:stpete:2026-11-12:abc123', '{"rank":1,"total":9}')
+    stub.map.set('kyc:lb:v1:stpete:2026-11-11:', '{"rank":2,"total":5}')
+    stub.map.set('kyc:lb:v1:tampa:2026-11-12:abc123', '{"rank":3,"total":4}')
+    resetForSignOut('stpete')
+    expect([...stub.map.keys()].filter((k) => k.startsWith('kyc:lb:'))).toEqual(
+      ['kyc:lb:v1:tampa:2026-11-12:abc123'],
+    )
+  })
+
   it('leaves a city that was never played untouched (no save is created)', () => {
     resetForSignOut('seattle')
     expect(stub.map.size).toBe(0)

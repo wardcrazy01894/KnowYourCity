@@ -587,7 +587,7 @@ scores(city, date, client_id, lineup, score, rounds NULL, user_id NULL,
 - Two routes on the one worker: **POST** submits a score → `{rank, total}`;
   **GET** `?city=&date=` views the board → `{total, scores[], names[],
 streaks[]}` (top 100, desc, equal scores in a stable order so the three
-  lists stay paired; **never ids, usernames or tokens**; `names[i]` is a
+  lists stay paired; **never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to the username); `names[i]` is a
   signed-in player's display name, `''` for an anonymous device — §11.7;
   `streaks[i]` is that player's current streak when `date` is the latest day
   they played, else 0, and a row shows it as 🔥N from 2 days up). The account

@@ -538,6 +538,24 @@ describe('buildLeaderboardRows with names', () => {
     )
     expect(rows.map((r) => r.you)).toEqual([true, false])
   })
+  it('signed in but not on the list by name: an unnamed tied row, never a named stranger', () => {
+    // Renamed since the board was read, or signed in after finishing.
+    const rows = buildLeaderboardRows(
+      [480, 480],
+      [480],
+      [],
+      ['Stranger', ''],
+      'Spicy Al',
+    )
+    expect(rows.map((r) => r.you)).toEqual([false, true])
+    expect(
+      buildLeaderboardRows([480], [480], [], ['Stranger'], 'Spicy Al')[0].you,
+    ).toBe(false)
+  })
+  it('anonymous viewer: a named row with the same score is someone else', () => {
+    const rows = buildLeaderboardRows([480, 480], [480], [], ['Stranger', ''])
+    expect(rows.map((r) => r.you)).toEqual([false, true])
+  })
 })
 
 describe('mergeStreak (the streak a signed-in player is shown)', () => {

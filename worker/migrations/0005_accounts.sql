@@ -34,3 +34,8 @@ CREATE INDEX IF NOT EXISTS idx_sessions_account ON sessions (account_id);
 -- second signed-in device show the finished day (recap map included) instead
 -- of offering the puzzle again. NULL for rows written before this.
 ALTER TABLE scores ADD COLUMN rounds TEXT;
+
+-- Signing in moves a device's rows to the account, and /me reads an
+-- account's recent days: both look scores up by player alone, which the
+-- primary key (city, date, client_id, lineup) cannot serve.
+CREATE INDEX IF NOT EXISTS idx_scores_client ON scores (client_id);

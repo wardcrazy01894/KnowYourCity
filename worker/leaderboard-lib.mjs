@@ -352,7 +352,10 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * never occupies a second board slot). The client assigns display ranks (ties
  * share a rank) and highlights the player's own row. `names` runs parallel to
  * `scores`: the display name of a signed-in player, '' for an anonymous
- * device. Never ids, usernames or tokens. `streaks` runs parallel too: the
+ * device (an account created without one shows its username — the player's
+ * choice). Never ids or tokens. The join resolves the account id FROM the
+ * score row (a primary-key lookup per row); joining on `'acct:' || a.id`
+ * would scan every account for every score. `streaks` runs parallel too: the
  * player's current streak, but only on the latest day they played — an older
  * day's board, or a player with no streak row, gets 0, since streak history
  * is not kept. Equal scores keep a stable order (earlier finisher first), so
@@ -364,7 +367,9 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
       `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
          COALESCE(MAX(CASE WHEN st.last_played_date = s.date
                            THEN st.current END), 0) AS streak
-       FROM scores s LEFT JOIN accounts a ON s.client_id = 'acct:' || a.id
+       FROM scores s LEFT JOIN accounts a
+           ON s.client_id LIKE 'acct:%'
+          AND a.id = CAST(substr(s.client_id, 6) AS INTEGER)
          LEFT JOIN streaks st
            ON st.city = s.city AND st.client_id = s.client_id
        WHERE s.city = ?1 AND s.date = ?2

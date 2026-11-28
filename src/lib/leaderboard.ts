@@ -19,11 +19,12 @@
  */
 
 import { log } from './log'
+import { STANDING_PREFIX } from './storage'
 // Type-only (erased at build), so no import cycle with account.ts.
 import type { RoundTuple } from './account'
 
 const CLIENT_ID_KEY = 'kyc:clientId'
-const CACHE_PREFIX = 'kyc:lb:v1'
+const CACHE_PREFIX = STANDING_PREFIX
 
 /** A per-player streak, computed and stored server-side (keyed by the anonymous
  *  device id, or by the account when signed in). */
@@ -402,8 +403,9 @@ export interface LeaderboardRow {
  * most the viewer's single best score. The function stays multiset-capable:
  * each of your scores flags ONE matching row — the one that also carries
  * `yourName` when the viewer is signed in and it is there (so a stranger tied
- * with you is not highlighted in your place), else the first unflagged row
- * with that score (anonymous play can't tell tied players apart). `streaks`
+ * with you is not highlighted in your place), else the first unflagged
+ * UNNAMED row with that score (anonymous play can't tell tied players apart;
+ * a row under another name is never the viewer's). `streaks`
  * and `names` run parallel to `scores`. Pure.
  */
 export function buildLeaderboardRows(
@@ -432,7 +434,12 @@ export function buildLeaderboardRows(
   })
   for (const mine of yourScores) {
     const free = rows.filter((r) => !r.you && r.score === mine)
-    const row = (yourName && free.find((r) => r.name === yourName)) || free[0]
+    // Under the viewer's own name if it is there; otherwise an UNNAMED tied
+    // row (anonymous, or finished before signing in / renaming). A row under
+    // another name is someone else, whoever the viewer is.
+    const row =
+      (yourName && free.find((r) => r.name === yourName)) ||
+      free.find((r) => r.name === '')
     if (row) row.you = true
   }
   return rows

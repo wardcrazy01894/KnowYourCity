@@ -265,8 +265,9 @@ export function AccountDialog({
             {unsaved ? 'Sign out anyway' : 'Sign out'}
           </button>
           <p style={hint}>
-            Signing out returns this device to a fresh anonymous player. Your
-            streak stays with your account and comes back when you sign in.
+            Signing out returns this device to a fresh anonymous player, and
+            clears any game still in progress here. Your streak stays with your
+            account and comes back when you sign in.
           </p>
         </>
       ) : form === 'none' ? (

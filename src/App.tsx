@@ -392,8 +392,22 @@ export function App() {
         />
       </>
     )
-  if (error) return <main style={{ padding: 24 }}>Failed to load: {error}</main>
-  if (!today) return <main style={{ padding: 24 }}>Loading…</main>
+  // The account dialog stays mounted through these (a city loading, the
+  // midnight rollover): unmounting it would blank a half-typed form.
+  if (error)
+    return (
+      <main style={{ padding: 24 }}>
+        {accountOverlay}
+        Failed to load: {error}
+      </main>
+    )
+  if (!today)
+    return (
+      <main style={{ padding: 24 }}>
+        {accountOverlay}
+        Loading…
+      </main>
+    )
 
   return (
     <main>

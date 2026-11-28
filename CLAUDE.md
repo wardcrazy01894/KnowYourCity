@@ -106,9 +106,10 @@ downgraded it, why the violations weren't fixed in that PR, and that fixing
 them is a follow-up. Never set a rule to `off` to make an upgrade land.
 
 An **inline** `eslint-disable-line` / `eslint-disable-next-line` is allowed for
-a one-off, and must carry a comment saying why — see the eight
+a one-off, and must carry a comment saying why — see the
 `react-hooks/exhaustive-deps` disables across `App.tsx`, `Game.tsx`,
-`MapGuess.tsx`, `Leaderboard.tsx` and `Results.tsx`, each of which does. Prefer
+`MapGuess.tsx`, `Leaderboard.tsx`, `Results.tsx`, `DayRecap.tsx` and
+`RecapMap.tsx`, each of which does. Prefer
 an inline disable with a reason over downgrading a rule repo-wide.
 
 Currently staged (from `eslint-plugin-react-hooks` v5 → v7, which ESLint 10

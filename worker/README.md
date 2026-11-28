@@ -152,7 +152,7 @@ Request/response shape:
   the day's top 100 scores (desc; equal scores in a stable order). `names[i]`
   is a signed-in player's display name, `''` for an anonymous one;
   `streaks[i]` is that player's current streak when `date` is the latest day
-  they played, else `0`. **Never ids, usernames or tokens.** Powers the "🏆 View
+  they played, else `0`. **Never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to it). Powers the "🏆 View
   leaderboard" button; rate-limited and city/date-validated like the POST.
 - **Accounts** (all `POST`, JSON; the last path segment is the route; a token
   never travels in a URL):

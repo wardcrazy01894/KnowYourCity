@@ -87,6 +87,12 @@ export function clearState(cityId: string): void {
   }
 }
 
+/** localStorage prefix of the cached leaderboard standings
+ *  (`<prefix>:<city>:<date>:<lineup>`, written by lib/leaderboard.ts). It lives
+ *  here so the sign-out reset below can clear them without importing that
+ *  module. */
+export const STANDING_PREFIX = 'kyc:lb:v1'
+
 /**
  * Signing out hands the device back to a fresh anonymous player: the streak
  * and today's game belong to the ACCOUNT (they are safe on the server and
@@ -101,6 +107,16 @@ export function clearState(cityId: string): void {
  */
 export function resetForSignOut(cityId: string): void {
   try {
+    // The cached leaderboard standings for this city were the account's too.
+    // Left behind, whoever plays here next would be shown that rank and —
+    // since a cached standing short-circuits the submit — never post a score.
+    const prefix = `${STANDING_PREFIX}:${cityId}:`
+    const stale: string[] = []
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k?.startsWith(prefix)) stale.push(k)
+    }
+    for (const k of stale) localStorage.removeItem(k)
     if (localStorage.getItem(keyFor(cityId)) === null) return
   } catch {
     return
