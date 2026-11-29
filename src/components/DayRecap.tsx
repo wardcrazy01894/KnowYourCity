@@ -135,7 +135,7 @@ export function DayRecap({
                       }}
                     >
                       {categoryLabel(r.location.category)} ·{' '}
-                      {scoreEmoji(r.score, dateKey, i)}{' '}
+                      {scoreEmoji(r.score, dateKey)}{' '}
                       {formatDistance(r.distanceMeters)} ·{' '}
                       {r.score.toLocaleString('en-US')} pts
                     </p>

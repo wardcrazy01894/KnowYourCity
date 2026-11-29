@@ -312,10 +312,10 @@ Know Your City — <City>
 
 Emoji tiers by round score on the 0–100 scale (🟩≥80 🟨≥50 🟧≥20 ⬛<20). A
 **perfect 100** swaps its 🟩 for a special emoji from `PERFECT_EMOJIS`
-(🎯 💯 🏆 🥇 ⭐ 👑) via `perfectEmoji(dateKey, roundIndex)` in `scoring.ts`: a
-random-looking mix that is deterministic — seeded by the date (everyone's card
-agrees, stable across renders) and stepped by round (several 100s in one day
-each differ). The results list and day recap rows use the same emoji. It still
+(🎯 💯 🏆 🥇 ⭐ 👑) via `perfectEmoji(dateKey)` in `scoring.ts`:
+**one emoji per day**, rotating through the list in order by calendar day, so
+every 100 on a given day shows the same emoji and everyone's card agrees.
+The results list and day recap rows use the same emoji. It still
 counts as a green for the celebration. No coordinates → no spoilers. Copied via `navigator.clipboard`.
 
 ### 5.8 Clues
