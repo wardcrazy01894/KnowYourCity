@@ -7,7 +7,8 @@
  *   • the day's total is strictly over 400 (out of 500).
  *
  * "Green" is tied to the same tier the share emoji and feedback sound use
- * (`scoreTier`), so the bar of 🟩's a player sees always matches the count here.
+ * (`scoreTier`), so the bar of 🟩's a player sees always matches the count here
+ * (a perfect 100 shows a special emoji instead of 🟩, and still counts as green).
  */
 
 import type { RoundResult } from '../types'

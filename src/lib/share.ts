@@ -21,7 +21,7 @@ export function buildShareString(
   url?: string,
 ): string {
   const maxTotal = ROUNDS_PER_DAY * MAX_ROUND_SCORE
-  const bar = results.map((r) => scoreEmoji(r.score)).join('')
+  const bar = results.map((r, i) => scoreEmoji(r.score, dateKey, i)).join('')
   const lines = [
     `Know Your City — ${cityShort}`,
     `${dateKey} · ${totalScore.toLocaleString('en-US')}/${maxTotal.toLocaleString('en-US')}`,
