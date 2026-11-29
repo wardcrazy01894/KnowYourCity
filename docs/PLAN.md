@@ -437,8 +437,8 @@ the results screen a hundred times should still notice it) opens the
   for the real spots (play order), amber pins for the player's guesses, a
   dashed line per pair, and the footprint polygon where a location has one.
   Tapping a card frames that round; tapping it again frames the whole day.
-- **One card per location** — number, name, category, the round's emoji tier /
-  distance / points, and a short **blurb**: why the place matters, a bit of
+- **One card per location** — number, name, category, the round's emoji tier (a
+  perfect 100 shows its special emoji, §5.7) / distance / points, and a short **blurb**: why the place matters, a bit of
   history, or a fun fact, with optional "read more" links.
 
 Blurbs live in a **per-city sidecar**, `public/blurbs.<cityId>.json`, keyed by
