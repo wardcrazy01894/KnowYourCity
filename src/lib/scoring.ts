@@ -187,33 +187,26 @@ export function formatDistance(meters: number): string {
 export const PERFECT_EMOJIS = ['🎯', '💯', '🏆', '🥇', '⭐', '👑'] as const
 
 /**
- * The emoji for a perfect round. A "random" mix, but deterministic: seeded by
- * the day so everyone's card agrees and it never changes between renders, and
- * stepped by round so several 100s on one day each get a different emoji.
+ * The emoji for a perfect round: ONE per day, rotating through
+ * `PERFECT_EMOJIS` in order, so every 100 on a given day shows the same emoji
+ * and everyone's card agrees. Keyed off the calendar day number, so it changes
+ * every day and never between renders.
  */
-export function perfectEmoji(dateKey: string, roundIndex = 0): string {
-  // FNV-1a over the date key — cheap, stable, and scatters consecutive days.
-  let h = 0x811c9dc5
-  for (let i = 0; i < dateKey.length; i++) {
-    h = Math.imul(h ^ dateKey.charCodeAt(i), 0x01000193)
-  }
+export function perfectEmoji(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number)
+  const day = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000)
   const len = PERFECT_EMOJIS.length
-  return PERFECT_EMOJIS[((h >>> 0) + roundIndex) % len]
+  // An unparseable date key makes `day` NaN → no entry; fall back to green.
+  return PERFECT_EMOJIS[((day % len) + len) % len] ?? '🟩'
 }
 
 /**
  * Emoji tier for a single round score (0–100 scale): 🟩≥80 🟨≥50 🟧≥20 ⬛<20.
- * With a `dateKey`, a perfect 100 gets a special emoji (see `perfectEmoji`)
- * instead of plain green; without one, 100 is just a 🟩.
+ * With a `dateKey`, a perfect 100 gets that day's special emoji (see
+ * `perfectEmoji`) instead of plain green; without one, 100 is just a 🟩.
  */
-export function scoreEmoji(
-  score: number,
-  dateKey?: string,
-  roundIndex = 0,
-): string {
-  if (score >= MAX_ROUND_SCORE && dateKey) {
-    return perfectEmoji(dateKey, roundIndex)
-  }
+export function scoreEmoji(score: number, dateKey?: string): string {
+  if (score >= MAX_ROUND_SCORE && dateKey) return perfectEmoji(dateKey)
   if (score >= 80) return '🟩'
   if (score >= 50) return '🟨'
   if (score >= 20) return '🟧'

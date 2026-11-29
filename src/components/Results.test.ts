@@ -29,29 +29,33 @@ describe('scoreEmoji', () => {
   })
 
   it('gives a perfect 100 a special emoji when the day is known', () => {
-    expect(PERFECT_EMOJIS).toContain(scoreEmoji(100, '2026-06-06', 0))
+    expect(PERFECT_EMOJIS).toContain(scoreEmoji(100, '2026-06-06'))
     // Only a true 100 earns it — 99 is still an ordinary green.
-    expect(scoreEmoji(99, '2026-06-06', 0)).toBe('🟩')
+    expect(scoreEmoji(99, '2026-06-06')).toBe('🟩')
   })
 })
 
 describe('perfectEmoji', () => {
-  it('is stable for a given day + round (same card for everyone)', () => {
-    expect(perfectEmoji('2026-06-06', 2)).toBe(perfectEmoji('2026-06-06', 2))
+  it('is one emoji per day — every 100 that day gets the same one', () => {
+    const perfect = [100, 100, 100].map((sc) => scoreEmoji(sc, '2026-06-06'))
+    expect(new Set(perfect).size).toBe(1)
+    expect(PERFECT_EMOJIS).toContain(perfect[0])
   })
 
-  it('gives every round of one day a different emoji', () => {
-    const day = [0, 1, 2, 3, 4].map((i) => perfectEmoji('2026-06-06', i))
-    expect(new Set(day).size).toBe(5)
-    for (const e of day) expect(PERFECT_EMOJIS).toContain(e)
+  it('rotates through the whole list, changing every day', () => {
+    const days = Array.from({ length: PERFECT_EMOJIS.length + 1 }, (_, i) =>
+      perfectEmoji(`2026-06-${String(i + 1).padStart(2, '0')}`),
+    )
+    expect(new Set(days.slice(0, -1)).size).toBe(PERFECT_EMOJIS.length)
+    expect(days[days.length - 1]).toBe(days[0])
   })
 
-  it('mixes it up from day to day', () => {
-    const firsts = new Set<string>()
-    for (let d = 1; d <= 28; d++) {
-      firsts.add(perfectEmoji(`2026-06-${String(d).padStart(2, '0')}`, 0))
-    }
-    expect(firsts.size).toBeGreaterThan(2)
+  it('keeps rotating across a month boundary', () => {
+    expect(perfectEmoji('2026-06-30')).not.toBe(perfectEmoji('2026-07-01'))
+  })
+
+  it('falls back to plain green for an unparseable date key', () => {
+    expect(perfectEmoji('not-a-date')).toBe('🟩')
   })
 
   it('uses single-code-point emojis so the bar is one glyph per round', () => {
@@ -78,7 +82,14 @@ describe('buildShareString', () => {
     expect(lines[0]).toBe('Know Your City — Seattle')
     expect(lines[1]).toBe('2026-06-06 · 285/500')
     // Round 1 was a perfect 100, so it gets the day's special emoji.
-    expect(lines[2]).toBe(`${perfectEmoji('2026-06-06', 0)}🟩🟨🟧⬛`)
+    expect(lines[2]).toBe(`${perfectEmoji('2026-06-06')}🟩🟨🟧⬛`)
+  })
+
+  it('shows the same emoji for every perfect round of the day', () => {
+    const twoPerfect = [result(100, 'A'), result(60, 'B'), result(100, 'C')]
+    const bar = buildShareString('Seattle', '2026-06-06', twoPerfect, 260)
+    const e = perfectEmoji('2026-06-06')
+    expect(bar.split('\n')[2]).toBe(`${e}🟨${e}`)
   })
 
   it('has one emoji per round', () => {

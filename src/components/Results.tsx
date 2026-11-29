@@ -325,10 +325,10 @@ export function Results({
       </button>
 
       <ol style={{ paddingLeft: 20, lineHeight: 1.6 }}>
-        {results.map((r, i) => (
+        {results.map((r) => (
           <li key={r.location.id}>
-            {scoreEmoji(r.score, dateKey, i)} <strong>{r.location.name}</strong>{' '}
-            — {formatDistance(r.distanceMeters)} ·{' '}
+            {scoreEmoji(r.score, dateKey)} <strong>{r.location.name}</strong> —{' '}
+            {formatDistance(r.distanceMeters)} ·{' '}
             {r.score.toLocaleString('en-US')} pts
           </li>
         ))}
