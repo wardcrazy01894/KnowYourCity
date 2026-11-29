@@ -179,8 +179,41 @@ export function formatDistance(meters: number): string {
     : `${(meters / 1000).toFixed(1)} km`
 }
 
-/** Emoji tier for a single round score (0–100 scale): 🟩≥80 🟨≥50 🟧≥20 ⬛<20. */
-export function scoreEmoji(score: number): string {
+/**
+ * The emojis a PERFECT round (100) can earn in place of a plain 🟩, so a
+ * bullseye stands out on the share card. Each must be a single code point (no
+ * variation selectors / ZWJ sequences) so the bar stays one glyph per round.
+ */
+export const PERFECT_EMOJIS = ['🎯', '💯', '🏆', '🥇', '⭐', '👑'] as const
+
+/**
+ * The emoji for a perfect round. A "random" mix, but deterministic: seeded by
+ * the day so everyone's card agrees and it never changes between renders, and
+ * stepped by round so several 100s on one day each get a different emoji.
+ */
+export function perfectEmoji(dateKey: string, roundIndex = 0): string {
+  // FNV-1a over the date key — cheap, stable, and scatters consecutive days.
+  let h = 0x811c9dc5
+  for (let i = 0; i < dateKey.length; i++) {
+    h = Math.imul(h ^ dateKey.charCodeAt(i), 0x01000193)
+  }
+  const len = PERFECT_EMOJIS.length
+  return PERFECT_EMOJIS[((h >>> 0) + roundIndex) % len]
+}
+
+/**
+ * Emoji tier for a single round score (0–100 scale): 🟩≥80 🟨≥50 🟧≥20 ⬛<20.
+ * With a `dateKey`, a perfect 100 gets a special emoji (see `perfectEmoji`)
+ * instead of plain green; without one, 100 is just a 🟩.
+ */
+export function scoreEmoji(
+  score: number,
+  dateKey?: string,
+  roundIndex = 0,
+): string {
+  if (score >= MAX_ROUND_SCORE && dateKey) {
+    return perfectEmoji(dateKey, roundIndex)
+  }
   if (score >= 80) return '🟩'
   if (score >= 50) return '🟨'
   if (score >= 20) return '🟧'

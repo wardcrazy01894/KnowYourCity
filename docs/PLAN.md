@@ -310,8 +310,13 @@ Know Your City — <City>
 🟩🟩🟩🟨⬛
 ```
 
-Emoji tiers by round score on the 0–100 scale (🟩≥80 🟨≥50 🟧≥20 ⬛<20). No
-coordinates → no spoilers. Copied via `navigator.clipboard`.
+Emoji tiers by round score on the 0–100 scale (🟩≥80 🟨≥50 🟧≥20 ⬛<20). A
+**perfect 100** swaps its 🟩 for a special emoji from `PERFECT_EMOJIS`
+(🎯 💯 🏆 🥇 ⭐ 👑) via `perfectEmoji(dateKey, roundIndex)` in `scoring.ts`: a
+random-looking mix that is deterministic — seeded by the date (everyone's card
+agrees, stable across renders) and stepped by round (several 100s in one day
+each differ). The results list and day recap rows use the same emoji. It still
+counts as a green for the celebration. No coordinates → no spoilers. Copied via `navigator.clipboard`.
 
 ### 5.8 Clues
 
@@ -432,8 +437,8 @@ the results screen a hundred times should still notice it) opens the
   for the real spots (play order), amber pins for the player's guesses, a
   dashed line per pair, and the footprint polygon where a location has one.
   Tapping a card frames that round; tapping it again frames the whole day.
-- **One card per location** — number, name, category, the round's emoji tier /
-  distance / points, and a short **blurb**: why the place matters, a bit of
+- **One card per location** — number, name, category, the round's emoji tier (a
+  perfect 100 shows its special emoji, §5.7) / distance / points, and a short **blurb**: why the place matters, a bit of
   history, or a fun fact, with optional "read more" links.
 
 Blurbs live in a **per-city sidecar**, `public/blurbs.<cityId>.json`, keyed by

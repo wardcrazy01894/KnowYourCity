@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { buildShareString } from '../lib/share'
-import { scoreEmoji } from '../lib/scoring'
+import { PERFECT_EMOJIS, perfectEmoji, scoreEmoji } from '../lib/scoring'
 import type { RoundResult, Location } from '../types'
 
 function result(score: number, name: string): RoundResult {
@@ -27,6 +27,40 @@ describe('scoreEmoji', () => {
     expect(scoreEmoji(19)).toBe('⬛')
     expect(scoreEmoji(0)).toBe('⬛')
   })
+
+  it('gives a perfect 100 a special emoji when the day is known', () => {
+    expect(PERFECT_EMOJIS).toContain(scoreEmoji(100, '2026-06-06', 0))
+    // Only a true 100 earns it — 99 is still an ordinary green.
+    expect(scoreEmoji(99, '2026-06-06', 0)).toBe('🟩')
+  })
+})
+
+describe('perfectEmoji', () => {
+  it('is stable for a given day + round (same card for everyone)', () => {
+    expect(perfectEmoji('2026-06-06', 2)).toBe(perfectEmoji('2026-06-06', 2))
+  })
+
+  it('gives every round of one day a different emoji', () => {
+    const day = [0, 1, 2, 3, 4].map((i) => perfectEmoji('2026-06-06', i))
+    expect(new Set(day).size).toBe(5)
+    for (const e of day) expect(PERFECT_EMOJIS).toContain(e)
+  })
+
+  it('mixes it up from day to day', () => {
+    const firsts = new Set<string>()
+    for (let d = 1; d <= 28; d++) {
+      firsts.add(perfectEmoji(`2026-06-${String(d).padStart(2, '0')}`, 0))
+    }
+    expect(firsts.size).toBeGreaterThan(2)
+  })
+
+  it('uses single-code-point emojis so the bar is one glyph per round', () => {
+    for (const e of PERFECT_EMOJIS) expect([...e].length).toBe(1)
+  })
+
+  it('never contains a tier square, so a 100 always stands out', () => {
+    for (const e of PERFECT_EMOJIS) expect('🟩🟨🟧⬛').not.toContain(e)
+  })
 })
 
 describe('buildShareString', () => {
@@ -43,7 +77,8 @@ describe('buildShareString', () => {
     const lines = s.split('\n')
     expect(lines[0]).toBe('Know Your City — Seattle')
     expect(lines[1]).toBe('2026-06-06 · 285/500')
-    expect(lines[2]).toBe('🟩🟩🟨🟧⬛')
+    // Round 1 was a perfect 100, so it gets the day's special emoji.
+    expect(lines[2]).toBe(`${perfectEmoji('2026-06-06', 0)}🟩🟨🟧⬛`)
   })
 
   it('has one emoji per round', () => {
