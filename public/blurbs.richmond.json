@@ -3451,17 +3451,6 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "casa-grande": {
-      "text": "",
-      "descriptor": "Family-owned Mexican restaurant serving traditional dishes",
-      "sources": ["https://frankiapp.com/business/casa-grande-519425.md"],
-      "writtenFor": {
-        "name": "Casa Grande",
-        "lat": 37.50601,
-        "lng": -77.59886
-      },
-      "writtenOn": "2026-12-07"
-    },
     "catch-of-the-day": {
       "text": "",
       "descriptor": "Takeout seafood market on Hull Street selling crabs, hot fish and seafood boils",
@@ -3944,6 +3933,17 @@
         "name": "Claude A. Swanson's Grave",
         "lat": 37.53218,
         "lng": -77.46004
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "cmx-cinebistro-stony-point": {
+      "text": "",
+      "descriptor": "Dine-in movie theater at Stony Point Fashion Park",
+      "sources": ["https://stonypoint.cmxcinemas.com/theater-info"],
+      "writtenFor": {
+        "name": "CMX CinéBistro Stony Point",
+        "lat": 37.55138,
+        "lng": -77.57258
       },
       "writtenOn": "2026-12-07"
     },
@@ -7609,6 +7609,17 @@
         "name": "Lora Robins Gallery of Design from Nature",
         "lat": 37.57746,
         "lng": -77.53901
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "los-panchos": {
+      "text": "",
+      "descriptor": "Mexican restaurant on Midlothian Turnpike in North Chesterfield",
+      "sources": ["https://www.mapquest.com/us/virginia/los-panchos-645603740"],
+      "writtenFor": {
+        "name": "Los Panchos",
+        "lat": 37.50601,
+        "lng": -77.59886
       },
       "writtenOn": "2026-12-07"
     },

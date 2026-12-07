@@ -7261,13 +7261,13 @@
   },
   {
     "id": "casa-grande",
-    "status": "open",
-    "currentName": "",
-    "fameScore": 32,
-    "reviewCount": 600,
+    "status": "renamed",
+    "currentName": "Los Panchos",
+    "fameScore": 48,
+    "reviewCount": 2914,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "family Mexican restaurant, listings active; address varies between sources"
+    "statusNote": "Google Places 2026-12-07 (owner-approved call): no Casa Grande at this pin; the restaurant at 10921 Midlothian Tpke is Los Panchos, OPERATIONAL, 2914 ratings. Scored as the successor business from its rating count"
   },
   {
     "id": "cava",
@@ -12548,5 +12548,15 @@
     "hasWikipedia": false,
     "isNationalChain": false,
     "statusNote": "tea room relocated from 221 E Clay St (Jackson Ward) to Stony Point Fashion Park, space 128, April 2026 (Richmond Magazine; Stony Point press release 2026-04-15); fame carried from the old row by judgement, no Google call"
+  },
+  {
+    "id": "cmx-cinebistro-stony-point",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "dine-in cinema at Stony Point Fashion Park; official site and ticketing active (web check 2026-12-07), though parent Cinemex Holdings USA filed for bankruptcy and closed other sites in 2026 — recheck; fame by judgement, no Google call"
   }
 ]
