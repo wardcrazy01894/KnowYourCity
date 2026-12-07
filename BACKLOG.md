@@ -5,12 +5,11 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1023 rows, 400 in
-      play, no Google calls). (a) Blurbs — 272 of the 400 in-play rows are done
-      (PR #240; three of its 275 described places that had closed and were
-      removed); the remaining 128 are being researched and follow in a second
-      PR (`npm run gen-blurbs`, with `--model opus` and `--skip` the finished
-      results). (b) Park/golf
+- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1022 rows, 400 in
+      play, no Google calls). (a) Blurbs — the in-play set is done, 400 of 400
+      (347 with a story); the 622 benched rows are next, in runs of 300
+      (`npm run gen-blurbs` with `--all --limit 50 --model opus`).
+      (b) Park/golf
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only
       rows, add the city to `complete`. (c) playCap 400 puts the in-play floor
       at fame 28; re-judge after the owner has played it.

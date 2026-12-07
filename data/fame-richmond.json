@@ -2951,13 +2951,13 @@
   },
   {
     "id": "lewis-ginters-mausoleaum",
-    "status": "open",
-    "currentName": "",
+    "status": "renamed",
+    "currentName": "Lewis Ginter's Mausoleum",
     "fameScore": 30,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Landmark scored from memory without search; Ginter mausoleum at Hollywood Cemetery"
+    "statusNote": "Landmark scored from memory without search; Ginter mausoleum at Hollywood Cemetery; OSM name misspelt (Mausoleaum), corrected"
   },
   {
     "id": "libbie-mill-dog-park",
@@ -8751,13 +8751,13 @@
   },
   {
     "id": "kindred-spirit-brewing",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 28,
     "reviewCount": 560,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Goochland brewery; Satellite brewpub opened in Richmond 2024 per WTVR"
+    "statusNote": "closed May 2025: Kindred Spirit's Satellite brewpub shut after about a year (blurb research); the Goochland brewery is outside the city bounds"
   },
   {
     "id": "kismet",
