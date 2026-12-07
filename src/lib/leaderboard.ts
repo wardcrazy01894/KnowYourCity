@@ -285,6 +285,23 @@ export interface LeaderboardData {
   /** Parallel to `scores`: the player's current streak as of this day, 0
    *  when they have none to show. Absent from a worker that predates it. */
   streaks?: number[]
+  /**
+   * Where the VIEWER stands, as the server sees it (it knows whose row is
+   * whose; the client only ever sees scores and names): null when they have
+   * no score that day. Absent from a worker that predates it, or from the
+   * anonymous read — the caller then falls back to matching by score and name.
+   */
+  you?: ViewerStanding | null
+}
+
+/** The viewer's own place on a day's board. */
+export interface ViewerStanding {
+  /** Their row in `scores`, or null when they placed below the shown list. */
+  index: number | null
+  /** 1-based competition rank (ties share a rank). */
+  rank: number
+  /** Their best total that day. */
+  score: number
 }
 
 /**
@@ -292,15 +309,35 @@ export interface LeaderboardData {
  * signed-in players and everyone's streak) for a city. Read-only — the server
  * never returns ids, usernames or tokens. Resolves `null` when the leaderboard
  * is off/unavailable so the caller can show a friendly empty state instead of
- * breaking.
+ * breaking. `token` is the signed-in session, if any: with it the server flags
+ * the account's row; without it, this device's.
  */
 export async function fetchLeaderboard(
   cityId: string,
   dateKey: string,
+  token?: string,
 ): Promise<LeaderboardData | null> {
   const endpoint = import.meta.env.VITE_LEADERBOARD_ENDPOINT
   if (!endpoint) return null
   try {
+    // Ask as THIS viewer first, so the server can flag our own row (`you`).
+    // A POST keeps the device id and token out of the URL.
+    const mine = await fetch(`${endpoint.replace(/\/+$/, '')}/board`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        city: cityId,
+        date: dateKey,
+        clientId: getClientId(),
+        token,
+      }),
+    })
+    if (mine.ok) {
+      const viewed = parseBoard(await mine.json().catch(() => null))
+      if (viewed) return viewed
+    }
+    // A worker that predates /board answers that POST as a (bad) submission.
+    // Fall back to the anonymous GET: the same board, with nobody flagged.
     const u = new URL(endpoint)
     u.searchParams.set('city', cityId)
     u.searchParams.set('date', dateKey)
@@ -312,42 +349,70 @@ export async function fetchLeaderboard(
       })
       return null
     }
-    const data = (await r.json().catch(() => null)) as LeaderboardData | null
-    if (
-      !data ||
-      !Array.isArray(data.scores) ||
-      typeof data.total !== 'number'
-    ) {
+    const raw = await r.json().catch(() => null)
+    const data = parseBoard(raw)
+    if (!data)
       log.warn('leaderboard', 'read: unexpected response shape', {
         city: cityId,
-        data,
+        data: raw,
       })
-      return null
-    }
-    // Keep score, name and streak paired: drop a malformed score WITH them.
-    const names = Array.isArray(data.names) ? data.names : []
-    const streaks = Array.isArray(data.streaks) ? data.streaks : []
-    const rows = data.scores
-      .map((score, i) => ({ score, name: names[i], streak: streaks[i] }))
-      .filter((r) => typeof r.score === 'number')
-    return {
-      total: data.total,
-      scores: rows.map((r) => r.score),
-      names: rows.map((r) => (typeof r.name === 'string' ? r.name : '')),
-      streaks: rows.map((r) =>
-        typeof r.streak === 'number' &&
-        Number.isInteger(r.streak) &&
-        r.streak > 0
-          ? r.streak
-          : 0,
-      ),
-    }
+    return data
   } catch (e) {
     log.warn('leaderboard', 'read failed (network)', {
       city: cityId,
       error: String(e),
     })
     return null
+  }
+}
+
+/** A board response made safe to render, or null if it is not a board. */
+function parseBoard(raw: unknown): LeaderboardData | null {
+  const data = raw as (LeaderboardData & { you?: unknown }) | null
+  if (!data || !Array.isArray(data.scores) || typeof data.total !== 'number')
+    return null
+  // Keep score, name and streak paired: drop a malformed score WITH them —
+  // and carry the server's "this row is you" mark through the same filter.
+  const names = Array.isArray(data.names) ? data.names : []
+  const streaks = Array.isArray(data.streaks) ? data.streaks : []
+  const you = parseYou(data.you)
+  const rows = data.scores
+    .map((score, i) => ({
+      score,
+      name: names[i],
+      streak: streaks[i],
+      mine: you?.index === i,
+    }))
+    .filter((r) => typeof r.score === 'number')
+  const out: LeaderboardData = {
+    total: data.total,
+    scores: rows.map((r) => r.score),
+    names: rows.map((r) => (typeof r.name === 'string' ? r.name : '')),
+    streaks: rows.map((r) =>
+      typeof r.streak === 'number' && Number.isInteger(r.streak) && r.streak > 0
+        ? r.streak
+        : 0,
+    ),
+  }
+  if (you !== undefined) {
+    const at = rows.findIndex((r) => r.mine)
+    out.you = you && { ...you, index: at >= 0 ? at : null }
+  }
+  return out
+}
+
+/** The server's `you`: a standing, null (not on the board), or undefined when
+ *  the response carries none (an older worker, or the anonymous GET). */
+function parseYou(raw: unknown): ViewerStanding | null | undefined {
+  if (raw === null) return null
+  if (!raw || typeof raw !== 'object') return undefined
+  const y = raw as Record<string, unknown>
+  if (typeof y.rank !== 'number' || typeof y.score !== 'number')
+    return undefined
+  return {
+    index: typeof y.index === 'number' ? y.index : null,
+    rank: y.rank,
+    score: y.score,
   }
 }
 
@@ -419,6 +484,13 @@ export function buildLeaderboardRows(
   streaks: number[] = [],
   names: string[] = [],
   yourName = '',
+  /**
+   * The viewer's row as flagged by the SERVER (`LeaderboardData.you.index`):
+   * a row index, or null for "not in this list". When given, it alone decides
+   * `you` — exact even among tied anonymous rows — and the score/name
+   * matching below is skipped. Undefined = the server did not say.
+   */
+  youIndex?: number | null,
 ): LeaderboardRow[] {
   // Stable sort: each score keeps its own name and streak, and ties keep the
   // server's order (earlier finisher first).
@@ -427,16 +499,20 @@ export function buildLeaderboardRows(
       score,
       name: names[i] ?? '',
       streak: streaks[i] ?? 0,
+      mine: youIndex === i,
     }))
     .sort((a, b) => b.score - a.score)
   let prevScore: number | null = null
   let prevRank = 0
-  const rows: LeaderboardRow[] = sorted.map(({ score, name, streak }, i) => {
-    const rank = prevScore !== null && score === prevScore ? prevRank : i + 1
-    prevScore = score
-    prevRank = rank
-    return { rank, score, name, streak, you: false }
-  })
+  const rows: LeaderboardRow[] = sorted.map(
+    ({ score, name, streak, mine }, i) => {
+      const rank = prevScore !== null && score === prevScore ? prevRank : i + 1
+      prevScore = score
+      prevRank = rank
+      return { rank, score, name, streak, you: mine }
+    },
+  )
+  if (youIndex !== undefined) return rows
   for (const mine of yourScores) {
     const free = rows.filter((r) => !r.you && r.score === mine)
     // Under the viewer's own name if it is there; otherwise an UNNAMED tied

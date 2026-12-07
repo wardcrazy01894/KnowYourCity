@@ -44,4 +44,12 @@ export const DAILY_OVERRIDES: Record<string, readonly string[]> = {
     'hood-famous-cafe-and-bar',
     'jefferson-park',
   ],
+  // midlothian — pinned 2026-12-06 (pin-day)
+  'midlothian:2026-12-06': [
+    'wishing-well-park',
+    'midlothian-high-school',
+    'kabuto-japanese-steakhouse',
+    'wood-iron-gameday',
+    'saheb-indian-bistro',
+  ],
 }

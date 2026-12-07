@@ -694,9 +694,9 @@ rather than wasting time on overloaded mirrors.
 simplifyToCap → finalizeRing`). Chicago was completed this way. Folding a bulk
 > mode into the script is a tracked follow-up.
 
-**Current status: all five cities are polygon-complete** (`complete` in
+**Current status: all five main cities and Midlothian are polygon-complete; Richmond's backfill has not been run** (`complete` in
 `data/point-only-by-design.json`): St. Pete, State College, Ann Arbor, Seattle,
-Chicago. Every in-play `park`/`golf_course` has a polygon or is ledgered as
+Chicago, Midlothian. Every in-play `park`/`golf_course` has a polygon or is ledgered as
 point-only by design. Highlights:
 
 - **St. Pete**: five name-mismatch misses resolved via `NAME_OVERRIDES` (Mangrove

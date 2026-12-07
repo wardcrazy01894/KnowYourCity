@@ -72,3 +72,25 @@ it('shows a signed-in player’s display name, and flags the viewer’s own row 
     localStorage.clear()
   }
 })
+
+it('keeps the local match when the server has no score for a viewer who holds one (submit in flight)', async () => {
+  fetchLeaderboard.mockResolvedValueOnce({
+    total: 2,
+    scores: [480, 300],
+    streaks: [0, 0],
+    names: ['', ''],
+    you: null,
+  } as never)
+  render(
+    <Leaderboard
+      cityId="stpete"
+      cityShort="St. Pete"
+      dateKey="2026-07-08"
+      yourScore={300}
+      onClose={() => {}}
+    />,
+  )
+  await screen.findByText(/2 players today/)
+  const rows = [...document.querySelectorAll('li')].map((li) => li.textContent)
+  expect(rows[1]).toContain('you')
+})

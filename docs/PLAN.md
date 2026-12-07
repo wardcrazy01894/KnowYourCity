@@ -288,7 +288,7 @@ Footprints are backfilled offline by **`scripts/add-polygons.mjs`** (see
 DATA-SOURCING.md §4d) and shaded on the map at reveal (`MapGuess`). All radius
 constants are tunable after playtest.
 
-**Polygon coverage: all five cities are complete.** Every in-play
+**Polygon coverage: the five main cities and Midlothian are complete (Richmond's backfill is pending).** Every in-play
 `park`/`golf_course` either has a polygon or is deliberately point-only —
 buildings, sub-features smaller than the freebie radius, and no-single-footprint
 entities — recorded with a reason in **`data/point-only-by-design.json`** and
@@ -656,9 +656,20 @@ streaks[]}` (top 100, desc, equal scores in a stable order so the three
   results screen opens it, and a "🏆 Leaderboards" link on the city picker and
   in the game header opens the same board for **any city** without a finished
   game (`LeaderboardBrowser`: a city chooser over the read-only `Leaderboard`,
-  each city on its own calendar day; with no score of the viewer's passed in,
-  no row is highlighted). The client assigns display ranks (ties share a rank)
-  and highlights the viewer's own row. The GET is rate-limited like the POST and
+  each city on its own calendar day). The client assigns display ranks (ties
+  share a rank). **The viewer's own row is flagged by the server**: the client
+  reads the board with `POST /board { city, date, clientId, token? }` (a POST
+  so neither id travels in a URL), the worker resolves the viewer — the account
+  if the token is live, else the device — and adds
+  `you: { index, rank, score } | null` to the same payload (`viewerStanding`):
+  `index` is their row in the shown list, or `null` with their true `rank` and
+  best `score` when they placed below it. So the right row is highlighted even
+  among tied anonymous scores, and on the standalone screen with no finished
+  game. The id is used only server-side and never returned. Against a worker
+  that predates `/board` the client falls back to the anonymous GET and to
+  matching by score, then name (`buildLeaderboardRows`) — as it also does when
+  the server has no score yet for a viewer whose results screen holds one (a
+  submit still in flight, or failed). The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
@@ -759,8 +770,9 @@ worker (`validateUsername`) refuse anything with an `@`.
   `_ . - '`; a short blocklist; changeable any time). Anonymous rows stay
   nameless. A board read returns `names[]` parallel to `scores[]` and
   `streaks[]` (`''` for an anonymous row) and **never** ids, usernames or
-  tokens; with names available the viewer's own row is flagged by name among
-  tied scores (`buildLeaderboardRows`).
+  tokens; the viewer's own row is flagged by the server (`POST /board`, §11) —
+  by name among tied scores only as the fallback against an older worker
+  (`buildLeaderboardRows`).
 - **Storage model.** No new score tables: an account's rows are ordinary
   `scores`/`streaks` rows whose `client_id` is `acct:<id>`. A device id cannot
   contain `:`, so the key cannot be forged and every leaderboard query treats
