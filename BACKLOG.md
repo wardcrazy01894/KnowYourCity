@@ -7,8 +7,7 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 - [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1021 rows, 400 in
       play, no Google calls). (a) Blurbs — the in-play set is done, 400 of 400
-      (346 with a story); 299 of the 621 benched rows are done; the
-      rest follow (`npm run gen-blurbs` with `--all --limit 50 --model opus`).
+      (346 with a story), and so are all 621 benched rows (317 with a story).
       A 2026-12-07 web check of benched rows the research doubted found no
       closure report for any; the two the web could not settle (Level, Kabuto
       Jr) were confirmed operational by an owner-approved Google Places lookup
