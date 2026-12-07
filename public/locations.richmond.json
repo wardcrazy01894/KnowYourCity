@@ -4563,7 +4563,8 @@
       "lat": 37.524344,
       "lng": -77.419411,
       "category": "park",
-      "inPlay": false,
+      "difficulty": "hard",
+      "inPlay": true,
       "fameScore": 28,
       "clue": null,
       "photoUrl": null,
@@ -7540,20 +7541,6 @@
       "attribution": "OpenStreetMap ODbL"
     },
     {
-      "id": "kindred-spirit-brewing",
-      "name": "Kindred Spirit Brewing",
-      "lat": 37.564049,
-      "lng": -77.459101,
-      "category": "bar",
-      "difficulty": "hard",
-      "inPlay": true,
-      "fameScore": 28,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
-    },
-    {
       "id": "kismet",
       "name": "Kismet",
       "lat": 37.563995,
@@ -7850,8 +7837,8 @@
       "attribution": "OpenStreetMap ODbL"
     },
     {
-      "id": "lewis-ginters-mausoleaum",
-      "name": "Lewis Ginter's Mausoleaum",
+      "id": "lewis-ginters-mausoleum",
+      "name": "Lewis Ginter's Mausoleum",
       "lat": 37.533001,
       "lng": -77.458569,
       "category": "attraction",
