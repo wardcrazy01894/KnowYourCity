@@ -5,15 +5,15 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1022 rows, 400 in
+- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1021 rows, 400 in
       play, no Google calls). (a) Blurbs — the in-play set is done, 400 of 400
-      (347 with a story); 299 of the 622 benched rows are done; the
+      (346 with a story); 299 of the 621 benched rows are done; the
       rest follow (`npm run gen-blurbs` with `--all --limit 50 --model opus`).
-      Benched rows the research flagged for a status check: `the-queens-library`
-      (moved to Stony Point — repin or remove; no blurb), and possibly closed
-      `level-asian-fusion-cuisine-taphouse`, `nuccios-express`,
-      `sen-organic-small-plate`, `kabuto-jr-hibachi-house`, `pho-60-cafe`,
-      `ghostprint-gallery`.
+      A 2026-12-07 web check of benched rows the research doubted found no
+      closure report for any; the two the web could not settle (Level, Kabuto
+      Jr) were confirmed operational by an owner-approved Google Places lookup
+      and recalibrated into play.
+      Stony Point sweep: Funny Bone and CineBistro are not in the dataset.
       (b) Park/golf
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only
       rows, add the city to `complete`. (c) playCap 400 puts the in-play floor

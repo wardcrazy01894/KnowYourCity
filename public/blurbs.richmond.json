@@ -3233,19 +3233,6 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "ghostprint-gallery": {
-      "text": "",
-      "descriptor": "Contemporary art gallery from the Broad Street gallery district",
-      "sources": [
-        "https://richmondmagazine.com/arts-entertainment/richmond-arts/ghostprint-gallery-makes-its-move/"
-      ],
-      "writtenFor": {
-        "name": "Ghostprint Gallery",
-        "lat": 37.54722,
-        "lng": -77.44417
-      },
-      "writtenOn": "2026-12-07"
-    },
     "gigi-tea-time": {
       "text": "A boba shop that sets out to bring original Taiwanese-style bubble tea to the US, brewing tea leaves from Taiwan and using real honey and sugar where it can. It also sells loose-leaf tea and tea bags to take home.",
       "descriptor": "Taiwanese-style bubble tea shop on W Broad St near VCU",
@@ -4731,14 +4718,14 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "level-asian-fusion-cuisine-taphouse": {
+    "level-restaurant-bar": {
       "text": "Opened in November 2013 on W. Broad St. It was planned as \"Next Restaurant & Bar\" until a last-minute name change, and it's known for a bar top that lights up when you touch it.",
       "descriptor": "Japanese restaurant and sushi bar on W. Broad St.",
       "sources": [
         "https://richmondbizsense.com/2013/11/05/new-restaurant-aims-to-help-diners-level-up/"
       ],
       "writtenFor": {
-        "name": "Level Asian Fusion Cuisine & Taphouse",
+        "name": "Level Restaurant & Bar",
         "lat": 37.55682,
         "lng": -77.46126
       },
@@ -8161,6 +8148,20 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "the-queens-library-tea-room": {
+      "text": "Daniel and Clarissa Luna's tea room started out on Clay Street in Jackson Ward. In April 2026 it moved south of the river to Stony Point Fashion Park, where it also runs a gift shop.",
+      "descriptor": "Tea room and gift shop at Stony Point Fashion Park, moved from Jackson Ward in 2026",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/the-queens-library-tea-room/",
+        "https://www.shopstonypoint.com/stores/the-queens-library-tea-room/"
+      ],
+      "writtenFor": {
+        "name": "The Queen's Library Tea Room",
+        "lat": 37.55049,
+        "lng": -77.57198
+      },
+      "writtenOn": "2026-12-07"
+    },
     "the-riviere": {
       "text": "Bar and restaurant from Richmond events promoter Javontae Jones of True Society Events, who called it his first sit-down restaurant when it was planned in 2021. The storefront at 506 W. Broad has turned over many times: Yaki, Boka Tavern, Belvidere at Broad and Tiny Victory all came before it.",
       "descriptor": "Bar and restaurant with cocktails and brunch at 506 W. Broad St.",
@@ -9018,6 +9019,20 @@
         "name": "Brenner Pass",
         "lat": 37.57047,
         "lng": -77.46932
+      },
+      "writtenOn": "2026-12-07",
+      "retiredOn": "2026-12-07"
+    },
+    "ghostprint-gallery": {
+      "text": "",
+      "descriptor": "Contemporary art gallery from the Broad Street gallery district",
+      "sources": [
+        "https://richmondmagazine.com/arts-entertainment/richmond-arts/ghostprint-gallery-makes-its-move/"
+      ],
+      "writtenFor": {
+        "name": "Ghostprint Gallery",
+        "lat": 37.54722,
+        "lng": -77.44417
       },
       "writtenOn": "2026-12-07",
       "retiredOn": "2026-12-07"
