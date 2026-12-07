@@ -7,9 +7,10 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 - [ ] **Seattle benched blurbs — in progress.** Researched with `--all` in
       batches of 500, famous first. Batch 1 (2026-12-07): 497 rows written, 3
-      closures removed (Havana, Portage Bay Cafe - Junction, Carrello); 1412
-      benched rows still have no blurb.
-- [ ] **Seattle: status-check 16 benched rows the blurb research flagged.** A
+      closures removed (Havana, Portage Bay Cafe - Junction, Carrello). Batch 2
+      (2026-12-07, stopped early): 405 rows written, 2 closures removed (The
+      Collins Pub, Club Comedy Seattle). 1005 benched rows still have no blurb.
+- [ ] **Seattle: status-check 32 benched rows the blurb research flagged.** A
       listing or the chain's own location list suggests each may be closed,
       renamed or moved; none was verified, so all stay in the dataset (benched,
       so never in a daily lineup). `el-farol-mexican`, `just-burgers-fremont`,
@@ -18,7 +19,12 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       `pagliacci-pizza-uptown`, `dog-in-the-park`, `kitanda-downtown`,
       `stampede-cocktail-club`, `djans`, `just-poke-university-district`,
       `poggie-tavern` (temporary closure reported Nov 2025) and `nells`
-      (possible rename to Fotini). Verify, then mark closed in the fame cache
+      (possible rename to Fotini). From batch 2: `salt-sugar`,
+      `serendipity-cafe`, `aoki-sushi-grill`, `sabbverr`, `draft-punk`, `fern`,
+      `secret-savory`, `magnolia-village-pub`, `isarn-thai-soul-kitchen`,
+      `el-grito-taqueria`, `the-nook`, `kimchi-house`, `the-golden-olive`,
+      `cherry-street-thai`, `lassi-and-spice` and `baja-bistro` (closed its
+      original spot in 2020; a planned reopening nearby is unconfirmed). Verify, then mark closed in the fame cache
       and re-run `apply-difficulty` (pin the day first).
 
 - [x] **Richmond launch follow-ups — closed 2026-12-07.** 1022 rows, 400 in

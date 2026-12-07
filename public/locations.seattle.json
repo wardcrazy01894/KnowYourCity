@@ -6831,20 +6831,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "club-comedy-seattle",
-      "name": "Club Comedy Seattle",
-      "lat": 47.621446,
-      "lng": -122.31244,
-      "category": "bar",
-      "inPlay": false,
-      "fameScore": 35,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "cm-chicken",
       "name": "CM Chicken",
       "lat": 47.668282,
@@ -33064,20 +33050,6 @@
       "category": "bar",
       "inPlay": false,
       "fameScore": 30,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
-      "id": "the-collins-pub",
-      "name": "The Collins Pub",
-      "lat": 47.60224,
-      "lng": -122.332192,
-      "category": "bar",
-      "inPlay": false,
-      "fameScore": 36,
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
