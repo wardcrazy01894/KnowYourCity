@@ -1,13 +1,13 @@
-# Data Sourcing â building the per-city location datasets
+# Data Sourcing — building the per-city location datasets
 
 How we turn "all the stuff in St. Pete" into a curated list of **notable,
 interesting** places (attractions, museums, golf courses, famous plazas,
 well-known restaurants) while keeping out the mundane (laundromats, chain
 salons, storage units).
 
-The pipeline is **fetch â filter â human-curate**. A script proposes
+The pipeline is **fetch → filter → human-curate**. A script proposes
 candidates; a human (or `build-city`) makes the final per-city `public/locations.<id>.json`. We never auto-ship
-a raw scrape â curation is what makes the game good.
+a raw scrape — curation is what makes the game good.
 
 ---
 
@@ -23,18 +23,18 @@ forbids storing place data beyond 30 days, which a committed dataset
 inherently does.) See the comparison the project was scoped from.
 
 **Licensing obligation:** the shipped app must display
-`Locations Â© OpenStreetMap contributors` (ODbL). Wikidata-derived facts are CC0
+`Locations © OpenStreetMap contributors` (ODbL). Wikidata-derived facts are CC0
 (no attribution required, but we credit anyway). This string lives in
 each dataset's top-level `attribution` field.
 
 ---
 
-## 1. Fetch â Overpass query
+## 1. Fetch — Overpass query
 
 Each city's bounding box comes from `cities.json` (the live St. Pete box is
 `[27.62,-82.78,27.87,-82.58]`, used in the example below).
 
-The landmark query lives in `scripts/fetch-pois.mjs` â `buildOverpassQuery()`. It
+The landmark query lives in `scripts/fetch-pois.mjs` → `buildOverpassQuery()`. It
 requests an **allowlist** of high-signal tags only:
 
 ```overpassql
@@ -54,35 +54,35 @@ Notes:
 
 - `nwr` = nodes + ways + relations; `out center` gives ways/relations a single
   representative lat/lng (good enough for a guessing game).
-- Restaurants/bars/cafÃ©s are only pulled **if they carry a `wikidata` or
-  `wikipedia` tag** â that's the notability gate that keeps random eateries out
+- Restaurants/bars/cafés are only pulled **if they carry a `wikidata` or
+  `wikipedia` tag** — that's the notability gate that keeps random eateries out
   while letting famous ones (the kind with a Wikipedia page) in.
 - Run it: `npm run fetch-pois` (Node 22 in CI, the repo baseline; see
-  `package.json` `engines` for the full supported set â 22.22.2+, 24.15+ or
+  `package.json` `engines` for the full supported set — 22.22.2+, 24.15+ or
   26+; uses global `fetch`; public Overpass endpoint, well under rate limits
   for a one-off). You can also paste the query into
   <https://overpass-turbo.eu> to eyeball results on a map first.
 
 ---
 
-## 2. Filter â notability + exclusion
+## 2. Filter — notability + exclusion
 
 Implemented in `isNotable(el)` / `NAME_DENYLIST` in `fetch-pois.mjs`:
 
-1. **Must have a `name` tag.** No name â drop.
+1. **Must have a `name` tag.** No name → drop.
 2. **Keep if notable**, where notable means EITHER:
-   - has `wikipedia=*` or `wikidata=*` (someone wrote it up â it's a real place),
+   - has `wikipedia=*` or `wikidata=*` (someone wrote it up → it's a real place),
      OR
    - its tag is inherently notable: `tourism=museum|attraction|gallery|zoo|
 aquarium|theme_park`, `leisure=golf_course|stadium|marina`, `historic=*`,
      `building=stadium`. (Parks are kept but are the most likely to need manual
-     pruning â neighborhood pocket parks aren't interesting.)
+     pruning — neighborhood pocket parks aren't interesting.)
 3. **Denylist** by name regex regardless of tags: laundromat, Great Clips,
-   Sport Clips, "â¦ Wash", storage, U-Haul, etc. Extend as you spot junk.
+   Sport Clips, "… Wash", storage, U-Haul, etc. Extend as you spot junk.
 
 **Wikidata cross-reference (optional enrichment):** for rows with a `wikidata`
 tag, you can query the Wikidata SPARQL endpoint to pull a short description to
-seed the `clue` field. Example â landmarks near St. Pete with coordinates:
+seed the `clue` field. Example — landmarks near St. Pete with coordinates:
 
 ```sparql
 SELECT ?item ?itemLabel ?desc ?coord WHERE {
@@ -93,12 +93,12 @@ SELECT ?item ?itemLabel ?desc ?coord WHERE {
 }
 ```
 
-Run at <https://query.wikidata.org>. This is optional polish â the OSM
+Run at <https://query.wikidata.org>. This is optional polish — the OSM
 `wikipedia`/`wikidata` tag gate already does the heavy lifting.
 
 ---
 
-## 3. Normalize â the Location schema
+## 3. Normalize — the Location schema
 
 `toLocation(el)` maps each kept element to:
 
@@ -109,12 +109,12 @@ Run at <https://query.wikidata.org>. This is optional polish â the OSM
   "lat": 27.7836,
   "lng": -82.6403,                 // el.lat/el.lon, or el.center for ways/rels
   "category": "attraction",        // inferred from tags (see types.ts)
-  "difficulty": "easy",            // easy|medium|hard; added by the fame pass (Â§4b). Optional until enriched
-  "inPlay": true,                  // in the daily play set? Added by the play cap (Â§4c); absent = in play
-  "fameScore": 92,                 // 0â100 city-relative fame; added by the fame pass (Â§4b/Â§4c)
+  "difficulty": "easy",            // easy|medium|hard; added by the fame pass (§4b). Optional until enriched
+  "inPlay": true,                  // in the daily play set? Added by the play cap (§4c); absent = in play
+  "fameScore": 92,                 // 0–100 city-relative fame; added by the fame pass (§4b/§4c)
   "clue": null,                    // HUMAN writes this (or seed from Wikidata)
   "photoUrl": null,                // FUTURE photo rounds; leave null for v1
-  "polygon": [[27.78, -82.64], â¦], // OPTIONAL footprint ring (park/golf only); see Â§4d
+  "polygon": [[27.78, -82.64], …], // OPTIONAL footprint ring (park/golf only); see §4d
   "source": "overpass",            // or "wikidata" / "manual"
   "attribution": "OpenStreetMap ODbL",
   "lastVerified": "2026-06-16"     // OPTIONAL date open-status last confirmed via Google Places
@@ -122,97 +122,97 @@ Run at <https://query.wikidata.org>. This is optional polish â the OSM
 ```
 
 `polygon` is an **open** ring of `[lat, lng]` pairs (first point NOT repeated at
-the end), 5-decimal precision, â¤ 100 nodes. Present only on large-footprint
-rows (`category: "park" | "golf_course"`); see Â§4d. When set, a guess inside the
+the end), 5-decimal precision, ≤ 100 nodes. Present only on large-footprint
+rows (`category: "park" | "golf_course"`); see §4d. When set, a guess inside the
 ring scores a perfect 100 and the distance is measured from the nearest polygon
-edge for guesses outside it (see PLAN.md Â§scoring).
+edge for guesses outside it (see PLAN.md §scoring).
 
 Output goes to `data/candidates.json`. De-dupe by `id` (same place can appear as
 both a node and a way).
 
 ---
 
-## 4. Curate â the human step (the important one)
+## 4. Curate — the human step (the important one)
 
 Open `data/candidates.json` and produce a per-city `public/locations.<id>.json` (build-city automates this):
 
 - **Delete junk** the filters missed (boring parks, duplicates, defunct places).
 - **Fix display names** ("The Don CeSar", not "Don Cesar Hotel (historic)").
-- **Write a one-line `clue`** for each â fun, not a giveaway.
+- **Write a one-line `clue`** for each — fun, not a giveaway.
 - **Sanity-check coordinates** by spot-checking a few on the satellite map
-  (especially `out center` points for big polygons like golf courses â center
+  (especially `out center` points for big polygons like golf courses — center
   of a golf course is fine; center of a sprawling park may land oddly).
 - **Force-include** Alex's must-have landmarks even if OSM tagging missed them
   (add as `"source": "manual"`).
-- Aim for **â¥ 60 locations** (100+ better) so daily repeats are rare â see
-  PLAN.md Â§5.3.
+- Aim for **≥ 60 locations** (100+ better) so daily repeats are rare — see
+  PLAN.md §5.3.
 
 Then set the file's top-level `attribution` and `version`. The app loads
 `public/locations.<id>.json` for the selected city (see `cityDataUrl` in
 `src/lib/cities.ts`); there is no sample fallback.
 
 > Re-running the pipeline regenerates `candidates.json`, **not** the curated
-> `locations.<id>.json` â your curation is never clobbered. (`build-city`
+> `locations.<id>.json` — your curation is never clobbered. (`build-city`
 > regenerates a city's file in full, so keep any manual entries reproducible.)
 
-> â ï¸ **Pin the live day BEFORE any dataset edit.** The PRNG daily selection is
+> ⚠️ **Pin the live day BEFORE any dataset edit.** The PRNG daily selection is
 > a function of the in-play pool, so ANY change to a city's dataset (even
 > adding one venue) can re-roll the lineup players are already playing. Owner
 > rule: **once a day's lineup is set it never changes.** Run
-> `npm run pin-day -- <city>` first â it freezes the city-local current day as
+> `npm run pin-day -- <city>` first — it freezes the city-local current day as
 > a `DAILY_OVERRIDES` entry (computed with the real selection code; use
 > `--ref <sha>` to restore from a pre-edit dataset if a re-roll already
-> shipped) â and commit `src/data/dailyOverrides.ts` in the same PR. The
+> shipped) — and commit `src/data/dailyOverrides.ts` in the same PR. The
 > dataset guard test validates every pinned id, so a removal that breaks a pin
 > fails CI. Expired pins are cleaned up in later passes (they never match once
 > the date is gone).
 
 **Adding one venue** (e.g. a player request from the in-app bug reporter): use
-the `add-location` skill â it verifies open/moved status, geocodes, writes the
+the `add-location` skill — it verifies open/moved status, geocodes, writes the
 `data/<city>-manual.json` + `data/fame-<city>.json` records, recalibrates via
 `apply-difficulty.mjs`, and then runs **`scripts/nearby-sweep.mjs <city>
 "<lat>,<lng>"`** to list named OSM POIs on the surrounding block that the
 dataset is missing (cross-checked by normalized name + 150 m proximity, the
-pipeline's dupe rule). Sweep hits must be web-verified before adding â OSM is
+pipeline's dupe rule). Sweep hits must be web-verified before adding — OSM is
 stale (most "missing" hits around a downtown block turn out to be
 already-known closures recorded in the fame cache).
 
 ### Status: 373 locations (after the fame pass cleanup + parks/lakes + play-cap re-run)
 
 `public/locations.stpete.json` holds **373 St. Pete places** (peaked at 401 after
-the +19 parks/lakes pass; the play-cap re-run, Â§4c/PR #59, re-deduped to 389; +7
-player-requested/nearby-sweep adds; â1 closed bar removed via issue #81; +3
-John's Pass Village adds; â1 closed McAuley's Pub removed; a Google Places
+the +19 parks/lakes pass; the play-cap re-run, §4c/PR #59, re-deduped to 389; +7
+player-requested/nearby-sweep adds; −1 closed bar removed via issue #81; +3
+John's Pass Village adds; −1 closed McAuley's Pub removed; a Google Places
 freshness sweep then re-pinned 7 relocated venues, renamed 4 to their current
-successor business, removed 5 truly-closed, and added 4 new spots (net â1); then
-â22 national chains that had leaked past the original fame pass (Bob Evans,
-Chili's, Ruth's Chris, Scooter's Coffee, Quaker Steak & Lube, â¦); then a
+successor business, removed 5 truly-closed, and added 4 new spots (net −1); then
+−22 national chains that had leaked past the original fame pass (Bob Evans,
+Chili's, Ruth's Chris, Scooter's Coffee, Quaker Steak & Lube, …); then a
 whole-fleet Google Places freshness sweep removed 4 newly-closed (Boardwalk
 Tavern, Hops 2.0, Que Pasa, Liquid Therapy Bar) and added 3 successors at those
-spots (Perry's Porch, China Crossings, Whiskey on Park) â 373; then the
+spots (Perry's Porch, China Crossings, Whiskey on Park) → 373; then the
 four-city full-vetting pass (PR #122 + the benched sweep) removed 3 long-closed
-resort venues (Bongo's, Level 11, Spinners) â 370; then the local-chain
-disambiguation pass (Â§4e, #142) re-added 3 benched same-name branches â 373,
-then +3 player-request adds around the Horse & Jockey block (#146) â 376, then
-â1 in-stadium sub-space (Ballpark & Rec, an arcade bar inside Tropicana Field)
-dropped as junk via issue #160 â 375, then +1 Central Pizza & Subs (6405 Central
-Ave), the St. Pete pizzeria the dataset was missing â the OSM node named "Central
+resort venues (Bongo's, Level 11, Spinners) → 370; then the local-chain
+disambiguation pass (§4e, #142) re-added 3 benched same-name branches → 373,
+then +3 player-request adds around the Horse & Jockey block (#146) → 376, then
+−1 in-stadium sub-space (Ballpark & Rec, an arcade bar inside Tropicana Field)
+dropped as junk via issue #160 → 375, then +1 Central Pizza & Subs (6405 Central
+Ave), the St. Pete pizzeria the dataset was missing — the OSM node named "Central
 Pizza" is the separate Pinellas Park venue since rebranded to Off The Brick New
-York Pizza, renamed in place here â 376, â1 The Neon Lunchbox (closed
-2026-08-29) â 375, â2 more closures found by the blurb research (Baba, Thirsty
-First) â **373**,
+York Pizza, renamed in place here → 376, −1 The Neon Lunchbox (closed
+2026-08-29) → 375, −2 more closures found by the blurb research (Baba, Thirsty
+First) → **373**,
 all in play, since the cap is 400). It started at ~516
-from the inclusive pull below, then the fame+status pass (Â§4b) **removed 133** â
+from the inclusive pull below, then the fame+status pass (§4b) **removed 133** —
 104 permanently-closed, 28 zero-web-presence junk entries (generic OSM nodes like
-"Cafe"/"Hookah"), 1 renamed-to-also-closed â **renamed 15** still-operating spots
-(e.g. The State Theatre â Floridian Social Club) and de-duped 1. The original
+"Cafe"/"Hookah"), 1 renamed-to-also-closed — **renamed 15** still-operating spots
+(e.g. The State Theatre → Floridian Social Club) and de-duped 1. The original
 inclusive composition was ~30 curated
-landmarks plus an **inclusive** pull of non-national-chain restaurants/bars/cafÃ©s
-in the bounding box (â326 restaurants, **109 bars**, 50 cafÃ©s). Bars
+landmarks plus an **inclusive** pull of non-national-chain restaurants/bars/cafés
+in the bounding box (≈326 restaurants, **109 bars**, 50 cafés). Bars
 are pulled even without an "established" tag signal (many dives carry no tags);
-restaurants/cafÃ©s still require one. A few well-known bars not in OSM (Good Night
+restaurants/cafés still require one. A few well-known bars not in OSM (Good Night
 John Boy, My Rich Uncle, Welcome to the Farm) were added manually via geocoded
-addresses. The box is `[27.62, -82.79, 27.87, -82.58]` â a close-in frame over
+addresses. The box is `[27.62, -82.79, 27.87, -82.58]` — a close-in frame over
 the city and inner beaches (the north edge reaches Kahuna's, the west edge now
 includes John's Pass Village); the stpete `bounds` in cities.json match it, and
 the in-bounds guard drops anything past it. The map
@@ -222,9 +222,9 @@ beach spots for a closer starting view.
 **Parks/lakes pass (+19).** Player "please add" reports (GitHub issues) surfaced a
 gap: the dataset had only 6 parks and zero lakes, badly under-representing St.
 Pete's public green space. A one-off, idempotent curation script added the 6
-requested places â
+requested places —
 Williams Park, Mirror Lake, Crescent Lake Park, Fossil Park, Bartlett Park, and
-Rec Dec (a Gandy sports bar; the report's "rec deck") â plus 13 other notable
+Rec Dec (a Gandy sports bar; the report's "rec deck") — plus 13 other notable
 parks/lakes (the Straub parks, Demens Landing, Albert Whitted, Lake Maggiore,
 Sawgrass Lake, Maximo, Clam Bayou, etc.). Coordinates are from OSM Nominatim;
 difficulty is hand-assigned and embedded in `data/stpete-manual.json` too, so a
@@ -235,93 +235,93 @@ Earlier hand-picked highlights (with clues):
 
 - **Landmarks** (non-food): museums, Tropicana Field & venues, golf courses,
   parks (Fort De Soto, North Shore volleyball/kickball), the Don CeSar, etc.
-- **Food & drink**: cafÃ©s (Bandit, ParaDeco, Central Coffee Shoppeâ¦),
+- **Food & drink**: cafés (Bandit, ParaDeco, Central Coffee Shoppe…),
   restaurants (Brick & Mortar, Il Ritorno, Ted Peters, Chile Verde, Hawkers,
-  Floribbeanâ¦), bars/breweries (Green Bench, Cycle, Emerald Bar, 3 Daughters,
-  Kahuna'sâ¦). Local mini-chains are welcome; only national chains are excluded.
+  Floribbean…), bars/breweries (Green Bench, Cycle, Emerald Bar, 3 Daughters,
+  Kahuna's…). Local mini-chains are welcome; only national chains are excluded.
 
 > **National-chain detection is list-driven but human-confirmed**
 > (`data/national-chains.json`). The list is a **flagging aid, not an
 > auto-remover**: `npm run check-chains [city]` (and a CI guard test in
 > `apply-difficulty.test.mjs`) surface any in-play venue whose name matches a
-> chain token (apostrophe-safe, word-boundary normalized â `matchNationalChain`
-> in `apply-difficulty-lib.mjs`). You then **verify each** â most are obvious â
+> chain token (apostrophe-safe, word-boundary normalized — `matchNationalChain`
+> in `apply-difficulty-lib.mjs`). You then **verify each** — most are obvious —
 > and either mark the real chains `isNationalChain: true` in
 > `data/fame-<city>.json` (which `apply-difficulty` drops) or add a local
 > namesake's id to the list's `keepIds`. To start flagging a newly-spotted chain,
-> add ONE token â no web search, no per-venue research. **FL-regional brands are
+> add ONE token — no web search, no per-venue research. **FL-regional brands are
 > deliberately off the list** (they stay). Namesakes like Seattle's "Chili's
 > South Indian Cuisine" or Chicago's "The Village Inn Bar" live in `keepIds`.
 
 Because St. Pete is enriched with `difficulty`, the daily game uses the
-**difficulty plan** (easy â easy â medium â medium â hard, `DIFFICULTY_PLAN` in
+**difficulty plan** (easy → easy → medium → medium → hard, `DIFFICULTY_PLAN` in
 `src/lib/daily.ts`), still layering category variety within each slot. Cities not
-yet enriched use the legacy **cafe â restaurant â bar â landmark â wildcard**
+yet enriched use the legacy **cafe → restaurant → bar → landmark → wildcard**
 plan. A vitest guard (`src/lib/locations.test.ts`) fails the build if a location
 is out of bounds, an id collides, a difficulty is invalid, or the set can no
 longer fill its plan.
 
-## 4b. Difficulty â the fame + status pass
+## 4b. Difficulty — the fame + status pass
 
 Each location gets a `difficulty` (`easy`/`medium`/`hard`) = the **inverse of its
 local fame**. It's produced by a one-time **agentic web-research pass** (a
 background workflow that fans out ~25 locations per agent):
 
-1. **Status check** â every location is verified as `open` / `closed` / `renamed`
+1. **Status check** — every location is verified as `open` / `closed` / `renamed`
    / `uncertain` via current Yelp/Google/news. **Permanently-closed are removed**
    (not labeled hard); still-operating renames are updated to the new name;
    obvious junk (generic names, zero web presence) is dropped; duplicates merged.
-2. **Fame score 0â100** â from TripAdvisor "things to do"/"best of" presence,
+2. **Fame score 0–100** — from TripAdvisor "things to do"/"best of" presence,
    Google/Yelp review **count relative to the city**, and Wikipedia. The rubric is
    calibrated against a human local's blind ratings: **down-weight tourist/critic
    fame** (Michelin / James Beard / TripAdvisor rank / lore-only Wikipedia) and
-   **up-weight raw local ubiquity** â most restaurants/bars land 20â60; 80+ is
+   **up-weight raw local ubiquity** — most restaurants/bars land 20–60; 80+ is
    almost exclusively non-food landmarks.
-3. **Bucket into easy/medium/hard.** This is the percentile path â **narrow-easy:
-   top 20% easy / next 45% medium / bottom 35% hard** â used only for an _uncapped_
+3. **Bucket into easy/medium/hard.** This is the percentile path — **narrow-easy:
+   top 20% easy / next 45% medium / bottom 35% hard** — used only for an _uncapped_
    enriched city. **Every enriched city today sets a `playCap`**, so the live
-   bucketing is instead **count-based â 40% easy / 40% medium / 20% hard** over the
-   in-play set; see Â§4c. Either split is city-relative so the 2-easy/2-medium/1-hard
+   bucketing is instead **count-based — 40% easy / 40% medium / 20% hard** over the
+   in-play set; see §4c. Either split is city-relative so the 2-easy/2-medium/1-hard
    plan always fills, even when a city has few true icons.
 
-> **Maintenance rule â fame stays accurate on every edit.** Whenever a venue is
+> **Maintenance rule — fame stays accurate on every edit.** Whenever a venue is
 > added, re-pinned, or renamed to a successor business (see the `add-location`
-> skill), give it a **freshly calibrated `fameScore`** â pull its **Google Places
+> skill), give it a **freshly calibrated `fameScore`** — pull its **Google Places
 > `userRatingCount`** (`GOOGLE_MAPS_KEY` in `.env.local`) and calibrate against the
-> cache's fameâreviewCount anchors. A **rename-to-successor is a different
+> cache's fame↔reviewCount anchors. A **rename-to-successor is a different
 > business**, so score the new one rather than inheriting the old venue's number.
 > Because the live buckets are count-based, a corrected score reshuffles which
-> venues sit in easy/medium/hard near the cuts â always re-run
+> venues sit in easy/medium/hard near the cuts — always re-run
 > `apply-difficulty.mjs` after. (Status verification likewise prefers Google Places
 > `business_status` over stale OSM.)
 
 > **Sub-spaces inside a bigger venue are not standalone answers.** Co-located
-> entries are fine in general â the gate is per-entry fame, not proximity (a
+> entries are fine in general — the gate is per-entry fame, not proximity (a
 > counter inside a deli can earn its own pin). But a room _inside_ a larger
-> pinned venue that a player can only reach through that venue's gate â a
-> stadium concourse bar, a ticket-only club level â is the same pin twice, and
+> pinned venue that a player can only reach through that venue's gate — a
+> stadium concourse bar, a ticket-only club level — is the same pin twice, and
 > the map shows it as a second dot on top of the first. Drop it by setting
 > `status: "uncertain"` on its `data/fame-<city>.json` row (with a `statusNote`
 > saying why) and re-running `apply-difficulty.mjs`; never hand-delete from
 > `public/locations.<city>.json`, or the next pipeline run resurrects it.
-> Precedent: **Ballpark & Rec** (issue #160) â an arcade bar inside Tropicana
+> Precedent: **Ballpark & Rec** (issue #160) — an arcade bar inside Tropicana
 > Field, 128m from the `tropicana-field` pin, with no Google Places listing of
 > its own.
 
-> **Pre-score first â `npm run prescore-fame -- <city> <outDir>`** (added with
+> **Pre-score first — `npm run prescore-fame -- <city> <outDir>`** (added with
 > Richmond, 2026-12). A historic city's `historic=*` pull is dominated by
-> register listings nobody could place from the name â Richmond's raw 1254 rows
+> register listings nobody could place from the name — Richmond's raw 1254 rows
 > included ~280 houses and address-named entries ("2510 E. Franklin Street",
 > "Crump Double House"). `scripts/fame-prescore.mjs` scores those **without an
 > agent**, from free measured signals only (OpenStreetMap + Wikimedia, no key,
 > no Google): it matches rows to their OSM `wikidata`/`wikipedia` tags, resolves
 > the English article, and reads its **average monthly pageviews** over the last
 > 12 months. Only the `landmark` category is eligible, and only when the name is
-> a street address, or it is a private-building listing ("â¦ House",
-> "â¦ Residence", "â¦ Rowhouse") with **no** article, or its article draws under
+> a street address, or it is a private-building listing ("… House",
+> "… Residence", "… Rowhouse") with **no** article, or its article draws under
 > 150 views a month (score = a log scale of the views; rules and tests in
-> `fame-prescore-lib.mjs`). Everything else â every business, park, venue and
-> museum, and any landmark that might be a local icon â still goes to research,
+> `fame-prescore-lib.mjs`). Everything else — every business, park, venue and
+> museum, and any landmark that might be a local icon — still goes to research,
 > and a researched row that has an article carries its view count into the
 > rubric as a calibration anchor. It writes `prescored-<city>.json` (finished
 > fame records, marked "not web-researched") and `tuples-<city>.json` (the
@@ -329,7 +329,7 @@ background workflow that fans out ~25 locations per agent):
 > `apply-difficulty.mjs`.
 >
 > **The rubric makes web search mandatory, and runs 3 agents at a time.** A
-> first Midlothian run finished in 28 seconds with zero searches â the agents
+> first Midlothian run finished in 28 seconds with zero searches — the agents
 > answered from memory and marked real businesses `uncertain`. The generated
 > rubric now requires a search for every restaurant, cafe and bar and forbids
 > `uncertain` without one; **check the run's tool-use count** (expect at least
@@ -338,7 +338,7 @@ background workflow that fans out ~25 locations per agent):
 > owner's standing cap).
 >
 > **Crash-safe harvesting (large cities).** Generate the fame `Workflow` with
-> **`scripts/gen-fame-workflow.mjs "<City, ST>" <tuples.json> <out.workflow.js>`** â
+> **`scripts/gen-fame-workflow.mjs "<City, ST>" <tuples.json> <out.workflow.js>`** —
 > it embeds the tuples as a literal so you launch via `scriptPath` (an `args`
 > payload of thousands of tuples is too large to emit by hand) and edit the
 > per-city calibration anchors in one place. The Workflow persists each batch
@@ -347,20 +347,20 @@ background workflow that fans out ~25 locations per agent):
 <workflowsDir> <out.json> [tuples.json]`** rebuilds `{results}` from those
 > transcripts (recursive across runs + merge-mode, so it accumulates), and reports
 > which ids are still MISSING (writing their tuples for a follow-up workflow over
-> just the remainder â no re-research). Loop generate â launch â harvest â advance
+> just the remainder — no re-research). Loop generate → launch → harvest → advance
 > until MISSING = 0.
 >
-> â ï¸ **Scope the harvest to one city's run-dirs.** Location slugs collide across
+> ⚠️ **Scope the harvest to one city's run-dirs.** Location slugs collide across
 > cities (e.g. `3rd-coast-cafe`), so harvesting the whole project transcript tree
 > would apply another city's fame to a colliding id. Discover only this city's
-> `wf_*` dirs by the rubric string â `grep -rl "places in <City, ST>" <projDir> |
-grep /subagents/workflows/ | sed -E 's#(/wf_[^/]+)/.*#\1#' | sort -u` â and
+> `wf_*` dirs by the rubric string — `grep -rl "places in <City, ST>" <projDir> |
+grep /subagents/workflows/ | sed -E 's#(/wf_[^/]+)/.*#\1#' | sort -u` — and
 > harvest each into the accumulator. Source-scoping is the only safe fix;
 > post-filtering by id can't undo a collision.
 >
 > Seattle's uncapped pass (2782 locations, 112 batches) needed three runs across
-> two session-limit resets; **Chicago's (5325 â 4150, 267 batches) crossed ~5
-> resets** â each time, harvest banked the finished batches and a regenerated
+> two session-limit resets; **Chicago's (5325 → 4150, 267 batches) crossed ~5
+> resets** — each time, harvest banked the finished batches and a regenerated
 > follow-up workflow covered only the MISSING remainder. Tuples are reproducible
 > from `public/locations.<id>.json`, so nothing transient is load-bearing.
 
@@ -368,35 +368,35 @@ The raw scores are cached in `data/fame-<city>.json` (committed, for provenance)
 The pass is applied by the generalized, re-runnable **`scripts/apply-difficulty.mjs
 <city> [fame-output.json]`** (it removes closed + `uncertain` junk + national
 chains + renamed-to-closed, applies renames, de-dupes by id **and** by
-same-name-within-~150 m â keeping higher fame â then buckets). The proximity gate
+same-name-within-~150 m — keeping higher fame — then buckets). The proximity gate
 means genuine multi-location businesses (same name, far apart) are kept, while a
-true same-spot alternate-slug dupe (e.g. Seattle's `moore-coffee-seattle` â
+true same-spot alternate-slug dupe (e.g. Seattle's `moore-coffee-seattle` →
 `moore-coffee`) is collapsed. It generalizes an earlier St. Pete-only one-off pass
 (since removed).
-Buckets are **city-relative**, so re-run the pass â and re-bucket â when a city's
+Buckets are **city-relative**, so re-run the pass — and re-bucket — when a city's
 dataset changes, and score any newly-added locations. The fame research itself is
 a background `Workflow` (see `scripts/fame-workflow.template.md` and the
-`add-or-update-city` skill). See PLAN.md Â§5.1b / Â§5.3b.
+`add-or-update-city` skill). See PLAN.md §5.1b / §5.3b.
 
 > **Parks/green spaces** are pulled inclusively by `fetch-pois` (any named
 > `leisure=park|nature_reserve|garden|dog_park|recreation_ground`, no wiki tag
-> required) â a city's public parks are exactly what locals know. The fame pass
+> required) — a city's public parks are exactly what locals know. The fame pass
 > then trims the genuinely-obscure tail (intramural fields, pocket pollinator
 > gardens). Lakes have no dedicated category and ride along as `park`.
 
-## 4c. Play cap â `City.playCap` (`inPlay` / `fameScore` on each row)
+## 4c. Play cap — `City.playCap` (`inPlay` / `fameScore` on each row)
 
 A city's enriched dataset can be far larger than we want in daily rotation, and
 because food/drink dominates by fame rank, an uncapped city plays almost all
-restaurants/cafÃ©s/bars. A city may therefore set a **`playCap`** in `cities.json`:
-`apply-difficulty.mjs` ranks the kept rows by fame â ties broken by **review
-count** then id (`byFameRank`), since the coarse 0â100 fame leaves many rows level
-at the cut â marks the **top `playCap`**
-`inPlay: true`, and rebuckets _those_ by **count â 40% easy / 40% medium / 20%
-hard** (so 500 â 200/200/100, 200 â 80/80/40). Every kept row gets its
+restaurants/cafés/bars. A city may therefore set a **`playCap`** in `cities.json`:
+`apply-difficulty.mjs` ranks the kept rows by fame — ties broken by **review
+count** then id (`byFameRank`), since the coarse 0–100 fame leaves many rows level
+at the cut — marks the **top `playCap`**
+`inPlay: true`, and rebuckets _those_ by **count — 40% easy / 40% medium / 20%
+hard** (so 500 → 200/200/100, 200 → 80/80/40). Every kept row gets its
 **`fameScore`** written onto it; the in-play rows get a `difficulty`; the
 benched rows (`inPlay: false`) keep their fame but carry **no `difficulty`** (no
-stale bucket). This keeps the whole scored set in the file â re-capping to a
+stale bucket). This keeps the whole scored set in the file — re-capping to a
 different size is a pure re-run of `apply-difficulty.mjs` off the committed
 `data/fame-<city>.json`, no re-research. Daily selection (`src/lib/daily.ts`)
 filters to `inPlay !== false`. Current caps: St. Pete 400 (373 rows, all in
@@ -407,7 +407,7 @@ Richmond 400 (of 1021), Midlothian 60 (of 67).
 > 40/40/20 buckets are recomputed from fame rank on every `apply-difficulty` run,
 > dropping an in-play venue (e.g. a permanently-closed one) **promotes the next
 > benched row** into the play set and can **nudge a few venues across a bucket
-> boundary** (e.g. mediumâhard). That's expected, not churn â a freshness sweep
+> boundary** (e.g. medium↔hard). That's expected, not churn — a freshness sweep
 > that removes N venues will show N promotions plus a handful of difficulty
 > flips. Any promoted _business_ gets re-verified + stamped (below); promoted
 > parks/landmarks are stamped as stable.
@@ -415,15 +415,15 @@ Richmond 400 (of 1021), Midlothian 60 (of 67).
 > **`inPlay` is a stored flag encoding a RANK, so it goes stale silently.**
 > Nothing re-derives it on read: whatever `apply-difficulty` last wrote is what
 > the game plays. Two different changes therefore desynchronize it, and neither
-> shows up in any count â the in-play total still equals `playCap`.
+> shows up in any count — the in-play total still equals `playCap`.
 >
 > 1. **Adding a row.** A row added to a capped city after the last re-cap lands
 >    benched however famous it is, and the row it should have displaced keeps
 >    playing. Ann Arbor was benching a fame-59 restaurant while five fame-12
 >    pocket parks played; State College had two of these. All nine were
 >    local-chain branches added by `add-location` without a re-cap.
-> 2. **Changing the ranking rule.** The `byFameRank` tie-break (fame â review
->    count â id, see the BACKLOG entry) is applied when `apply-difficulty` runs,
+> 2. **Changing the ranking rule.** The `byFameRank` tie-break (fame → review
+>    count → id, see the BACKLOG entry) is applied when `apply-difficulty` runs,
 >    not to files already written. Seattle's committed set predated it and still
 >    reflected the old id-alphabetical order among the ~90 rows tied at fame 44,
 >    leaving **69** benched rows outranking its in-play floor.
@@ -431,44 +431,44 @@ Richmond 400 (of 1021), Midlothian 60 (of 67).
 > `src/lib/locations.test.ts` now asserts the two sets don't interleave (no
 > benched row strictly outranks the in-play floor), so CI fails instead of the
 > game quietly playing the wrong locations. **After any add or removal in a
-> capped city â and after any change to the ranking rule â re-run
+> capped city — and after any change to the ranking rule — re-run
 > `node scripts/apply-difficulty.mjs <city>` for every capped city.** Note that
 > a re-cap also refreshes each row's `fameScore` from the cache, which is how
 > four chain flagships across these two cities were still carrying pre-split
 > fame: Ann Arbor's `no-thai` held 60, its Kerrytown branch's score, while the
 > flagship's own 260 reviews rate 52. (Whether other cities have the same is
-> unchecked â this re-cap only touched Ann Arbor and State College.)
+> unchecked — this re-cap only touched Ann Arbor and State College.)
 
 > **Freshness (`lastVerified`).** A periodic Google Places pass stamps each
 > in-play venue with the `YYYY-MM-DD` it was last confirmed current: businesses
 > whose `business_status` is OPERATIONAL, and parks/landmarks (no
 > `business_status`) as stable still-present landmarks. The **only** in-play rows
 > left unstamped are businesses with an uncertain status (chiefly
-> `CLOSED_TEMPORARILY`) â an absent stamp is a deliberate "needs a look" signal.
+> `CLOSED_TEMPORARILY`) — an absent stamp is a deliberate "needs a look" signal.
 > The field lives in the public dataset only (not the fame cache) and survives
 > re-runs via `FIELD_ORDER`. Permanently-closed venues found in the pass are
-> removed the usual way (`status: closed` in the fame cache â dropped).
+> removed the usual way (`status: closed` in the fame cache → dropped).
 >
 > **Tooling.** The sweep is scripted and resumable:
 > `node scripts/places-freshness.mjs --city <id>` queries Places (New) Text
 > Search for every row **missing `lastVerified`** (in-play _and_ benched) and
 > streams a classification per venue to a gitignored scratch JSONL
-> (`data/.places-<id>.jsonl`) â re-run to resume; pass `--limit N` to sample.
+> (`data/.places-<id>.jsonl`) — re-run to resume; pass `--limit N` to sample.
 > Then `node scripts/places-apply.mjs --city <id>` stamps the confidently-matched
 > OPERATIONAL rows, sets `status: closed` for confidently-matched
 > `CLOSED_PERMANENTLY` ones, leaves `CLOSED_TEMPORARILY` unstamped (watch-list),
-> and writes a `â¦-report.md` listing closures, the watch-list, **ambiguous /
+> and writes a `…-report.md` listing closures, the watch-list, **ambiguous /
 > not-found rows to review** (streets and large multi-block parks land here when
-> Google's centroid is >400 m from our pin â never auto-closed), and **fame-drift
-> flags** (review-count swings worth a per-venue recalibration â reported only,
+> Google's centroid is >400 m from our pin — never auto-closed), and **fame-drift
+> flags** (review-count swings worth a per-venue recalibration — reported only,
 > never auto-applied; `fameScore` is a curated rubric, not a formula). Finish with
 > `node scripts/apply-difficulty.mjs <id>` to drop closures and recompute the cap.
 > Per Google's ToS the scratch JSONL/report (which hold Google-derived fields) are
-> gitignored â only the boolean outcome (stamp/close) and date are committed. The
+> gitignored — only the boolean outcome (stamp/close) and date are committed. The
 > matching/classification rules are pure + unit-tested in
 > `scripts/places-freshness-lib.mjs`.
 >
-> **Matcher.** Identity is judged by name + distance, robust to the OSMâGoogle
+> **Matcher.** Identity is judged by name + distance, robust to the OSM↔Google
 > formatting gap: `nameSimilarity` canonicalizes abbreviations/ordinals/spacing
 > ("3rd Ave Cafe" = "Third Avenue Cafe", "AnNamPho" = "An Nam Pho") and a
 > **strong-proximity override** treats an operational venue within ~75 m of our
@@ -485,19 +485,19 @@ Richmond 400 (of 1021), Midlothian 60 (of 67).
 >   `verify-hardtail` workflow). `scripts/places-vet-apply.mjs --city <id>
 --decisions <file>` then stamps the keeps **at their existing pin** and drops the
 >   removes (synthesizing a `status: closed` fame entry when a row had none, so a
->   no-fame row still drops). It **never writes moved coordinates** â a relocation is
+>   no-fame row still drops). It **never writes moved coordinates** — a relocation is
 >   resolved as a _keep_ (a small pin nudge where the committed pin is still accurate)
 >   or a _remove_ (a large move: the committed pin is stale, so the venue is dropped
 >   and re-added cleanly via the `add-location` skill, which sources ODbL coords from
 >   Nominatim/Census). This keeps committed coordinates ODbL-clean and guarantees no
 >   pin drifts away from its polygon. It's how all five cities reached
 >   **zero unverified rows** (Chicago completed 2026-06-25: 3,447 swept, 2,953
->   auto-stamped, a 460-item hard tail verified by 58 agents â 286 kept / 174
+>   auto-stamped, a 460-item hard tail verified by 58 agents → 286 kept / 174
 >   removed, plus 34 food auto-closed).
 
 > **Not just food.** Because fame rank skews to food, daily selection enforces a
 > **non-food floor** (`MIN_NON_FOOD_PER_DAY = 1`) so a park/landmark/museum shows
-> up every day â see PLAN.md Â§5. Parks survive the cap well (their famous ones
+> up every day — see PLAN.md §5. Parks survive the cap well (their famous ones
 > rank high): St. Pete keeps all 24, Ann Arbor 69, State College 34, Seattle 33,
 > Chicago 35.
 
@@ -508,70 +508,72 @@ The pipeline tags each row with a `category`. For round selection:
 (`attraction`, `museum`, `park`, `landmark`, `venue`, `golf_course`, `plaza`,
 `other`) counts as a **landmark**.
 
-### Multiple cities â `npm run build-city -- <id>`
+### Multiple cities — `npm run build-city -- <id>`
 
 `scripts/build-city.mjs` generates a whole city's `public/locations.<id>.json` in
 one shot: it runs the landmark query (`fetch-pois` logic) and the inclusive food
 query (`fetch-food` logic) for the city's bbox, then **balances** the mix
-(~30% landmarks / 18% cafÃ©s / 22% bars / 30% restaurants), ranks food by the
+(~30% landmarks / 18% cafés / 22% bars / 30% restaurants), ranks food by the
 established-business signal, dedupes, filters to in-bounds, and caps to the
-city's `target` â or, when `target` is **`null`**, keeps **everything** in-bounds
+city's `target` — or, when `target` is **`null`**, keeps **everything** in-bounds
 (uncapped; let the fame pass trim the tail). Cities are defined once in the root
 `cities.json` (read by both this script and the app via `src/lib/cities.ts`).
-Current cities (rows in dataset â **in daily play** after the play cap, see
-Â§4c, post full-vetting + chain-branch re-adds Â§4e): St. Pete (373 â **373**),
-State College (229 â **200**), Ann Arbor (344 â **300**), Seattle (2462 â
-**500**), Chicago (4195 â **700**), and the bonus cities Richmond, VA (1021 â **400**) and Midlothian, VA (67 â
-**60**) â
+Current cities (rows in dataset → **in daily play** after the play cap, see
+§4c, post full-vetting + chain-branch re-adds §4e): St. Pete (373 → **373**),
+State College (229 → **200**), Ann Arbor (344 → **300**), Seattle (2462 →
+**500**), Chicago (4195 → **700**), and the bonus cities Richmond, VA (1021 → **400**) and Midlothian, VA (67 →
+**60**) —
 all enriched. Midlothian (added 2026-12-06) was built with **no Google calls**:
-89 raw OSM rows â 25 national chains and 9 unfindable rows removed by the
-web-research pass â 55, plus **12 manual must-includes** in
+89 raw OSM rows → 25 national chains and 9 unfindable rows removed by the
+web-research pass → 55, plus **12 manual must-includes** in
 `data/midlothian-manual.json` (a suburb's landmarks are its shopping centers,
 schools and hospital, which the tourism/historic/leisure landmark query does not
 pull; coordinates from Nominatim, fame set by judgement and marked as such in
-`data/fame-midlothian.json`). Its rows carry **no `lastVerified` stamp** â that
+`data/fame-midlothian.json`). Its rows carry **no `lastVerified` stamp** — that
 field records a Google Places check, and none was made; status rests on the
-2026-12-06 web-research notes in the fame cache. **Richmond, VA** (bonus, added 2026-12-06; 1021 â **400**) was built
+2026-12-06 web-research notes in the fame cache. **Richmond, VA** (bonus, added 2026-12-06; 1021 → **400**) was built
 the same way, also with no Google calls: 1254 raw OSM rows, of which 276
 historic listings were pre-scored free from Wikipedia pageviews and 978 were
-web-researched (two runs â the first stopped at the 200-search session cap, the
-second finished after the owner raised it; Â§4b). The pass removed 33 closed, 35
+web-researched (two runs — the first stopped at the 200-search session cap, the
+second finished after the owner raised it; §4b). The pass removed 33 closed, 35
 national chains and 159 unfindable or unplayable rows (three of them found in
 review: two duplicates and a statue listed under a bare name), and applied 13
 renames. Four more closures surfaced in the blurb research (Brenner Pass, The
 Daily Kitchen & Bar, Sports Backers Stadium, Kindred Spirit Brewing) and were
 removed the next day, leaving 1022. A status check of benched rows then dropped
-Ghostprint Gallery (stale pin) and moved The Queen’s Library to its new home at
+Ghostprint Gallery (stale pin) and moved The Queen's Library to its new home at
 Stony Point Fashion Park as a manual entry (`data/richmond-manual.json`,
-Nominatim coordinates), leaving 1021. Its rows carry
-no `lastVerified` stamp either. (Seattle gained back 12 relocated venues re-added at their verified
-current in-bounds location â see `data/seattle-manual.json`.)
+Nominatim coordinates), leaving 1021. Its rows carry no `lastVerified` stamp
+either, except two the owner approved a Google Places lookup for on 2026-12-07
+(Level Restaurant & Bar and Kabuto Jr Hibachi House: both operational, fame
+recalibrated from their rating counts, both now in play). (Seattle gained back 12 relocated venues re-added at their verified
+current in-bounds location — see `data/seattle-manual.json`.)
 
-### Adding food/drink â `npm run fetch-food`
+### Adding food/drink — `npm run fetch-food`
 
 Independent eateries usually lack `wikipedia`/`wikidata`, so the notability-gated
 `fetch-pois` misses them. `scripts/fetch-food.mjs` does an **inclusive** pull
 instead: every `restaurant|bar|cafe|pub|fast_food|brewery` in the bbox that is
-(a) not a genuine **national chain** (McDonald's, Starbucksâ¦ â local mini-chains
+(a) not a genuine **national chain** (McDonald's, Starbucks… — local mini-chains
 like Hawkers / 3 Daughters are kept), (b) not known-closed, and (c) has an
 "established business" signal (website / hours / cuisine / phone / wikidata).
-Output â `data/food-candidates.json`; merge into a per-city `public/locations.<id>.json`.
+Output → `data/food-candidates.json`; merge into a per-city `public/locations.<id>.json`.
 
-**On "â¥100 Yelp reviews":** Yelp/Google review counts can't be stored in the repo
+**On "≥100 Yelp reviews":** Yelp/Google review counts can't be stored in the repo
 without breaking their API terms (same reason we skip Google for POIs). OSM is
 ODbL (storable), so the established-business signal is the license-clean proxy. A
-true review threshold would need a paid Yelp/Google integration â see BACKLOG.
+true review threshold would need a paid Yelp/Google integration — see BACKLOG.
 
 Inclusion rules (current):
 
-- **Include local mini-chains** people know (Hawkers, 3 Daughters, Datzâ¦) â
+- **Include local mini-chains** people know (Hawkers, 3 Daughters, Datz…) —
   only genuine **national chains** are excluded (`NATIONAL_CHAIN` in
   `fetch-food.mjs`).
-- **No closed spots** â `CLOSED` denylist (Sea Salt, Red Mesa, Localeâ¦). Note:
+- **No closed spots** — `CLOSED` denylist (Sea Salt, Red Mesa, Locale…). Note:
   with an inclusive OSM pull, a few stale/closed entries can slip through; add
   any you spot to `CLOSED` and re-merge, or maintain a per-city ban list.
-- **Rebranded spots** â `RENAMED_IN_OSM` drops names that OSM still has under an
-  old brand (e.g. "La Carreta Bakery" â "Mi Carreta Restaurant and Bakery"); the
+- **Rebranded spots** — `RENAMED_IN_OSM` drops names that OSM still has under an
+  old brand (e.g. "La Carreta Bakery" → "Mi Carreta Restaurant and Bakery"); the
   corrected name is carried as a must-include in `data/<city>-manual.json` so a
   rebuild shows the current name once, not a stale duplicate.
 - Spots not yet in OpenStreetMap have no trusted coordinates and are left out
@@ -584,14 +586,14 @@ busy error under load).
 
 ---
 
-## 4d. Polygons â `npm run add-polygons` (large-footprint footprints)
+## 4d. Polygons — `npm run add-polygons` (large-footprint footprints)
 
 Parks, golf courses, lakes, and other large areas are stored in OSM as a single
 **centroid point** by `fetch-pois` (`out center`). Scoring a sprawling park by
 its centroid is unfair: a player who correctly pins the _edge_ of a big park can
 be hundreds of metres from the centre. `scripts/add-polygons.mjs` backfills the
 real **footprint** so a guess anywhere inside the shape scores a perfect 100, and
-guesses outside fall off from the nearest edge (see PLAN.md Â§scoring).
+guesses outside fall off from the nearest edge (see PLAN.md §scoring).
 
 ```bash
 npm run add-polygons                 # all cities
@@ -602,37 +604,37 @@ node scripts/add-polygons.mjs --force                # re-fetch existing polygon
 ```
 
 By default only **in-play** park/golf rows are backfilled (the only ones the
-daily game scores). Pass **`--all`** to also map benched (`inPlay:false`) rows â
+daily game scores). Pass **`--all`** to also map benched (`inPlay:false`) rows —
 useful so every footprint is mapped, and what all five cities were run with.
 
 What it does, per eligible `park`/`golf_course` row without a `polygon`:
 
 1. Queries Overpass for **ways + relations matching the row's `name`** within the
-   city bbox, recursing into members (`(._;>;);`) and emitting **`out geom;`** â
+   city bbox, recursing into members (`(._;>;);`) and emitting **`out geom;`** —
    _not_ `out geom tags;`. This matters: on the public mirrors (overpass-api.de,
    kumi.systems) `out geom tags;` strips relation `members` to an empty list, so
    multipolygons come back with no geometry; plain `out geom;` returns both tags
    and inline member geometry. The recursion also surfaces member ways as
    standalone elements, so a relation's ring can be reassembled by member ref
-   when inline geometry is absent. The query is name-only on purpose â large
+   when inline geometry is absent. The query is name-only on purpose — large
    footprints are tagged inconsistently (`leisure=park`, `natural=water` for
    lakes, `landuse=*` for country clubs), so a tag filter would silently drop
    lakes and clubs.
 2. **Picks the best match** by centroid proximity: candidates whose computed
    centroid is within `CENTROID_MATCH_RADIUS_M` (500 m) of the stored point; the
    nearest wins. This guards against a same-named feature elsewhere in the city.
-3. **Extracts the outer ring.** Only **closed** ways are accepted (a linear way â
-   a street sharing the name â is rejected). For multipolygon **relations** (how
+3. **Extracts the outer ring.** Only **closed** ways are accepted (a linear way —
+   a street sharing the name — is rejected). For multipolygon **relations** (how
    most large parks/lakes are stored), the `outer` member arcs are **stitched
    head-to-tail** into a closed ring (reversing arcs as needed); the largest
    resulting ring is the footprint. Holes and secondary outer rings are ignored
    (a guessing-game footprint doesn't need them). Arc chains that don't close are
    logged and skipped.
-4. **Simplifies** with DouglasâPeucker (Îµ = 0.00005Â° â 5 m). If the result is
-   still over the **100-node** bundle-size cap, the epsilon is escalated (Ã1.7
-   per pass, up to 20 passes) until it fits â so a huge park (e.g. Fort De Soto)
+4. **Simplifies** with Douglas–Peucker (ε = 0.00005° ≈ 5 m). If the result is
+   still over the **100-node** bundle-size cap, the epsilon is escalated (×1.7
+   per pass, up to 20 passes) until it fits — so a huge park (e.g. Fort De Soto)
    is _coarsened_ rather than dropped, and a `NOTE:` line records the
-   beforeâafter node counts. Coords are rounded to 5 dp and the open ring is
+   before→after node counts. Coords are rounded to 5 dp and the open ring is
    written back onto the row in-place.
 
 **Flagging the misses.** Every eligible large-footprint row that does **not**
@@ -642,10 +644,10 @@ lat/lng, and reason. The rule: _no large park should remain a single point._ Wor
 the report by web-searching the geometry. Two override maps in the script handle
 the misses, in priority order:
 
-1. **`NAME_OVERRIDES`** (`id â OSM name`) â when the OSM `name` tag differs from
+1. **`NAME_OVERRIDES`** (`id → OSM name`) — when the OSM `name` tag differs from
    our display name (e.g. "Demens Landing" vs "Demens Landing Park"). Re-queries
    by the corrected name.
-2. **`OSM_ELEMENT_OVERRIDES`** (`id â {type, id}`) â when name matching can't
+2. **`OSM_ELEMENT_OVERRIDES`** (`id → {type, id}`) — when name matching can't
    work at all: a malformed/ambiguous relation, or a footprint stored as an
    _unnamed_ way. Pin the exact element id verified on openstreetmap.org and the
    script fetches it directly (`buildElementQuery`).
@@ -657,14 +659,14 @@ radius (`LARGE_FALLBACK_RADIUS_M`) so they don't regress.
 **When NOT to add a polygon.** Polygons exist to give _large_ footprints a fair
 "inside = 100" target. Keep these as a **point** instead:
 
-- **Buildings & indoor venues** (conservatories, fieldhouses, halls) â a
+- **Buildings & indoor venues** (conservatories, fieldhouses, halls) — a
   building-footprint polygon adds nothing for scoring. e.g. Garfield Park /
   Oak Park Conservatory.
-- **Features smaller than the point freebie radius** (â100 m) â a polygon has no
+- **Features smaller than the point freebie radius** (≈100 m) — a polygon has no
   freebie outside its edge, so it would make the location _harder_ to score than
   the point fallback. e.g. a single ball diamond, a cluster of volleyball courts,
   a small formal garden bed.
-- **Entities with no meaningful single footprint** â a county-wide body (Forest
+- **Entities with no meaningful single footprint** — a county-wide body (Forest
   Preserve District of Cook County), a room inside a conservatory (Palm House).
 
 These intentional point-only rows are recorded in
@@ -683,20 +685,20 @@ all member geometry instead.
 
 The script is idempotent and **crash-safe / resumable**: without `--force` it
 skips rows that already have a `polygon`, and it **checkpoints to disk every 20
-matches** â so a killed or interrupted run keeps its progress and re-running the
+matches** — so a killed or interrupted run keeps its progress and re-running the
 same command simply picks up the remaining rows. It's polite to the public
 Overpass mirrors (a 2 s delay between queries) and resilient under load: a
 **per-request abort timeout** keeps a hung mirror from stalling the whole run,
 and each mirror is **retried with backoff** (flagship first) before falling
-through to the next â so the flagship's 406/429 rate-limiting is ridden out
+through to the next — so the flagship's 406/429 rate-limiting is ridden out
 rather than wasting time on overloaded mirrors.
 
 > **Big cities & rate limits.** Per-location querying of a very large city (e.g.
 > Chicago = 764 park/golf rows) can hit Overpass per-IP rate limits for hours. A
 > far faster, rate-limit-proof alternative is a **single bulk query** for all
 > named leisure/golf geometry in the city bbox (from any mirror), matched locally
-> with the same helpers (`filterByName â pickBestMatch â extractOuterRing â
-simplifyToCap â finalizeRing`). Chicago was completed this way. Folding a bulk
+> with the same helpers (`filterByName → pickBestMatch → extractOuterRing →
+simplifyToCap → finalizeRing`). Chicago was completed this way. Folding a bulk
 > mode into the script is a tracked follow-up.
 
 **Current status: all five main cities and Midlothian are polygon-complete; Richmond's backfill has not been run** (`complete` in
@@ -708,41 +710,41 @@ point-only by design. Highlights:
   Bay, Twin Brooks, Pasadena Yacht & Country Club, St. Pete Pier, Demens
   Landing); North Shore kickball fields + volleyball courts stay point-only.
 - **Seattle**: Washington Park Arboretum pinned via `OSM_ELEMENT_OVERRIDES`
-  (relation 241864 â its centroid is >500 m from the stored point).
+  (relation 241864 — its centroid is >500 m from the stored point).
 - **Chicago**: completed via a bulk fetch; the conservatories + the Forest
   Preserve District + Palm House are ledgered point-only; Midway Plaisance uses a
   convex hull over its 19 blocks; Burnham Park assigned its real ring despite a
   centroid ~530 m from the row point (just past the 500 m proximity guard).
 
 **Manually-corrected polygons (owner playtest feedback).** Five St. Pete
-footprints the auto-extractor got wrong â the single-largest-ring rule (step 3)
+footprints the auto-extractor got wrong — the single-largest-ring rule (step 3)
 drops secondary outer rings, and a couple of footprints aren't a clean single
 OSM polygon. These were rebuilt by hand from their OSM geometry and written
 straight onto the rows, so a plain re-run leaves them alone (idempotent skip);
-**`--force` would regress them to the wrong auto-extracted shape â don't.**
+**`--force` would regress them to the wrong auto-extracted shape — don't.**
 
-- **Azalea Park** â multipolygon relation with **two `outer` rings**; the
+- **Azalea Park** — multipolygon relation with **two `outer` rings**; the
   extractor kept only the larger and dropped the south/centre block. Fixed with
   the **convex hull of both outer rings** so the whole footprint is covered.
-- **Clam Bayou Nature Preserve** â the named `nature_reserve` way is only the
+- **Clam Bayou Nature Preserve** — the named `nature_reserve` way is only the
   south chunk; the preserve's wetland actually continues ~680 m north toward
   Gulfport as a chain of unnamed `natural=wetland` parcels (the largest reaching
-  Nâ27.7464). Fixed with the **convex hull of the preserve + the contiguous
+  N≈27.7464). Fixed with the **convex hull of the preserve + the contiguous
   wetland parcels** so it covers the full natural area, not just the south end.
-- **Fort De Soto** â the precise multi-pronged coastline was visually noisy; per
+- **Fort De Soto** — the precise multi-pronged coastline was visually noisy; per
   owner request it's now a **coarse convex hull** of the main-island coastline
-  (â12 nodes) that "encapsulates a lot of it" rather than tracing every inlet.
-- **Isla Del Sol** â its named relation is malformed (8 `inner` members, no
+  (≈12 nodes) that "encapsulates a lot of it" rather than tracing every inlet.
+- **Isla Del Sol** — its named relation is malformed (8 `inner` members, no
   outer), so the footprint is the **convex hull of the entire golf course**
-  (all 8 member rings + both `golf_course` ways), spanning the whole island â
+  (all 8 member rings + both `golf_course` ways), spanning the whole island —
   the earlier single-parcel pin was much too small.
-- **Sawgrass Lake Park** â no _named_ park boundary exists near the point, but an
+- **Sawgrass Lake Park** — no _named_ park boundary exists near the point, but an
   **unnamed `leisure=park` way (215108300)** found via Overpass `is_in` _does_
-  enclose it (~1.2 Ã 2.1 km); that boundary is now the footprint, replacing the
+  enclose it (~1.2 × 2.1 km); that boundary is now the footprint, replacing the
   small "Sawgrass Lake" water body used before.
 
 **Verifying the result:** load the game with **`?polygons`** (see
-README / docs/PLAN.md) â it plays one round per polygon location in the city so
+README / docs/PLAN.md) — it plays one round per polygon location in the city so
 each shaded boundary can be eyeballed against the satellite map. Append a
 comma-separated id list to re-check just a few: **`?polygons=azalea-park,isla-del-sol`**.
 State College is fully backfilled (38/38 in play; 50/50 including benched
@@ -757,7 +759,7 @@ the chain's branches it is, and can't pin it accurately (issues #139/#140/#142).
 Three scripts give every branch of a multi-location **local** chain a
 `<Brand> - <Neighborhood>` name and make sure every open branch is in the
 dataset. National chains (`data/national-chains.json` + `isNationalChain` fame
-flags) are excluded â only locals get this treatment.
+flags) are excluded — only locals get this treatment.
 
 Detection is **free** (OpenStreetMap); only the neighborhood labels and the
 open-status checks use Google Places, and only for the affected venues, so the
@@ -774,47 +776,47 @@ node scripts/assign-flagship-pins.mjs         # 4. point each in-play slot at it
 
 The brand-grouping, multi-location test, and Places name-matching are shared in
 **`scripts/chain-grouping.mjs`** (unit-tested in `chain-grouping.test.mjs`) so the
-steps below can't diverge â an earlier copy in one step was missing the
+steps below can't diverge — an earlier copy in one step was missing the
 multi-location guard and prefix-merged two different businesses.
 
-1. **`detect-chains.mjs`** â pulls every named food POI in the city bbox from
+1. **`detect-chains.mjs`** — pulls every named food POI in the city bbox from
    Overpass; a normalized name with **2+ distinct branches** is a chain. Writes a
    review table + cached candidate files. Pure helpers (`brandPrefix`,
    `countOsmBranches`) are unit-tested in `detect-chains.test.mjs`.
-2. **`normalize-chains.mjs`** â brand-group aware (two entries are the same brand
+2. **`normalize-chains.mjs`** — brand-group aware (two entries are the same brand
    if their suffix-stripped names match or one is a token-prefix of the other). A
-   brand is **multi-location** if OSMâ¥2, or it has two **same-category** branches
+   brand is **multi-location** if OSM≥2, or it has two **same-category** branches
    > 300m apart (so a co-located duplicate or a `Lucky Star` vs `Lucky Star Lounge`
    > prefix-collision is _not_ flagged), or a manual `GROUP_OVERRIDE`. Each branch
    > becomes `<canonical base> - <area>`; the neighborhood comes from Google Places
-   > (hard-restricted to a box around the pin â free Nominatim mislabels Capitol
+   > (hard-restricted to a box around the pin — free Nominatim mislabels Capitol
    > Hill pins as "Madison Valley"), with a street fallback on same-neighborhood
    > collisions. Only the `name` changes; the `id` is kept, so daily overrides and
    > fame records still line up.
-3. **`add-chain-branches.mjs`** â for each multi-location brand, adds the other
+3. **`add-chain-branches.mjs`** — for each multi-location brand, adds the other
    open in-bounds OSM branches the curated build left out, so the dataset holds
-   **all** real locations. Each candidate is **Places-verified `OPERATIONAL`** â
+   **all** real locations. Each candidate is **Places-verified `OPERATIONAL`** —
    **name-matched**, so a stale OSM pin that's now a different business (an old
-   "Mr. Empanada" node that's since become "Red Mesa") is skipped, not added â
+   "Mr. Empanada" node that's since become "Red Mesa") is skipped, not added —
    takes **ODbL coordinates from OSM** (not Google),
-   and gets a fame score fit to the city's own `reviews â fameScore` curve
-   (`aÂ·log10(reviews)+b`). Branches are added **benched** (`inPlay:false`, no
-   `difficulty`) and a fame record is appended to `data/fame-<city>.json` â so a
+   and gets a fame score fit to the city's own `reviews → fameScore` curve
+   (`a·log10(reviews)+b`). Branches are added **benched** (`inPlay:false`, no
+   `difficulty`) and a fame record is appended to `data/fame-<city>.json` — so a
    busy chain outlet never bumps a curated landmark out of the fame-capped in-play
    set (review popularity must not outrank a monument); the already-selected
    flagship stays the one in play. A city whose cap isn't full (e.g. St. Pete,
    total < `playCap`) flips everything in-play on the next `apply-difficulty` run
-   anyway â there's room, so still no displacement.
-4. **`assign-flagship-pins.mjs`** â makes each chain's in-play entry represent
+   anyway — there's room, so still no displacement.
+4. **`assign-flagship-pins.mjs`** — makes each chain's in-play entry represent
    its **flagship** (most-reviewed) branch. The original entry carried a
-   brand-level fame attached to whatever branch the build kept â often a minor
+   brand-level fame attached to whatever branch the build kept — often a minor
    one (e.g. Top Pot's Capitol Hill, 474 reviews, while the 2,923-review Downtown
    flagship sat benched). This permutes the LOCATION each entry of a brand points
    to (coords, name, `lastVerified`), pairing the in-play entries with the
-   highest Google-review-count locations â name-matched so a co-located sibling
+   highest Google-review-count locations — name-matched so a co-located sibling
    concept (Ivar's Fish Bar vs Ivar's Salmon House) can't pollute the count.
    Every entry keeps its `id`, `inPlay`, `fameScore` and `difficulty`, so the
-   play-cap is untouched and no landmark is displaced â the in-play slot just
+   play-cap is untouched and no landmark is displaced — the in-play slot just
    lands on the flagship. Brands already entirely in-play are skipped (the
    flagship is playable already). Run last.
 
@@ -824,13 +826,13 @@ disambiguation.
 
 ---
 
-## 4f. Blurbs â `public/blurbs.<city>.json` (day-recap write-ups)
+## 4f. Blurbs — `public/blurbs.<city>.json` (day-recap write-ups)
 
-The end-of-day recap (PLAN Â§5.13) shows a short write-up per location â why
+The end-of-day recap (PLAN §5.13) shows a short write-up per location — why
 it's famous, a bit of history, a fun fact. They live in a **sidecar** per city,
 NOT on the `Location` rows: the dataset is rewritten by `apply-difficulty`
 (canonical `FIELD_ORDER`), the prose is only needed after a day is finished, and
-a sidecar lets a city roll out incrementally. Missing file or missing id â the
+a sidecar lets a city roll out incrementally. Missing file or missing id ⇒ the
 recap shows the rollout placeholder for that spot (`BLURB_PLACEHOLDER` in
 `src/lib/blurbs.ts`), so nothing here is required for a city to be playable.
 
@@ -841,7 +843,7 @@ recap shows the rollout placeholder for that spot (`BLURB_PLACEHOLDER` in
   "blurbs": {
     "sunken-gardens": {
       // keyed by Location.id
-      "text": "A century-old botanical garden that began as a sinkhole: â¦", // the story ("" allowed)
+      "text": "A century-old botanical garden that began as a sinkhole: …", // the story ("" allowed)
       "descriptor": "Century-old botanical garden in a former sinkhole", // one factual line: what kind of place
       "sources": ["https://en.wikipedia.org/wiki/Sunken_Gardens_(Florida)"], // optional, https only
       "writtenFor": {
@@ -850,12 +852,12 @@ recap shows the rollout placeholder for that spot (`BLURB_PLACEHOLDER` in
         "lng": -82.63859,
       }, // snapshot (sync)
       "writtenOn": "2026-09-04",
-      // "needsReview": "moved 812 m since written"  â set by sync; CI blocks while present
+      // "needsReview": "moved 812 m since written"  ← set by sync; CI blocks while present
     },
   },
   "retired": {
-    // blurbs of ids that left the dataset â kept, never deleted
-    "old-tavern": { "text": "â¦", "writtenFor": {}, "retiredOn": "2026-09-10" },
+    // blurbs of ids that left the dataset — kept, never deleted
+    "old-tavern": { "text": "…", "writtenFor": {}, "retiredOn": "2026-09-10" },
   },
 }
 ```
@@ -869,12 +871,12 @@ runtime.
 A blurb is written against a specific venue, but ids get renamed, rows get
 dropped, pins get moved. Two layers keep the sidecar honest:
 
-1. **Automatic reconciliation.** `apply-difficulty.mjs` â the one script that
-   rewrites a dataset â runs `syncBlurbs` after every write: a renamed row's
+1. **Automatic reconciliation.** `apply-difficulty.mjs` — the one script that
+   rewrites a dataset — runs `syncBlurbs` after every write: a renamed row's
    blurb **follows the rename** to the new id (if the new id already has its
-   own blurb, the incoming one is retired with `collidedWith` instead â both
+   own blurb, the incoming one is retired with `collidedWith` instead — both
    texts survive); a dropped row's blurb is **retired** into `retired` (re-adds
-   happen â it's **restored** automatically if the id returns; note the
+   happen — it's **restored** automatically if the id returns; note the
    name+proximity de-dupe merges a duplicate _away_ rather than renaming it, so
    its blurb retires too); and any entry whose live location no longer matches its
    `writtenFor` snapshot (display name changed, or moved more than
@@ -883,21 +885,21 @@ dropped, pins get moved. Two layers keep the sidecar honest:
    the same thing yourself: `npm run sync-blurbs -- <city>`.
 2. **CI guard.** `src/lib/blurbs.data.test.ts` recomputes staleness from the
    snapshots (it does not trust that a sync was run) and fails on any stale or
-   flagged entry, any orphaned id, or any entry with no snapshot â so the PR
+   flagged entry, any orphaned id, or any entry with no snapshot — so the PR
    that changed the location cannot merge until the blurb is dealt with.
 
 Resolving a flag: re-read the text against the changed location (fix it if the
 name or address in the prose is now wrong), then
 `npm run sync-blurbs -- <city> --accept <id>[,<id>]` re-snapshots those entries
-and clears the flag (an id with no live blurb â a typo, or one sitting in
-`retired` â is an error, nothing is written). `--accept-all` does every entry
+and clears the flag (an id with no live blurb — a typo, or one sitting in
+`retired` — is an error, nothing is written). `--accept-all` does every entry
 (first-time authoring or a bulk import); `--check` reports without writing
 (exit 1 if anything is stale).
 
 **Placeholder rule (owner, 2026-09-04):** the recap's placeholder ("Write-ups
 haven't rolled out for this spot yet") means _nobody has tried_. A spot that
-was researched must at least carry a `descriptor` â what kind of place it is
-(cuisine/style, street, signature item, since-year) â even when there is no
+was researched must at least carry a `descriptor` — what kind of place it is
+(cuisine/style, street, signature item, since-year) — even when there is no
 story worth telling (`text: ""`). `resolveBlurb` shows the placeholder only
 when an entry is absent or has neither text nor descriptor. **No Google
 ratings/review counts**: Places content may not be stored past 30 days or shown
@@ -906,76 +908,76 @@ descriptor is sourced from the venue's site, listings, and local press instead.
 
 **Authoring rules**
 
-- 1â3 player-facing sentences, plain text (rendered as text, never HTML).
+- 1–3 player-facing sentences, plain text (rendered as text, never HTML).
   Lead with the hook (the fact a local would tell a visitor), not a category
   description. Say "legend says" for folklore; don't state contested claims.
-- **Source it** via web/LLM research â Wikipedia, the city's own pages, local
+- **Source it** via web/LLM research — Wikipedia, the city's own pages, local
   press (`gen-blurbs-workflow.mjs` keeps a per-city `LOCAL_PRESS` map of real
-  mastheads and names them in the prompt â add a row when adding a city), the
-  venue's site â and put the best 1â2 URLs in `sources` (they render
+  mastheads and names them in the prompt — add a row when adding a city), the
+  venue's site — and put the best 1–2 URLs in `sources` (they render
   as "read more" links by host). Do **not** spend Google Places quota on this;
-  Places is reserved for open/closed + fame verification (Â§4b).
+  Places is reserved for open/closed + fame verification (§4b).
 - After writing or editing an entry, `npm run sync-blurbs -- <city> --accept
 <id>` stamps the snapshot; a hand-added entry with no `writtenFor` fails CI.
 - A city gets a sidecar only when it has at least one entry; every city's
   `blurbs.<id>.json` already has a `no-cache` rule in `public/_headers`.
 
-**Bulk authoring â the blurb research pass (`gen-blurbs` â Workflow â `apply-blurbs`)**
+**Bulk authoring — the blurb research pass (`gen-blurbs` → Workflow → `apply-blurbs`)**
 
-The same crash-safe shape as the fame pass (Â§4b), with no Google Places calls:
+The same crash-safe shape as the fame pass (§4b), with no Google Places calls:
 
 ```bash
 npm run gen-blurbs -- stpete scripts/tmp/blurbs-stpete.workflow.js   # in-play rows without a blurb, famous first
 npm run gen-blurbs -- stpete <out.js> --all                          # ALSO benched rows (inPlay:false)
-npm run gen-blurbs -- stpete <out.js> --lanes 3 --model opus         # agents at once (default 3) Â· model for every agent (default: session model)
-# launch the generated script with the Workflow tool (scriptPath) â batches of 6:
-#   Research agent: web search + fetch (Wikipedia, venue site, local press), 1â3
-#   sentences, 1â2 https sources, confidence high|medium|low, "" if nothing reliable
+npm run gen-blurbs -- stpete <out.js> --lanes 3 --model opus         # agents at once (default 3) · model for every agent (default: session model)
+# launch the generated script with the Workflow tool (scriptPath) — batches of 6:
+#   Research agent: web search + fetch (Wikipedia, venue site, local press), 1–3
+#   sentences, 1–2 https sources, confidence high|medium|low, "" if nothing reliable
 #   Fact-check agent: re-reads each cited source, fixes or blanks unsupported claims
 npm run apply-blurbs -- stpete <results.json>                         # merge + snapshot
 # crashed mid-run? node scripts/harvest-fame-transcripts.mjs <wf-dir> out.json
 #   recovers finished batches (generic StructuredOutput harvester), then
-#   npm run gen-blurbs -- stpete â¦ --ids <missing> for the rest
+#   npm run gen-blurbs -- stpete … --ids <missing> for the rest
 ```
 
-By default only **in-play** rows are researched â a benched row (below the
+By default only **in-play** rows are researched — a benched row (below the
 city's `playCap`) can never be picked for a daily lineup, so its blurb would
 never be seen. `--all` includes them, which is worth doing once a city's
 in-play set is complete: it future-proofs a later cap raise, since a promoted
 row then arrives with its write-up already done.
 
 Before applying a researched set, scan for **closure and status claims** in the
-blurb **text as well as the research note** â
+blurb **text as well as the research note** —
 `closed|has closed|shut|permanently closed|no longer open|license .*expired|
-verify it is open|renamed to|now known as` â and verify every hit against Places
+verify it is open|renamed to|now known as` — and verify every hit against Places
 before acting. Both halves of that matter: a scan of notes alone missed a museum
 whose own blurb text said it had closed while the row stayed in play, and a
 venue's own closure announcement outranks a Places listing that still reads
 OPERATIONAL (Places lagged on Baba, Stella's and WNDR alike).
 
-Before applying a researched set, also scan the prose for **risky content** â
+Before applying a researched set, also scan the prose for **risky content** —
 `prison|sentenc|convict|fraud|arrest|lawsuit|guilty|assault|racial|racist|
 segregat|discriminat|encampment|shooting|overdose|controvers|allegation|riot|
-killed|fatal|hit-and-run|murder|died|death|crash` â and judge each hit. Keep
+killed|fatal|hit-and-run|murder|died|death|crash` — and judge each hit. Keep
 memorial and naming context (a park named for someone, a business's succession,
 a memorial whose subject IS its reason to exist) and major public history; trim
 a private individual's legal trouble, a live partisan flashpoint used as an
 example, and graphic detail a caption cannot do justice to. The death vocabulary
 was added after a review caught a ghost-bike memorial entry recounting a private
-citizen's 2023 hit-and-run and quoting his family â the earlier scan had no
+citizen's 2023 hit-and-run and quoting his family — the earlier scan had no
 death terms at all.
 
 `apply-blurbs` prints a **promotional-language warning** on every run, listing
 any accepted entry whose text _or descriptor_ contains an unsourced-superlative
-term (`award-winning`, `hidden gem`, `world-class`, â¦). It is a warning, not a
+term (`award-winning`, `hidden gem`, `world-class`, …). It is a warning, not a
 reject: a **named, independently sourced** award is fine (a James Beard listing,
 a city stewardship award), while a vague boast with the venue's own site as its
-only source is not. Read the list every run â three such claims shipped in
+only source is not. Read the list every run — three such claims shipped in
 earlier cities precisely because the check was run by hand and its output
 skimmed.
 
-`apply-blurbs` keeps a row's **story** only at confidence high/medium (â¤ 600
-chars) and its **descriptor** regardless (â¤ 100 chars) â a low-confidence story
+`apply-blurbs` keeps a row's **story** only at confidence high/medium (≤ 600
+chars) and its **descriptor** regardless (≤ 100 chars) — a low-confidence story
 is dropped, the descriptor survives, so a researched spot never falls back to
 the placeholder; rows need at least one https source (max 2). It never
 overwrites a hand-written entry without `--force`; every merged entry gets its
@@ -997,21 +999,21 @@ Nothing is re-researched; the same results file spans every run. (The
 Workflow tool's own `resumeFromRunId` also replays cached agents for free when
 the script is unchanged.)
 
-Status: **St. Pete is complete â 373 of 373 in-play locations**, so the recap
+Status: **St. Pete is complete — 373 of 373 in-play locations**, so the recap
 never shows a placeholder there. 320 carry a story, 369 carry a descriptor
-(the four hand-written originals â Sunken Gardens, The DalÃ­ Museum, Demens
-Landing Park, Tampa Bay Watch Discovery Center â have a story but no
+(the four hand-written originals — Sunken Gardens, The Dalí Museum, Demens
+Landing Park, Tampa Bay Watch Discovery Center — have a story but no
 descriptor). Four retired entries are kept (`the-neon-lunchbox`, `baba`,
 `thirsty-first` after those venues closed, and `whos-on-first` whose successor
 Rewind St Pete is a different business with its own write-up).
 
-**Ann Arbor is complete end to end â all 344 dataset rows** (300 in play plus
+**Ann Arbor is complete end to end — all 344 dataset rows** (300 in play plus
 44 benched, researched with `--all`), 308 with a story.
 
-**State College is complete end to end too â all 229 dataset rows** (200 in
+**State College is complete end to end too — all 229 dataset rows** (200 in
 play plus 29 benched), 190 with a story and every row with a descriptor. That story rate is essentially the
 same as St. Pete's (320 of 373, 86%), so a college town does not obviously
-leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete â 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too â 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five main cities are now covered in play**, and the bonus city **Richmond's in-play set is complete â 400 of 400**, 347 with a story and every row with a descriptor (researched 2026-12-06/07 on Opus; 299 of its 621 benched rows are done too, 203 with a story; the rest are being researched), and **Midlothian is complete â 67 of 67 rows** (all 60 in play plus the 7 benched), 49 with a story and every row with a descriptor (researched 2026-12-06 on Opus via `--model opus`). Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims â and a few their only source â to an unreadable citation.
+leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete — 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too — 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five main cities are now covered in play**, and the bonus city **Richmond's in-play set is complete — 400 of 400**, 346 with a story and every row with a descriptor (researched 2026-12-06/07 on Opus; 299 of its 621 benched rows are done too, 204 with a story; the rest are being researched), and **Midlothian is complete — 67 of 67 rows** (all 60 in play plus the 7 benched), 49 with a story and every row with a descriptor (researched 2026-12-06 on Opus via `--model opus`). Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims — and a few their only source — to an unreadable citation.
 
 ---
 
@@ -1019,8 +1021,8 @@ leave a deeper paper trail than a beach town at this sample size. **Seattle's in
 
 When adding photo rounds, fill `photoUrl` from a **freely-licensed** source:
 
-- **Wikimedia Commons** (best for landmarks; CC-BY-SA / public domain) â no key.
-- **Mapillary** (street-level; CC-BY-SA) â free key, patchy coverage.
+- **Wikimedia Commons** (best for landmarks; CC-BY-SA / public domain) — no key.
+- **Mapillary** (street-level; CC-BY-SA) — free key, patchy coverage.
 - Google Street View only if you accept a billing account + its ToS.
-  Record the image's own attribution alongside it. No schema change needed â
+  Record the image's own attribution alongside it. No schema change needed —
   `photoUrl` already exists on `Location`.

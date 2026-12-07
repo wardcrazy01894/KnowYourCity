@@ -4718,14 +4718,14 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "level-asian-fusion-cuisine-taphouse": {
+    "level-restaurant-bar": {
       "text": "Opened in November 2013 on W. Broad St. It was planned as \"Next Restaurant & Bar\" until a last-minute name change, and it's known for a bar top that lights up when you touch it.",
       "descriptor": "Japanese restaurant and sushi bar on W. Broad St.",
       "sources": [
         "https://richmondbizsense.com/2013/11/05/new-restaurant-aims-to-help-diners-level-up/"
       ],
       "writtenFor": {
-        "name": "Level Asian Fusion Cuisine & Taphouse",
+        "name": "Level Restaurant & Bar",
         "lat": 37.55682,
         "lng": -77.46126
       },

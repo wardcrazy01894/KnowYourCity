@@ -8703,11 +8703,11 @@
     "id": "kabuto-jr-hibachi-house",
     "status": "open",
     "currentName": "",
-    "fameScore": 18,
-    "reviewCount": 470,
+    "fameScore": 33,
+    "reviewCount": 562,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "listed at 110 N 5th St with ~466 reviews; no closure news, sources thin; web check 2026-12-07: directory listings only, no closure report; status unresolved"
+    "statusNote": "Google Places 2026-12-07: OPERATIONAL at 110 N 5th St, 562 ratings (owner-approved call); fame recalibrated from the review count"
   },
   {
     "id": "kahlos-taqueria-bar",
@@ -9131,13 +9131,13 @@
   },
   {
     "id": "level-asian-fusion-cuisine-taphouse",
-    "status": "open",
-    "currentName": "LEVEL Restaurant & Bar",
-    "fameScore": 25,
-    "reviewCount": 400,
+    "status": "renamed",
+    "currentName": "Level Restaurant & Bar",
+    "fameScore": 38,
+    "reviewCount": 717,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "2007 W Broad St in the Fan; one aggregator asks if closed, unconfirmed; web check 2026-12-07: no closure report, but newest dated reviews are 2021; status unresolved"
+    "statusNote": "Google Places 2026-12-07: OPERATIONAL at 2007 W Broad St as 'LEVEL Restaurant & Bar', 717 ratings (owner-approved call); OSM name was outdated; fame recalibrated from the review count"
   },
   {
     "id": "liberty-bar",
