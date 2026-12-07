@@ -1,0 +1,138 @@
+import { describe, it, expect } from 'vitest'
+import { buildCityStats, buildStats, RECENT_DAYS } from './stats'
+import type { PersistedState } from './storage'
+
+const state = (
+  history: Array<[string, number, string?]>,
+  streak = { current: 0, best: 0, lastPlayedDateKey: null as string | null },
+): PersistedState => ({
+  version: 1,
+  history: history.map(([dateKey, totalScore, lineup]) => ({
+    dateKey,
+    totalScore,
+    results: [],
+    lineup,
+  })),
+  streak,
+})
+
+describe('buildCityStats', () => {
+  it('counts days, average and best over finished days', () => {
+    const s = buildCityStats(
+      state([
+        ['2026-12-01', 300],
+        ['2026-12-02', 500],
+        ['2026-12-04', 400],
+      ]),
+      '2026-12-04',
+    )
+    expect(s.played).toBe(3)
+    expect(s.average).toBe(400)
+    expect(s.best).toBe(500)
+    expect(s.perfect).toBe(1)
+  })
+
+  it('counts a day replayed on a changed lineup once, at its best score', () => {
+    const s = buildCityStats(
+      state([
+        ['2026-12-01', 200, 'a'],
+        ['2026-12-01', 350, 'b'],
+      ]),
+      '2026-12-01',
+    )
+    expect(s.played).toBe(1)
+    expect(s.average).toBe(350)
+    expect(s.best).toBe(350)
+  })
+
+  it('shows the stored streak while it is alive (played today or yesterday)', () => {
+    const streak = { current: 4, best: 9, lastPlayedDateKey: '2026-12-03' }
+    expect(
+      buildCityStats(state([['2026-12-03', 100]], streak), '2026-12-04'),
+    ).toMatchObject({ currentStreak: 4, bestStreak: 9 })
+    expect(
+      buildCityStats(state([['2026-12-03', 100]], streak), '2026-12-03')
+        .currentStreak,
+    ).toBe(4)
+  })
+
+  it('shows a lapsed streak as 0 but keeps the best', () => {
+    const streak = { current: 4, best: 9, lastPlayedDateKey: '2026-12-01' }
+    expect(
+      buildCityStats(state([['2026-12-01', 100]], streak), '2026-12-04'),
+    ).toMatchObject({ currentStreak: 0, bestStreak: 9 })
+  })
+
+  it('lays out the last RECENT_DAYS days oldest first, null where not played', () => {
+    const s = buildCityStats(
+      state([
+        ['2026-12-02', 410],
+        ['2026-10-01', 123], // too old for the strip, still counted
+      ]),
+      '2026-12-04',
+    )
+    expect(s.recent).toHaveLength(RECENT_DAYS)
+    expect(s.recent[RECENT_DAYS - 1]).toEqual({
+      dateKey: '2026-12-04',
+      score: null,
+    })
+    expect(s.recent[RECENT_DAYS - 3]).toEqual({
+      dateKey: '2026-12-02',
+      score: 410,
+    })
+    expect(s.recent[0].dateKey).toBe('2026-11-05')
+    expect(s.recent.filter((d) => d.score !== null)).toHaveLength(1)
+    expect(s.played).toBe(2)
+  })
+
+  it('is all zeros for a city never played', () => {
+    expect(buildCityStats(state([]), '2026-12-04')).toMatchObject({
+      played: 0,
+      average: 0,
+      best: 0,
+      perfect: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+    })
+  })
+})
+
+describe('buildStats', () => {
+  it('lists only cities that were played, most-played first, with a summary', () => {
+    const stats = buildStats([
+      { id: 'a', short: 'A', todayKey: '2026-12-04', state: state([]) },
+      {
+        id: 'b',
+        short: 'B',
+        todayKey: '2026-12-04',
+        state: state([['2026-12-04', 300]]),
+      },
+      {
+        id: 'c',
+        short: 'C',
+        todayKey: '2026-12-04',
+        state: state([
+          ['2026-12-03', 500],
+          ['2026-12-04', 400],
+        ]),
+      },
+    ])
+    expect(stats.cities.map((c) => c.id)).toEqual(['c', 'b'])
+    expect(stats.summary).toEqual({
+      games: 3,
+      days: 2, // distinct calendar days across cities
+      average: 400,
+      best: 500,
+      perfect: 1,
+    })
+  })
+
+  it('has an empty summary when nothing was played', () => {
+    const stats = buildStats([
+      { id: 'a', short: 'A', todayKey: '2026-12-04', state: state([]) },
+    ])
+    expect(stats.cities).toEqual([])
+    expect(stats.summary.games).toBe(0)
+    expect(stats.summary.average).toBe(0)
+  })
+})

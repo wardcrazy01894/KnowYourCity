@@ -46,6 +46,7 @@ Browser (static site, no backend)
      ├─ App          → load data, resolve the day, mute toggle, render Game
      ├─ CityPicker   → landing screen: choose a city; bonus cities in a drop-down (see §9)
      ├─ LeaderboardBrowser → today's board for any city, no finished game needed (§11)
+     ├─ Stats        → "Your stats": per-city days played, average, best, streaks, 30-day strip (§5.14)
      ├─ Game         → 5-round flow (guess → reveal → next → results)
      ├─ MapGuess     → Leaflet + free satellite tiles, pin + reveal line
      ├─ Results      → totals, streak, share string, "Learn about today's locations"
@@ -466,6 +467,26 @@ id must exist in its dataset), `RecapMap.render.test.tsx` and
 `Results.recap.render.test.tsx`.
 
 ---
+
+### 5.14 Your stats (`Stats`, `lib/stats.ts`)
+
+A "📊 Your stats" link on the city picker and in the game header opens a page
+of what **this device** has recorded (`Stats.tsx`, a thin shell over the pure
+`buildStats` / `buildCityStats`). It needs no account and no worker.
+
+- **Summary across cities:** finished games, distinct days, average, best total
+  and perfect (500) days.
+- **One card per played city**, most-played first: days played, average, best,
+  current streak, best streak, perfect days, and a **30-day strip** ending
+  today (`RECENT_DAYS`) — green ≥ 80% of the maximum, yellow ≥ 50%, red below,
+  dark = not played. Each city uses its own calendar day.
+- A day replayed on a changed lineup (§5.2) counts **once, at its best score**.
+- The current streak shows the saved streak only while it is alive (last
+  played today or yesterday in that city), else 0; the best streak always
+  shows. Signed in, these are the synced streaks, because sync writes the
+  merged streak into the same saved state (§11.7).
+- **Per device on purpose:** the day-by-day `history` is not part of account
+  sync (§11.7), and the page says so. Syncing it is a possible follow-up.
 
 ## 6. Map integration (`MapGuess`)
 

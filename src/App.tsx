@@ -44,6 +44,7 @@ import { log } from './lib/log'
 import { Game } from './components/Game'
 import { CityPicker } from './components/CityPicker'
 import { LeaderboardBrowser } from './components/LeaderboardBrowser'
+import { Stats } from './components/Stats'
 import { DatasetSearch } from './components/DatasetSearch'
 import { BugReport } from './components/BugReport'
 import { SiteFooter } from './components/SiteFooter'
@@ -83,6 +84,8 @@ export function App() {
   const [searching, setSearching] = useState(false)
   // The standalone leaderboard (any city, no finished game needed).
   const [browsingBoards, setBrowsingBoards] = useState(false)
+  // "Your stats": what this device has recorded, per city.
+  const [viewingStats, setViewingStats] = useState(false)
   const [reporting, setReporting] = useState(false)
   const [reportPrefill, setReportPrefill] = useState('')
   const [attribution, setAttribution] = useState('')
@@ -379,6 +382,7 @@ export function App() {
         }}
       />
     )
+  if (viewingStats) return <Stats onClose={() => setViewingStats(false)} />
   if (browsingBoards)
     return (
       <LeaderboardBrowser
@@ -398,6 +402,7 @@ export function App() {
             setReporting(true)
           }}
           onAccount={accountsEnabled() ? () => setAccountOpen(true) : undefined}
+          onStats={() => setViewingStats(true)}
           onLeaderboards={
             accountsEnabled() ? () => setBrowsingBoards(true) : undefined
           }
@@ -497,6 +502,19 @@ export function App() {
               }}
             >
               🐛 report a bug
+            </button>
+            <button
+              onClick={() => setViewingStats(true)}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#7fb2ff',
+                cursor: 'pointer',
+                padding: 0,
+                font: 'inherit',
+              }}
+            >
+              📊 your stats
             </button>
             {accountsEnabled() && (
               <button
