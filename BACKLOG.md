@@ -7,8 +7,13 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 - [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1022 rows, 400 in
       play, no Google calls). (a) Blurbs — the in-play set is done, 400 of 400
-      (347 with a story); the 622 benched rows are next, in runs of 300
-      (`npm run gen-blurbs` with `--all --limit 50 --model opus`).
+      (347 with a story); 299 of the 622 benched rows are done; the
+      rest follow (`npm run gen-blurbs` with `--all --limit 50 --model opus`).
+      Benched rows the research flagged for a status check: `the-queens-library`
+      (moved to Stony Point — repin or remove; no blurb), and possibly closed
+      `level-asian-fusion-cuisine-taphouse`, `nuccios-express`,
+      `sen-organic-small-plate`, `kabuto-jr-hibachi-house`, `pho-60-cafe`,
+      `ghostprint-gallery`.
       (b) Park/golf
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only
       rows, add the city to `complete`. (c) playCap 400 puts the in-play floor
