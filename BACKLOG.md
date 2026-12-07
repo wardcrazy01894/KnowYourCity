@@ -13,21 +13,10 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only
       rows, add the city to `complete`. (c) playCap 400 puts the in-play floor
       at fame 28; re-judge after the owner has played it.
-- [ ] **Midlothian follow-ups.** (a) Park/golf polygons — 6 of 8 in-play rows have one; Midlothian Village Park and Wishing Well Park (the
-      last two) hit Overpass fetch errors on 2026-12-06 across four runs. Re-run
-      `npm run add-polygons -- --city midlothian`, then ledger any point-only
-      rows and add the city to `complete` in `data/point-only-by-design.json`.
-      (b) The 12 manual landmarks carry judgement-set fame — recalibrate if the
-      owner (a local) disagrees. (Blurbs are done: 67 of 67.)
-- [ ] **Leaderboard: server-side "you" row** (found comparing with
-      SpicyMusicTrivia, 2026-12-06; accounts/sync themselves are at parity or
-      ahead). The board read is anonymous, so the client guesses the viewer's
-      row by score then name — tied anonymous rows can be misflagged, and the
-      standalone leaderboards screen highlights nobody. SMT sends the token and
-      the server flags `you` (and appends the row when off the top). The stats
-      page from the same comparison shipped (PLAN §5.14), including the
-      account's last 90 days from every device; keeping account history beyond
-      the 90-day prune would need a slim per-day table (a migration).
+- [ ] **Midlothian follow-up.** The 12 manual landmarks carry judgement-set
+      fame — recalibrate if the owner (a local) disagrees. (Blurbs 67 of 67 and
+      park/golf polygons 8 of 8 are done; the last two rings came from Nominatim
+      when Overpass kept failing.)
 - [x] **Ann Arbor + State College play-set drift — SHIPPED (PR #204).** Ann
       Arbor had 7 benched rows outranking its in-play floor and State College 2,
       all local-chain branches added without a re-cap. The PR also added the CI

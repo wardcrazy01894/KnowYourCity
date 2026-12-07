@@ -153,3 +153,46 @@ describe('lazy prune (pruneIfDue — replaces the Cron Trigger)', () => {
     expect((await topScores(db, 'stpete', '2026-07-08')).total).toBe(1)
   })
 })
+
+describe('topScores flags the viewer’s own row (server-side "you")', () => {
+  it('points at the viewer among TIED rows, and never returns an id', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 400, 'aaaa')
+    await submit('device-C', 300, 'aaaa')
+    const board = await topScores(db, 'stpete', '2026-07-08', 100, 'device-B')
+    expect(board.scores).toEqual([400, 400, 300])
+    expect(board.you).toEqual({ index: 1, rank: 1, score: 400 })
+    expect(JSON.stringify(board)).not.toContain('device-')
+    // The same board for A points at the other tied row.
+    expect(
+      (await topScores(db, 'stpete', '2026-07-08', 100, 'device-A')).you.index,
+    ).toBe(0)
+  })
+
+  it('uses the viewer’s BEST score when they replayed a changed lineup', async () => {
+    await submit('device-A', 300, 'aaaa')
+    await submit('device-A', 450, 'bbbb')
+    await submit('device-B', 400, 'aaaa')
+    expect(
+      (await topScores(db, 'stpete', '2026-07-08', 100, 'device-A')).you,
+    ).toEqual({ index: 0, rank: 1, score: 450 })
+  })
+
+  it('gives rank and score with no index when the viewer is off the shown list', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 400, 'aaaa')
+    await submit('device-C', 300, 'aaaa')
+    const board = await topScores(db, 'stpete', '2026-07-08', 2, 'device-C')
+    expect(board.scores).toEqual([400, 400])
+    expect(board.total).toBe(3)
+    expect(board.you).toEqual({ index: null, rank: 3, score: 300 })
+  })
+
+  it('is null for a viewer with no score that day, and absent without a viewer', async () => {
+    await submit('device-A', 400, 'aaaa')
+    expect(
+      (await topScores(db, 'stpete', '2026-07-08', 100, 'device-Z')).you,
+    ).toBeNull()
+    expect('you' in (await topScores(db, 'stpete', '2026-07-08'))).toBe(false)
+  })
+})

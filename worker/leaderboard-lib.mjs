@@ -365,12 +365,20 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * is not kept. Equal scores keep a stable order (earlier finisher first), so
  * the three lists stay paired the same way on every read.
  */
-export async function topScores(db, city, date, limit = TOP_LIMIT) {
+export async function topScores(
+  db,
+  city,
+  date,
+  limit = TOP_LIMIT,
+  viewerKey = null,
+) {
+  // `cid` is read only to find the viewer's row below; it is never returned.
   const list = db
     .prepare(
       `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
          COALESCE(MAX(CASE WHEN st.last_played_date = s.date
-                           THEN st.current END), 0) AS streak
+                           THEN st.current END), 0) AS streak,
+         s.client_id AS cid
        FROM scores s LEFT JOIN accounts a
            ON s.client_id LIKE 'acct:%'
           AND a.id = CAST(substr(s.client_id, 6) AS INTEGER)
@@ -388,7 +396,7 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
     )
     .bind(city, date)
   const [listRes, countRes] = await db.batch([list, count])
-  return {
+  const board = {
     total: Number(countRes.results[0].total) || 0,
     scores: listRes.results.map((r) => Number(r.score)),
     names: listRes.results.map((r) =>
@@ -396,4 +404,45 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
     ),
     streaks: listRes.results.map((r) => Number(r.streak) || 0),
   }
+  if (!viewerKey) return board
+  return {
+    ...board,
+    you: await viewerStanding(db, city, date, viewerKey, listRes.results),
+  }
+}
+
+/**
+ * Where the viewer stands on a day's board: `{ index, rank, score }`, or null
+ * if they have no score that day. `index` is their position in the shown list
+ * (so the client can flag exactly that row, even among tied scores) or null
+ * when they placed below it; `rank` is the competition rank over each player's
+ * best score (ties share a rank). The key itself never leaves the server.
+ */
+async function viewerStanding(db, city, date, viewerKey, shown) {
+  const index = shown.findIndex((r) => r.cid === viewerKey)
+  if (index >= 0) {
+    const score = Number(shown[index].score)
+    // The list is complete above the viewer, so the rank can be read off it.
+    const rank = shown.filter((r) => Number(r.score) > score).length + 1
+    return { index, rank, score }
+  }
+  const mine = await db
+    .prepare(
+      `SELECT MAX(score) AS score FROM scores
+       WHERE city = ?1 AND date = ?2 AND client_id = ?3`,
+    )
+    .bind(city, date, viewerKey)
+    .first()
+  if (mine?.score == null) return null
+  const score = Number(mine.score)
+  const above = await db
+    .prepare(
+      `SELECT COUNT(*) AS n FROM (
+         SELECT MAX(score) AS best FROM scores
+         WHERE city = ?1 AND date = ?2 GROUP BY client_id
+       ) WHERE best > ?3`,
+    )
+    .bind(city, date, score)
+    .first()
+  return { index: null, rank: Number(above?.n || 0) + 1, score }
 }
