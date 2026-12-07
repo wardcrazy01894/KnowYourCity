@@ -6031,13 +6031,13 @@
   },
   {
     "id": "carrello",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 38,
     "reviewCount": 178,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Capitol Hill Italian opened 2019 as sibling to Altura, solid food press coverage"
+    "statusNote": "CLOSED as its own restaurant: Altura moved into 622 Broadway E on October 16, 2026 and the space now operates under the Altura name (MyNorthwest, KIRO 7); found during blurb research 2026-12-07"
   },
   {
     "id": "casa-patron",
@@ -11831,13 +11831,13 @@
   },
   {
     "id": "havana",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 42,
     "reviewCount": 336,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Capitol Hill nightclub and cocktail lounge open since 2006, open"
+    "statusNote": "CLOSED: last night was June 27, 2026 after 20 years (Seattle Magazine, \"So long, Havana Social Club\"); found during blurb research 2026-12-07"
   },
   {
     "id": "hawk-dog",
@@ -28981,13 +28981,13 @@
   },
   {
     "id": "portage-bay-cafe-junction",
-    "status": "operating",
+    "status": "closed",
     "currentName": "",
     "fameScore": 40,
     "reviewCount": 267,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "chain branch added from OSM, Places-verified open"
+    "statusNote": "CLOSED: West Seattle Junction cafe served its final brunch October 25, 2026 (MyNorthwest, KIRO 7); found during blurb research 2026-12-07"
   },
   {
     "id": "portage-bay-cafe-roosevelt",

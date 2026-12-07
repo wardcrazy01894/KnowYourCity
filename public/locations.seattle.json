@@ -5815,20 +5815,6 @@
       ]
     },
     {
-      "id": "carrello",
-      "name": "Carrello",
-      "lat": 47.62496,
-      "lng": -122.320532,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 38,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "cascade-playground",
       "name": "Cascade Playground",
       "lat": 47.621568,
@@ -13586,20 +13572,6 @@
       "source": "overpass",
       "attribution": "OpenStreetMap ODbL",
       "lastVerified": "2026-06-16"
-    },
-    {
-      "id": "havana",
-      "name": "Havana",
-      "lat": 47.614323,
-      "lng": -122.31925,
-      "category": "bar",
-      "inPlay": false,
-      "fameScore": 42,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
     },
     {
       "id": "hawk-dog",
@@ -25644,20 +25616,6 @@
       "difficulty": "easy",
       "inPlay": true,
       "fameScore": 72,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-24"
-    },
-    {
-      "id": "portage-bay-cafe-junction",
-      "name": "Portage Bay Cafe - Junction",
-      "lat": 47.5601597,
-      "lng": -122.3857071,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 40,
       "clue": null,
       "photoUrl": null,
       "source": "overpass",

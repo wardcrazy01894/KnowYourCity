@@ -5,6 +5,22 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
+- [ ] **Seattle benched blurbs — in progress.** Researched with `--all` in
+      batches of 500, famous first. Batch 1 (2026-12-07): 497 rows written, 3
+      closures removed (Havana, Portage Bay Cafe - Junction, Carrello); 1412
+      benched rows still have no blurb.
+- [ ] **Seattle: status-check 16 benched rows the blurb research flagged.** A
+      listing or the chain's own location list suggests each may be closed,
+      renamed or moved; none was verified, so all stay in the dataset (benched,
+      so never in a daily lineup). `el-farol-mexican`, `just-burgers-fremont`,
+      `basilic`, `pudge-bros-pizza`, `stevies-famous`, `orrapin`,
+      `bai-tong-thai-street-cafe`, `blue-water-taco-grill-sodo`,
+      `pagliacci-pizza-uptown`, `dog-in-the-park`, `kitanda-downtown`,
+      `stampede-cocktail-club`, `djans`, `just-poke-university-district`,
+      `poggie-tavern` (temporary closure reported Nov 2025) and `nells`
+      (possible rename to Fotini). Verify, then mark closed in the fame cache
+      and re-run `apply-difficulty` (pin the day first).
+
 - [x] **Richmond launch follow-ups — closed 2026-12-07.** 1022 rows, 400 in
       play, a blurb on every row, flagged closures and moves resolved, Stony
       Point swept, park/golf polygons 31 of 31. One
