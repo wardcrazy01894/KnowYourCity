@@ -3,7 +3,43 @@
  * (localStorage + ?city= in the URL) so you go straight into it next time.
  */
 
-import { CITIES } from '../lib/cities'
+import { BONUS_CITIES, MAIN_CITIES, type City } from '../lib/cities'
+
+const GRID = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+  gap: 12,
+  width: '100%',
+} as const
+
+function CityButton({
+  city,
+  onPick,
+}: {
+  city: City
+  onPick: (id: string) => void
+}) {
+  return (
+    <button
+      onClick={() => onPick(city.id)}
+      style={{
+        padding: '18px 14px',
+        borderRadius: 12,
+        border: '1px solid #2a3543',
+        background: '#172230',
+        color: 'var(--fg)',
+        cursor: 'pointer',
+        fontSize: 18,
+        fontWeight: 700,
+      }}
+    >
+      {city.short}
+      <div style={{ fontSize: 12, fontWeight: 400, opacity: 0.6 }}>
+        {city.name}
+      </div>
+    </button>
+  )
+}
 
 export function CityPicker({
   onPick,
@@ -11,6 +47,7 @@ export function CityPicker({
   onReport,
   onAccount,
   accountLabel,
+  onLeaderboards,
 }: {
   onPick: (id: string) => void
   onSearch: () => void
@@ -19,6 +56,8 @@ export function CityPicker({
   onAccount?: () => void
   /** The signed-in display name, or the sign-in invitation. */
   accountLabel?: string
+  /** Opens today's leaderboards. Absent when the leaderboard is off. */
+  onLeaderboards?: () => void
 }) {
   return (
     <main
@@ -36,38 +75,34 @@ export function CityPicker({
       <p style={{ opacity: 0.75, marginTop: 0 }}>
         A daily map-guessing game for local spots. Pick your city:
       </p>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-          gap: 12,
-          width: '100%',
-          maxWidth: 560,
-          marginTop: 16,
-        }}
-      >
-        {CITIES.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => onPick(c.id)}
-            style={{
-              padding: '18px 14px',
-              borderRadius: 12,
-              border: '1px solid #2a3543',
-              background: '#172230',
-              color: 'var(--fg)',
-              cursor: 'pointer',
-              fontSize: 18,
-              fontWeight: 700,
-            }}
-          >
-            {c.short}
-            <div style={{ fontSize: 12, fontWeight: 400, opacity: 0.6 }}>
-              {c.name}
-            </div>
-          </button>
+      <div style={{ ...GRID, maxWidth: 560, marginTop: 16 }}>
+        {MAIN_CITIES.map((c) => (
+          <CityButton key={c.id} city={c} onPick={onPick} />
         ))}
       </div>
+
+      {BONUS_CITIES.length > 0 && (
+        <details style={{ width: '100%', maxWidth: 560, marginTop: 16 }}>
+          <summary
+            style={{
+              cursor: 'pointer',
+              padding: '10px 14px',
+              borderRadius: 12,
+              border: '1px solid #2a3543',
+              fontSize: 15,
+              fontWeight: 600,
+              opacity: 0.85,
+            }}
+          >
+            Bonus cities ({BONUS_CITIES.length})
+          </summary>
+          <div style={{ ...GRID, marginTop: 12 }}>
+            {BONUS_CITIES.map((c) => (
+              <CityButton key={c.id} city={c} onPick={onPick} />
+            ))}
+          </div>
+        </details>
+      )}
 
       <div
         style={{
@@ -103,6 +138,20 @@ export function CityPicker({
         >
           🐛 Report a bug
         </button>
+        {onLeaderboards && (
+          <button
+            onClick={onLeaderboards}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#7fb2ff',
+              cursor: 'pointer',
+              font: 'inherit',
+            }}
+          >
+            🏆 Leaderboards
+          </button>
+        )}
         {onAccount && (
           <button
             onClick={onAccount}

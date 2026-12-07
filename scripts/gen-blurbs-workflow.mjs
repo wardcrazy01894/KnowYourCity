@@ -94,6 +94,10 @@ const LOCAL_PRESS = {
     'the Seattle Times, The Stranger, Seattle Met, Capitol Hill Seattle Blog, Eater Seattle',
   chicago:
     'the Chicago Tribune, the Sun-Times, Block Club Chicago, Chicago Reader, Eater Chicago, Time Out Chicago',
+  richmond:
+    'the Richmond Times-Dispatch, Richmond BizSense, Style Weekly, Richmond Magazine, RVA Mag, Axios Richmond',
+  midlothian:
+    'the Chesterfield Observer, Richmond BizSense, the Richmond Times-Dispatch, Richmond Magazine',
 }
 
 const cities = JSON.parse(

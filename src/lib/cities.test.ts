@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import {
   CITIES,
+  MAIN_CITIES,
+  BONUS_CITIES,
   getCity,
   DEFAULT_CITY_ID,
   cityDataUrl,
@@ -9,14 +11,22 @@ import {
 } from './cities'
 
 describe('cities registry', () => {
-  it('has the five expected cities', () => {
-    expect(CITIES.map((c) => c.id).sort()).toEqual([
+  it('has the five main cities', () => {
+    expect(MAIN_CITIES.map((c) => c.id).sort()).toEqual([
       'annarbor',
       'chicago',
       'seattle',
       'statecollege',
       'stpete',
     ])
+  })
+
+  it('keeps bonus cities (Midlothian) apart from the main ones', () => {
+    expect(BONUS_CITIES.map((c) => c.id)).toContain('midlothian')
+    expect(BONUS_CITIES.every((c) => c.bonus === true)).toBe(true)
+    expect(MAIN_CITIES.length + BONUS_CITIES.length).toBe(CITIES.length)
+    // A bonus city is a full city everywhere else: resolvable by id / ?city=.
+    expect(getCity('midlothian')?.name).toBe('Midlothian, VA')
   })
 
   it('getCity resolves by id, else undefined', () => {

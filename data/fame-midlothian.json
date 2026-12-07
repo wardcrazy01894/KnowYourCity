@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "chopt",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 18,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Stone Village Way store open; no closure found in search"
+  },
+  {
+    "id": "cicis",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "No closure report found; only old City-Data listing at Commonwealth Centre Pkwy"
+  },
+  {
+    "id": "colony-park",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 50,
+    "reviewCount": 100,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "park, scored without search"
+  },
+  {
+    "id": "eggs-up-grill",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 25,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "open per Uber Eats/DoorDash listings; regional franchise chain"
+  },
+  {
+    "id": "el-cerro-azul",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "review July 2025 on Midlothian Tpke; some directories show Closed flag, no closure news"
+  },
+  {
+    "id": "extra-billys-smokehouse-brewery",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 50,
+    "reviewCount": 1500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "review July 2025 at Alverser Dr; long-running local mini-chain; no closure news"
+  },
+  {
+    "id": "four-seasons",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 25,
+    "reviewCount": 650,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "moved from Powhatan to Winterview Pkwy in 2021; open per own site"
+  },
+  {
+    "id": "fuji-sushi",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 250,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "review Dec 2025 on Midlothian Tpke; online ordering active"
+  },
+  {
+    "id": "game-plan-kitchen-bar",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 20,
+    "reviewCount": 120,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened April 2025 at Heaths Way Rd per Richmond BizSense"
+  },
+  {
+    "id": "hardees",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Midlothian Tpke Hardee's still listed on delivery apps; no closure found"
+  },
+  {
+    "id": "hooters",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 700,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Huguenot Rd location listed on Hooters site; not on closure lists found"
+  },
+  {
+    "id": "hunan-wok",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 60,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "listed at Sycamore Square with menus; no closure found"
+  },
+  {
+    "id": "independence-golf-club",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 58,
+    "reviewCount": 500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "golf course, scored without search"
+  },
+  {
+    "id": "jo-jos-famous-pizza",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 150,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Browns Way Rd branch of Richmond original; no closure found"
+  },
+  {
+    "id": "kabuto-japanese-steakhouse",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Midlothian Tpke hibachi; on Uber Eats and OpenTable; no closure found"
+  },
+  {
+    "id": "katana-sushi",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Village Place Dr, 272 Yelp reviews; no closure found"
+  },
+  {
+    "id": "kyoto-sushi",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 12,
+    "reviewCount": 80,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "listed in North Chesterfield (Busy St), not clearly Midlothian; no closure found"
+  },
+  {
+    "id": "la-cucina-italian-restaurant",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 30,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "long-running Bellgrade restaurant on W Huguenot Rd; Visit Richmond listing"
+  },
+  {
+    "id": "latitude-seafood-company",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 1000,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Westchester Commons location active on Toast/OpenTable; local mini-chain"
+  },
+  {
+    "id": "luther-burger",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Colony Crossing smashburger on Uber Eats; local mini-chain; status not fully confirmed"
+  },
+  {
+    "id": "mac-pizza-wings",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "search found no listing or evidence of a current Midlothian location"
+  },
+  {
+    "id": "maple-street-biscuit-company",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "opened 2022 at Huguenot Village; still on Visit Richmond and Uber Eats"
+  },
+  {
+    "id": "mcalisters-deli",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 30,
+    "reviewCount": 900,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Westchester Commons store listed on delivery/catering pages, no closure report"
+  },
+  {
+    "id": "mellow-mushroom",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 700,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Huguenot Rd store on chain site and Uber Eats; some listings conflict on hours"
+  },
+  {
+    "id": "mezeh-mediterranean-grill",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 24,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened 2021 on Midlothian Tpke; listed open on Birdeye/MapQuest (regional chain)"
+  },
+  {
+    "id": "mid-lothian-mines-park",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 80,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "well-known Chesterfield park and historic coal mine site (anchor)"
+  },
+  {
+    "id": "midlothian-chefs-kitchen",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 42,
+    "reviewCount": 1500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open per OpenTable, Busy St, ~4.7 stars, Richmond Magazine best in Chesterfield"
+  },
+  {
+    "id": "midlothian-village-park",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 60,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "small county park; scored without search as a park"
+  },
+  {
+    "id": "mission-bbq",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 38,
+    "reviewCount": 1200,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Stonehenge Village and Hull St locations both listed open"
+  },
+  {
+    "id": "moody-conservation-area",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 15,
+    "reviewCount": 20,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "small conservation area; scored without search as a park"
+  },
+  {
+    "id": "napa",
+    "status": "renamed",
+    "currentName": "Napa Kitchen and Wine",
+    "fameScore": 36,
+    "reviewCount": 900,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open as Napa Kitchen and Wine at Westchester Commons per OpenTable/Toast"
+  },
+  {
+    "id": "new-peking",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 18,
+    "reviewCount": 60,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "13132 Midlothian Tpke; health inspection June 2024, on DoorDash"
+  },
+  {
+    "id": "noodles-company",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 24,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Alverser Dr store on chain locator (the Westchester store became Outpost Pizza)"
+  },
+  {
+    "id": "otooles-restaurant-irish-pub",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 45,
+    "reviewCount": 900,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Midlothian Tpke branch; inspection July 2024; Richmond local institution since 1966"
+  },
+  {
+    "id": "outpost-pizza-co",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 18,
+    "reviewCount": 80,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened 2025 at Westchester Commons per Richmond BizSense, on Toast/Uber Eats"
+  },
+  {
+    "id": "philip-spencer-hancock-monument",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "obscure historic monument; scored without search"
+  },
+  {
+    "id": "plaza-azteca",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 1000,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Westchester Commons location listed; closures reported only in Norfolk and Richmond (regional chain)"
+  },
+  {
+    "id": "poke-me",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 12,
+    "reviewCount": 40,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Poke Me Sushi Bowl and Ramen listed on Uber Eats (Browns Way); weak evidence"
+  },
+  {
+    "id": "quiznos",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 10,
+    "reviewCount": 20,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "no Midlothian listing found; chain largely collapsed by 2025"
+  },
+  {
+    "id": "red-robin",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 2000,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Chesterfield Towne Center page live; not named in closure reports"
+  },
+  {
+    "id": "123-dzo-sports-bar",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 12,
+    "reviewCount": 30,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "listed at 11581 Robious Rd (Vietnamese sports bar); no closure found, address is North Chesterfield edge"
+  },
+  {
+    "id": "7-brew",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "multiple Midlothian drive-thrus open per 7brew.com"
+  },
+  {
+    "id": "7brew",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "duplicate of 7-brew; Midlothian locations open per 7brew.com"
+  },
+  {
+    "id": "870-restaurant",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "search found no '870 Restaurant' in Midlothian, only 1870 Restaurant and Bar"
+  },
+  {
+    "id": "angelos",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 42,
+    "reviewCount": 250,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Angelo's Italian Restaurant, open since 1990 on Midlothian Tpke; no closure found"
+  },
+  {
+    "id": "bell-greek",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Midlothian location at 11307 Polo Pl listed per 2023 BizSense; regional mini-chain"
+  },
+  {
+    "id": "blaze-pizza",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 20,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "open since 2016 at Stone Village Way; no Midlothian closure found"
+  },
+  {
+    "id": "boil-bay",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "no Midlothian Boil Bay found; only a Colonial Heights location"
+  },
+  {
+    "id": "bonchon",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 24,
+    "reviewCount": 741,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "11607 Midlothian Tpke listed, ~741 Birdeye reviews; no closure found"
+  },
+  {
+    "id": "brick-house-diner",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 50,
+    "reviewCount": 1500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "operating on Midlothian Tpke since 2004; possible move to Westchester Commons"
+  },
+  {
+    "id": "buffalo-wild-wings",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 25,
+    "reviewCount": 1200,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Southshore Pointe location listed open; no closure report found"
+  },
+  {
+    "id": "cc-wok-chinese-cafe",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 74,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "listed at 11400 W Huguenot Rd per Visit Richmond; no closure found"
+  },
+  {
+    "id": "canastas",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 24,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Canastas Chicken at 11500 Midlothian Tpke listed; status not firmly confirmed"
+  },
+  {
+    "id": "candelas-pizzeria",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 30,
+    "reviewCount": 150,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "14235 Midlothian Tpke, takeout-only per Slice; 64 Yelp reviews"
+  },
+  {
+    "id": "capital-ale-house",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 38,
+    "reviewCount": 1500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "official site still lists Midlothian with hours; regional mini-chain"
+  },
+  {
+    "id": "casa-del-barco",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 12,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "only Richmond Canal Walk and Short Pump locations found, none in Midlothian"
+  },
+  {
+    "id": "cava",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 800,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "two Midlothian locations (Hull St Rd, Huguenot Rd) listed"
+  },
+  {
+    "id": "center-west-dog-park",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "no 'Center West Dog Park' found; nearest is Clover Hill Dog Park"
+  },
+  {
+    "id": "centro",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "no Centro restaurant found in Midlothian searches"
+  },
+  {
+    "id": "chicano-boy-taco",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 500,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened 2021 in Huguenot Village; no closure found"
+  },
+  {
+    "id": "the-bowl",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 8,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "searched; no restaurant called The Bowl found in Midlothian, only bowling alleys"
+  },
+  {
+    "id": "the-habit-burger-grill",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 900,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "opened 2019 at 11309 Midlothian Tpke; still on Uber Eats, closure not found"
+  },
+  {
+    "id": "the-hard-shell",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 800,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Bellgrade location at 11400 W Huguenot Rd still listed with OpenTable/Toast; no closure reports"
+  },
+  {
+    "id": "tops-china",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 60,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "listed on Uber Eats/MapQuest, no closure found; addresses inconsistent"
+  },
+  {
+    "id": "two-compadres-taqueria",
+    "status": "open",
+    "currentName": "Two Compadres Taqueria Bar & Grill",
+    "fameScore": 28,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened 2020 at Village Place Dr; listed on delivery apps, no closure found"
+  },
+  {
+    "id": "unplugged-games-cafe",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened 2021 at Sycamore Square; Toast ordering and Meetup events active"
+  },
+  {
+    "id": "wishing-well-park",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 40,
+    "reviewCount": 120,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "volunteer-maintained playground at Winterfield and Salisbury Rds, opened 2006; active"
+  },
+  {
+    "id": "wongs-tacos",
+    "status": "open",
+    "currentName": "Wong's Tacos",
+    "fameScore": 33,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Winterfield Crossing location; Restaurantji 4.4 from 230; 2026 news of Hanover expansion, MapQuest closed likely hours status"
+  },
+  {
+    "id": "wood-iron-gameday",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 38,
+    "reviewCount": 600,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "original Wood & Iron since 2017 at 11400 W Huguenot Rd; active on OpenTable, 2025 owner news"
+  },
+  {
+    "id": "river-city-diner",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 50,
+    "reviewCount": 1200,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "W Huguenot Rd location listed open, no closure found; Shockoe Bottom branch closed separately"
+  },
+  {
+    "id": "robious-athletic-complex",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 30,
+    "reviewCount": 100,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "county athletic fields, not searched (park)"
+  },
+  {
+    "id": "rusty-taco",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 30,
+    "reviewCount": 637,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "open at Westchester Commons per Birdeye/delivery listings; opened 2019 as first East Coast unit"
+  },
+  {
+    "id": "rutba-indian-kitchen",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 15,
+    "reviewCount": 150,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "opened July 2025 in former Wendy's per WTVR; listed with strong ratings"
+  },
+  {
+    "id": "ruths-chris-steak-house",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 38,
+    "reviewCount": 900,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "open at 11500 W Huguenot Rd per official site and OpenTable"
+  },
+  {
+    "id": "saheb-indian-bistro",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 27,
+    "reviewCount": 450,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open per Uber Eats/DoorDash listings; opened 2021 in former Pescados space"
+  },
+  {
+    "id": "salisbury-country-club",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 45,
+    "reviewCount": 60,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "long-standing private country club, not searched"
+  },
+  {
+    "id": "sedona-tap-house",
+    "status": "open",
+    "currentName": "Sedona Taphouse",
+    "fameScore": 40,
+    "reviewCount": 1000,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at Westchester Commons per official site and Toast; regional mini-chain"
+  },
+  {
+    "id": "shake-shack",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 32,
+    "reviewCount": 800,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "opened May 2024 on Huguenot Rd near Chesterfield Towne Center per Axios/WRIC"
+  },
+  {
+    "id": "siam-paragon",
+    "status": "open",
+    "currentName": "Siam Paragon Thai Cuisine",
+    "fameScore": 28,
+    "reviewCount": 392,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at 13120 Midlothian Tpke per Visit Richmond, Birdeye 4.2/392"
+  },
+  {
+    "id": "sonic",
+    "status": "open",
+    "currentName": "Sonic Drive-In",
+    "fameScore": 30,
+    "reviewCount": 1000,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "Sonic Drive-In listed on Midlothian Tpke with active job postings"
+  },
+  {
+    "id": "sportspage-bar-grille",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 42,
+    "reviewCount": 700,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at 14245 Midlothian Tpke per 2025 listing; only a brief 2020 fire closure; local mini-chain"
+  },
+  {
+    "id": "stonehenge-country-club",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 48,
+    "reviewCount": 80,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "well-known private country club, not searched"
+  },
+  {
+    "id": "sugar-shack-donuts",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 28,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at Colony Crossing per MapQuest/Uber Eats; Richmond-area local mini-chain"
+  },
+  {
+    "id": "sushi-o",
+    "status": "uncertain",
+    "currentName": "",
+    "fameScore": 18,
+    "reviewCount": 200,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Alverser Plz listing marked closed and Uber Eats not accepting orders; last review Nov 2025, no closure news found"
+  },
+  {
+    "id": "takara-restaurant",
+    "status": "open",
+    "currentName": "Takara Ramen",
+    "fameScore": 22,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "Takara Ramen Westchester at 15781 WC Main St, active on DoorDash/Uber Eats, inspected Sept 2024"
+  },
+  {
+    "id": "tavern-19",
+    "status": "open",
+    "currentName": "Tavern 19 - Independence Golf Club",
+    "fameScore": 22,
+    "reviewCount": 272,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at Independence Golf Club per Toast listing (272 reviews)"
+  },
+  {
+    "id": "tazikis-mediterranean-cafe",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 24,
+    "reviewCount": 300,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "open at 12643 Stone Village Way per official site"
+  },
+  {
+    "id": "tazza-kitchen",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 38,
+    "reviewCount": 700,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "open at 1244 Alverser Plaza since 2015 per BizSense, Toast ordering active; local mini-chain"
+  },
+  {
+    "id": "teriyaki-madness",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 22,
+    "reviewCount": 355,
+    "hasWikipedia": false,
+    "isNationalChain": true,
+    "statusNote": "opened late 2022 at Winterfield Crossing; Birdeye 4.5/355"
+  },
+  {
+    "id": "westchester-commons",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 72,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "sycamore-square",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 65,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "midlothian-high-school",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 70,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "chesterfield-towne-center",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 78,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "bon-secours-st-francis-medical-center",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 68,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "midlothian-library",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 50,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "midlothian-middle-school",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 48,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "ivymont-square",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 40,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "the-shoppes-at-bellgrade",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 42,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "acac-fitness-wellness-center",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 40,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "brightpoint-community-college-midlothian",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 55,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  },
+  {
+    "id": "midlothian-village-square",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "manual must-include; fame set by judgement, not web-researched"
+  }
+]

@@ -5,6 +5,39 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
+- [ ] **Richmond, VA (bonus city) — finish the fame/status research, then
+      register it.** Started 2026-12-06 alongside Midlothian. The raw OSM pull is
+      1254 rows; 276 were pre-scored for free from Wikipedia pageviews
+      (`npm run prescore-fame`), and the web-research pass covered the rest only
+      until the session's web-search cap (200 searches, ~100/hour refill) ran
+      out — the verified restaurants stop around the letter C. **539 rows still
+      need a search (475 food/drink).** The partial work is parked on the branch
+      `wip/richmond-bonus-city`: the raw dataset, `data/fame-richmond.partial.json`
+      (715 finished records) and `data/richmond-research-todo.json` (the 539
+      `[id,name,category]` tuples — feed straight to `gen-fame-workflow.mjs`, 25
+      per batch, and expect ~5–6 hours of search budget). Then merge the result
+      sets, `apply-difficulty.mjs richmond`, add `richmond` back to `cities.json`
+      (`bonus: true`, playCap ~400 — re-judge once the food rows are in) and to
+      `CITY_TZ`, `_headers` and the dataset test, and **redeploy the leaderboard
+      worker**. Owner asked for minimal/no Google spend; a free alternative for
+      open/closed status (the Overture Maps places dataset) was not tried —
+      needs the owner's go-ahead.
+- [ ] **Midlothian follow-ups.** (a) Blurbs — no `public/blurbs.midlothian.json`
+      yet, so the day recap shows the "not researched" placeholder. (b) Park/golf
+      polygons — backfill is partial (Overpass fetch errors on 2026-12-06);
+      re-run `npm run add-polygons -- --city midlothian`, then ledger any
+      point-only rows and add the city to `complete` in
+      `data/point-only-by-design.json`. (c) The 12 manual landmarks carry
+      judgement-set fame — recalibrate if the owner (a local) disagrees.
+- [ ] **Leaderboard: server-side "you" row + a stats page** (found comparing
+      with SpicyMusicTrivia, 2026-12-06; accounts/sync themselves are at parity
+      or ahead). The board read is anonymous, so the client guesses the viewer's
+      row by score then name — tied anonymous rows can be misflagged, and the
+      standalone leaderboards screen highlights nobody. SMT sends the token and
+      the server flags `you` (and appends the row when off the top). SMT also has
+      a "Your stats" page (days played, average/best, streaks, 30-day strip) that
+      KYC could build from the local `history`.
+
 - [x] **Ann Arbor + State College play-set drift — SHIPPED (PR #204).** Ann
       Arbor had 7 benched rows outranking its in-play floor and State College 2,
       all local-chain branches added without a re-cap. The PR also added the CI

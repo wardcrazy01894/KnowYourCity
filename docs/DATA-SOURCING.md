@@ -308,6 +308,35 @@ background workflow that fans out ~25 locations per agent):
 > Field, 128m from the `tropicana-field` pin, with no Google Places listing of
 > its own.
 
+> **Pre-score first — `npm run prescore-fame -- <city> <outDir>`** (added with
+> Richmond, 2026-12). A historic city's `historic=*` pull is dominated by
+> register listings nobody could place from the name — Richmond's raw 1254 rows
+> included ~280 houses and address-named entries ("2510 E. Franklin Street",
+> "Crump Double House"). `scripts/fame-prescore.mjs` scores those **without an
+> agent**, from free measured signals only (OpenStreetMap + Wikimedia, no key,
+> no Google): it matches rows to their OSM `wikidata`/`wikipedia` tags, resolves
+> the English article, and reads its **average monthly pageviews** over the last
+> 12 months. Only the `landmark` category is eligible, and only when the name is
+> a street address, or it is a private-building listing ("… House",
+> "… Residence", "… Rowhouse") with **no** article, or its article draws under
+> 150 views a month (score = a log scale of the views; rules and tests in
+> `fame-prescore-lib.mjs`). Everything else — every business, park, venue and
+> museum, and any landmark that might be a local icon — still goes to research,
+> and a researched row that has an article carries its view count into the
+> rubric as a calibration anchor. It writes `prescored-<city>.json` (finished
+> fame records, marked "not web-researched") and `tuples-<city>.json` (the
+> research work-list for the generator below); merge the two result sets before
+> `apply-difficulty.mjs`.
+>
+> **The rubric makes web search mandatory, and runs 3 agents at a time.** A
+> first Midlothian run finished in 28 seconds with zero searches — the agents
+> answered from memory and marked real businesses `uncertain`. The generated
+> rubric now requires a search for every restaurant, cafe and bar and forbids
+> `uncertain` without one; **check the run's tool-use count** (expect at least
+> one per food/drink row) before trusting a result. The generator's optional
+> 5th argument is the number of agents running at once (default **3**, the
+> owner's standing cap).
+>
 > **Crash-safe harvesting (large cities).** Generate the fame `Workflow` with
 > **`scripts/gen-fame-workflow.mjs "<City, ST>" <tuples.json> <out.workflow.js>`** —
 > it embeds the tuples as a literal so you launch via `scriptPath` (an `args`
@@ -491,8 +520,17 @@ city's `target` — or, when `target` is **`null`**, keeps **everything** in-bou
 Current cities (rows in dataset → **in daily play** after the play cap, see
 §4c, post full-vetting + chain-branch re-adds §4e): St. Pete (373 → **373**),
 State College (229 → **200**), Ann Arbor (344 → **300**), Seattle (2462 →
-**500**), Chicago (4195 → **700**) —
-all enriched. (Seattle gained back 12 relocated venues re-added at their verified
+**500**), Chicago (4195 → **700**), and the bonus city Midlothian, VA (67 →
+**60**) —
+all enriched. Midlothian (added 2026-12-06) was built with **no Google calls**:
+89 raw OSM rows → 25 national chains and 9 unfindable rows removed by the
+web-research pass → 55, plus **12 manual must-includes** in
+`data/midlothian-manual.json` (a suburb's landmarks are its shopping centers,
+schools and hospital, which the tourism/historic/leisure landmark query does not
+pull; coordinates from Nominatim, fame set by judgement and marked as such in
+`data/fame-midlothian.json`). **Richmond, VA is in progress** and not yet in
+`cities.json`: its research stopped at the session's web-search cap with 539 of
+1254 rows unchecked — see `BACKLOG.md`. (Seattle gained back 12 relocated venues re-added at their verified
 current in-bounds location — see `data/seattle-manual.json`.)
 
 ### Adding food/drink — `npm run fetch-food`

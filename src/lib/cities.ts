@@ -25,9 +25,20 @@ export interface City {
    * every enriched row. Applied by scripts/apply-difficulty.mjs.
    */
   playCap?: number | null
+  /**
+   * A bonus city: offered in the picker's collapsed "Bonus cities" drop-down
+   * rather than among the main buttons. Everywhere else — `?city=`, datasets,
+   * accounts, sync, leaderboards — it is an ordinary city.
+   */
+  bonus?: boolean
 }
 
 export const CITIES: City[] = citiesData as unknown as City[]
+
+/** The cities offered up front on the picker. */
+export const MAIN_CITIES: City[] = CITIES.filter((c) => !c.bonus)
+/** The cities behind the picker's "Bonus cities" drop-down. */
+export const BONUS_CITIES: City[] = CITIES.filter((c) => c.bonus)
 
 export const DEFAULT_CITY_ID = 'stpete'
 

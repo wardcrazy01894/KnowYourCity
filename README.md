@@ -6,6 +6,7 @@
 [maptap.gg](https://maptap.gg) / GeoGuessr Daily, but for your city.
 
 🌎 Cities: **St. Petersburg · State College · Ann Arbor · Seattle · Chicago**
+&nbsp;·&nbsp; bonus: **Midlothian, VA** (Richmond, VA in progress)
 
 [![CI](https://github.com/wardcrazy01894/KnowYourCity/actions/workflows/ci.yml/badge.svg)](https://github.com/wardcrazy01894/KnowYourCity/actions/workflows/ci.yml)
 &nbsp;·&nbsp; React + TypeScript + Vite + Leaflet
@@ -34,8 +35,11 @@ close you got. Share your result Wordle-style.
   a recap: every guess and real spot on one satellite map, plus a short blurb
   per place (why it's famous, a fun fact, or at least what kind of place it
   is). Blurbs roll out city by city; spots nobody has researched yet say so.
+- ➕ **Bonus cities** — extra cities sit in a "Bonus cities" drop-down under the
+  main picker; they play, score and sync exactly like the main ones.
 - 🏆 **Daily leaderboard** — finish the official daily and see "you placed Xth
-  of Y today", per city. Anonymous by default; optional (a Cloudflare D1-backed
+  of Y today", per city. A "🏆 Leaderboards" link shows today's board for any
+  city, whether or not you have played. Anonymous by default; optional (a Cloudflare D1-backed
   Worker). See [`worker/`](worker/).
 - 👤 **Optional accounts** — a username, a password and a display name (no
   email). Signing in keeps your streaks and today's result in step across your
@@ -94,10 +98,12 @@ the full session log and copies it to your clipboard. Paste that in.
 ## 🗃️ Cities & datasets
 
 Cities are defined once in [`cities.json`](cities.json) (id, name, timezone,
-bounds, target size). Each city's data lives at `public/locations.<id>.json`.
+bounds, target size, and `bonus: true` for a city that belongs in the picker's
+"Bonus cities" drop-down). Each city's data lives at `public/locations.<id>.json`.
 
 ```bash
 npm run build-city -- seattle   # landmarks + inclusive food → public/locations.seattle.json
+npm run prescore-fame -- <city> /tmp/pre   # new city: free pageview scoring + research work-list
 npm run add-polygons            # backfill park/golf footprints from OSM (all cities)
 npm run check-chains            # flag national chains that leaked past the fame pass
 npm run pin-day -- <city>       # freeze today's lineup BEFORE any dataset edit

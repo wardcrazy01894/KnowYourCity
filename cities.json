@@ -58,5 +58,18 @@
     ],
     "target": null,
     "playCap": 700
+  },
+  {
+    "id": "midlothian",
+    "name": "Midlothian, VA",
+    "short": "Midlothian",
+    "timeZone": "America/New_York",
+    "bounds": [
+      [37.46, -77.7],
+      [37.55, -77.6]
+    ],
+    "target": null,
+    "playCap": 60,
+    "bonus": true
   }
 ]

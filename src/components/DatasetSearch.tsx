@@ -5,7 +5,13 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 import type { Location, LocationsFile } from '../types'
-import { CITIES, cityDataUrl, DEFAULT_CITY_ID } from '../lib/cities'
+import {
+  BONUS_CITIES,
+  CITIES,
+  MAIN_CITIES,
+  cityDataUrl,
+  DEFAULT_CITY_ID,
+} from '../lib/cities'
 import { searchLocations, isIncluded } from '../lib/search'
 import { addLocationRequestMessage } from '../lib/report'
 import { log } from '../lib/log'
@@ -106,11 +112,20 @@ export function DatasetSearch({
             border: '1px solid #2a3543',
           }}
         >
-          {CITIES.map((c) => (
+          {MAIN_CITIES.map((c) => (
             <option key={c.id} value={c.id}>
               {c.short}
             </option>
           ))}
+          {BONUS_CITIES.length > 0 && (
+            <optgroup label="Bonus cities">
+              {BONUS_CITIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.short}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
         <input
           autoFocus

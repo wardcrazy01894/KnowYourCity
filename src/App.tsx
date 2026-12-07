@@ -43,6 +43,7 @@ import { isMuted, setMuted } from './lib/sound'
 import { log } from './lib/log'
 import { Game } from './components/Game'
 import { CityPicker } from './components/CityPicker'
+import { LeaderboardBrowser } from './components/LeaderboardBrowser'
 import { DatasetSearch } from './components/DatasetSearch'
 import { BugReport } from './components/BugReport'
 import { SiteFooter } from './components/SiteFooter'
@@ -80,6 +81,8 @@ export function App() {
   const [error, setError] = useState<string | null>(null)
   const [muted, setMutedState] = useState(isMuted())
   const [searching, setSearching] = useState(false)
+  // The standalone leaderboard (any city, no finished game needed).
+  const [browsingBoards, setBrowsingBoards] = useState(false)
   const [reporting, setReporting] = useState(false)
   const [reportPrefill, setReportPrefill] = useState('')
   const [attribution, setAttribution] = useState('')
@@ -376,6 +379,13 @@ export function App() {
         }}
       />
     )
+  if (browsingBoards)
+    return (
+      <LeaderboardBrowser
+        initialCityId={cityId}
+        onClose={() => setBrowsingBoards(false)}
+      />
+    )
   if (!city || !mode)
     return (
       <>
@@ -388,6 +398,9 @@ export function App() {
             setReporting(true)
           }}
           onAccount={accountsEnabled() ? () => setAccountOpen(true) : undefined}
+          onLeaderboards={
+            accountsEnabled() ? () => setBrowsingBoards(true) : undefined
+          }
           accountLabel={accountLabel}
         />
       </>
@@ -485,6 +498,21 @@ export function App() {
             >
               🐛 report a bug
             </button>
+            {accountsEnabled() && (
+              <button
+                onClick={() => setBrowsingBoards(true)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#7fb2ff',
+                  cursor: 'pointer',
+                  padding: 0,
+                  font: 'inherit',
+                }}
+              >
+                🏆 leaderboards
+              </button>
+            )}
             {accountsEnabled() && (
               <button
                 onClick={() => setAccountOpen(true)}
