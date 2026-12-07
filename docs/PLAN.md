@@ -288,7 +288,7 @@ Footprints are backfilled offline by **`scripts/add-polygons.mjs`** (see
 DATA-SOURCING.md §4d) and shaded on the map at reveal (`MapGuess`). All radius
 constants are tunable after playtest.
 
-**Polygon coverage: the five main cities and Midlothian are complete (Richmond's backfill is pending).** Every in-play
+**Polygon coverage: all seven cities are complete.** Every in-play
 `park`/`golf_course` either has a polygon or is deliberately point-only —
 buildings, sub-features smaller than the freebie radius, and no-single-footprint
 entities — recorded with a reason in **`data/point-only-by-design.json`** and
