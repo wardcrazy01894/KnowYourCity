@@ -36,7 +36,8 @@ close you got. Share your result Wordle-style.
   per place (why it's famous, a fun fact, or at least what kind of place it
   is). Blurbs roll out city by city; spots nobody has researched yet say so.
 - 📊 **Your stats** — days played, average, best, streaks and a 30-day strip
-  per city. Signed in, it includes the last 90 days from all your devices.
+  per city. Signed in, it covers your account's whole history from every
+  device.
 - ➕ **Bonus cities** — extra cities sit in a "Bonus cities" drop-down under the
   main picker; they play, score and sync exactly like the main ones.
 - 🏆 **Daily leaderboard** — finish the official daily and see "you placed Xth

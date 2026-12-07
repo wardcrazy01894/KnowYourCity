@@ -20,7 +20,8 @@
  *   POST /me       { token, streaks? } → { username, name, streaks[], days[] }
  *   POST /board    { city, date, clientId?, token? }
  *                  → the GET's board + you: { index, rank, score } | null
- *   POST /history  { token } → { username, name, days[{ city, date, score }] }
+ *   POST /history  { token, days?: [city, date, score][] }
+ *                  → { username, name, days[{ city, date, score }] }
  *   POST /name     { token, name }                      → { username, name }
  *   POST /password { token, pass, newPass }             → { username, name }
  * A token never travels in a URL.
@@ -84,6 +85,8 @@ import {
   absorbStreak,
   readProgress,
   readHistory,
+  saveHistoryDays,
+  validateHistoryDays,
 } from './accounts-lib.mjs'
 
 const MAX_BODY_BYTES = 4_000
@@ -214,11 +217,15 @@ async function accountRoute(route, body, env, ip, now) {
     return [signedIn(account), 200]
   }
 
-  if (route === 'history')
+  if (route === 'history') {
+    // The device may send its own saved days along (bounded, keep-max) so the
+    // account's lifetime history includes what only this device remembers.
+    await saveHistoryDays(db, account.id, validateHistoryDays(body.days, now))
     return [
       { ...signedIn(account), ...(await readHistory(db, account.id)) },
       200,
     ]
+  }
 
   // route === 'me': fold the device's local streaks (one per city) in, then
   // say what the account has (src/lib/sync.ts applies it).

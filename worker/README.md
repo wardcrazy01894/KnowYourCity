@@ -178,10 +178,15 @@ Request/response shape:
     (`[{ city, current, best, last }]`), merged into the account's; the answer
     is the account's streak in every city and its results inside the
     submission window (`[{ city, date, lineup, score, rounds }]`)
-  - `/history { token }` → `{ ok, username, name, days[] }` — every day the
-    account still has a score for, one `{ city, date, score }` per city-day at
-    the day's best (all devices, back to the 90-day prune); totals only, for
-    the stats page (PLAN §5.14)
+  - `/history { token, days? }` → `{ ok, username, name, days[] }` — the
+    account's lifetime history, one `{ city, date, score }` per city-day at the
+    day's best, from every device; totals only, for the stats page (PLAN
+    §5.14). Read from **`day_scores`** (migration `0006`: `client_id` =
+    `acct:<id>`, `city`, `date`, `score`; never pruned), which is topped up
+    from `scores` on every read and for every account just before the retention
+    prune. `days` in is the device's own saved days as `[city, date, score]`
+    tuples (max 100 a request; bounded by `validateHistoryDays`), merged in
+    keeping the higher score
   - `/name { token, name }` → `{ ok, username, name }`
   - `/password { token, pass, newPass }` → `{ ok, username, name }` — `pass`
     is the current password's key (`401 wrong password` otherwise); every

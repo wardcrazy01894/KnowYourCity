@@ -244,7 +244,35 @@ export function cutoffDateKey(now, days = RETENTION_DAYS) {
 }
 
 /** Delete daily scores older than `cutoff` (YYYY-MM-DD). Returns rows removed. */
+/**
+ * Copy accounts' days from `scores` into `day_scores` (migration 0006), one row
+ * per account, city and date at the day's best total; a day already there
+ * keeps the higher score. `clientId` limits it to one account's player key;
+ * `before` to days older than a date key. Idempotent. Anonymous devices are
+ * never archived — their history lives on the device.
+ */
+export async function archiveDayScores(db, { clientId = null, before = null }) {
+  await db
+    .prepare(
+      `INSERT INTO day_scores (client_id, city, date, score)
+       SELECT client_id, city, date, MAX(score) FROM scores
+       WHERE client_id LIKE 'acct:%'
+         AND (?1 IS NULL OR client_id = ?1)
+         AND (?2 IS NULL OR date < ?2)
+       GROUP BY client_id, city, date
+       ON CONFLICT(client_id, city, date) DO UPDATE SET
+         score = MAX(score, excluded.score)`,
+    )
+    .bind(clientId, before)
+    .run()
+}
+
 export async function pruneOldScores(db, cutoff) {
+  // Before anything is deleted, every ACCOUNT's days go into day_scores (one
+  // slim row per city-day, the best total) — the lifetime history the stats
+  // page reads. If this throws, nothing is deleted: the caller treats the
+  // prune as best-effort and it runs again on the next due submit.
+  await archiveDayScores(db, { before: cutoff })
   const res = await db
     .prepare(`DELETE FROM scores WHERE date < ?1`)
     .bind(cutoff)

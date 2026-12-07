@@ -92,7 +92,7 @@ it('signed in, adds the account’s days from other devices', async () => {
   })
   render(<Stats now={now} onClose={() => {}} />)
 
-  await screen.findByText(/plus the last 90 days from your other devices/)
+  await screen.findByText(/your whole history, from every device/)
   expect(fetchHistory).toHaveBeenCalledWith('f'.repeat(48))
   const headings = screen
     .getAllByRole('heading', { level: 3 })
@@ -139,7 +139,7 @@ it('leaves out days this device recorded for a DIFFERENT account', async () => {
     days: [],
   })
   render(<Stats now={now} onClose={() => {}} />)
-  await screen.findByText(/plus the last 90 days/)
+  await screen.findByText(/your whole history, from every device/)
   const headings = screen
     .getAllByRole('heading', { level: 3 })
     .map((h) => h.textContent)
@@ -156,4 +156,64 @@ it('says the sign-in ended when the server refuses the session', async () => {
   })
   render(<Stats now={now} onClose={() => {}} />)
   await screen.findByText(/Your sign-in has ended on this device/)
+})
+
+it('uploads the days only this device remembers — and never another account’s', async () => {
+  signIn() // "al"
+  saveState('seattle', {
+    ...defaultState(),
+    owner: 'al',
+    history: [
+      { dateKey: '2026-07-04', totalScore: 440, results: [] }, // server lacks it
+      { dateKey: '2026-12-06', totalScore: 300, results: [] }, // server has it
+    ],
+    streak: { current: 1, best: 3, lastPlayedDateKey: '2026-12-06' },
+  })
+  saveState('chicago', {
+    ...defaultState(),
+    owner: 'someone_else',
+    history: [{ dateKey: '2026-07-04', totalScore: 500, results: [] }],
+    streak: { current: 0, best: 1, lastPlayedDateKey: '2026-07-04' },
+  })
+  const serverHas = [{ city: 'seattle', date: '2026-12-06', score: 300 }]
+  fetchHistory
+    .mockResolvedValueOnce({
+      ok: true,
+      username: 'al',
+      name: 'Al',
+      days: serverHas,
+    })
+    .mockResolvedValueOnce({
+      ok: true,
+      username: 'al',
+      name: 'Al',
+      days: [...serverHas, { city: 'seattle', date: '2026-07-04', score: 440 }],
+    })
+  render(<Stats now={now} onClose={() => {}} />)
+  await screen.findByText(/your whole history, from every device/)
+  await vi.waitFor(() => expect(fetchHistory).toHaveBeenCalledTimes(2))
+  expect(fetchHistory.mock.calls[0]).toEqual(['f'.repeat(48)])
+  expect(fetchHistory.mock.calls[1]).toEqual([
+    'f'.repeat(48),
+    [['seattle', '2026-07-04', 440]],
+  ])
+})
+
+it('asks once and uploads nothing when the server already has every day', async () => {
+  signIn()
+  saveState('seattle', {
+    ...defaultState(),
+    history: [{ dateKey: '2026-12-06', totalScore: 300, results: [] }],
+    streak: { current: 1, best: 1, lastPlayedDateKey: '2026-12-06' },
+  })
+  fetchHistory.mockResolvedValue({
+    ok: true,
+    username: 'al',
+    name: 'Al',
+    days: [{ city: 'seattle', date: '2026-12-06', score: 300 }],
+  })
+  render(<Stats now={now} onClose={() => {}} />)
+  await screen.findByText(/your whole history, from every device/)
+  await new Promise((r) => setTimeout(r, 20))
+  expect(fetchHistory).toHaveBeenCalledTimes(1)
 })

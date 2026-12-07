@@ -486,27 +486,42 @@ of what **this device** has recorded (`Stats.tsx`, a thin shell over the pure
   played today or yesterday in that city), else 0; the best streak always
   shows. Signed in, these are the synced streaks, because sync writes the
   merged streak into the same saved state (§11.7).
-- **Signed in, it shows the account, not just the device.** The page calls
-  `POST /history` (`fetchHistory`) and gets every day the account still has a
-  score for — one `{ city, date, score }` per city-day at the day's best, from
-  **every device**, as far back as the server keeps scores (`RETENTION_DAYS`,
-  90). The stats are built over the **union** of those days and the device's
-  own `history` (`bestByDay`): a day both know counts once at the better score,
-  so nothing the device remembers beyond 90 days is lost and nothing is
-  doubled. A city played only on another device gets its card.
+- **Signed in, it shows the account's whole history.** The page calls
+  `POST /history` (`fetchHistory`) and gets one `{ city, date, score }` per
+  city-day at the day's best, from **every device**, for as long as the
+  account has existed. These come from **`day_scores`** (migration `0006`), a
+  slim per-day table for accounts that is **never pruned** — `scores` keeps the
+  heavy detail (per-round pins, lineups) for `RETENTION_DAYS` and is still
+  pruned as before (§11 Retention). The stats are built over the **union** of
+  those days and the device's own `history` (`bestByDay`): a day both know
+  counts once at the better score, so nothing is lost and nothing is doubled.
+  A city played only on another device gets its card.
+- **How `day_scores` is filled** (all three keep the higher score for a day):
+  (1) reading the history first copies in whatever `scores` holds for the
+  account (`archiveDayScores`) — so today's game, or a day adopted from an
+  anonymous device at sign-in, is already there; (2) the retention prune
+  archives **every** account's days just before it deletes old `scores` rows,
+  so a day is saved even if the account never opened its stats; (3) the stats
+  page **uploads what only this device remembers** — `daysToUpload` picks the
+  saved days the server lacks or has lower, and sends them oldest-first as
+  `[city, date, score]` tuples, 100 a request, at most 5 requests a visit (the
+  rest go on a later visit). An upload is unverifiable, like a streak claim and
+  like the scores themselves, so the worker only bounds it
+  (`validateHistoryDays`: a known city, a real day from `EPOCH_DATE_KEY` to
+  that city's today, an integer total in range, one row per city-day).
 - **Someone else's days are left out.** Sign-out leaves a city's finished
   days on the device, tagged with the account they were synced to (`owner`).
   Signed in as a different account, the page ignores those cities' device
   history (`ownState`); days never synced to any account still count, since
   signing in adopts them. A `401` from `/history` (session ended elsewhere)
   gets its own message rather than "couldn't reach the server".
-- **Best-effort and read-only.** Signed out, the server is never asked and the
-  page invites a sign-in; if the fetch fails it stays on the device's numbers
-  and says so. The server days are not written into local storage — the
-  device's `history` is still not part of account sync (§11.7).
-- **Known limit:** account days older than the 90-day prune exist only on the
-  device that played them. Keeping them forever would need a slim per-day
-  table that survives the prune (a migration) — not built.
+- **Best-effort.** Signed out, the server is never asked and the page invites
+  a sign-in; if the fetch fails it stays on the device's numbers and says so.
+  The server's days are not written into the device's `history`, which is
+  still not part of account sync (§11.7) — the account's copy lives on the
+  server.
+- **Accounts only.** `day_scores` holds no anonymous devices: their history
+  stays on the device and is uploaded once they sign in.
 
 ## 6. Map integration (`MapGuess`)
 
@@ -729,7 +744,9 @@ the residual; Turnstile is plumbed through and documented as the next step
 ### Retention (bounded storage)
 
 Old daily boards have no value once the day passes, so the worker prunes
-`scores` rows older than **`RETENTION_DAYS` (90)** — **lazily, from a submit,
+`scores` rows older than **`RETENTION_DAYS` (90)** (after first archiving
+every account's days into the never-pruned `day_scores` — one slim row per
+account, city and day, §5.14 —) — **lazily, from a submit,
 at most once per UTC day** (`pruneIfDue`, marker in the `meta` table,
 migration `0004`). It was a Cloudflare Cron Trigger until 2026-10-29; the
 account's Workers Free plan allows 5 cron triggers per account and every slot

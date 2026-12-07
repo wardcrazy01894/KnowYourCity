@@ -23,8 +23,11 @@
 
 import {
   CITY_TZ,
+  archiveDayScores,
+  dateKeyFor,
   isValidClientId,
   isValidDateKey,
+  isValidScore,
   previousDateKey,
   validDateKeys,
 } from './leaderboard-lib.mjs'
@@ -542,22 +545,71 @@ function parseRounds(text) {
  * "today", in whichever city) with their per-round detail. Best score first
  * within a city's day. Only ever the caller's own rows.
  */
+/** The most uploaded days one request may carry (the body cap is ~4 kB). */
+export const MAX_HISTORY_DAYS = 100
+
 /**
- * Every day the account still has a score for — one row per city and date, at
- * the day's best score (a replay on a changed lineup is the same day) — for
- * the stats page (src/lib/stats.ts). Unlike readProgress this is not limited
- * to the submission window; it reaches back as far as the retention prune
- * leaves rows (RETENTION_DAYS). Totals only: no rounds, ids or lineups.
+ * A signed-in device's own saved days, as it uploads them for the account's
+ * lifetime history: `[city, date, score]` tuples. Like a streak claim this is
+ * unverifiable — the scores themselves are client-computed — so it is only
+ * BOUNDED: a known city, a real day no earlier than the game's first
+ * (EPOCH_DATE_KEY) and no later than that city's today, an integer total in
+ * range, one row per city-day (the best), at most MAX_HISTORY_DAYS a request.
+ */
+export function validateHistoryDays(raw, now) {
+  if (!Array.isArray(raw)) return []
+  const out = new Map()
+  for (const d of raw.slice(0, MAX_HISTORY_DAYS)) {
+    if (!Array.isArray(d)) continue
+    const [city, date, score] = d
+    const timeZone = typeof city === 'string' ? CITY_TZ[city] : undefined
+    if (!timeZone) continue
+    if (typeof date !== 'string' || !isValidDateKey(date)) continue
+    if (date < EPOCH_DATE_KEY || date > dateKeyFor(now, timeZone)) continue
+    if (!isValidScore(score)) continue
+    const key = `${city}|${date}`
+    const prev = out.get(key)
+    if (!prev || score > prev.score) out.set(key, { city, date, score })
+  }
+  return [...out.values()]
+}
+
+/** Store validated uploaded days for an account; a day keeps its best score. */
+export async function saveHistoryDays(db, accountId, days) {
+  if (days.length === 0) return
+  const key = accountKey(accountId)
+  await db.batch(
+    days.map((d) =>
+      db
+        .prepare(
+          `INSERT INTO day_scores (client_id, city, date, score)
+           VALUES (?1, ?2, ?3, ?4)
+           ON CONFLICT(client_id, city, date) DO UPDATE SET
+             score = MAX(score, excluded.score)`,
+        )
+        .bind(key, d.city, d.date, d.score),
+    ),
+  )
+}
+
+/**
+ * The account's lifetime history for the stats page (src/lib/stats.ts): one
+ * row per city and date at the day's best total, from every device, for as
+ * long as the account has existed. Reads `day_scores` (migration 0006) after
+ * first copying in whatever `scores` holds for this account, so a day played a
+ * moment ago — or adopted from an anonymous device at sign-in — is already
+ * there. Totals only: no rounds, ids or lineups.
  */
 export async function readHistory(db, accountId) {
+  const key = accountKey(accountId)
+  await archiveDayScores(db, { clientId: key })
   const { results } = await db
     .prepare(
-      `SELECT city, date, MAX(score) AS score FROM scores
+      `SELECT city, date, score FROM day_scores
        WHERE client_id = ?1
-       GROUP BY city, date
        ORDER BY city, date`,
     )
-    .bind(accountKey(accountId))
+    .bind(key)
     .all()
   return {
     days: results.map((r) => ({
