@@ -16,7 +16,7 @@
       "writtenOn": "2026-12-07"
     },
     "8-12": {
-      "text": "Run by Ed Vasaio of Mamma 'Zu and Edo's Squid fame with partner Brad Wein, this Fan takeout shop makes thin, garlicky pies from a recipe Vasaio learned from his father. Richmond Magazine named it one of the city's 'Supreme 16' pizza places in 2007.",
+      "text": "Run by Ed Vasaio of Mamma 'Zu and Edo's Squid fame with partner Brad Wein, this Fan takeout shop makes thin, garlicky pies from a recipe Vasaio learned from his father.",
       "descriptor": "Thin-crust pizza takeout on Strawberry St in the Fan, from the Edo's Squid team",
       "sources": [
         "https://richmondmagazine.com/restaurants-in-richmond/pizza-slice-in-richmond/"
@@ -192,7 +192,7 @@
       "writtenOn": "2026-12-07"
     },
     "babes-of-carytown": {
-      "text": "It opened in 1978 as a steakhouse, then became a mostly lesbian bar in the late 1980s. Today it is called the oldest lesbian bar on the East Coast and the second-oldest in the country. It is known for its beach volleyball court, live music and drag shows.",
+      "text": "It opened in 1978 as a steakhouse, then became a mostly lesbian bar in the late 1980s. It is known for its beach volleyball court, live music and drag shows.",
       "descriptor": "Long-running LGBTQ+ bar on W. Cary St in Carytown with a volleyball court",
       "sources": [
         "https://rvamag.com/queer-rva/still-queer-still-here-47-years-of-babes-in-carytown-the-bar-that-never-gave-up.html",
@@ -515,20 +515,6 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "brenner-pass": {
-      "text": "Chef Brittanny Anderson of Metzger named the restaurant for the Brenner Pass, the Alpine road to Austria, Switzerland and Italy, and styled the room as a spring chalet. It was built on the site of the old Symbol Mattress factory in Scott's Addition. In 2025 Anderson closed it and opened the seafood shack Bar Buoy in its place.",
-      "descriptor": "Alpine-chalet restaurant on the old Symbol Mattress factory site in Scott's Addition",
-      "sources": [
-        "https://richmondmagazine.com/restaurants-in-richmond/richmond-food-news/the-road-to-brenner-pass/",
-        "https://richmondmagazine.com/restaurants-in-richmond/food-news/metzger-bar-butchery-pink-room-closing/"
-      ],
-      "writtenFor": {
-        "name": "Brenner Pass",
-        "lat": 37.57047,
-        "lng": -77.46932
-      },
-      "writtenOn": "2026-12-07"
-    },
     "broad-street-station": {
       "text": "John Russell Pope, who later designed the Jefferson Memorial, won a 1913 competition to design this union station. The first train left in January 1919. Passenger service ended in 1975, and by 1976 the building was home to the Science Museum of Virginia.",
       "descriptor": "John Russell Pope's 1919 domed rail station, now the Science Museum of VA",
@@ -641,7 +627,7 @@
       "writtenOn": "2026-12-07"
     },
     "carenas": {
-      "text": "Owner Carena Ives grew up about 7 miles from Ocho Rios and opened Jamaica House on W. Broad St in the 1990s. She opened Carena's Jamaican Grille in 2007. On Food Network, Guy Fieri called its braised oxtail stew 'luscious.'",
+      "text": "Owner Carena Ives grew up about 7 miles from Ocho Rios and opened Jamaica House on W. Broad St in the 1990s. She opened Carena's Jamaican Grille in 2007.",
       "descriptor": "Jamaican grill on Midlothian Turnpike known for oxtail stew",
       "sources": [
         "https://richmondmagazine.com/restaurants-in-richmond/food-news/q-a-carena-ives/",
@@ -666,7 +652,7 @@
       "writtenOn": "2026-12-07"
     },
     "carpenter-theatre": {
-      "text": "Opened in 1928 as Loew's Theatre, a movie palace designed by John Eberson in a Spanish-Moorish style. It was hailed as the most up-to-date theater in the South. Eberson was known for 'atmospheric' theaters, and the auditorium still has a fake night sky with stars and moving clouds. It reopened in 2009 as the main hall of today's Dominion Energy Center.",
+      "text": "Opened in 1928 as Loew's Theatre, a movie palace designed by John Eberson in a Spanish-Moorish style. Eberson was known for 'atmospheric' theaters, and the auditorium still has a fake night sky with stars and moving clouds. It reopened in 2009 as the main hall of today's Dominion Energy Center.",
       "descriptor": "1928 Loew's movie palace on East Grace Street, now Dominion Energy Center",
       "sources": ["https://en.wikipedia.org/wiki/Carpenter_Theatre"],
       "writtenFor": {
@@ -690,7 +676,7 @@
       "writtenOn": "2026-12-07"
     },
     "chanellos-pizza": {
-      "text": "Jerry Channell founded Chanello's in Hampton Roads in 1987. He spelled the name \"Chanello\" to make it sound more Italian, and the first shop served the nearby Norfolk Naval Base. It grew to more than 30 stores in Virginia and North Carolina, with the slogan \"Nothing beatza pizza\", and it stays open until 3 a.m., which makes it popular for late-night food.",
+      "text": "Jerry Channell founded Chanello's in Hampton Roads in 1987. He spelled the name \"Chanello\" to make it sound more Italian, and the first shop served the nearby Norfolk Naval Base. It grew to more than 30 stores in Virginia and North Carolina, with the slogan \"Nothing beatza pizza\", and it stays open until 3 a.m.",
       "descriptor": "Late-night pizza shop from a Virginia chain founded in 1987",
       "sources": [
         "https://www.dictionary.com/e/pop-culture/chanellos",
@@ -861,7 +847,7 @@
       "writtenOn": "2026-12-07"
     },
     "coppolas-deli": {
-      "text": "A Carytown corner deli since 1982, often called one of Richmond's oldest institutions. Regulars order the Industrial, its version of an Italian hero, or the Cheese Colombo, made with three melted cheeses and grilled peppers.",
+      "text": "A Carytown corner deli since 1982. Regulars order the Industrial, its version of an Italian hero, or the Cheese Colombo, made with three melted cheeses and grilled peppers.",
       "descriptor": "Deli on the corner in Carytown since 1982",
       "sources": [
         "https://richmondmagazine.com/restaurants-in-richmond/coppolas-deli-jeff-gray/"
@@ -874,7 +860,7 @@
       "writtenOn": "2026-12-07"
     },
     "croakers-spot": {
-      "text": "The third generation of the Eggleston family, whose grandfather ran Jackson Ward's Eggleston Hotel, opened Croaker's Spot on April 9, 2001. It started on East Leigh Street in Jackson Ward and later moved to Hull Street in Manchester. It is recognized as Richmond's longest-standing Black-owned full-service restaurant and celebrated 25 years in 2026.",
+      "text": "The third generation of the Eggleston family, whose grandfather ran Jackson Ward's Eggleston Hotel, opened Croaker's Spot on April 9, 2001. It started on East Leigh Street in Jackson Ward and later moved to Hull Street in Manchester.",
       "descriptor": "Soul seafood restaurant on Hull Street in Manchester, since 2001",
       "sources": [
         "https://www.wtvr.com/news/local-news/croakers-spot-celeebrates-25-years-in-richmond-april-11-2026",
@@ -965,7 +951,7 @@
       "writtenOn": "2026-12-07"
     },
     "dots-back-inn": {
-      "text": "Cookie Giannini opened this Bellevue diner in 1990 and named it for her Aunt Dottie, who waitressed at the family's restaurant, Jimmy's, in the lower Fan. Guy Fieri featured it on Diners, Drive-Ins and Dives in 2008.",
+      "text": "Cookie Giannini opened this Bellevue diner in 1990 and named it for her Aunt Dottie, who waitressed at the family's restaurant, Jimmy's, in the lower Fan.",
       "descriptor": "Retro-themed Bellevue diner on MacArthur Ave since 1990",
       "sources": ["https://northofthejames.com/dots-back-inn"],
       "writtenFor": {
@@ -1343,7 +1329,7 @@
       "writtenOn": "2026-12-07"
     },
     "godfreys": {
-      "text": "Godfrey's opened on July 4th weekend in 1997 under founder Jeff Willis. It started as a lunch spot meant as a safe space for the queer community. In 1999 it began drag brunches, which it says were among the first anywhere. The brunches now seat about 400 people each Saturday and Sunday, and the club has become a staple of local drag.",
+      "text": "Godfrey's opened on July 4th weekend in 1997 under founder Jeff Willis. It started as a lunch spot meant as a safe space for the queer community. In 1999 it began drag brunches, which now seat about 400 people each Saturday and Sunday.",
       "descriptor": "Downtown LGBTQ club on E. Grace St, known for its weekend drag brunch",
       "sources": [
         "https://rvamag.com/gay-rva/alvion-davenport-and-the-25-year-journey-of-godfreys.html"
@@ -1382,7 +1368,7 @@
       "writtenOn": "2026-12-07"
     },
     "hardywood-park-craft-brewery": {
-      "text": "Founded in 2011 by Eric McKay and Patrick Murtaugh. That November it released Gingerbread Stout, made with local baby ginger and honey. The brewery calls it the first commercially brewed gingerbread stout, and it won a World Beer Cup bronze. By the end of 2012 other brewers were making their own.",
+      "text": "Founded in 2011 by Eric McKay and Patrick Murtaugh. That November it released Gingerbread Stout, made with local baby ginger and honey. By the end of 2012 other brewers were making their own.",
       "descriptor": "Craft brewery between the Diamond and Fan districts, maker of Gingerbread Stout",
       "sources": [
         "https://en.wikipedia.org/wiki/Hardywood_Park_Craft_Brewery",
@@ -1946,7 +1932,7 @@
       "writtenOn": "2026-12-07"
     },
     "mama-js-kitchen": {
-      "text": "Velma \"Mama J\" Johnson opened this soul food spot in Jackson Ward in 2009, and her son Lester works alongside her. People come for the fried chicken, catfish, collards and lemon pound cake, and it was a 2019 James Beard semifinalist for Outstanding Service.",
+      "text": "Velma \"Mama J\" Johnson opened this soul food spot in Jackson Ward in 2009, and her son Lester works alongside her. People come for the fried chicken, catfish, collards and lemon pound cake.",
       "descriptor": "Soul food restaurant in historic Jackson Ward since 2009",
       "sources": ["https://virginialiving.com/food/welcome-home-to-mama-js"],
       "writtenFor": {
@@ -2006,7 +1992,7 @@
       "writtenOn": "2026-12-07"
     },
     "mccormacks-irish-pub": {
-      "text": "RVA Mag calls this Shockoe Bottom's resident oddball pub, where goths, punks and every misfit in between call home, and the first stop for a walk on the weird side of Richmond.",
+      "text": "A Shockoe Bottom pub with a long following among Richmond's goths and punks.",
       "descriptor": "Irish dive pub on N. 18th St in Shockoe Bottom",
       "sources": [
         "https://rvamag.com/eatdrink/brews-spirits/drinksgiving-2024-survival-guide-richmonds-most-iconic-dive-bars.html"
@@ -2044,7 +2030,7 @@
       "writtenOn": "2026-12-07"
     },
     "mekong": {
-      "text": "Mekong opened as a small Vietnamese restaurant in 1995. Owner An Bui's deep craft-beer list later drew national attention. Bui later opened The Answer Brewpub nearby.",
+      "text": "Mekong opened as a small Vietnamese restaurant in 1995. Owner An Bui built up a long craft-beer list and later opened The Answer Brewpub nearby.",
       "descriptor": "Vietnamese restaurant and craft beer bar on West Broad Street since 1995",
       "sources": [
         "https://rvamag.com/eatdrink/rva-brewers-rally-around-mekong-owner-an-bui-as-the-restaurant-approaches-its-20th-anniversary.html"
@@ -2526,7 +2512,7 @@
       "writtenOn": "2026-12-07"
     },
     "sally-bells-kitchen": {
-      "text": "Sally Bell's opened in 1924 as Sarah Lee Kitchen. It is still known for its boxed lunch, tied with twine: a sandwich, potato or macaroni salad, a deviled egg wrapped in tissue, a cheese wafer topped with a pecan, and a glazed cupcake. The James Beard Foundation named it one of America's Classics in 2015. It moved from West Grace Street to West Broad in 2016.",
+      "text": "Sally Bell's opened in 1924 as Sarah Lee Kitchen. It is still known for its boxed lunch, tied with twine: a sandwich, potato or macaroni salad, a deviled egg wrapped in tissue, a cheese wafer topped with a pecan, and a glazed cupcake. It moved from West Grace Street to West Broad in 2016.",
       "descriptor": "Boxed-lunch bakery since 1924, now on West Broad St",
       "sources": [
         "https://www.jamesbeard.org/blog/2015-americas-classics-sally-bells-kitchen",
@@ -2641,17 +2627,6 @@
         "name": "Southern Railway Taphouse",
         "lat": 37.53372,
         "lng": -77.43289
-      },
-      "writtenOn": "2026-12-07"
-    },
-    "sports-backers-stadium": {
-      "text": "Opened in August 1999, it was home to VCU soccer and track and to Virginia Union, and it hosted the CAA women's soccer finals in 2004 and 2005. The city bought it for $25 million in June 2026, and demolition began soon after to make room for the Diamond District redevelopment.",
-      "descriptor": "Former 3,250-seat track and soccer stadium in the Diamond District, opened 1999",
-      "sources": ["https://en.wikipedia.org/wiki/Sports_Backers_Stadium"],
-      "writtenFor": {
-        "name": "Sports Backers Stadium",
-        "lat": 37.56993,
-        "lng": -77.46236
       },
       "writtenOn": "2026-12-07"
     },
@@ -2856,7 +2831,7 @@
       "writtenOn": "2026-12-07"
     },
     "the-answer-brewpub": {
-      "text": "Owner An Bui's family opened Mekong, the Vietnamese restaurant next door, in 1995 and grew it into an beer bar known for the slogan 'Beer is the answer.' In 2014 Bui and his siblings took over the weekend nightclub space next to Mekong and opened this brewpub, built around serving fresh IPAs.",
+      "text": "Owner An Bui's family opened Mekong, the Vietnamese restaurant next door, in 1995 and grew it into a beer bar known for the slogan 'Beer is the answer.' In 2014 Bui and his siblings took over the weekend nightclub space next to Mekong and opened this brewpub, built around serving fresh IPAs.",
       "descriptor": "Craft brewpub on W. Broad St next to sister Vietnamese restaurant Mekong",
       "sources": [
         "https://www.goodbeerhunting.com/blog/2017/9/7/critical-drinking-with-an-bui-of-the-answer-brewpub",
@@ -2942,19 +2917,6 @@
       },
       "writtenOn": "2026-12-07"
     },
-    "the-daily-kitchen-bar": {
-      "text": "The Daily opened in 2013 on the corner of Cary and Sheppard streets, where Glass & Powder Boardshop sold wakeboards and snowboards in the early 2000s. Richmond Restaurant Group, which also owns The Hard Shell, owns the building. It closed after 13 years on Sept. 6, 2026, so the building could be fully renovated for a new concept.",
-      "descriptor": "Kitchen and bar at Cary & Sheppard in Carytown (2013–2026)",
-      "sources": [
-        "https://richmondbizsense.com/2026/08/28/the-daily-kitchen-in-carytown-to-close-next-month-be-replaced-by-new-concept/"
-      ],
-      "writtenFor": {
-        "name": "The Daily Kitchen & Bar",
-        "lat": 37.55256,
-        "lng": -77.47864
-      },
-      "writtenOn": "2026-12-07"
-    },
     "the-hard-shell": {
       "text": "The Hard Shell opened in 1995, the year Michelle Williams, Jared Golden and Ted Wallof formed Richmond Restaurant Group. Williams was in her early twenties and has said a female chef-owner was \"unheard of\" at the time.",
       "descriptor": "Seafood restaurant and raw bar on East Cary St, open since 1995",
@@ -2982,7 +2944,7 @@
       "writtenOn": "2026-12-07"
     },
     "the-hill-cafe": {
-      "text": "Open at Broad and N. 28th streets since 1989, the Hill Cafe is known as the 'Cheers' of Church Hill, with an everybody-is-welcome charm that keeps both regulars and longtime staff. Regulars come for blue plates of fried chicken and meatloaf with gravy.",
+      "text": "Open at Broad and N. 28th streets since 1989, the Hill Cafe is a neighborhood spot with longtime regulars and staff. Regulars come for blue plates of fried chicken and meatloaf with gravy.",
       "descriptor": "Church Hill neighborhood restaurant at Broad & 28th; comfort food since 1989",
       "sources": [
         "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-the-hill-cafe/"
@@ -3083,7 +3045,7 @@
       "writtenOn": "2026-12-07"
     },
     "the-park-rva": {
-      "text": "Opened in late 2022 in a call center that closed during the pandemic, above CodeRVA high school near The Diamond. The roughly 55,000-square-foot venue has 18 duckpin lanes, mini golf, a food hall and a 60-foot main bar rumored to be the largest in Virginia.",
+      "text": "Opened in late 2022 in a call center that closed during the pandemic, above CodeRVA high school near The Diamond. The roughly 55,000-square-foot venue has 18 duckpin lanes, mini golf, a food hall and a 60-foot main bar.",
       "descriptor": "Duckpin bowling, mini golf and food hall complex on Cummings Dr near The Diamond",
       "sources": [
         "https://richmondbizsense.com/2022/07/25/the-park-at-rva-entertainment-venue-in-the-works-near-the-diamond/",
@@ -3111,7 +3073,7 @@
       "writtenOn": "2026-12-07"
     },
     "the-roosevelt": {
-      "text": "The Roosevelt opened in Church Hill in 2011 with chef Lee Gregory and restaurateur Kendra Feather among its owners. Gregory earned three straight James Beard nominations for Best Chef Mid-Atlantic.",
+      "text": "The Roosevelt opened in Church Hill in 2011 with chef Lee Gregory and restaurateur Kendra Feather among its owners.",
       "descriptor": "Southern restaurant and cocktail bar on N. 25th Street in Church Hill since 2011",
       "sources": [
         "https://richmondmagazine.com/restaurants-in-richmond/food-news/lee-gregory-leaves-the-roosevelt/"
@@ -3185,7 +3147,7 @@
       "writtenOn": "2026-12-07"
     },
     "the-village-cafe": {
-      "text": "Stella and Stavros Dikos opened the Village Café at Grace and Harrison in the 1950s, and for years it was the Fan's bohemian hangout. Later it turned up on Food Network's \"Diners, Drive-ins and Dives,\" where its onion rings, battered in PBR and stout, got the attention.",
+      "text": "Stella and Stavros Dikos opened the Village Café at Grace and Harrison in the 1950s, and for years it was the Fan's bohemian hangout. Its onion rings are battered in PBR and stout.",
       "descriptor": "Long-running Fan diner at Grace & Harrison near VCU, open since the 1950s",
       "sources": [
         "https://richmondbizsense.com/2026/08/14/lafayette-tavern-old-school-charm-and-family-legacy-guest-commentary/",
@@ -3547,6 +3509,49 @@
         "lng": -77.47153
       },
       "writtenOn": "2026-12-07"
+    }
+  },
+  "retired": {
+    "brenner-pass": {
+      "text": "Chef Brittanny Anderson of Metzger named the restaurant for the Brenner Pass, the Alpine road to Austria, Switzerland and Italy, and styled the room as a spring chalet. It was built on the site of the old Symbol Mattress factory in Scott's Addition. In 2025 Anderson closed it and opened the seafood shack Bar Buoy in its place.",
+      "descriptor": "Alpine-chalet restaurant on the old Symbol Mattress factory site in Scott's Addition",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/richmond-food-news/the-road-to-brenner-pass/",
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/metzger-bar-butchery-pink-room-closing/"
+      ],
+      "writtenFor": {
+        "name": "Brenner Pass",
+        "lat": 37.57047,
+        "lng": -77.46932
+      },
+      "writtenOn": "2026-12-07",
+      "retiredOn": "2026-12-07"
+    },
+    "sports-backers-stadium": {
+      "text": "Opened in August 1999, it was home to VCU soccer and track and to Virginia Union, and it hosted the CAA women's soccer finals in 2004 and 2005. The city bought it for $25 million in June 2026, and demolition began soon after to make room for the Diamond District redevelopment.",
+      "descriptor": "Former 3,250-seat track and soccer stadium in the Diamond District, opened 1999",
+      "sources": ["https://en.wikipedia.org/wiki/Sports_Backers_Stadium"],
+      "writtenFor": {
+        "name": "Sports Backers Stadium",
+        "lat": 37.56993,
+        "lng": -77.46236
+      },
+      "writtenOn": "2026-12-07",
+      "retiredOn": "2026-12-07"
+    },
+    "the-daily-kitchen-bar": {
+      "text": "The Daily opened in 2013 on the corner of Cary and Sheppard streets, where Glass & Powder Boardshop sold wakeboards and snowboards in the early 2000s. Richmond Restaurant Group, which also owns The Hard Shell, owns the building. It closed after 13 years on Sept. 6, 2026, so the building could be fully renovated for a new concept.",
+      "descriptor": "Kitchen and bar at Cary & Sheppard in Carytown (2013–2026)",
+      "sources": [
+        "https://richmondbizsense.com/2026/08/28/the-daily-kitchen-in-carytown-to-close-next-month-be-replaced-by-new-concept/"
+      ],
+      "writtenFor": {
+        "name": "The Daily Kitchen & Bar",
+        "lat": 37.55256,
+        "lng": -77.47864
+      },
+      "writtenOn": "2026-12-07",
+      "retiredOn": "2026-12-07"
     }
   }
 }
