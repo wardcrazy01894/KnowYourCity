@@ -18,6 +18,7 @@ import {
   renameAccount,
   foldIntoAccount,
   readProgress,
+  readHistory,
   MAX_SESSIONS_PER_ACCOUNT,
   EPOCH_DATE_KEY,
 } from './accounts-lib.mjs'
@@ -457,6 +458,35 @@ describe('accounts in D1', () => {
       await foldIntoAccount(db, b.id, { clientId: accountKey(a.id) }, MS)
       await foldIntoAccount(db, b.id, { clientId: null }, MS)
       expect((await topScores(db, 'stpete', DAY)).names).toEqual(['first'])
+    })
+  })
+
+  describe('readHistory — every day the account still has, for the stats page', () => {
+    it("returns each city-day once at its best score, oldest first, and only the account's own", async () => {
+      const { value: acct } = await make()
+      const { value: other } = await make('someone_else')
+      const put = (clientId, city, date, score, lineup) =>
+        upsertAndRank(db, { city, date, clientId, score, lineup }, MS)
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-11-12', 400, 'aaaa')
+      await put(key, 'stpete', '2026-09-01', 120, 'old') // far outside the sync window
+      // A replay on a changed lineup: one day, its best score.
+      await put(key, 'seattle', '2026-11-11', 200, 'bbbb')
+      await put(key, 'seattle', '2026-11-11', 350, 'cccc')
+      await put(accountKey(other.id), 'stpete', '2026-11-12', 500, 'aaaa')
+      await put('device-uuid-1234', 'stpete', '2026-11-10', 499, 'aaaa')
+      expect(await readHistory(db, acct.id)).toEqual({
+        days: [
+          { city: 'seattle', date: '2026-11-11', score: 350 },
+          { city: 'stpete', date: '2026-09-01', score: 120 },
+          { city: 'stpete', date: '2026-11-12', score: 400 },
+        ],
+      })
+    })
+
+    it('is empty for a brand-new account', async () => {
+      const { value: acct } = await make()
+      expect(await readHistory(db, acct.id)).toEqual({ days: [] })
     })
   })
 

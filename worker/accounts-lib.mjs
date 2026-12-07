@@ -542,6 +542,32 @@ function parseRounds(text) {
  * "today", in whichever city) with their per-round detail. Best score first
  * within a city's day. Only ever the caller's own rows.
  */
+/**
+ * Every day the account still has a score for — one row per city and date, at
+ * the day's best score (a replay on a changed lineup is the same day) — for
+ * the stats page (src/lib/stats.ts). Unlike readProgress this is not limited
+ * to the submission window; it reaches back as far as the retention prune
+ * leaves rows (RETENTION_DAYS). Totals only: no rounds, ids or lineups.
+ */
+export async function readHistory(db, accountId) {
+  const { results } = await db
+    .prepare(
+      `SELECT city, date, MAX(score) AS score FROM scores
+       WHERE client_id = ?1
+       GROUP BY city, date
+       ORDER BY city, date`,
+    )
+    .bind(accountKey(accountId))
+    .all()
+  return {
+    days: results.map((r) => ({
+      city: r.city,
+      date: r.date,
+      score: Number(r.score),
+    })),
+  }
+}
+
 export async function readProgress(db, accountId, now) {
   const key = accountKey(accountId)
   // The earliest day any city still accepts.

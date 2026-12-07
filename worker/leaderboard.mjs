@@ -18,6 +18,7 @@
  *   POST /login    { username, pass, clientId? }        → { token, username, name }
  *   POST /logout   { token }                            → {}
  *   POST /me       { token, streaks? } → { username, name, streaks[], days[] }
+ *   POST /history  { token } → { username, name, days[{ city, date, score }] }
  *   POST /name     { token, name }                      → { username, name }
  *   POST /password { token, pass, newPass }             → { username, name }
  * A token never travels in a URL.
@@ -79,6 +80,7 @@ import {
   foldIntoAccount,
   absorbStreak,
   readProgress,
+  readHistory,
 } from './accounts-lib.mjs'
 
 const MAX_BODY_BYTES = 4_000
@@ -98,6 +100,7 @@ const ACCOUNT_ROUTES = new Set([
   'login',
   'logout',
   'me',
+  'history',
   'name',
   'password',
 ])
@@ -207,6 +210,12 @@ async function accountRoute(route, body, env, ip, now) {
     await changeAccountPassword(db, account.id, body.newPass, body.token)
     return [signedIn(account), 200]
   }
+
+  if (route === 'history')
+    return [
+      { ...signedIn(account), ...(await readHistory(db, account.id)) },
+      200,
+    ]
 
   // route === 'me': fold the device's local streaks (one per city) in, then
   // say what the account has (src/lib/sync.ts applies it).
