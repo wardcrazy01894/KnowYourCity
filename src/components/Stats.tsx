@@ -1,9 +1,15 @@
 /**
  * Stats — "📊 Your stats": what this device has recorded, per city. A thin
  * shell over lib/stats.ts (the numbers) and lib/storage.ts (the saved days).
- * Works with or without an account or the leaderboard worker; finished days
- * are kept per device, so the page says so.
+ * Works with or without an account or the leaderboard worker. Signed out it
+ * shows what this device recorded; signed in it also fetches the account's
+ * days from the server (the last 90, from every device) and shows the union.
+ * The fetch is best-effort: if it fails the page stays on the device's own
+ * numbers and says so.
  */
+
+import { useEffect, useState } from 'react'
+import { fetchHistory, loadAccount, type HistoryDay } from '../lib/account'
 
 import { CITIES } from '../lib/cities'
 import { getDateKey, ROUNDS_PER_DAY } from '../lib/daily'
@@ -94,12 +100,31 @@ export function Stats({
   now?: Date
   onClose: () => void
 }) {
+  const account = loadAccount()
+  // The account's days: null while loading or signed out, 'failed' if the
+  // server could not be reached.
+  const [server, setServer] = useState<HistoryDay[] | 'failed' | null>(null)
+  useEffect(() => {
+    if (!account) return
+    let live = true
+    fetchHistory(account.token).then((r) => {
+      if (live) setServer(r.ok ? r.days : 'failed')
+    })
+    return () => {
+      live = false
+    }
+    // One fetch per open; the token is stable for a given mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const serverDays = Array.isArray(server) ? server : []
+
   const stats = buildStats(
     CITIES.map((c) => ({
       id: c.id,
       short: c.short,
       todayKey: getDateKey(now, c.timeZone),
       state: loadState(c.id),
+      serverDays: serverDays.filter((d) => d.city === c.id),
     })),
   )
   const { summary } = stats
@@ -128,8 +153,13 @@ export function Stats({
         </button>
       </div>
       <p style={{ marginTop: 0, opacity: 0.7, fontSize: 14 }}>
-        Daily games finished on this device. Streaks follow your account when
-        you are signed in; the day-by-day history stays on each device.
+        {Array.isArray(server)
+          ? `Daily games on ${account?.name ?? 'your account'}: everything this device recorded, plus the last 90 days from your other devices.`
+          : server === 'failed'
+            ? 'Couldn’t reach the server, so this shows only the games finished on this device.'
+            : account
+              ? 'Daily games finished on this device. Loading the rest of your account…'
+              : 'Daily games finished on this device. Sign in to include games from your other devices.'}
       </p>
 
       {summary.games === 0 ? (

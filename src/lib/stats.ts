@@ -1,8 +1,10 @@
 /**
  * Player stats — pure summaries of what this device has saved (lib/storage.ts)
- * for the "📊 Your stats" page. Nothing here touches the network: a city's
- * finished days (`history`) are kept per device and are deliberately not part
- * of account sync (PLAN §11.7), so the page says "on this device". The streak
+ * for the "📊 Your stats" page, optionally joined with the account's days from
+ * the server. Nothing here touches the network (Stats.tsx fetches). A city's
+ * finished days (`history`) are kept per device and are not part of account
+ * sync (PLAN §11.7); signed in, the page adds the days the server still has
+ * for the account, so other devices' games count too. The streak
  * numbers ARE the synced ones when signed in, since sync writes the merged
  * streak into the same saved state.
  */
@@ -32,11 +34,27 @@ export interface CityStats {
   recent: Array<{ dateKey: string; score: number | null }>
 }
 
-/** Each played day's best total, keyed by date. */
-function bestByDay(state: PersistedState): Map<string, number> {
+/** A day the account has on the server (lib/account.ts fetchHistory). */
+export interface ServerDay {
+  date: string
+  score: number
+}
+
+/**
+ * Each played day's best total, keyed by date: the UNION of what this device
+ * saved and what the account has on the server (days played on other devices,
+ * within the server's retention). A day both know counts once, at the better
+ * score — so nothing the device remembers is lost and nothing is doubled.
+ */
+function bestByDay(
+  state: PersistedState,
+  serverDays: readonly ServerDay[] = [],
+): Map<string, number> {
   const days = new Map<string, number>()
-  for (const h of state.history)
-    days.set(h.dateKey, Math.max(days.get(h.dateKey) ?? 0, h.totalScore))
+  const add = (dateKey: string, score: number) =>
+    days.set(dateKey, Math.max(days.get(dateKey) ?? 0, score))
+  for (const h of state.history) add(h.dateKey, h.totalScore)
+  for (const d of serverDays) add(d.date, d.score)
   return days
 }
 
@@ -44,8 +62,9 @@ function bestByDay(state: PersistedState): Map<string, number> {
 export function buildCityStats(
   state: PersistedState,
   todayKey: string,
+  serverDays: readonly ServerDay[] = [],
 ): CityStats {
-  const days = bestByDay(state)
+  const days = bestByDay(state, serverDays)
   const scores = [...days.values()]
   const { current, best, lastPlayedDateKey: last } = state.streak
   const alive = last === todayKey || last === previousDateKey(todayKey)
@@ -75,6 +94,8 @@ export interface StatsInput {
   /** The city's own "today". */
   todayKey: string
   state: PersistedState
+  /** The account's days for this city, when signed in and loaded. */
+  serverDays?: readonly ServerDay[]
 }
 
 export interface PlayerStats {
@@ -96,12 +117,12 @@ export function buildStats(inputs: StatsInput[]): PlayerStats {
   const dates = new Set<string>()
   let total = 0
   const cities = inputs
-    .map(({ id, short, todayKey, state }) => {
-      for (const [dateKey, score] of bestByDay(state)) {
+    .map(({ id, short, todayKey, state, serverDays }) => {
+      for (const [dateKey, score] of bestByDay(state, serverDays)) {
         dates.add(dateKey)
         total += score
       }
-      return { id, short, ...buildCityStats(state, todayKey) }
+      return { id, short, ...buildCityStats(state, todayKey, serverDays) }
     })
     .filter((c) => c.played > 0)
     .sort((a, b) => b.played - a.played)

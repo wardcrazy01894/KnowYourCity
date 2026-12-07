@@ -485,8 +485,21 @@ of what **this device** has recorded (`Stats.tsx`, a thin shell over the pure
   played today or yesterday in that city), else 0; the best streak always
   shows. Signed in, these are the synced streaks, because sync writes the
   merged streak into the same saved state (§11.7).
-- **Per device on purpose:** the day-by-day `history` is not part of account
-  sync (§11.7), and the page says so. Syncing it is a possible follow-up.
+- **Signed in, it shows the account, not just the device.** The page calls
+  `POST /history` (`fetchHistory`) and gets every day the account still has a
+  score for — one `{ city, date, score }` per city-day at the day's best, from
+  **every device**, as far back as the server keeps scores (`RETENTION_DAYS`,
+  90). The stats are built over the **union** of those days and the device's
+  own `history` (`bestByDay`): a day both know counts once at the better score,
+  so nothing the device remembers beyond 90 days is lost and nothing is
+  doubled. A city played only on another device gets its card.
+- **Best-effort and read-only.** Signed out, the server is never asked and the
+  page invites a sign-in; if the fetch fails it stays on the device's numbers
+  and says so. The server days are not written into local storage — the
+  device's `history` is still not part of account sync (§11.7).
+- **Known limit:** account days older than the 90-day prune exist only on the
+  device that played them. Keeping them forever would need a slim per-day
+  table that survives the prune (a migration) — not built.
 
 ## 6. Map integration (`MapGuess`)
 
@@ -631,7 +644,8 @@ streaks[]}` (top 100, desc, equal scores in a stable order so the three
   signed-in player's display name, `''` for an anonymous device — §11.7;
   `streaks[i]` is that player's current streak when `date` is the latest day
   they played, else 0, and a row shows it as 🔥N from 2 days up). The account
-  routes (`POST /register`, `/login`, `/logout`, `/me`, `/name`, `/password`)
+  routes (`POST /register`, `/login`, `/logout`, `/me`, `/history`, `/name`,
+  `/password`)
   are on the same worker — §11.7. The "🏆 View leaderboard" button on the
   results screen opens it, and a "🏆 Leaderboards" link on the city picker and
   in the game header opens the same board for **any city** without a finished
@@ -785,7 +799,8 @@ worker (`validateUsername`) refuse anything with an `@`.
   re-read the streak otherwise (`syncEpoch`), so a pin being placed is never
   disturbed by a streak-only update. `?shuffle` / `?date=` / `?reset`
   sessions do not sync. Not synced: a game in progress, the history, the
-  chosen city, the mute setting.
+  chosen city, the mute setting. (The stats page reads the account's past
+  days from the server without storing them — §5.14.)
 - **Signing out** first syncs once more, so the account gets whatever only
   this device has; if the server can't be reached the dialog says the
   progress isn't saved and signs out only on a second, explicit "Sign out

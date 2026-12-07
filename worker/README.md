@@ -170,6 +170,10 @@ Request/response shape:
     (`[{ city, current, best, last }]`), merged into the account's; the answer
     is the account's streak in every city and its results inside the
     submission window (`[{ city, date, lineup, score, rounds }]`)
+  - `/history { token }` → `{ ok, username, name, days[] }` — every day the
+    account still has a score for, one `{ city, date, score }` per city-day at
+    the day's best (all devices, back to the 90-day prune); totals only, for
+    the stats page (PLAN §5.14)
   - `/name { token, name }` → `{ ok, username, name }`
   - `/password { token, pass, newPass }` → `{ ok, username, name }` — `pass`
     is the current password's key (`401 wrong password` otherwise); every

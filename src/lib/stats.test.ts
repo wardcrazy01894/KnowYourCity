@@ -136,3 +136,41 @@ describe('buildStats', () => {
     expect(stats.summary.average).toBe(0)
   })
 })
+
+describe('account history joined in', () => {
+  it('adds days played on other devices and never double-counts a shared day', () => {
+    const s = buildCityStats(
+      state([
+        ['2026-12-03', 300],
+        ['2026-12-04', 250],
+      ]),
+      '2026-12-04',
+      [
+        { date: '2026-12-02', score: 500 }, // only on another device
+        { date: '2026-12-03', score: 300 }, // the same day, same score
+        { date: '2026-12-04', score: 420 }, // same day, better on the server
+      ],
+    )
+    expect(s.played).toBe(3)
+    expect(s.best).toBe(500)
+    expect(s.average).toBe(Math.round((500 + 300 + 420) / 3))
+    expect(s.recent[RECENT_DAYS - 3]).toEqual({
+      dateKey: '2026-12-02',
+      score: 500,
+    })
+  })
+
+  it('lists a city played only on another device, and sums it into the summary', () => {
+    const stats = buildStats([
+      {
+        id: 'a',
+        short: 'A',
+        todayKey: '2026-12-04',
+        state: state([]),
+        serverDays: [{ date: '2026-12-04', score: 450 }],
+      },
+    ])
+    expect(stats.cities.map((c) => c.id)).toEqual(['a'])
+    expect(stats.summary).toMatchObject({ games: 1, days: 1, average: 450 })
+  })
+})

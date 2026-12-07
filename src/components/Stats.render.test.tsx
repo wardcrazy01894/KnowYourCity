@@ -1,11 +1,21 @@
 // @vitest-environment jsdom
-import { it, expect, afterEach, beforeEach } from 'vitest'
+import { it, expect, afterEach, beforeEach, vi } from 'vitest'
 import { render, cleanup, screen } from '@testing-library/react'
+
+const { fetchHistory } = vi.hoisted(() => ({ fetchHistory: vi.fn() }))
+vi.mock('../lib/account', async (importActual) => ({
+  ...(await importActual<typeof import('../lib/account')>()),
+  fetchHistory,
+}))
+
 import { Stats } from './Stats'
 import { saveState, defaultState } from '../lib/storage'
 
 beforeEach(() => localStorage.clear())
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+})
 
 const now = new Date('2026-12-06T17:00:00Z')
 
@@ -30,7 +40,7 @@ it('shows the summary and one card per played city, from this device', () => {
   })
   render(<Stats now={now} onClose={() => {}} />)
 
-  expect(screen.getByText(/on this device/)).toBeTruthy()
+  expect(screen.getByText(/finished on this device/)).toBeTruthy()
   const summary = screen.getByLabelText('All cities')
   expect(summary.textContent).toContain('3')
   expect(summary.textContent).toContain('400') // average of 500, 300, 400
@@ -49,4 +59,61 @@ it('shows the summary and one card per played city, from this device', () => {
   expect(
     seattle.querySelectorAll('[data-day][data-played="true"]').length,
   ).toBe(2)
+})
+
+const signIn = () =>
+  localStorage.setItem(
+    'kyc:account',
+    JSON.stringify({ token: 'f'.repeat(48), username: 'al', name: 'Spicy Al' }),
+  )
+
+it('signed out, never asks the server', () => {
+  render(<Stats now={now} onClose={() => {}} />)
+  expect(fetchHistory).not.toHaveBeenCalled()
+  expect(screen.getByText(/Sign in to include/)).toBeTruthy()
+})
+
+it('signed in, adds the account’s days from other devices', async () => {
+  signIn()
+  saveState('seattle', {
+    ...defaultState(),
+    history: [{ dateKey: '2026-12-06', totalScore: 300, results: [] }],
+    streak: { current: 1, best: 1, lastPlayedDateKey: '2026-12-06' },
+  })
+  fetchHistory.mockResolvedValue({
+    ok: true,
+    username: 'al',
+    name: 'Spicy Al',
+    days: [
+      { city: 'seattle', date: '2026-12-06', score: 300 }, // this device's day
+      { city: 'seattle', date: '2026-12-05', score: 500 }, // another device
+      { city: 'chicago', date: '2026-12-05', score: 200 }, // a city never played here
+    ],
+  })
+  render(<Stats now={now} onClose={() => {}} />)
+
+  await screen.findByText(/plus the last 90 days from your other devices/)
+  expect(fetchHistory).toHaveBeenCalledWith('f'.repeat(48))
+  const headings = screen
+    .getAllByRole('heading', { level: 3 })
+    .map((h) => h.textContent)
+  expect(headings).toEqual(['Seattle', 'Chicago'])
+  const seattle = screen.getByLabelText('Seattle stats')
+  expect(
+    seattle.querySelectorAll('[data-day][data-played="true"]').length,
+  ).toBe(2)
+  expect(screen.getByLabelText('All cities').textContent).toContain('3')
+})
+
+it('signed in but offline, keeps the device’s numbers and says so', async () => {
+  signIn()
+  saveState('seattle', {
+    ...defaultState(),
+    history: [{ dateKey: '2026-12-06', totalScore: 300, results: [] }],
+    streak: { current: 1, best: 1, lastPlayedDateKey: '2026-12-06' },
+  })
+  fetchHistory.mockResolvedValue({ ok: false, error: 'network error' })
+  render(<Stats now={now} onClose={() => {}} />)
+  await screen.findByText(/Couldn’t reach the server/)
+  expect(screen.getByLabelText('Seattle stats')).toBeTruthy()
 })
