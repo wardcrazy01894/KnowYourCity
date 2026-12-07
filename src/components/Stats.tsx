@@ -14,7 +14,7 @@ import { fetchHistory, loadAccount, type HistoryDay } from '../lib/account'
 import { CITIES } from '../lib/cities'
 import { getDateKey, ROUNDS_PER_DAY } from '../lib/daily'
 import { MAX_ROUND_SCORE } from '../lib/scoring'
-import { loadState } from '../lib/storage'
+import { defaultState, loadState, type PersistedState } from '../lib/storage'
 import { buildStats, type CityStats } from '../lib/stats'
 
 const MAX_TOTAL = ROUNDS_PER_DAY * MAX_ROUND_SCORE
@@ -25,6 +25,20 @@ function dayColor(score: number | null): string {
   if (score >= 0.8 * MAX_TOTAL) return '#2e9e5b'
   if (score >= 0.5 * MAX_TOTAL) return '#f4b400'
   return '#d9534f'
+}
+
+/**
+ * A saved city as it counts toward the signed-in account's stats. Sign-out
+ * deliberately leaves a city's finished days on the device (storage.ts
+ * resetForSignOut), tagged with the account they were synced to — so when a
+ * DIFFERENT account is signed in, those days are someone else's and are left
+ * out. Days never synced to any account (no owner) are kept: signing in adopts
+ * them. Signed out, everything on the device counts.
+ */
+function ownState(state: PersistedState, username?: string): PersistedState {
+  if (!username || state.owner === undefined || state.owner === username)
+    return state
+  return { ...state, history: [], streak: defaultState().streak }
 }
 
 function Figure({ label, value }: { label: string; value: string | number }) {
@@ -103,12 +117,18 @@ export function Stats({
   const account = loadAccount()
   // The account's days: null while loading or signed out, 'failed' if the
   // server could not be reached.
-  const [server, setServer] = useState<HistoryDay[] | 'failed' | null>(null)
+  const [server, setServer] = useState<
+    HistoryDay[] | 'failed' | 'signed-out' | null
+  >(null)
   useEffect(() => {
     if (!account) return
     let live = true
     fetchHistory(account.token).then((r) => {
-      if (live) setServer(r.ok ? r.days : 'failed')
+      if (!live) return
+      if (r.ok) setServer(r.days)
+      // 401: the session ended elsewhere (password changed, signed out of all
+      // devices). The app's own sync handles the sign-out; here just say so.
+      else setServer(r.status === 401 ? 'signed-out' : 'failed')
     })
     return () => {
       live = false
@@ -123,7 +143,7 @@ export function Stats({
       id: c.id,
       short: c.short,
       todayKey: getDateKey(now, c.timeZone),
-      state: loadState(c.id),
+      state: ownState(loadState(c.id), account?.username),
       serverDays: serverDays.filter((d) => d.city === c.id),
     })),
   )
@@ -157,9 +177,11 @@ export function Stats({
           ? `Daily games on ${account?.name ?? 'your account'}: everything this device recorded, plus the last 90 days from your other devices.`
           : server === 'failed'
             ? 'Couldn’t reach the server, so this shows only the games finished on this device.'
-            : account
-              ? 'Daily games finished on this device. Loading the rest of your account…'
-              : 'Daily games finished on this device. Sign in to include games from your other devices.'}
+            : server === 'signed-out'
+              ? 'Your sign-in has ended on this device, so this shows only the games finished here. Sign in again to include your other devices.'
+              : account
+                ? 'Daily games finished on this device. Loading the rest of your account…'
+                : 'Daily games finished on this device. Sign in to include games from your other devices.'}
       </p>
 
       {summary.games === 0 ? (

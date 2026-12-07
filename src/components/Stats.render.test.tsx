@@ -117,3 +117,43 @@ it('signed in but offline, keeps the device’s numbers and says so', async () =
   await screen.findByText(/Couldn’t reach the server/)
   expect(screen.getByLabelText('Seattle stats')).toBeTruthy()
 })
+
+it('leaves out days this device recorded for a DIFFERENT account', async () => {
+  signIn() // signed in as "al"
+  saveState('seattle', {
+    ...defaultState(),
+    owner: 'someone_else',
+    history: [{ dateKey: '2026-12-06', totalScore: 500, results: [] }],
+    streak: { current: 9, best: 9, lastPlayedDateKey: '2026-12-06' },
+  })
+  // Never synced to anyone: signing in adopts these, so they count.
+  saveState('chicago', {
+    ...defaultState(),
+    history: [{ dateKey: '2026-12-06', totalScore: 200, results: [] }],
+    streak: { current: 1, best: 1, lastPlayedDateKey: '2026-12-06' },
+  })
+  fetchHistory.mockResolvedValue({
+    ok: true,
+    username: 'al',
+    name: 'Spicy Al',
+    days: [],
+  })
+  render(<Stats now={now} onClose={() => {}} />)
+  await screen.findByText(/plus the last 90 days/)
+  const headings = screen
+    .getAllByRole('heading', { level: 3 })
+    .map((h) => h.textContent)
+  expect(headings).toEqual(['Chicago'])
+  expect(screen.queryByLabelText('Seattle stats')).toBeNull()
+})
+
+it('says the sign-in ended when the server refuses the session', async () => {
+  signIn()
+  fetchHistory.mockResolvedValue({
+    ok: false,
+    error: 'unauthorized',
+    status: 401,
+  })
+  render(<Stats now={now} onClose={() => {}} />)
+  await screen.findByText(/Your sign-in has ended on this device/)
+})

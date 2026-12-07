@@ -493,6 +493,12 @@ of what **this device** has recorded (`Stats.tsx`, a thin shell over the pure
   own `history` (`bestByDay`): a day both know counts once at the better score,
   so nothing the device remembers beyond 90 days is lost and nothing is
   doubled. A city played only on another device gets its card.
+- **Someone else's days are left out.** Sign-out leaves a city's finished
+  days on the device, tagged with the account they were synced to (`owner`).
+  Signed in as a different account, the page ignores those cities' device
+  history (`ownState`); days never synced to any account still count, since
+  signing in adopts them. A `401` from `/history` (session ended elsewhere)
+  gets its own message rather than "couldn't reach the server".
 - **Best-effort and read-only.** Signed out, the server is never asked and the
   page invites a sign-in; if the fetch fails it stays on the device's numbers
   and says so. The server days are not written into local storage — the
