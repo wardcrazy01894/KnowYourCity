@@ -179,7 +179,7 @@ typecheck/lint/format/test/secret-scan; `main` is protected (PR-only).
     medium / 20% hard** (e.g. 500 → 200/200/100). The rest stay in the dataset as
     `inPlay: false` with their `fameScore` but **no** `difficulty`; selection
     filters them out. Current caps: St. Pete 400, Ann Arbor 300, State College
-    200, Seattle 500, Chicago 700. See `docs/DATA-SOURCING.md` §4c.
+    200, Seattle 500, Chicago 700, Richmond 400, Midlothian 60. See `docs/DATA-SOURCING.md` §4c.
   - **Category plan** (`CATEGORY_PLAN`, legacy fallback): for cities **not yet
     enriched** with difficulty, the 5 rounds are filled by category in order —
     **cafe → restaurant → bar → landmark → wildcard** (_landmark_ = anything that

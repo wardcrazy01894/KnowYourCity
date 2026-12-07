@@ -2081,13 +2081,13 @@
   },
   {
     "id": "edgar-allan-poe",
-    "status": "open",
+    "status": "uncertain",
     "currentName": "",
     "fameScore": 35,
     "reviewCount": 0,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Poe statue/landmark; scored without search"
+    "statusNote": "review 2026-12-06: a Poe statue listed under the bare name \"Edgar Allan Poe\" \u2014 as a prompt it reads as the Poe Museum 1.1 km away; dropped as unplayable"
   },
   {
     "id": "edgar-allan-poe-museum",
@@ -3621,13 +3621,13 @@
   },
   {
     "id": "richmond-international-raceway",
-    "status": "open",
+    "status": "renamed",
     "currentName": "Richmond Raceway",
     "fameScore": 80,
     "reviewCount": 3500,
     "hasWikipedia": true,
     "isNationalChain": false,
-    "statusNote": "renamed Richmond Raceway in 2019 from memory; NASCAR track still operating; not searched"
+    "statusNote": "renamed Richmond Raceway in 2019; NASCAR track still operating"
   },
   {
     "id": "richmond-railroad-museum",
@@ -3731,13 +3731,13 @@
   },
   {
     "id": "saint-johns-church-historic-district",
-    "status": "open",
+    "status": "uncertain",
     "currentName": "",
     "fameScore": 72,
     "reviewCount": 0,
     "hasWikipedia": true,
     "isNationalChain": false,
-    "statusNote": "historic landmark (Patrick Henry speech site), scored from memory without search"
+    "statusNote": "review 2026-12-06: duplicate of st-johns-church-old-and-historic-district (same church, ~500 m apart, less accurate pin); dropped"
   },
   {
     "id": "science-museum-of-virginia",
@@ -8031,13 +8031,13 @@
   },
   {
     "id": "dogwood",
-    "status": "open",
-    "currentName": "Dogwood Dell",
+    "status": "uncertain",
+    "currentName": "",
     "fameScore": 70,
     "reviewCount": 600,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "city amphitheater in Byrd Park, Festival of Arts ongoing 2025"
+    "statusNote": "review 2026-12-06: not a place of its own \u2014 an OSM label beside Richmond Raceway that research mistook for Dogwood Dell (which is dogwood-dell-amphitheater, 8 km away); dropped"
   },
   {
     "id": "domoishi",

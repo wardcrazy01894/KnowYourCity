@@ -5,7 +5,7 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1029 rows, 400 in
+- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1026 rows, 400 in
       play, no Google calls). (a) Blurbs — no `public/blurbs.richmond.json` yet,
       so its day recap shows the "not researched" placeholder; 400 in-play rows
       is about 67 research batches (`npm run gen-blurbs`, with `--model opus`),
