@@ -162,7 +162,11 @@ export function Results({
       // Submit caches its standing write-once (no re-POST on reload), so the
       // rank/total would otherwise freeze at finish time. Refresh them against a
       // fresh read so "Nth of Y · top Z%" stays current as more players finish.
-      const fresh = await fetchLeaderboard(cityId, dateKey)
+      const fresh = await fetchLeaderboard(
+        cityId,
+        dateKey,
+        loadAccount()?.token,
+      )
       if (live && fresh) setStanding(refreshStanding(s, fresh, bestScore))
     }
     // Best-effort: any failure leaves the cached standing in place — the

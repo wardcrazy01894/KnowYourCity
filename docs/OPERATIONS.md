@@ -145,6 +145,15 @@ wrangler d1 migrations apply kyc-leaderboard --local    # local dev
 wrangler d1 migrations apply kyc-leaderboard --remote   # production
 ```
 
+**Lifetime account history (migration `0006_day_scores.sql`).** Same two
+commands, **migration first, then deploy**. The migration only creates the
+empty `day_scores` table (no backfill — the worker copies each account's days
+in on its next stats read, and everyone's before the next retention prune).
+A worker deployed ahead of the migration answers 503 on `/history` (the stats
+page falls back to the device's own numbers) and its retention prune fails
+safely without deleting anything until the table exists; score submits are
+unaffected.
+
 **Accounts (migration `0005_accounts.sql`, `LOGIN_LIMITER`).** Shipping
 accounts is those same two commands, **migration first, then deploy**:
 

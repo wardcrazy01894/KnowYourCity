@@ -176,6 +176,48 @@ describe('a submit carries the device’s own streak for that city', () => {
   })
 })
 
+describe('board — the day’s leaderboard with the viewer’s own row flagged', () => {
+  const view = (over) =>
+    call('/board', { city: 'stpete', date: TODAY, ...over })
+
+  it('flags an anonymous device’s row by its device id', async () => {
+    await submit({ clientId: COMPUTER })
+    await submit({ clientId: 'device-phone-00002' })
+    const b = await view({ clientId: 'device-phone-00002' })
+    expect(b).toMatchObject({ status: 200, ok: true, total: 2 })
+    expect(b.scores).toEqual([400, 400])
+    expect(b.you).toMatchObject({ rank: 1, score: 400 })
+    expect(b.scores[b.you.index]).toBe(400)
+    expect((await view({ clientId: COMPUTER })).you.index).not.toBe(b.you.index)
+    expect(JSON.stringify(b)).not.toContain('device-')
+  })
+
+  it('flags a signed-in player’s row by the account, whatever device asks', async () => {
+    const reg = await call('/register', {
+      username: 'spicy_al',
+      pass: PASS,
+      name: 'Spicy Al',
+    })
+    await submit({ token: reg.token, clientId: COMPUTER })
+    const b = await view({ token: reg.token, clientId: 'a-brand-new-device-1' })
+    expect(b.names[b.you.index]).toBe('Spicy Al')
+  })
+
+  it('answers the plain board (you: null) for a viewer who has not played, or sends no identity', async () => {
+    await submit({ clientId: COMPUTER })
+    expect((await view({ clientId: 'device-other-000003' })).you).toBeNull()
+    const anon = await view({})
+    expect(anon).toMatchObject({ status: 200, total: 1, you: null })
+    // A dead token is not an error for a read: the board still shows.
+    expect((await view({ token: 'f'.repeat(48) })).status).toBe(200)
+  })
+
+  it('validates city and date like the GET', async () => {
+    expect((await view({ city: 'atlantis' })).status).toBe(400)
+    expect((await view({ date: '2026-99-99' })).status).toBe(400)
+  })
+})
+
 describe('history — the account’s past days, for the stats page', () => {
   it('returns each day the account played, signed in only', async () => {
     const reg = await call('/register', { username: 'spicy_al', pass: PASS })
@@ -189,6 +231,22 @@ describe('history — the account’s past days, for the stats page', () => {
     })
     // Never ids, tokens, lineups or rounds.
     expect(Object.keys(h.days[0]).sort()).toEqual(['city', 'date', 'score'])
+  })
+
+  it('takes the device’s own saved days and answers with the merged history', async () => {
+    const reg = await call('/register', { username: 'spicy_al', pass: PASS })
+    await submit({ token: reg.token, clientId: COMPUTER })
+    const h = await call('/history', {
+      token: reg.token,
+      days: [
+        ['seattle', '2026-06-15', 455],
+        ['atlantis', '2026-06-15', 455],
+      ],
+    })
+    expect(h.days).toEqual([
+      { city: 'seattle', date: '2026-06-15', score: 455 },
+      { city: 'stpete', date: TODAY, score: 400 },
+    ])
   })
 
   it('refuses a missing or unknown token', async () => {

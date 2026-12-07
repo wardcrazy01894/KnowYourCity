@@ -617,7 +617,18 @@
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
+      "attribution": "OpenStreetMap ODbL",
+      "polygon": [
+        [37.50706, -77.65557],
+        [37.5069, -77.65501],
+        [37.50629, -77.65512],
+        [37.50618, -77.65515],
+        [37.50574, -77.65319],
+        [37.50578, -77.65318],
+        [37.50714, -77.65328],
+        [37.50771, -77.65544],
+        [37.50723, -77.65554]
+      ]
     },
     {
       "id": "midlothian-village-square",
@@ -1157,7 +1168,17 @@
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
+      "attribution": "OpenStreetMap ODbL",
+      "polygon": [
+        [37.52414, -77.66351],
+        [37.52404, -77.66334],
+        [37.52405, -77.6631],
+        [37.52413, -77.66303],
+        [37.52422, -77.66313],
+        [37.52439, -77.66322],
+        [37.5244, -77.66347],
+        [37.5243, -77.6635]
+      ]
     },
     {
       "id": "wongs-tacos",

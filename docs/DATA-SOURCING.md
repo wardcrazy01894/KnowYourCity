@@ -401,7 +401,7 @@ different size is a pure re-run of `apply-difficulty.mjs` off the committed
 `data/fame-<city>.json`, no re-research. Daily selection (`src/lib/daily.ts`)
 filters to `inPlay !== false`. Current caps: St. Pete 400 (373 rows, all in
 play), Ann Arbor 300, State College 200, Seattle 500, Chicago 700 (of 4195),
-Richmond 400 (of 1026), Midlothian 60 (of 67).
+Richmond 400 (of 1022), Midlothian 60 (of 67).
 
 > **Removing a row reshuffles the cap.** Because in-play membership and the
 > 40/40/20 buckets are recomputed from fame rank on every `apply-difficulty` run,
@@ -521,7 +521,7 @@ city's `target` — or, when `target` is **`null`**, keeps **everything** in-bou
 Current cities (rows in dataset → **in daily play** after the play cap, see
 §4c, post full-vetting + chain-branch re-adds §4e): St. Pete (373 → **373**),
 State College (229 → **200**), Ann Arbor (344 → **300**), Seattle (2462 →
-**500**), Chicago (4195 → **700**), and the bonus cities Richmond, VA (1026 → **400**) and Midlothian, VA (67 →
+**500**), Chicago (4195 → **700**), and the bonus cities Richmond, VA (1022 → **400**) and Midlothian, VA (67 →
 **60**) —
 all enriched. Midlothian (added 2026-12-06) was built with **no Google calls**:
 89 raw OSM rows → 25 national chains and 9 unfindable rows removed by the
@@ -531,15 +531,24 @@ schools and hospital, which the tourism/historic/leisure landmark query does not
 pull; coordinates from Nominatim, fame set by judgement and marked as such in
 `data/fame-midlothian.json`). Its rows carry **no `lastVerified` stamp** — that
 field records a Google Places check, and none was made; status rests on the
-2026-12-06 web-research notes in the fame cache. **Richmond, VA** (bonus, added 2026-12-06; 1026 → **400**) was built
+2026-12-06 web-research notes in the fame cache. **Richmond, VA** (bonus, added 2026-12-06; 1022 → **400**) was built
 the same way, also with no Google calls: 1254 raw OSM rows, of which 276
 historic listings were pre-scored free from Wikipedia pageviews and 978 were
 web-researched (two runs — the first stopped at the 200-search session cap, the
 second finished after the owner raised it; §4b). The pass removed 33 closed, 35
 national chains and 159 unfindable or unplayable rows (three of them found in
 review: two duplicates and a statue listed under a bare name), and applied 13
-renames. Its rows carry
-no `lastVerified` stamp either. (Seattle gained back 12 relocated venues re-added at their verified
+renames. Four more closures surfaced in the blurb research (Brenner Pass, The
+Daily Kitchen & Bar, Sports Backers Stadium, Kindred Spirit Brewing) and were
+removed the next day, leaving 1022. A status check of benched rows then dropped
+Ghostprint Gallery (stale pin) and moved The Queen's Library to its new home at
+Stony Point Fashion Park as a manual entry (`data/richmond-manual.json`,
+Nominatim coordinates), leaving 1021; CMX CinéBistro Stony Point, found by
+the block sweep there, was added the same way (1022). Its rows carry no
+`lastVerified` stamp either, except three the owner approved a Google Places
+lookup for on 2026-12-07: Level Restaurant & Bar and Kabuto Jr Hibachi House
+(both operational, recalibrated into play) and Casa Grande, whose pin turned
+out to be Los Panchos (renamed and rescored as the successor business). (Seattle gained back 12 relocated venues re-added at their verified
 current in-bounds location — see `data/seattle-manual.json`.)
 
 ### Adding food/drink — `npm run fetch-food`
@@ -694,9 +703,14 @@ rather than wasting time on overloaded mirrors.
 simplifyToCap → finalizeRing`). Chicago was completed this way. Folding a bulk
 > mode into the script is a tracked follow-up.
 
-**Current status: all five cities are polygon-complete** (`complete` in
+**Current status: all seven cities are polygon-complete** (`complete` in
 `data/point-only-by-design.json`): St. Pete, State College, Ann Arbor, Seattle,
-Chicago. Every in-play `park`/`golf_course` has a polygon or is ledgered as
+Chicago, Midlothian, Richmond. Richmond (2026-12-07): all 31 in-play park/golf
+rows have a ring — 7 from Overpass before its mirrors went down, 22 from
+Nominatim's `polygon_geojson` for the same OSM objects, and the Ginter Park and
+Bon Air historic districts, which OSM maps only as points, from the National
+Park Service's public-domain National Register GIS layer, whose district
+polygons are coarse circumscribed boundaries. Every in-play `park`/`golf_course` has a polygon or is ledgered as
 point-only by design. Highlights:
 
 - **St. Pete**: five name-mismatch misses resolved via `NAME_OVERRIDES` (Mangrove
@@ -1006,7 +1020,7 @@ Rewind St Pete is a different business with its own write-up).
 **State College is complete end to end too — all 229 dataset rows** (200 in
 play plus 29 benched), 190 with a story and every row with a descriptor. That story rate is essentially the
 same as St. Pete's (320 of 373, 86%), so a college town does not obviously
-leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete — 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too — 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five main cities are now covered in play**, and the bonus city **Midlothian is complete — 67 of 67 rows** (all 60 in play plus the 7 benched), 49 with a story and every row with a descriptor (researched 2026-12-06 on Opus via `--model opus`). Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims — and a few their only source — to an unreadable citation.
+leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete — 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too — 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five main cities are now covered in play**, and the bonus city **Richmond's in-play set is complete — 400 of 400**, 345 with a story and every row with a descriptor (researched 2026-12-06/07 on Opus; all 622 benched rows are done too, 318 with a story, so every Richmond row has at least a descriptor), and **Midlothian is complete — 67 of 67 rows** (all 60 in play plus the 7 benched), 49 with a story and every row with a descriptor (researched 2026-12-06 on Opus via `--model opus`). Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims — and a few their only source — to an unreadable citation.
 
 ---
 

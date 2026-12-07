@@ -394,13 +394,83 @@ describe('fetchLeaderboard', () => {
     expect(await fetchLeaderboard('stpete', '2026-06-15')).toBeNull()
   })
 
-  it('fetches scores + total with city/date query params', async () => {
+  it('asks as this viewer first: a POST to /board carrying city, date, device id and token — never in the URL', async () => {
     vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
-    let calledUrl = ''
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => ({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        total: 3,
+        scores: [480, 480, 300],
+        names: ['', '', ''],
+        streaks: [0, 0, 0],
+        you: { index: 1, rank: 1, score: 480 },
+      }),
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    const data = await fetchLeaderboard('stpete', '2026-06-15', 'tok-123')
+    expect(data?.you).toEqual({ index: 1, rank: 1, score: 480 })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toBe('https://lb.example/board')
+    expect(url).not.toContain('tok-123')
+    expect(init?.method).toBe('POST')
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      city: 'stpete',
+      date: '2026-06-15',
+      token: 'tok-123',
+      clientId: expect.any(String),
+    })
+  })
+
+  it('keeps `you` on the right row when a malformed score above it is dropped', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (url: string) => {
-        calledUrl = url
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          total: 3,
+          scores: [500, 'junk', 480],
+          you: { index: 2, rank: 2, score: 480 },
+        }),
+      })),
+    )
+    const data = await fetchLeaderboard('stpete', '2026-06-15')
+    expect(data?.scores).toEqual([500, 480])
+    expect(data?.you).toEqual({ index: 1, rank: 2, score: 480 })
+  })
+
+  it('passes on "not on the board" (you: null) and "placed below the list" (index: null)', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
+    const answer = (you: unknown) =>
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({
+          ok: true,
+          json: async () => ({ total: 200, scores: [500], you }),
+        })),
+      )
+    answer(null)
+    expect((await fetchLeaderboard('stpete', '2026-06-15'))?.you).toBeNull()
+    answer({ index: null, rank: 150, score: 120 })
+    expect((await fetchLeaderboard('stpete', '2026-06-15'))?.you).toEqual({
+      index: null,
+      rank: 150,
+      score: 120,
+    })
+  })
+
+  it('falls back to the anonymous GET (city/date query params) when the worker predates /board', async () => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example/')
+    const urls: string[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        urls.push(url)
+        // An old worker reads the POST as a (bad) score submission.
+        if (init?.method === 'POST')
+          return { ok: false, status: 400, json: async () => ({}) }
         return {
           ok: true,
           json: async () => ({ total: 9, scores: [500, 480] }),
@@ -416,8 +486,10 @@ describe('fetchLeaderboard', () => {
       names: ['', ''],
       streaks: [0, 0],
     })
-    expect(calledUrl).toContain('city=stpete')
-    expect(calledUrl).toContain('date=2026-06-15')
+    // …and it says nothing about who the viewer is.
+    expect(data && 'you' in data).toBe(false)
+    expect(urls[1]).toContain('city=stpete')
+    expect(urls[1]).toContain('date=2026-06-15')
   })
 
   it('keeps each streak paired with its score, and reads a malformed one as 0', async () => {
@@ -511,6 +583,24 @@ describe('signed-in submissions', () => {
     expect(f).toHaveBeenCalledTimes(1)
     await submitDailyScore({ ...args, force: true })
     expect(f).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('buildLeaderboardRows with the server’s `you`', () => {
+  it('flags exactly the row the server pointed at, among tied anonymous rows', () => {
+    // Three anonymous 480s: score matching alone would flag the FIRST.
+    const rows = buildLeaderboardRows([480, 480, 480], [480], [], [], '', 2)
+    expect(rows.map((r) => r.you)).toEqual([false, false, true])
+  })
+
+  it('flags nobody when the server says the viewer is not in the list — even if a score matches', () => {
+    const rows = buildLeaderboardRows([480, 300], [480], [], [], 'Al', null)
+    expect(rows.some((r) => r.you)).toBe(false)
+  })
+
+  it('needs no score from the caller', () => {
+    const rows = buildLeaderboardRows([500, 480], [], [], ['A', 'B'], '', 1)
+    expect(rows.map((r) => r.you)).toEqual([false, true])
   })
 })
 

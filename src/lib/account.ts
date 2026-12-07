@@ -248,12 +248,21 @@ export interface HistoryDay {
   score: number
 }
 
+/** A day as a device uploads it: [city, date, score]. */
+export type HistoryTuple = [string, string, number]
+
+/** The most days one upload may carry (worker: MAX_HISTORY_DAYS). */
+export const HISTORY_UPLOAD_CHUNK = 100
+
 /**
- * Every day the account still has a score for, across all its devices — as
- * far back as the server keeps scores (90 days). For the stats page.
+ * The account's lifetime history — one best total per city and day, from every
+ * device, for as long as the account has existed (the server keeps these past
+ * its 90-day score prune). `days` are this device's own saved days to add to
+ * it (at most HISTORY_UPLOAD_CHUNK a call); the answer is the merged history.
+ * For the stats page.
  */
-export const fetchHistory = (token: string) =>
-  post<Identity & { days: HistoryDay[] }>('history', { token })
+export const fetchHistory = (token: string, days?: HistoryTuple[]) =>
+  post<Identity & { days: HistoryDay[] }>('history', { token, days })
 
 /** A sentence for the dialog from a failed call. */
 export function friendlyError(r: { error: string; status?: number }): string {

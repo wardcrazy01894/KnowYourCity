@@ -48,6 +48,8 @@ type LoadState =
       total: number
       /** The viewer's standing, refreshed against this fresh read. */
       you: Standing | null
+      /** The viewer's best total, for the off-list line. */
+      yourScore?: number
     }
 
 export function Leaderboard({
@@ -64,12 +66,37 @@ export function Leaderboard({
 
   useEffect(() => {
     let live = true
-    fetchLeaderboard(cityId, dateKey).then((data) => {
+    fetchLeaderboard(cityId, dateKey, loadAccount()?.token).then((data) => {
       if (!live) return
       if (!data || data.scores.length === 0) {
         setState({ phase: 'empty' })
         return
       }
+      const own = yourScores ?? (yourScore !== undefined ? [yourScore] : [])
+      // The server said where we stand (it knows whose row is whose): use
+      // exactly that — right among tied rows, and with no score passed in
+      // (the standalone leaderboards screen).
+      // …unless it says "no score from you" while this screen HOLDS one (the
+      // submit is still in flight, or failed): then keep the local match below
+      // rather than show a finisher no row at all.
+      if (data.you || (data.you === null && yourScore === undefined)) {
+        setState({
+          phase: 'ready',
+          rows: buildLeaderboardRows(
+            data.scores,
+            own,
+            data.streaks,
+            data.names,
+            '',
+            data.you?.index ?? null,
+          ),
+          total: data.total,
+          you: data.you ? { rank: data.you.rank, total: data.total } : null,
+          yourScore: data.you?.score,
+        })
+        return
+      }
+      // An older worker: fall back to matching our score (then name).
       // Refresh the viewer's standing against this fresh read so the off-list
       // "You placed Nth of Y" line matches the fresh header (not the frozen
       // submit-time snapshot).
@@ -77,7 +104,6 @@ export function Leaderboard({
         yourStanding && yourScore !== undefined
           ? refreshStanding(yourStanding, data, yourScore)
           : (yourStanding ?? null)
-      const own = yourScores ?? (yourScore !== undefined ? [yourScore] : [])
       setState({
         phase: 'ready',
         rows: buildLeaderboardRows(
@@ -90,6 +116,7 @@ export function Leaderboard({
         ),
         total: data.total,
         you,
+        yourScore,
       })
     })
     return () => {
@@ -195,8 +222,8 @@ export function Leaderboard({
             <p style={{ marginTop: 8, fontWeight: 600, color: '#7fb2ff' }}>
               You placed {ordinal(state.you.rank)} of{' '}
               {state.you.total.toLocaleString('en-US')}
-              {yourScore !== undefined &&
-                ` · ${yourScore.toLocaleString('en-US')} pts`}
+              {state.yourScore !== undefined &&
+                ` · ${state.yourScore.toLocaleString('en-US')} pts`}
             </p>
           )}
         </>

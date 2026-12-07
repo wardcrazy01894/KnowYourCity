@@ -288,7 +288,7 @@ Footprints are backfilled offline by **`scripts/add-polygons.mjs`** (see
 DATA-SOURCING.md §4d) and shaded on the map at reveal (`MapGuess`). All radius
 constants are tunable after playtest.
 
-**Polygon coverage: all five cities are complete.** Every in-play
+**Polygon coverage: all seven cities are complete.** Every in-play
 `park`/`golf_course` either has a polygon or is deliberately point-only —
 buildings, sub-features smaller than the freebie radius, and no-single-footprint
 entities — recorded with a reason in **`data/point-only-by-design.json`** and
@@ -486,27 +486,42 @@ of what **this device** has recorded (`Stats.tsx`, a thin shell over the pure
   played today or yesterday in that city), else 0; the best streak always
   shows. Signed in, these are the synced streaks, because sync writes the
   merged streak into the same saved state (§11.7).
-- **Signed in, it shows the account, not just the device.** The page calls
-  `POST /history` (`fetchHistory`) and gets every day the account still has a
-  score for — one `{ city, date, score }` per city-day at the day's best, from
-  **every device**, as far back as the server keeps scores (`RETENTION_DAYS`,
-  90). The stats are built over the **union** of those days and the device's
-  own `history` (`bestByDay`): a day both know counts once at the better score,
-  so nothing the device remembers beyond 90 days is lost and nothing is
-  doubled. A city played only on another device gets its card.
+- **Signed in, it shows the account's whole history.** The page calls
+  `POST /history` (`fetchHistory`) and gets one `{ city, date, score }` per
+  city-day at the day's best, from **every device**, for as long as the
+  account has existed. These come from **`day_scores`** (migration `0006`), a
+  slim per-day table for accounts that is **never pruned** — `scores` keeps the
+  heavy detail (per-round pins, lineups) for `RETENTION_DAYS` and is still
+  pruned as before (§11 Retention). The stats are built over the **union** of
+  those days and the device's own `history` (`bestByDay`): a day both know
+  counts once at the better score, so nothing is lost and nothing is doubled.
+  A city played only on another device gets its card.
+- **How `day_scores` is filled** (all three keep the higher score for a day):
+  (1) reading the history first copies in whatever `scores` holds for the
+  account (`archiveDayScores`) — so today's game, or a day adopted from an
+  anonymous device at sign-in, is already there; (2) the retention prune
+  archives **every** account's days just before it deletes old `scores` rows,
+  so a day is saved even if the account never opened its stats; (3) the stats
+  page **uploads what only this device remembers** — `daysToUpload` picks the
+  saved days the server lacks or has lower, and sends them oldest-first as
+  `[city, date, score]` tuples, 100 a request, at most 5 requests a visit (the
+  rest go on a later visit). An upload is unverifiable, like a streak claim and
+  like the scores themselves, so the worker only bounds it
+  (`validateHistoryDays`: a known city, a real day from `EPOCH_DATE_KEY` to
+  that city's today, an integer total in range, one row per city-day).
 - **Someone else's days are left out.** Sign-out leaves a city's finished
   days on the device, tagged with the account they were synced to (`owner`).
   Signed in as a different account, the page ignores those cities' device
   history (`ownState`); days never synced to any account still count, since
   signing in adopts them. A `401` from `/history` (session ended elsewhere)
   gets its own message rather than "couldn't reach the server".
-- **Best-effort and read-only.** Signed out, the server is never asked and the
-  page invites a sign-in; if the fetch fails it stays on the device's numbers
-  and says so. The server days are not written into local storage — the
-  device's `history` is still not part of account sync (§11.7).
-- **Known limit:** account days older than the 90-day prune exist only on the
-  device that played them. Keeping them forever would need a slim per-day
-  table that survives the prune (a migration) — not built.
+- **Best-effort.** Signed out, the server is never asked and the page invites
+  a sign-in; if the fetch fails it stays on the device's numbers and says so.
+  The server's days are not written into the device's `history`, which is
+  still not part of account sync (§11.7) — the account's copy lives on the
+  server.
+- **Accounts only.** `day_scores` holds no anonymous devices: their history
+  stays on the device and is uploaded once they sign in.
 
 ## 6. Map integration (`MapGuess`)
 
@@ -656,9 +671,20 @@ streaks[]}` (top 100, desc, equal scores in a stable order so the three
   results screen opens it, and a "🏆 Leaderboards" link on the city picker and
   in the game header opens the same board for **any city** without a finished
   game (`LeaderboardBrowser`: a city chooser over the read-only `Leaderboard`,
-  each city on its own calendar day; with no score of the viewer's passed in,
-  no row is highlighted). The client assigns display ranks (ties share a rank)
-  and highlights the viewer's own row. The GET is rate-limited like the POST and
+  each city on its own calendar day). The client assigns display ranks (ties
+  share a rank). **The viewer's own row is flagged by the server**: the client
+  reads the board with `POST /board { city, date, clientId, token? }` (a POST
+  so neither id travels in a URL), the worker resolves the viewer — the account
+  if the token is live, else the device — and adds
+  `you: { index, rank, score } | null` to the same payload (`viewerStanding`):
+  `index` is their row in the shown list, or `null` with their true `rank` and
+  best `score` when they placed below it. So the right row is highlighted even
+  among tied anonymous scores, and on the standalone screen with no finished
+  game. The id is used only server-side and never returned. Against a worker
+  that predates `/board` the client falls back to the anonymous GET and to
+  matching by score, then name (`buildLeaderboardRows`) — as it also does when
+  the server has no score yet for a viewer whose results screen holds one (a
+  submit still in flight, or failed). The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
@@ -718,7 +744,9 @@ the residual; Turnstile is plumbed through and documented as the next step
 ### Retention (bounded storage)
 
 Old daily boards have no value once the day passes, so the worker prunes
-`scores` rows older than **`RETENTION_DAYS` (90)** — **lazily, from a submit,
+`scores` rows older than **`RETENTION_DAYS` (90)** (after first archiving
+every account's days into the never-pruned `day_scores` — one slim row per
+account, city and day, §5.14 —) — **lazily, from a submit,
 at most once per UTC day** (`pruneIfDue`, marker in the `meta` table,
 migration `0004`). It was a Cloudflare Cron Trigger until 2026-10-29; the
 account's Workers Free plan allows 5 cron triggers per account and every slot
@@ -759,8 +787,9 @@ worker (`validateUsername`) refuse anything with an `@`.
   `_ . - '`; a short blocklist; changeable any time). Anonymous rows stay
   nameless. A board read returns `names[]` parallel to `scores[]` and
   `streaks[]` (`''` for an anonymous row) and **never** ids, usernames or
-  tokens; with names available the viewer's own row is flagged by name among
-  tied scores (`buildLeaderboardRows`).
+  tokens; the viewer's own row is flagged by the server (`POST /board`, §11) —
+  by name among tied scores only as the fallback against an older worker
+  (`buildLeaderboardRows`).
 - **Storage model.** No new score tables: an account's rows are ordinary
   `scores`/`streaks` rows whose `client_id` is `acct:<id>`. A device id cannot
   contain `:`, so the key cannot be forged and every leaderboard query treats

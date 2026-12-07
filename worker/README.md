@@ -153,6 +153,14 @@ Request/response shape:
   plausible one is merged into the server's row, so a day whose submit never
   arrived cannot leave the server's streak behind the player's. A token that no
   longer resolves is not an error — the day counts for the anonymous device.
+- **View as yourself:** `POST /board { city, date, clientId?, token? }` → the
+  GET's payload below plus `you: { index, rank, score } | null` — where the
+  asker stands (the account if `token` is a live session, else the device
+  `clientId`): `index` into `scores[]`, or `null` with the true `rank` when
+  they placed below the top 100; `you: null` when they have no score that day
+  or sent no identity. A dead token is not an error for this read. The id is
+  matched server-side only and never returned. This is what the app calls; the
+  GET stays for older clients.
 - **View:** `GET ?city=&date=` → `{ ok, total, scores[], names[], streaks[] }` —
   the day's top 100 scores (desc; equal scores in a stable order). `names[i]`
   is a signed-in player's display name, `''` for an anonymous one;
@@ -170,10 +178,15 @@ Request/response shape:
     (`[{ city, current, best, last }]`), merged into the account's; the answer
     is the account's streak in every city and its results inside the
     submission window (`[{ city, date, lineup, score, rounds }]`)
-  - `/history { token }` → `{ ok, username, name, days[] }` — every day the
-    account still has a score for, one `{ city, date, score }` per city-day at
-    the day's best (all devices, back to the 90-day prune); totals only, for
-    the stats page (PLAN §5.14)
+  - `/history { token, days? }` → `{ ok, username, name, days[] }` — the
+    account's lifetime history, one `{ city, date, score }` per city-day at the
+    day's best, from every device; totals only, for the stats page (PLAN
+    §5.14). Read from **`day_scores`** (migration `0006`: `client_id` =
+    `acct:<id>`, `city`, `date`, `score`; never pruned), which is topped up
+    from `scores` on every read and for every account just before the retention
+    prune. `days` in is the device's own saved days as `[city, date, score]`
+    tuples (max 100 a request; bounded by `validateHistoryDays`), merged in
+    keeping the higher score
   - `/name { token, name }` → `{ ok, username, name }`
   - `/password { token, pass, newPass }` → `{ ok, username, name }` — `pass`
     is the current password's key (`401 wrong password` otherwise); every

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildCityStats, buildStats, RECENT_DAYS } from './stats'
+import { buildCityStats, buildStats, daysToUpload, RECENT_DAYS } from './stats'
 import type { PersistedState } from './storage'
 
 const state = (
@@ -172,5 +172,60 @@ describe('account history joined in', () => {
     ])
     expect(stats.cities.map((c) => c.id)).toEqual(['a'])
     expect(stats.summary).toMatchObject({ games: 1, days: 1, average: 450 })
+  })
+})
+
+describe('daysToUpload — what this device adds to the account’s history', () => {
+  const local = [
+    {
+      id: 'stpete',
+      state: state([
+        ['2026-12-03', 300],
+        ['2026-06-20', 410],
+        ['2026-12-04', 250],
+      ]),
+    },
+    { id: 'seattle', state: state([['2026-07-01', 500]]) },
+  ]
+
+  it('sends days the server lacks or has lower, oldest first, and nothing it already has', () => {
+    expect(
+      daysToUpload(local, [
+        { city: 'stpete', date: '2026-12-03', score: 300 }, // same: skip
+        { city: 'stpete', date: '2026-12-04', score: 100 }, // lower: send ours
+        { city: 'seattle', date: '2026-07-01', score: 500 }, // same: skip
+      ]),
+    ).toEqual([
+      ['stpete', '2026-06-20', 410],
+      ['stpete', '2026-12-04', 250],
+    ])
+  })
+
+  it('sends nothing when the server already has everything at least as good', () => {
+    expect(
+      daysToUpload(local, [
+        { city: 'stpete', date: '2026-12-03', score: 300 },
+        { city: 'stpete', date: '2026-06-20', score: 500 },
+        { city: 'stpete', date: '2026-12-04', score: 250 },
+        { city: 'seattle', date: '2026-07-01', score: 500 },
+      ]),
+    ).toEqual([])
+  })
+
+  it('counts a day replayed on a changed lineup once, at its best', () => {
+    expect(
+      daysToUpload(
+        [
+          {
+            id: 'stpete',
+            state: state([
+              ['2026-12-01', 200, 'a'],
+              ['2026-12-01', 350, 'b'],
+            ]),
+          },
+        ],
+        [],
+      ),
+    ).toEqual([['stpete', '2026-12-01', 350]])
   })
 })

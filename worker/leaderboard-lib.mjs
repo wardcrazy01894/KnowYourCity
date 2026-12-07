@@ -244,7 +244,38 @@ export function cutoffDateKey(now, days = RETENTION_DAYS) {
 }
 
 /** Delete daily scores older than `cutoff` (YYYY-MM-DD). Returns rows removed. */
+/**
+ * Copy accounts' days from `scores` into `day_scores` (migration 0006), one row
+ * per account, city and date at the day's best total; a day already there
+ * keeps the higher score. `clientId` limits it to one account's player key;
+ * `before` to days older than a date key. Idempotent. Anonymous devices are
+ * never archived — their history lives on the device.
+ */
+export async function archiveDayScores(db, { clientId = null, before = null }) {
+  await db
+    .prepare(
+      `INSERT INTO day_scores (client_id, city, date, score)
+       SELECT client_id, city, date, MAX(score) FROM scores
+       WHERE client_id LIKE 'acct:%'
+         AND (?1 IS NULL OR client_id = ?1)
+         AND (?2 IS NULL OR date < ?2)
+       GROUP BY client_id, city, date
+       ON CONFLICT(client_id, city, date) DO UPDATE SET
+         score = excluded.score
+       -- Only a BETTER score writes. An unchanged day is skipped outright, so
+       -- re-reading a history costs no row writes (D1's free tier meters them).
+       WHERE excluded.score > day_scores.score`,
+    )
+    .bind(clientId, before)
+    .run()
+}
+
 export async function pruneOldScores(db, cutoff) {
+  // Before anything is deleted, every ACCOUNT's days go into day_scores (one
+  // slim row per city-day, the best total) — the lifetime history the stats
+  // page reads. If this throws, nothing is deleted: the caller treats the
+  // prune as best-effort and it runs again on the next due submit.
+  await archiveDayScores(db, { before: cutoff })
   const res = await db
     .prepare(`DELETE FROM scores WHERE date < ?1`)
     .bind(cutoff)
@@ -365,12 +396,20 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * is not kept. Equal scores keep a stable order (earlier finisher first), so
  * the three lists stay paired the same way on every read.
  */
-export async function topScores(db, city, date, limit = TOP_LIMIT) {
+export async function topScores(
+  db,
+  city,
+  date,
+  limit = TOP_LIMIT,
+  viewerKey = null,
+) {
+  // `cid` is read only to find the viewer's row below; it is never returned.
   const list = db
     .prepare(
       `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
          COALESCE(MAX(CASE WHEN st.last_played_date = s.date
-                           THEN st.current END), 0) AS streak
+                           THEN st.current END), 0) AS streak,
+         s.client_id AS cid
        FROM scores s LEFT JOIN accounts a
            ON s.client_id LIKE 'acct:%'
           AND a.id = CAST(substr(s.client_id, 6) AS INTEGER)
@@ -388,7 +427,7 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
     )
     .bind(city, date)
   const [listRes, countRes] = await db.batch([list, count])
-  return {
+  const board = {
     total: Number(countRes.results[0].total) || 0,
     scores: listRes.results.map((r) => Number(r.score)),
     names: listRes.results.map((r) =>
@@ -396,4 +435,45 @@ export async function topScores(db, city, date, limit = TOP_LIMIT) {
     ),
     streaks: listRes.results.map((r) => Number(r.streak) || 0),
   }
+  if (!viewerKey) return board
+  return {
+    ...board,
+    you: await viewerStanding(db, city, date, viewerKey, listRes.results),
+  }
+}
+
+/**
+ * Where the viewer stands on a day's board: `{ index, rank, score }`, or null
+ * if they have no score that day. `index` is their position in the shown list
+ * (so the client can flag exactly that row, even among tied scores) or null
+ * when they placed below it; `rank` is the competition rank over each player's
+ * best score (ties share a rank). The key itself never leaves the server.
+ */
+async function viewerStanding(db, city, date, viewerKey, shown) {
+  const index = shown.findIndex((r) => r.cid === viewerKey)
+  if (index >= 0) {
+    const score = Number(shown[index].score)
+    // The list is complete above the viewer, so the rank can be read off it.
+    const rank = shown.filter((r) => Number(r.score) > score).length + 1
+    return { index, rank, score }
+  }
+  const mine = await db
+    .prepare(
+      `SELECT MAX(score) AS score FROM scores
+       WHERE city = ?1 AND date = ?2 AND client_id = ?3`,
+    )
+    .bind(city, date, viewerKey)
+    .first()
+  if (mine?.score == null) return null
+  const score = Number(mine.score)
+  const above = await db
+    .prepare(
+      `SELECT COUNT(*) AS n FROM (
+         SELECT MAX(score) AS best FROM scores
+         WHERE city = ?1 AND date = ?2 GROUP BY client_id
+       ) WHERE best > ?3`,
+    )
+    .bind(city, date, score)
+    .first()
+  return { index: null, rank: Number(above?.n || 0) + 1, score }
 }

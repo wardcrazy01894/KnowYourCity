@@ -940,14 +940,14 @@
     "statusNote": "Monument Ave historic mansion landmark; not searched"
   },
   {
-    "id": "brennar-pass",
-    "status": "renamed",
-    "currentName": "Brenner Pass",
+    "id": "brenner-pass",
+    "status": "closed",
+    "currentName": "",
     "fameScore": 35,
     "reviewCount": 1900,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "correct spelling Brenner Pass; open Scott's Addition per Aug 2025 Axios, some listings say closed"
+    "statusNote": "closed 2025; owner opened seafood shack Bar Buoy in the space (Richmond Magazine)"
   },
   {
     "id": "brickfire",
@@ -2087,7 +2087,7 @@
     "reviewCount": 0,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "review 2026-12-06: a Poe statue listed under the bare name \"Edgar Allan Poe\" \u2014 as a prompt it reads as the Poe Museum 1.1 km away; dropped as unplayable"
+    "statusNote": "review 2026-12-06: a Poe statue listed under the bare name \"Edgar Allan Poe\" — as a prompt it reads as the Poe Museum 1.1 km away; dropped as unplayable"
   },
   {
     "id": "edgar-allan-poe-museum",
@@ -2951,13 +2951,13 @@
   },
   {
     "id": "lewis-ginters-mausoleaum",
-    "status": "open",
-    "currentName": "",
+    "status": "renamed",
+    "currentName": "Lewis Ginter's Mausoleum",
     "fameScore": 30,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Landmark scored from memory without search; Ginter mausoleum at Hollywood Cemetery"
+    "statusNote": "Landmark scored from memory without search; Ginter mausoleum at Hollywood Cemetery; OSM name misspelt (Mausoleaum), corrected"
   },
   {
     "id": "libbie-mill-dog-park",
@@ -3841,13 +3841,13 @@
   },
   {
     "id": "sports-backers-stadium",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 55,
     "reviewCount": 150,
     "hasWikipedia": true,
     "isNationalChain": false,
-    "statusNote": "long-standing Richmond stadium near the Boulevard; not searched"
+    "statusNote": "closed: city bought it June 2026 and demolition began for the Diamond District redevelopment (Wikipedia)"
   },
   {
     "id": "spring-park-historic-site",
@@ -7261,13 +7261,13 @@
   },
   {
     "id": "casa-grande",
-    "status": "open",
-    "currentName": "",
-    "fameScore": 32,
-    "reviewCount": 600,
+    "status": "renamed",
+    "currentName": "Los Panchos",
+    "fameScore": 48,
+    "reviewCount": 2914,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "family Mexican restaurant, listings active; address varies between sources"
+    "statusNote": "Google Places 2026-12-07 (owner-approved call): no Casa Grande at this pin; the restaurant at 10921 Midlothian Tpke is Los Panchos, OPERATIONAL, 2914 ratings. Scored as the successor business from its rating count"
   },
   {
     "id": "cava",
@@ -8037,7 +8037,7 @@
     "reviewCount": 600,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "review 2026-12-06: not a place of its own \u2014 an OSM label beside Richmond Raceway that research mistook for Dogwood Dell (which is dogwood-dell-amphitheater, 8 km away); dropped"
+    "statusNote": "review 2026-12-06: not a place of its own — an OSM label beside Richmond Raceway that research mistook for Dogwood Dell (which is dogwood-dell-amphitheater, 8 km away); dropped"
   },
   {
     "id": "domoishi",
@@ -8081,13 +8081,13 @@
   },
   {
     "id": "ghostprint-gallery",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 25,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "gallery since 1999, in Scott's Addition since 2015; shows through 2021 seen"
+    "statusNote": "pin is the old 220 W Broad St space; the gallery moved to Scott's Addition in 2015 and no activity is found after 2021 (web check 2026-12-07)"
   },
   {
     "id": "ginger-juice",
@@ -8703,11 +8703,11 @@
     "id": "kabuto-jr-hibachi-house",
     "status": "open",
     "currentName": "",
-    "fameScore": 18,
-    "reviewCount": 470,
+    "fameScore": 33,
+    "reviewCount": 562,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "listed at 110 N 5th St with ~466 reviews; no closure news, sources thin"
+    "statusNote": "Google Places 2026-12-07: OPERATIONAL at 110 N 5th St, 562 ratings (owner-approved call); fame recalibrated from the review count"
   },
   {
     "id": "kahlos-taqueria-bar",
@@ -8751,13 +8751,13 @@
   },
   {
     "id": "kindred-spirit-brewing",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 28,
     "reviewCount": 560,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Goochland brewery; Satellite brewpub opened in Richmond 2024 per WTVR"
+    "statusNote": "closed May 2025: Kindred Spirit's Satellite brewpub shut after about a year (blurb research); the Goochland brewery is outside the city bounds"
   },
   {
     "id": "kismet",
@@ -9131,13 +9131,13 @@
   },
   {
     "id": "level-asian-fusion-cuisine-taphouse",
-    "status": "open",
-    "currentName": "LEVEL Restaurant & Bar",
-    "fameScore": 25,
-    "reviewCount": 400,
+    "status": "renamed",
+    "currentName": "Level Restaurant & Bar",
+    "fameScore": 38,
+    "reviewCount": 717,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "2007 W Broad St in the Fan; one aggregator asks if closed, unconfirmed"
+    "statusNote": "Google Places 2026-12-07: OPERATIONAL at 2007 W Broad St as 'LEVEL Restaurant & Bar', 717 ratings (owner-approved call); OSM name was outdated; fame recalibrated from the review count"
   },
   {
     "id": "liberty-bar",
@@ -10407,7 +10407,7 @@
     "reviewCount": 60,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "listed on Uber Eats/MapQuest, no closure report found; sister of Nuccio's Ristorante on Courthouse Rd"
+    "statusNote": "listed on Uber Eats/MapQuest, no closure report found; sister of Nuccio's Ristorante on Courthouse Rd; web check 2026-12-07: Slice lists it open with a May 2026 review; no closure report"
   },
   {
     "id": "nuccios-ristorante-pizza",
@@ -10537,7 +10537,7 @@
     "reviewCount": 183,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Midlothian Tpke, Restaurantji lists current hours, 4.6 rating"
+    "statusNote": "Midlothian Tpke, Restaurantji lists current hours, 4.6 rating; web check 2026-12-07: Restaurantji lists current hours; Uber Eats shows Viet Huong at the same address, unresolved"
   },
   {
     "id": "pho-95-hai-ky-mi-gia",
@@ -10667,7 +10667,7 @@
     "reviewCount": 300,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Cary St spot opened 2017; no closure report found, only hours-status listings"
+    "statusNote": "Cary St spot opened 2017; no closure report found, only hours-status listings; web check 2026-12-07: live Toast ordering page, no closure report"
   },
   {
     "id": "shagbark",
@@ -11371,13 +11371,13 @@
   },
   {
     "id": "the-daily-kitchen-bar",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 45,
     "reviewCount": 1500,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "open per OpenTable/Toast; Carytown 2934 W Cary St, local group"
+    "statusNote": "closed Sept 6 2026 for a full renovation into a new concept (Richmond BizSense, 2026-08-28)"
   },
   {
     "id": "the-emerald-lounge",
@@ -12131,13 +12131,13 @@
   },
   {
     "id": "the-queens-library",
-    "status": "open",
+    "status": "closed",
     "currentName": "The Queen's Library Tea Room",
     "fameScore": 25,
     "reviewCount": 400,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "tea room moved from Jackson Ward to Stony Point Fashion Park"
+    "statusNote": "moved out of this pin: relocated to Stony Point Fashion Park in April 2026 — re-added as the-queens-library-tea-room"
   },
   {
     "id": "the-riviere",
@@ -12538,5 +12538,25 @@
     "hasWikipedia": false,
     "isNationalChain": false,
     "statusNote": "opened May 2024 in the Fan per BizSense; Toast ordering active"
+  },
+  {
+    "id": "the-queens-library-tea-room",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 25,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "tea room relocated from 221 E Clay St (Jackson Ward) to Stony Point Fashion Park, space 128, April 2026 (Richmond Magazine; Stony Point press release 2026-04-15); fame carried from the old row by judgement, no Google call"
+  },
+  {
+    "id": "cmx-cinebistro-stony-point",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 35,
+    "reviewCount": 0,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "dine-in cinema at Stony Point Fashion Park; official site and ticketing active (web check 2026-12-07), though parent Cinemex Holdings USA filed for bankruptcy and closed other sites in 2026 — recheck; fame by judgement, no Google call"
   }
 ]

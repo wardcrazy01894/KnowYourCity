@@ -18,7 +18,10 @@
  *   POST /login    { username, pass, clientId? }        → { token, username, name }
  *   POST /logout   { token }                            → {}
  *   POST /me       { token, streaks? } → { username, name, streaks[], days[] }
- *   POST /history  { token } → { username, name, days[{ city, date, score }] }
+ *   POST /board    { city, date, clientId?, token? }
+ *                  → the GET's board + you: { index, rank, score } | null
+ *   POST /history  { token, days?: [city, date, score][] }
+ *                  → { username, name, days[{ city, date, score }] }
  *   POST /name     { token, name }                      → { username, name }
  *   POST /password { token, pass, newPass }             → { username, name }
  * A token never travels in a URL.
@@ -59,6 +62,7 @@ import {
   upsertAndRank,
   validateView,
   topScores,
+  isValidClientId,
   cutoffDateKey,
   pruneOldScores,
   pruneIfDue,
@@ -81,6 +85,8 @@ import {
   absorbStreak,
   readProgress,
   readHistory,
+  saveHistoryDays,
+  validateHistoryDays,
 } from './accounts-lib.mjs'
 
 const MAX_BODY_BYTES = 4_000
@@ -211,11 +217,15 @@ async function accountRoute(route, body, env, ip, now) {
     return [signedIn(account), 200]
   }
 
-  if (route === 'history')
+  if (route === 'history') {
+    // The device may send its own saved days along (bounded, keep-max) so the
+    // account's lifetime history includes what only this device remembers.
+    await saveHistoryDays(db, account.id, validateHistoryDays(body.days, now))
     return [
       { ...signedIn(account), ...(await readHistory(db, account.id)) },
       200,
     ]
+  }
 
   // route === 'me': fold the device's local streaks (one per city) in, then
   // say what the account has (src/lib/sync.ts applies it).
@@ -335,6 +345,40 @@ export default {
       .replace(/\/+$/, '')
       .split('/')
       .pop()
+    // The day's board with the VIEWER's own row flagged. A POST so the token
+    // and device id stay out of the URL. Identity is optional and best-effort:
+    // the account if the token is live, else the device id, else nobody — a
+    // read never fails over who is asking.
+    if (route === 'board') {
+      const vv = validateView({ city: body?.city, date: body?.date })
+      if (!vv.ok) return json({ error: vv.error }, vv.status, headers)
+      try {
+        const account = body.token
+          ? await accountForToken(env.DB, body.token)
+          : null
+        const viewerKey = account
+          ? accountKey(account.id)
+          : isValidClientId(body.clientId)
+            ? body.clientId
+            : null
+        const board = await topScores(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+          undefined,
+          viewerKey,
+        )
+        return json({ ok: true, you: null, ...board }, 200, headers)
+      } catch (e) {
+        console.error('leaderboard read failed', {
+          city: vv.value.city,
+          date: vv.value.date,
+          error: String(e),
+        })
+        return json({ error: 'leaderboard unavailable' }, 503, headers)
+      }
+    }
+
     if (ACCOUNT_ROUTES.has(route)) {
       if (!body || typeof body !== 'object')
         return json({ error: 'invalid json' }, 400, headers)
