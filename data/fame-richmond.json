@@ -940,14 +940,14 @@
     "statusNote": "Monument Ave historic mansion landmark; not searched"
   },
   {
-    "id": "brennar-pass",
-    "status": "renamed",
-    "currentName": "Brenner Pass",
+    "id": "brenner-pass",
+    "status": "closed",
+    "currentName": "",
     "fameScore": 35,
     "reviewCount": 1900,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "correct spelling Brenner Pass; open Scott's Addition per Aug 2025 Axios, some listings say closed"
+    "statusNote": "closed 2025; owner opened seafood shack Bar Buoy in the space (Richmond Magazine)"
   },
   {
     "id": "brickfire",
@@ -2087,7 +2087,7 @@
     "reviewCount": 0,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "review 2026-12-06: a Poe statue listed under the bare name \"Edgar Allan Poe\" \u2014 as a prompt it reads as the Poe Museum 1.1 km away; dropped as unplayable"
+    "statusNote": "review 2026-12-06: a Poe statue listed under the bare name \"Edgar Allan Poe\" — as a prompt it reads as the Poe Museum 1.1 km away; dropped as unplayable"
   },
   {
     "id": "edgar-allan-poe-museum",
@@ -3841,13 +3841,13 @@
   },
   {
     "id": "sports-backers-stadium",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 55,
     "reviewCount": 150,
     "hasWikipedia": true,
     "isNationalChain": false,
-    "statusNote": "long-standing Richmond stadium near the Boulevard; not searched"
+    "statusNote": "closed: city bought it June 2026 and demolition began for the Diamond District redevelopment (Wikipedia)"
   },
   {
     "id": "spring-park-historic-site",
@@ -8037,7 +8037,7 @@
     "reviewCount": 600,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "review 2026-12-06: not a place of its own \u2014 an OSM label beside Richmond Raceway that research mistook for Dogwood Dell (which is dogwood-dell-amphitheater, 8 km away); dropped"
+    "statusNote": "review 2026-12-06: not a place of its own — an OSM label beside Richmond Raceway that research mistook for Dogwood Dell (which is dogwood-dell-amphitheater, 8 km away); dropped"
   },
   {
     "id": "domoishi",
@@ -11371,13 +11371,13 @@
   },
   {
     "id": "the-daily-kitchen-bar",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 45,
     "reviewCount": 1500,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "open per OpenTable/Toast; Carytown 2934 W Cary St, local group"
+    "statusNote": "closed Sept 6 2026 for a full renovation into a new concept (Richmond BizSense, 2026-08-28)"
   },
   {
     "id": "the-emerald-lounge",

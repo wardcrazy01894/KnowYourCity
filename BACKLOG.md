@@ -5,9 +5,10 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1026 rows, 400 in
-      play, no Google calls). (a) Blurbs — 275 of the 400 in-play rows are done
-      (PR #240); the remaining ~125 are being researched and follow in a second
+- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1023 rows, 400 in
+      play, no Google calls). (a) Blurbs — 272 of the 400 in-play rows are done
+      (PR #240; three of its 275 described places that had closed and were
+      removed); the remaining 128 are being researched and follow in a second
       PR (`npm run gen-blurbs`, with `--model opus` and `--skip` the finished
       results). (b) Park/golf
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only

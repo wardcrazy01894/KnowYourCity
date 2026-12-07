@@ -52,4 +52,12 @@ export const DAILY_OVERRIDES: Record<string, readonly string[]> = {
     'wood-iron-gameday',
     'saheb-indian-bistro',
   ],
+  // richmond — pinned 2026-12-07 (pin-day)
+  'richmond:2026-12-07': [
+    'monroe-park',
+    'crossroads-coffee-ice-cream',
+    'jojos-pizza',
+    'blue-bee-cider',
+    'reynolds-gallery',
+  ],
 }
