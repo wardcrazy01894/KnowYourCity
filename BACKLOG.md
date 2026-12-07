@@ -5,13 +5,11 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond park/golf polygons.** Run `npm run add-polygons` for
-      `richmond`, ledger point-only rows, add the city to `complete`. (Everything
-      else from the 2026-12-06 launch is closed: 1022 rows, 400 in play, a blurb
-      on every row, flagged closures and moves resolved, Stony Point swept —
-      Funny Bone is at Short Pump, outside the bounds; CineBistro added. CMX's
-      parent filed for bankruptcy in 2026, so recheck CineBistro on the next
-      status pass.)
+- [x] **Richmond launch follow-ups — closed 2026-12-07.** 1022 rows, 400 in
+      play, a blurb on every row, flagged closures and moves resolved, Stony
+      Point swept, park/golf polygons 31 of 31. One
+      thing to recheck on the next status pass: CMX CinéBistro Stony Point,
+      whose parent filed for bankruptcy in 2026.
 - [x] **Midlothian follow-up — closed 2026-12-07.** Blurbs 67 of 67, polygons
       8 of 8; the owner accepted the 12 manual landmarks' judgement-set fame.
 - [x] **Ann Arbor + State College play-set drift — SHIPPED (PR #204).** Ann

@@ -338,7 +338,7 @@ describe('point-only-by-design ledger', () => {
   // FINISHED — so every in-play park/golf must EITHER have a polygon or be
   // ledgered above. This is the "checked off as done" contract; it goes red if
   // a later dataset change adds an in-play park/golf to a done city without a
-  // polygon (and without a ledger entry). All five cities are currently in
+  // polygon (and without a ledger entry). All seven cities are currently in
   // `complete`; a city is only added once its backfill is finished and any
   // genuine point-only rows are ledgered.
   for (const cityId of pointOnlyByDesign.complete as string[]) {
