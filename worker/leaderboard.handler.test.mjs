@@ -409,32 +409,68 @@ describe('leaderboard worker lazy prune (no cron slot on the free plan)', () => 
 })
 
 describe('leaderboard worker scheduled (retention prune)', () => {
-  // Fake D1 capturing a prepare().bind().run() DELETE.
+  // Fake D1 recording every prepare().bind().run(), in order.
   const prudeDB = () => {
-    const calls = { sql: '', bound: null }
-    const stmt = {
-      bind: (...args) => {
-        calls.bound = args
-        return stmt
-      },
-      run: vi.fn(async () => ({ meta: { changes: 4 } })),
-    }
+    const calls = []
     return {
       calls,
       prepare: vi.fn((sql) => {
-        calls.sql = sql
+        const call = { sql, bound: null }
+        calls.push(call)
+        const stmt = {
+          bind: (...args) => {
+            call.bound = args
+            return stmt
+          },
+          run: vi.fn(async () => ({ meta: { changes: 4 } })),
+        }
         return stmt
       }),
     }
   }
-  const ctx = () => ({ waitUntil: (p) => p })
+  // Collects what the handler hands to waitUntil so a test can await it.
+  const ctx = () => {
+    const pending = []
+    return { pending, waitUntil: (p) => pending.push(p) }
+  }
 
-  it('prunes scores older than the retention cutoff', async () => {
+  it('archives accounts’ days, THEN prunes scores older than the retention cutoff', async () => {
     const db = prudeDB()
-    await handler.scheduled({}, { DB: db }, ctx())
-    expect(db.calls.sql).toMatch(/DELETE FROM scores WHERE date <\s*\?1/)
-    // Bound cutoff is a YYYY-MM-DD date key.
-    expect(db.calls.bound[0]).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const c = ctx()
+    await handler.scheduled({}, { DB: db }, c)
+    await Promise.all(c.pending)
+    const [archive, prune] = db.calls
+    // Lifetime history is saved before anything is deleted (migration 0006).
+    expect(archive.sql).toMatch(/INSERT INTO day_scores/)
+    expect(prune.sql).toMatch(/DELETE FROM scores WHERE date <\s*\?1/)
+    // Bound cutoff is a YYYY-MM-DD date key — the same one for both.
+    expect(prune.bound[0]).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(archive.bound).toEqual([null, prune.bound[0]])
+  })
+
+  it('deletes NOTHING when the archive fails (e.g. deployed before migration 0006)', async () => {
+    const sqls = []
+    const db = {
+      prepare: vi.fn((sql) => {
+        sqls.push(sql)
+        return {
+          bind: () => ({
+            run: async () => {
+              if (/day_scores/.test(sql))
+                throw new Error('no such table: day_scores')
+              return { meta: { changes: 9 } }
+            },
+          }),
+        }
+      }),
+    }
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const c = ctx()
+    await handler.scheduled({}, { DB: db }, c)
+    await Promise.allSettled(c.pending)
+    expect(sqls.some((s) => /DELETE FROM scores/.test(s))).toBe(false)
+    expect(JSON.stringify(spy.mock.calls)).toMatch(/prune/i)
+    spy.mockRestore()
   })
 
   it('is a no-op when D1 is not bound', async () => {

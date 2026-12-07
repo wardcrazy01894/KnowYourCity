@@ -88,6 +88,25 @@ export function buildCityStats(
   }
 }
 
+/**
+ * The days this device should add to the account's history: every saved day
+ * the server does not have yet, or has at a lower total. `[city, date, score]`
+ * tuples (lib/account.ts HistoryTuple), oldest first so that when an upload is
+ * chunked, the days closest to falling out of reach go first.
+ */
+export function daysToUpload(
+  local: ReadonlyArray<{ id: string; state: PersistedState }>,
+  serverDays: ReadonlyArray<ServerDay & { city: string }>,
+): Array<[string, string, number]> {
+  const known = new Map(serverDays.map((d) => [`${d.city}|${d.date}`, d.score]))
+  const out: Array<[string, string, number]> = []
+  for (const { id, state } of local)
+    for (const [date, score] of bestByDay(state))
+      if ((known.get(`${id}|${date}`) ?? -1) < score)
+        out.push([id, date, score])
+  return out.sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
+}
+
 export interface StatsInput {
   id: string
   short: string

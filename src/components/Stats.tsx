@@ -9,15 +9,22 @@
  */
 
 import { useEffect, useState } from 'react'
-import { fetchHistory, loadAccount, type HistoryDay } from '../lib/account'
+import {
+  fetchHistory,
+  HISTORY_UPLOAD_CHUNK,
+  loadAccount,
+  type HistoryDay,
+} from '../lib/account'
 
 import { CITIES } from '../lib/cities'
 import { getDateKey, ROUNDS_PER_DAY } from '../lib/daily'
 import { MAX_ROUND_SCORE } from '../lib/scoring'
 import { defaultState, loadState, type PersistedState } from '../lib/storage'
-import { buildStats, type CityStats } from '../lib/stats'
+import { buildStats, daysToUpload, type CityStats } from '../lib/stats'
 
 const MAX_TOTAL = ROUNDS_PER_DAY * MAX_ROUND_SCORE
+/** Upload requests per visit, at most (HISTORY_UPLOAD_CHUNK days each). */
+const MAX_UPLOADS = 5
 
 /** A day's color on the strip: strong / fair / rough, or unplayed. */
 function dayColor(score: number | null): string {
@@ -123,13 +130,42 @@ export function Stats({
   useEffect(() => {
     if (!account) return
     let live = true
-    fetchHistory(account.token).then((r) => {
+    const run = async () => {
+      const first = await fetchHistory(account.token)
       if (!live) return
-      if (r.ok) setServer(r.days)
-      // 401: the session ended elsewhere (password changed, signed out of all
-      // devices). The app's own sync handles the sign-out; here just say so.
-      else setServer(r.status === 401 ? 'signed-out' : 'failed')
-    })
+      if (!first.ok) {
+        // 401: the session ended elsewhere (password changed, signed out of
+        // all devices). The app's own sync handles the sign-out; just say so.
+        setServer(first.status === 401 ? 'signed-out' : 'failed')
+        return
+      }
+      setServer(first.days)
+      // Add what only this device remembers to the account's history, so it
+      // shows on the account's other devices too. Never another account's
+      // days (ownState). Chunked to the server's per-request cap; anything
+      // past MAX_UPLOADS chunks goes up on a later visit. Best-effort: the
+      // page already shows these days from local storage either way.
+      const mine = daysToUpload(
+        CITIES.map((c) => ({
+          id: c.id,
+          state: ownState(loadState(c.id), account.username),
+        })),
+        first.days,
+      )
+      for (
+        let i = 0;
+        i < mine.length && i < MAX_UPLOADS * HISTORY_UPLOAD_CHUNK;
+        i += HISTORY_UPLOAD_CHUNK
+      ) {
+        const r = await fetchHistory(
+          account.token,
+          mine.slice(i, i + HISTORY_UPLOAD_CHUNK),
+        )
+        if (!live || !r.ok) return
+        setServer(r.days)
+      }
+    }
+    run()
     return () => {
       live = false
     }
@@ -174,7 +210,7 @@ export function Stats({
       </div>
       <p style={{ marginTop: 0, opacity: 0.7, fontSize: 14 }}>
         {Array.isArray(server)
-          ? `Daily games on ${account?.name ?? 'your account'}: everything this device recorded, plus the last 90 days from your other devices.`
+          ? `Daily games on ${account?.name ?? 'your account'}: your whole history, from every device you have signed in on.`
           : server === 'failed'
             ? 'Couldn’t reach the server, so this shows only the games finished on this device.'
             : server === 'signed-out'

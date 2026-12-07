@@ -233,6 +233,22 @@ describe('history — the account’s past days, for the stats page', () => {
     expect(Object.keys(h.days[0]).sort()).toEqual(['city', 'date', 'score'])
   })
 
+  it('takes the device’s own saved days and answers with the merged history', async () => {
+    const reg = await call('/register', { username: 'spicy_al', pass: PASS })
+    await submit({ token: reg.token, clientId: COMPUTER })
+    const h = await call('/history', {
+      token: reg.token,
+      days: [
+        ['seattle', '2026-06-15', 455],
+        ['atlantis', '2026-06-15', 455],
+      ],
+    })
+    expect(h.days).toEqual([
+      { city: 'seattle', date: '2026-06-15', score: 455 },
+      { city: 'stpete', date: TODAY, score: 400 },
+    ])
+  })
+
   it('refuses a missing or unknown token', async () => {
     expect((await call('/history', {})).status).toBe(401)
     expect((await call('/history', { token: 'f'.repeat(48) })).status).toBe(401)

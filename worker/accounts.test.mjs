@@ -19,6 +19,8 @@ import {
   foldIntoAccount,
   readProgress,
   readHistory,
+  saveHistoryDays,
+  validateHistoryDays,
   MAX_SESSIONS_PER_ACCOUNT,
   EPOCH_DATE_KEY,
 } from './accounts-lib.mjs'
@@ -29,6 +31,7 @@ import {
   upsertAndRank,
   updateStreak,
   topScores,
+  pruneOldScores,
 } from './leaderboard-lib.mjs'
 
 /**
@@ -487,6 +490,136 @@ describe('accounts in D1', () => {
     it('is empty for a brand-new account', async () => {
       const { value: acct } = await make()
       expect(await readHistory(db, acct.id)).toEqual({ days: [] })
+    })
+  })
+
+  describe('lifetime history — day_scores outlives the retention prune', () => {
+    const put = (clientId, city, date, score, lineup = 'aaaa') =>
+      upsertAndRank(db, { city, date, clientId, score, lineup }, MS)
+
+    it('keeps a day the account read before the prune removed its score row', async () => {
+      const { value: acct } = await make()
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-07-01', 420)
+      expect((await readHistory(db, acct.id)).days).toHaveLength(1)
+      await pruneOldScores(db, '2026-11-01')
+      expect(await readHistory(db, acct.id)).toEqual({
+        days: [{ city: 'stpete', date: '2026-07-01', score: 420 }],
+      })
+    })
+
+    it('the prune itself archives every account’s days first — even one never read — but not anonymous devices', async () => {
+      const { value: acct } = await make()
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-07-01', 300, 'aaaa')
+      await put(key, 'stpete', '2026-07-01', 410, 'bbbb') // replay: best wins
+      await put('device-uuid-1234', 'stpete', '2026-07-01', 499)
+      expect(await pruneOldScores(db, '2026-11-01')).toBe(3)
+      expect(await readHistory(db, acct.id)).toEqual({
+        days: [{ city: 'stpete', date: '2026-07-01', score: 410 }],
+      })
+      const all = await db.prepare('SELECT client_id FROM day_scores').all()
+      expect(all.results.map((r) => r.client_id)).toEqual([key])
+    })
+
+    it('stores days a device uploads, keeping the better score either way', async () => {
+      const { value: acct } = await make()
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-11-12', 400)
+      await saveHistoryDays(db, acct.id, [
+        { city: 'stpete', date: '2026-06-20', score: 350 }, // only the device knows
+        { city: 'stpete', date: '2026-11-12', score: 250 }, // server has better
+        { city: 'seattle', date: '2026-06-21', score: 500 },
+      ])
+      await saveHistoryDays(db, acct.id, [
+        { city: 'stpete', date: '2026-06-20', score: 100 }, // never lowers
+      ])
+      expect(await readHistory(db, acct.id)).toEqual({
+        days: [
+          { city: 'seattle', date: '2026-06-21', score: 500 },
+          { city: 'stpete', date: '2026-06-20', score: 350 },
+          { city: 'stpete', date: '2026-11-12', score: 400 },
+        ],
+      })
+    })
+
+    it('re-reading or re-uploading an unchanged history writes no rows', async () => {
+      const { value: acct } = await make()
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-11-12', 400)
+      await readHistory(db, acct.id)
+      // Count real row changes by wrapping run(): the second pass must be 0.
+      let changes = 0
+      const counting = {
+        ...db,
+        prepare: (sql) => {
+          const st = db.prepare(sql)
+          const wrap = (x) => ({
+            ...x,
+            run: () => {
+              const r = x.run()
+              changes += r.meta.changes
+              return r
+            },
+          })
+          return { ...wrap(st), bind: (...a) => wrap(st.bind(...a)) }
+        },
+      }
+      await readHistory(counting, acct.id)
+      await saveHistoryDays(counting, acct.id, [
+        { city: 'stpete', date: '2026-11-12', score: 400 },
+        { city: 'stpete', date: '2026-11-12', score: 120 },
+      ])
+      expect(changes).toBe(0)
+      await saveHistoryDays(counting, acct.id, [
+        { city: 'stpete', date: '2026-11-12', score: 450 },
+      ])
+      expect(changes).toBe(1)
+      expect((await readHistory(db, acct.id)).days[0].score).toBe(450)
+    })
+
+    it('a day adopted from an anonymous device at sign-in joins the history', async () => {
+      const { value: acct } = await make()
+      await put('device-uuid-1234', 'stpete', '2026-11-11', 360)
+      await foldIntoAccount(db, acct.id, { clientId: 'device-uuid-1234' }, MS)
+      expect((await readHistory(db, acct.id)).days).toEqual([
+        { city: 'stpete', date: '2026-11-11', score: 360 },
+      ])
+    })
+  })
+
+  describe('validateHistoryDays — an upload is bounded, like a streak claim', () => {
+    const ok = ['stpete', '2026-11-10', 400]
+    it('accepts [city, date, score] tuples and returns them as rows', () => {
+      expect(validateHistoryDays([ok], NOW)).toEqual([
+        { city: 'stpete', date: '2026-11-10', score: 400 },
+      ])
+    })
+    it('drops unknown cities, impossible dates and scores, and junk', () => {
+      const bad = [
+        ['atlantis', '2026-11-10', 400],
+        ['stpete', '2026-99-99', 400],
+        ['stpete', '2026-05-31', 400], // before the game existed
+        ['stpete', '2026-11-14', 400], // in the future (NOW is the 12th)
+        ['stpete', '2026-11-10', 501],
+        ['stpete', '2026-11-10', -1],
+        ['stpete', '2026-11-10', 3.5],
+        'nope',
+        null,
+        { city: 'stpete', date: '2026-11-10', score: 400 },
+      ]
+      expect(validateHistoryDays([...bad, ok], NOW)).toHaveLength(1)
+      expect(validateHistoryDays('nope', NOW)).toEqual([])
+    })
+    it('keeps one row per city-day (the best) and caps how many it takes', () => {
+      expect(
+        validateHistoryDays(
+          [ok, ['stpete', '2026-11-10', 450], ['stpete', '2026-11-10', 100]],
+          NOW,
+        ),
+      ).toEqual([{ city: 'stpete', date: '2026-11-10', score: 450 }])
+      const many = Array.from({ length: 500 }, () => ok)
+      expect(validateHistoryDays(many, NOW).length).toBeLessThanOrEqual(1)
     })
   })
 
