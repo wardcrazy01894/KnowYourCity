@@ -240,6 +240,21 @@ export async function changePassword(
 export const fetchMe = (token: string, streaks?: CityStreak[]) =>
   post<Me>('me', { token, streaks })
 
+/** One day the account has a score for (its best that day). */
+export interface HistoryDay {
+  city: string
+  /** YYYY-MM-DD, the city's own day. */
+  date: string
+  score: number
+}
+
+/**
+ * Every day the account still has a score for, across all its devices — as
+ * far back as the server keeps scores (90 days). For the stats page.
+ */
+export const fetchHistory = (token: string) =>
+  post<Identity & { days: HistoryDay[] }>('history', { token })
+
 /** A sentence for the dialog from a failed call. */
 export function friendlyError(r: { error: string; status?: number }): string {
   if (r.error === 'network error' || r.error === 'offline')

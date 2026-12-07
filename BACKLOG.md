@@ -19,15 +19,15 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       rows and add the city to `complete` in `data/point-only-by-design.json`.
       (b) The 12 manual landmarks carry judgement-set fame — recalibrate if the
       owner (a local) disagrees. (Blurbs are done: 67 of 67.)
-- [ ] **Leaderboard: server-side "you" row + a stats page** (found comparing
-      with SpicyMusicTrivia, 2026-12-06; accounts/sync themselves are at parity
-      or ahead). The board read is anonymous, so the client guesses the viewer's
+- [ ] **Leaderboard: server-side "you" row** (found comparing with
+      SpicyMusicTrivia, 2026-12-06; accounts/sync themselves are at parity or
+      ahead). The board read is anonymous, so the client guesses the viewer's
       row by score then name — tied anonymous rows can be misflagged, and the
       standalone leaderboards screen highlights nobody. SMT sends the token and
-      the server flags `you` (and appends the row when off the top). SMT also has
-      a "Your stats" page (days played, average/best, streaks, 30-day strip) that
-      KYC could build from the local `history`.
-
+      the server flags `you` (and appends the row when off the top). The stats
+      page from the same comparison shipped (PLAN §5.14), including the
+      account's last 90 days from every device; keeping account history beyond
+      the 90-day prune would need a slim per-day table (a migration).
 - [x] **Ann Arbor + State College play-set drift — SHIPPED (PR #204).** Ann
       Arbor had 7 benched rows outranking its in-play floor and State College 2,
       all local-chain branches added without a re-cap. The PR also added the CI

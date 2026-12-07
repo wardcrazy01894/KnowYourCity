@@ -48,6 +48,7 @@ export function CityPicker({
   onAccount,
   accountLabel,
   onLeaderboards,
+  onStats,
 }: {
   onPick: (id: string) => void
   onSearch: () => void
@@ -58,6 +59,8 @@ export function CityPicker({
   accountLabel?: string
   /** Opens today's leaderboards. Absent when the leaderboard is off. */
   onLeaderboards?: () => void
+  /** Opens "Your stats". */
+  onStats?: () => void
 }) {
   return (
     <main
@@ -138,6 +141,20 @@ export function CityPicker({
         >
           🐛 Report a bug
         </button>
+        {onStats && (
+          <button
+            onClick={onStats}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#7fb2ff',
+              cursor: 'pointer',
+              font: 'inherit',
+            }}
+          >
+            📊 Your stats
+          </button>
+        )}
         {onLeaderboards && (
           <button
             onClick={onLeaderboards}

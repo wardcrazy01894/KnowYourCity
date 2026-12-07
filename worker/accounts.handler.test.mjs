@@ -176,6 +176,27 @@ describe('a submit carries the device’s own streak for that city', () => {
   })
 })
 
+describe('history — the account’s past days, for the stats page', () => {
+  it('returns each day the account played, signed in only', async () => {
+    const reg = await call('/register', { username: 'spicy_al', pass: PASS })
+    await submit({ token: reg.token, clientId: COMPUTER })
+    const h = await call('/history', { token: reg.token })
+    expect(h).toMatchObject({
+      status: 200,
+      ok: true,
+      username: 'spicy_al',
+      days: [{ city: 'stpete', date: TODAY, score: 400 }],
+    })
+    // Never ids, tokens, lineups or rounds.
+    expect(Object.keys(h.days[0]).sort()).toEqual(['city', 'date', 'score'])
+  })
+
+  it('refuses a missing or unknown token', async () => {
+    expect((await call('/history', {})).status).toBe(401)
+    expect((await call('/history', { token: 'f'.repeat(48) })).status).toBe(401)
+  })
+})
+
 describe('register', () => {
   it('creates the account and signs this device in', async () => {
     const r = await call('/register', {
