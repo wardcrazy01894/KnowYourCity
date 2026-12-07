@@ -76,7 +76,10 @@ export function Leaderboard({
       // The server said where we stand (it knows whose row is whose): use
       // exactly that — right among tied rows, and with no score passed in
       // (the standalone leaderboards screen).
-      if (data.you !== undefined) {
+      // …unless it says "no score from you" while this screen HOLDS one (the
+      // submit is still in flight, or failed): then keep the local match below
+      // rather than show a finisher no row at all.
+      if (data.you || (data.you === null && yourScore === undefined)) {
         setState({
           phase: 'ready',
           rows: buildLeaderboardRows(

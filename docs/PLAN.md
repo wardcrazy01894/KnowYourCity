@@ -667,7 +667,9 @@ streaks[]}` (top 100, desc, equal scores in a stable order so the three
   among tied anonymous scores, and on the standalone screen with no finished
   game. The id is used only server-side and never returned. Against a worker
   that predates `/board` the client falls back to the anonymous GET and to
-  matching by score, then name (`buildLeaderboardRows`). The GET is rate-limited like the POST and
+  matching by score, then name (`buildLeaderboardRows`) — as it also does when
+  the server has no score yet for a viewer whose results screen holds one (a
+  submit still in flight, or failed). The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
