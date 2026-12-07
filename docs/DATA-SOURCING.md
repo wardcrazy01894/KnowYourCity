@@ -703,9 +703,14 @@ rather than wasting time on overloaded mirrors.
 simplifyToCap → finalizeRing`). Chicago was completed this way. Folding a bulk
 > mode into the script is a tracked follow-up.
 
-**Current status: all seven cities are polygon-complete** (Richmond 2026-12-07: all 31 in-play park/golf rows have a ring — 7 from Overpass before its mirrors went down, 22 from Nominatim's `polygon_geojson` for the same OSM objects, and the Ginter Park and Bon Air historic districts, which OSM maps only as points, from the National Park Service's public-domain National Register GIS layer, whose district polygons are coarse circumscribed boundaries) (`complete` in
+**Current status: all seven cities are polygon-complete** (`complete` in
 `data/point-only-by-design.json`): St. Pete, State College, Ann Arbor, Seattle,
-Chicago, Midlothian. Every in-play `park`/`golf_course` has a polygon or is ledgered as
+Chicago, Midlothian, Richmond. Richmond (2026-12-07): all 31 in-play park/golf
+rows have a ring — 7 from Overpass before its mirrors went down, 22 from
+Nominatim's `polygon_geojson` for the same OSM objects, and the Ginter Park and
+Bon Air historic districts, which OSM maps only as points, from the National
+Park Service's public-domain National Register GIS layer, whose district
+polygons are coarse circumscribed boundaries. Every in-play `park`/`golf_course` has a polygon or is ledgered as
 point-only by design. Highlights:
 
 - **St. Pete**: five name-mismatch misses resolved via `NAME_OVERRIDES` (Mangrove
