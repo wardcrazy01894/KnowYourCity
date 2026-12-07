@@ -9,6 +9,7 @@ import statecollege from '../../public/locations.statecollege.json'
 import annarbor from '../../public/locations.annarbor.json'
 import seattle from '../../public/locations.seattle.json'
 import chicago from '../../public/locations.chicago.json'
+import richmond from '../../public/locations.richmond.json'
 import midlothian from '../../public/locations.midlothian.json'
 
 const DATASETS: Record<string, LocationsFile> = {
@@ -17,6 +18,7 @@ const DATASETS: Record<string, LocationsFile> = {
   annarbor: annarbor as unknown as LocationsFile,
   seattle: seattle as unknown as LocationsFile,
   chicago: chicago as unknown as LocationsFile,
+  richmond: richmond as unknown as LocationsFile,
   midlothian: midlothian as unknown as LocationsFile,
 }
 

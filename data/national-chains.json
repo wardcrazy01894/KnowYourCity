@@ -171,6 +171,7 @@
   ],
   "keepRegional_note": "FL-regional brands intentionally NOT listed (they stay): Publix, Beef 'O' Brady's, Miller's Ale House, PDQ, Pollo Tropical, Tijuana Flats, Burger Monger (St. Pete-founded), Bavaro's, Oak & Stone, Pipo's, Mr. Empanada, Leverock's, Flippers Pizzeria, Fresh Kitchen, Fitlife Foods, Datz, Square 1 Burgers, Pincho. Borderline FL-origin-but-now-big (Tropical Smoothie, Sonny's BBQ, Hawkers, Maple Street Biscuit, Kobe) left off pending an owner call.",
   "keepIds": {
+    "bill-bojangles-robinson-statue": "Richmond's Jackson Ward statue of dancer Bill 'Bojangles' Robinson — not the Bojangles chain",
     "chilis-south-indian-cuisine": "Seattle South-Indian restaurant — not Chili's the chain",
     "village-inn": "Chicago's local 'The Village Inn Bar' — not the Village Inn chain (St. Pete's actual chain is fame-flagged isNationalChain)"
   }

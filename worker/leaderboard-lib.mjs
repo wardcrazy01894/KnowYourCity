@@ -30,6 +30,7 @@ export const CITY_TZ = {
   annarbor: 'America/Detroit',
   seattle: 'America/Los_Angeles',
   chicago: 'America/Chicago',
+  richmond: 'America/New_York',
   midlothian: 'America/New_York',
 }
 

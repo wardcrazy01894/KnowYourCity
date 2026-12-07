@@ -22,7 +22,10 @@ describe('cities registry', () => {
   })
 
   it('keeps bonus cities (Midlothian) apart from the main ones', () => {
-    expect(BONUS_CITIES.map((c) => c.id)).toContain('midlothian')
+    expect(BONUS_CITIES.map((c) => c.id).sort()).toEqual([
+      'midlothian',
+      'richmond',
+    ])
     expect(BONUS_CITIES.every((c) => c.bonus === true)).toBe(true)
     expect(MAIN_CITIES.length + BONUS_CITIES.length).toBe(CITIES.length)
     // A bonus city is a full city everywhere else: resolvable by id / ?city=.

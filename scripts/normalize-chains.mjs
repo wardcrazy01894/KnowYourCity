@@ -260,7 +260,15 @@ async function main() {
   let tR = 0
   const cityIds = only
     ? [only]
-    : ['stpete', 'statecollege', 'annarbor', 'seattle', 'chicago', 'midlothian']
+    : [
+        'stpete',
+        'statecollege',
+        'annarbor',
+        'seattle',
+        'chicago',
+        'richmond',
+        'midlothian',
+      ]
   for (const cityId of cityIds) {
     const { brands, renamed } = await processCity(
       cityId,

@@ -180,7 +180,7 @@ typecheck/lint/format/test/secret-scan; `main` is protected (PR-only).
     medium / 20% hard** (e.g. 500 → 200/200/100). The rest stay in the dataset as
     `inPlay: false` with their `fameScore` but **no** `difficulty`; selection
     filters them out. Current caps: St. Pete 400, Ann Arbor 300, State College
-    200, Seattle 500, Chicago 700. See `docs/DATA-SOURCING.md` §4c.
+    200, Seattle 500, Chicago 700, Richmond 400, Midlothian 60. See `docs/DATA-SOURCING.md` §4c.
   - **Category plan** (`CATEGORY_PLAN`, legacy fallback): for cities **not yet
     enriched** with difficulty, the 5 rounds are filled by category in order —
     **cafe → restaurant → bar → landmark → wildcard** (_landmark_ = anything that
@@ -251,7 +251,8 @@ by `fetch-food` — alongside notable landmarks from `fetch-pois`.
 Difficulty is added **one city at a time** (each needs its own fame pass). A city
 without it keeps the legacy category plan, so partial rollout is safe.
 **Status: all 5 main cities enriched — St. Petersburg, State College, Ann Arbor,
-Seattle, and Chicago — plus the bonus city Midlothian (playCap 60). The
+Seattle, and Chicago — plus the bonus cities Richmond (playCap 400) and
+Midlothian (playCap 60). The
 difficulty rollout is complete for every registered city.**
 Re-run a city's pass when its dataset changes materially, and any newly-added
 locations must be scored too (the percentile buckets are city-relative, so they
@@ -572,8 +573,7 @@ http://localhost:5173/ (the site serves from the root — `base: '/'`).
 ## 9. Multi-city (implemented)
 
 The app ships **5 main cities** — St. Pete, State College, Ann Arbor, Seattle,
-Chicago — and **1 bonus city**, Midlothian, VA (Richmond, VA is in progress:
-its fame research is unfinished — `BACKLOG.md`).
+Chicago — and **2 bonus cities**, Richmond, VA and Midlothian, VA.
 A **landing picker** (`CityPicker`) chooses the city; the choice is saved
 (localStorage `kyc:city` + `?city=` in the URL). Each city is data:
 

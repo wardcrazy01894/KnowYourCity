@@ -381,6 +381,7 @@ async function main() {
     annarbor: false,
     seattle: false,
     chicago: true,
+    richmond: false,
     midlothian: false,
   }
   const cityArg = args.find((a) => !a.startsWith('--'))

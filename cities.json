@@ -60,6 +60,19 @@
     "playCap": 700
   },
   {
+    "id": "richmond",
+    "name": "Richmond, VA",
+    "short": "Richmond",
+    "timeZone": "America/New_York",
+    "bounds": [
+      [37.45, -77.6],
+      [37.6, -77.39]
+    ],
+    "target": null,
+    "playCap": 400,
+    "bonus": true
+  },
+  {
     "id": "midlothian",
     "name": "Midlothian, VA",
     "short": "Midlothian",
