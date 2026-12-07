@@ -5,8 +5,9 @@
 **A daily "where is it?" map-guessing game for local landmarks** — like
 [maptap.gg](https://maptap.gg) / GeoGuessr Daily, but for your city.
 
-🌎 Cities: **St. Petersburg · State College · Ann Arbor · Seattle · Chicago**
-&nbsp;·&nbsp; bonus: **Richmond, VA · Midlothian, VA**
+🌎 **Five cities with special relevance to Spicy Al** (St. Petersburg · State College ·
+Ann Arbor · Seattle · Chicago) &nbsp;·&nbsp; **plus bonus cities** (Richmond, VA ·
+Midlothian, VA)
 
 [![CI](https://github.com/wardcrazy01894/KnowYourCity/actions/workflows/ci.yml/badge.svg)](https://github.com/wardcrazy01894/KnowYourCity/actions/workflows/ci.yml)
 &nbsp;·&nbsp; React + TypeScript + Vite + Leaflet
