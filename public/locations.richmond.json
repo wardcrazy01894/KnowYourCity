@@ -802,7 +802,7 @@
       "lat": 37.551518,
       "lng": -77.473139,
       "category": "restaurant",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "inPlay": true,
       "fameScore": 42,
       "clue": null,
@@ -3682,20 +3682,6 @@
       "attribution": "OpenStreetMap ODbL"
     },
     {
-      "id": "casa-grande",
-      "name": "Casa Grande",
-      "lat": 37.506012,
-      "lng": -77.598859,
-      "category": "restaurant",
-      "difficulty": "medium",
-      "inPlay": true,
-      "fameScore": 32,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
-    },
-    {
       "id": "catch-of-the-day",
       "name": "Catch of the Day",
       "lat": 37.501747,
@@ -3740,8 +3726,7 @@
       "lat": 37.54387,
       "lng": -77.439789,
       "category": "landmark",
-      "difficulty": "hard",
-      "inPlay": true,
+      "inPlay": false,
       "fameScore": 28,
       "clue": null,
       "photoUrl": null,
@@ -4202,6 +4187,20 @@
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "cmx-cinebistro-stony-point",
+      "name": "CMX CinéBistro Stony Point",
+      "lat": 37.5513781,
+      "lng": -77.572576,
+      "category": "venue",
+      "difficulty": "medium",
+      "inPlay": true,
+      "fameScore": 35,
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
       "attribution": "OpenStreetMap ODbL"
     },
     {
@@ -5007,7 +5006,7 @@
       "lat": 37.590839,
       "lng": -77.453388,
       "category": "restaurant",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "inPlay": true,
       "fameScore": 30,
       "clue": null,
@@ -8069,6 +8068,21 @@
       "photoUrl": null,
       "source": "overpass",
       "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "los-panchos",
+      "name": "Los Panchos",
+      "lat": 37.506012,
+      "lng": -77.598859,
+      "category": "restaurant",
+      "difficulty": "easy",
+      "inPlay": true,
+      "fameScore": 48,
+      "clue": null,
+      "photoUrl": null,
+      "source": "overpass",
+      "attribution": "OpenStreetMap ODbL",
+      "lastVerified": "2026-12-07"
     },
     {
       "id": "lost-letter",

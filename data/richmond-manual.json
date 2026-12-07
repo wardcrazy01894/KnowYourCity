@@ -2,6 +2,17 @@
   "note": "Curated entries for Richmond. Coordinates from Nominatim (OSM); no Google calls. Matching ids replace OSM candidates on a build-city rebuild.",
   "locations": [
     {
+      "id": "cmx-cinebistro-stony-point",
+      "name": "CMX CinéBistro Stony Point",
+      "lat": 37.5513781,
+      "lng": -77.572576,
+      "category": "venue",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
       "id": "the-queens-library-tea-room",
       "name": "The Queen's Library Tea Room",
       "lat": 37.5504943,

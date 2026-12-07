@@ -5,22 +5,15 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1021 rows, 400 in
-      play, no Google calls). (a) Blurbs — the in-play set is done, 400 of 400
-      (346 with a story), and so are all 621 benched rows (317 with a story).
-      A 2026-12-07 web check of benched rows the research doubted found no
-      closure report for any; the two the web could not settle (Level, Kabuto
-      Jr) were confirmed operational by an owner-approved Google Places lookup
-      and recalibrated into play.
-      Stony Point sweep: Funny Bone and CineBistro are not in the dataset.
-      (b) Park/golf
-      polygons — run `npm run add-polygons` for `richmond`, ledger point-only
-      rows, add the city to `complete`. (c) playCap 400 puts the in-play floor
-      at fame 28; re-judge after the owner has played it.
-- [ ] **Midlothian follow-up.** The 12 manual landmarks carry judgement-set
-      fame — recalibrate if the owner (a local) disagrees. (Blurbs 67 of 67 and
-      park/golf polygons 8 of 8 are done; the last two rings came from Nominatim
-      when Overpass kept failing.)
+- [ ] **Richmond park/golf polygons.** Run `npm run add-polygons` for
+      `richmond`, ledger point-only rows, add the city to `complete`. (Everything
+      else from the 2026-12-06 launch is closed: 1022 rows, 400 in play, a blurb
+      on every row, flagged closures and moves resolved, Stony Point swept —
+      Funny Bone is at Short Pump, outside the bounds; CineBistro added. CMX's
+      parent filed for bankruptcy in 2026, so recheck CineBistro on the next
+      status pass.)
+- [x] **Midlothian follow-up — closed 2026-12-07.** Blurbs 67 of 67, polygons
+      8 of 8; the owner accepted the 12 manual landmarks' judgement-set fame.
 - [x] **Ann Arbor + State College play-set drift — SHIPPED (PR #204).** Ann
       Arbor had 7 benched rows outranking its in-play floor and State College 2,
       all local-chain branches added without a re-cap. The PR also added the CI
