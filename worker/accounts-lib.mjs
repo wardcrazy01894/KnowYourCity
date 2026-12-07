@@ -577,19 +577,22 @@ export function validateHistoryDays(raw, now) {
 /** Store validated uploaded days for an account; a day keeps its best score. */
 export async function saveHistoryDays(db, accountId, days) {
   if (days.length === 0) return
-  const key = accountKey(accountId)
-  await db.batch(
-    days.map((d) =>
-      db
-        .prepare(
-          `INSERT INTO day_scores (client_id, city, date, score)
-           VALUES (?1, ?2, ?3, ?4)
-           ON CONFLICT(client_id, city, date) DO UPDATE SET
-             score = MAX(score, excluded.score)`,
-        )
-        .bind(key, d.city, d.date, d.score),
-    ),
-  )
+  // One statement for the whole upload (the days travel as a JSON array), so
+  // it stays far inside D1's per-query parameter and per-request query limits.
+  await db
+    .prepare(
+      `INSERT INTO day_scores (client_id, city, date, score)
+       SELECT ?1, value ->> 0, value ->> 1, value ->> 2 FROM json_each(?2)
+       WHERE true
+       ON CONFLICT(client_id, city, date) DO UPDATE SET
+         score = excluded.score
+       WHERE excluded.score > day_scores.score`,
+    )
+    .bind(
+      accountKey(accountId),
+      JSON.stringify(days.map((d) => [d.city, d.date, d.score])),
+    )
+    .run()
 }
 
 /**

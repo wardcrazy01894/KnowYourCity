@@ -261,7 +261,10 @@ export async function archiveDayScores(db, { clientId = null, before = null }) {
          AND (?2 IS NULL OR date < ?2)
        GROUP BY client_id, city, date
        ON CONFLICT(client_id, city, date) DO UPDATE SET
-         score = MAX(score, excluded.score)`,
+         score = excluded.score
+       -- Only a BETTER score writes. An unchanged day is skipped outright, so
+       -- re-reading a history costs no row writes (D1's free tier meters them).
+       WHERE excluded.score > day_scores.score`,
     )
     .bind(clientId, before)
     .run()

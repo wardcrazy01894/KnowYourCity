@@ -543,6 +543,41 @@ describe('accounts in D1', () => {
       })
     })
 
+    it('re-reading or re-uploading an unchanged history writes no rows', async () => {
+      const { value: acct } = await make()
+      const key = accountKey(acct.id)
+      await put(key, 'stpete', '2026-11-12', 400)
+      await readHistory(db, acct.id)
+      // Count real row changes by wrapping run(): the second pass must be 0.
+      let changes = 0
+      const counting = {
+        ...db,
+        prepare: (sql) => {
+          const st = db.prepare(sql)
+          const wrap = (x) => ({
+            ...x,
+            run: () => {
+              const r = x.run()
+              changes += r.meta.changes
+              return r
+            },
+          })
+          return { ...wrap(st), bind: (...a) => wrap(st.bind(...a)) }
+        },
+      }
+      await readHistory(counting, acct.id)
+      await saveHistoryDays(counting, acct.id, [
+        { city: 'stpete', date: '2026-11-12', score: 400 },
+        { city: 'stpete', date: '2026-11-12', score: 120 },
+      ])
+      expect(changes).toBe(0)
+      await saveHistoryDays(counting, acct.id, [
+        { city: 'stpete', date: '2026-11-12', score: 450 },
+      ])
+      expect(changes).toBe(1)
+      expect((await readHistory(db, acct.id)).days[0].score).toBe(450)
+    })
+
     it('a day adopted from an anonymous device at sign-in joins the history', async () => {
       const { value: acct } = await make()
       await put('device-uuid-1234', 'stpete', '2026-11-11', 360)
