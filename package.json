@@ -6,7 +6,7 @@
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
-  "description": "A daily 'where is it?' map-guessing game for local landmarks — St. Pete, State College, Ann Arbor, Seattle, Chicago, plus bonus city Midlothian, VA.",
+  "description": "A daily 'where is it?' map-guessing game for local landmarks — St. Pete, State College, Ann Arbor, Seattle, Chicago, plus bonus cities Richmond and Midlothian, VA.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

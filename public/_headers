@@ -22,6 +22,9 @@
 /locations.statecollege.json
   Cache-Control: no-cache, must-revalidate
 
+/locations.richmond.json
+  Cache-Control: no-cache, must-revalidate
+
 /locations.midlothian.json
   Cache-Control: no-cache, must-revalidate
 
@@ -42,6 +45,9 @@
   Cache-Control: no-cache, must-revalidate
 
 /blurbs.statecollege.json
+  Cache-Control: no-cache, must-revalidate
+
+/blurbs.richmond.json
   Cache-Control: no-cache, must-revalidate
 
 /blurbs.midlothian.json

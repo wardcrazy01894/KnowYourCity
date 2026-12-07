@@ -250,7 +250,8 @@ by `fetch-food` — alongside notable landmarks from `fetch-pois`.
 Difficulty is added **one city at a time** (each needs its own fame pass). A city
 without it keeps the legacy category plan, so partial rollout is safe.
 **Status: all 5 main cities enriched — St. Petersburg, State College, Ann Arbor,
-Seattle, and Chicago — plus the bonus city Midlothian (playCap 60). The
+Seattle, and Chicago — plus the bonus cities Richmond (playCap 400) and
+Midlothian (playCap 60). The
 difficulty rollout is complete for every registered city.**
 Re-run a city's pass when its dataset changes materially, and any newly-added
 locations must be scored too (the percentile buckets are city-relative, so they
@@ -532,8 +533,7 @@ http://localhost:5173/ (the site serves from the root — `base: '/'`).
 ## 9. Multi-city (implemented)
 
 The app ships **5 main cities** — St. Pete, State College, Ann Arbor, Seattle,
-Chicago — and **1 bonus city**, Midlothian, VA (Richmond, VA is in progress:
-its fame research is unfinished — `BACKLOG.md`).
+Chicago — and **2 bonus cities**, Richmond, VA and Midlothian, VA.
 A **landing picker** (`CityPicker`) chooses the city; the choice is saved
 (localStorage `kyc:city` + `?city=` in the URL). Each city is data:
 
