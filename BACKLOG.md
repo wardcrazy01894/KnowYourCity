@@ -6,8 +6,9 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 ## In progress / next
 
 - [ ] **Richmond follow-ups** (the city shipped 2026-12-06: 1026 rows, 400 in
-      play, no Google calls). (a) Blurbs — no `public/blurbs.richmond.json` yet,
-      so its day recap shows the "not researched" placeholder; 400 in-play rows
+      play, no Google calls). (a) Blurbs — 275 of the 400 in-play rows are done
+      (PR for the first batch, 2026-12-06); the remaining ~125 are being
+      researched and follow in a second PR. For reference: 400 in-play rows
       is about 67 research batches (`npm run gen-blurbs`, with `--model opus`),
       and the search cap (200 a session unless raised) applies. (b) Park/golf
       polygons — run `npm run add-polygons` for `richmond`, ledger point-only

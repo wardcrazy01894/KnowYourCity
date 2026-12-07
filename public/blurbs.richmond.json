@@ -1,0 +1,3552 @@
+{
+  "version": 1,
+  "city": "richmond",
+  "blurbs": {
+    "3-monkeys-bar-and-grill": {
+      "text": "",
+      "descriptor": "Greek-inspired bar and grill at W Main and S Robinson in the Fan",
+      "sources": [
+        "https://richmondbizsense.com/2022/11/08/3-monkeys-in-the-fan-under-new-ownership/"
+      ],
+      "writtenFor": {
+        "name": "3 Monkeys Bar and Grill",
+        "lat": 37.55152,
+        "lng": -77.47314
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "8-12": {
+      "text": "Run by Ed Vasaio of Mamma 'Zu and Edo's Squid fame with partner Brad Wein, this Fan takeout shop makes thin, garlicky pies from a recipe Vasaio learned from his father. Richmond Magazine named it one of the city's 'Supreme 16' pizza places in 2007.",
+      "descriptor": "Thin-crust pizza takeout on Strawberry St in the Fan, from the Edo's Squid team",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/pizza-slice-in-richmond/"
+      ],
+      "writtenFor": {
+        "name": "8 1/2",
+        "lat": 37.55531,
+        "lng": -77.46678
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "821-cafe": {
+      "text": "This diner and bar on the corner of Cary and Cherry streets, where Oregon Hill meets the Fan, has long been a hangout for Richmond's punk and hardcore crowd, and many of its staff played in touring bands. It doubles as a gallery, with local illustrators and painters hung on its walls. The building's first business, opened in 1903, was Union Barbershop.",
+      "descriptor": "Vegetarian- and vegan-friendly diner and bar at Cary & Cherry, Oregon Hill",
+      "sources": [
+        "https://rvamag.com/eatdrink/congrats-821-cafe-a-favorite-richmond-hang-out-turns-twenty.html"
+      ],
+      "writtenFor": {
+        "name": "821 Cafe",
+        "lat": 37.5444,
+        "lng": -77.45271
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "abner-clay-park": {
+      "text": "This roughly 4-acre park on Brook Road sits in historic Jackson Ward. A $1.3 million city renovation that began in 2019 replaced its old gazebo with a pavilion and added a new multi-use lawn, a basketball court and public art.",
+      "descriptor": "Four-acre neighborhood park on Brook Road at Clay St in Jackson Ward",
+      "sources": [
+        "https://richmondbizsense.com/2019/11/06/work-begins-on-1-3-million-abner-clay-park-rehab/"
+      ],
+      "writtenFor": {
+        "name": "Abner Clay Park",
+        "lat": 37.54973,
+        "lng": -77.44236
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "addis-ethiopian-restaurant": {
+      "text": "Named for Ethiopia's capital, Addis Ababa, this Shockoe Bottom spot has served Ethiopian food since 2008. Owner Dilnessaw Bitew moved to Richmond in 1990 and worked in banking and real estate. He stepped in to help a friend run the restaurant and stayed. The kitchen makes everything from scratch, down to the cheese, and the doro wat chicken stew is his favorite dish.",
+      "descriptor": "Ethiopian restaurant on N. 17th St in Shockoe Bottom since 2008",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-addis-ethiopian-restaurant/"
+      ],
+      "writtenFor": {
+        "name": "Addis Ethiopian Restaurant",
+        "lat": 37.53368,
+        "lng": -77.42805
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "agecroft-hall": {
+      "text": "This manor was built in Lancashire, England, in the late 1400s. In 1925 Richmond businessman Thomas C. Williams Jr. bought it at auction, had it taken apart, crated and shipped across the Atlantic, and rebuilt it here by 1928. It now sits on about 23 acres of English-style gardens above the James.",
+      "descriptor": "Tudor manor house museum in Windsor Farms on the James River",
+      "sources": ["https://en.wikipedia.org/wiki/Agecroft_Hall"],
+      "writtenFor": {
+        "name": "Agecroft Hall",
+        "lat": 37.55305,
+        "lng": -77.50507
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "aladdin-express-restaurant": {
+      "text": "",
+      "descriptor": "Late-night halal Middle Eastern counter with hookah at W. Broad and Laurel",
+      "sources": [
+        "https://app.zabihah.com/restaurants/ca6ca0ce-7767-11ef-95ae-6045bdeb9f57/aladdin-express-richmond-va"
+      ],
+      "writtenFor": {
+        "name": "Aladdin Express Restaurant",
+        "lat": 37.54979,
+        "lng": -77.44928
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "alewife": {
+      "text": "Chef Lee Gregory's 2018 Church Hill restaurant cooks Chesapeake Bay seafood and favors abundant fish like mackerel and bluefish, which are usually shipped north, over overfished rockfish. It gives 25 cents from every entrée to the Chesapeake Bay Foundation. Southern Living named it the South's best new restaurant, and GQ put it among America's top new restaurants of 2019.",
+      "descriptor": "Chesapeake Bay seafood restaurant on E. Marshall St in Church Hill, since 2018",
+      "sources": [
+        "https://chesapeakebaymagazine.com/richmond-chef-embraces-bay-conservation-with-new-restaurant/",
+        "https://www.wtvr.com/eat-it-virginia/richmond-restaurant-alewife-named-souths-best-new-restaurant"
+      ],
+      "writtenFor": {
+        "name": "Alewife",
+        "lat": 37.52887,
+        "lng": -77.41164
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "altria-theater": {
+      "text": "The Shriners built it as their Acca Temple, opening it in 1927, and its Moorish Revival design comes with an ornate interior. The city bought it in 1940 and ran it as the Mosque Theater, which even housed police department space. It became the Landmark Theater in 1995 and the Altria Theater in 2014. It seats about 3,565 people.",
+      "descriptor": "1927 Moorish Revival theater on Monroe Park, built as a Shriners temple",
+      "sources": ["https://en.wikipedia.org/wiki/Altria_Theater"],
+      "writtenFor": {
+        "name": "Altria Theater",
+        "lat": 37.54621,
+        "lng": -77.45216
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "american-civil-war-museum": {
+      "text": "The museum opened in May 2019 on the grounds of Tredegar Iron Works, which made munitions for the Confederacy. It grew out of a merger of the Museum of the Confederacy and the American Civil War Center. Its exhibits tell the war through many voices, including African Americans and the formerly enslaved.",
+      "descriptor": "Civil War museum at the Tredegar Iron Works ruins on the James River",
+      "sources": [
+        "https://wtop.com/virginia/2019/05/civil-war-museum-opens-with-a-cannon-blast-in-virginia/"
+      ],
+      "writtenFor": {
+        "name": "American Civil War Museum",
+        "lat": 37.53562,
+        "lng": -77.44548
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "amuse": {
+      "text": "Amuse is the dining room at the Virginia Museum of Fine Arts, once open only to museum members. It sits in the museum addition designed by London-based architect Rick Mather, and its west-facing view looks out over the sculpture garden and reflecting pool.",
+      "descriptor": "Restaurant inside the Virginia Museum of Fine Arts",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/restaurant-review-amuse-vmfa-01-25-2011/"
+      ],
+      "writtenFor": {
+        "name": "Amuse",
+        "lat": 37.55659,
+        "lng": -77.47514
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "ardent-craft-ales": {
+      "text": "Started as a homebrew co-op in a Church Hill garage, where the founders brewed without heat in winter, then opened this Scott's Addition brewery on June 13, 2014. The name comes from the phrase 'regulation of ardent spirits' in Virginia's alcohol laws.",
+      "descriptor": "Craft brewery with a patio on W. Leigh St in Scott's Addition since 2014",
+      "sources": [
+        "https://richmondbizsense.com/2014/06/13/scotts-addition-richmonds-new-watering-hole/",
+        "https://rvamag.com/eatdrink/rvamag-23-kevin-oleary-of-ardent-craft-ales-on-going-from-a-small-church-hill-co-up-to-a-full-scale-brewery-in-scotts-addition.html"
+      ],
+      "writtenFor": {
+        "name": "Ardent Craft Ales",
+        "lat": 37.56845,
+        "lng": -77.47201
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "ariannas-italian-grill-and-pizzeria": {
+      "text": "",
+      "descriptor": "Neighborhood Italian restaurant and pizzeria on N. Sheppard St in the Museum District",
+      "sources": [
+        "https://directory.yext.com/en/arianna-s-italian-restaurant-pizzeria-3094839908"
+      ],
+      "writtenFor": {
+        "name": "Arianna's Italian Grill and Pizzeria",
+        "lat": 37.56096,
+        "lng": -77.47401
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "arthur-ashe-monument": {
+      "text": "Paul DiPasquale's bronze of the Richmond-born tennis champion was unveiled on July 10, 1996. Today it is the only statue standing on Monument Avenue.",
+      "descriptor": "Bronze statue of tennis great Arthur Ashe at Monument Ave and Roseneath Rd",
+      "sources": ["https://en.wikipedia.org/wiki/Arthur_Ashe_Monument"],
+      "writtenFor": {
+        "name": "Arthur Ashe Monument",
+        "lat": 37.56517,
+        "lng": -77.47906
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "azzurro-restaurant": {
+      "text": "",
+      "descriptor": "White-tablecloth Italian restaurant in the River Road Shopping Center",
+      "sources": ["https://www.opentable.com/r/azzurro-richmond?lang=it"],
+      "writtenFor": {
+        "name": "Azzurro Restaurant",
+        "lat": 37.56874,
+        "lng": -77.53723
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "babes-of-carytown": {
+      "text": "It opened in 1978 as a steakhouse, then became a mostly lesbian bar in the late 1980s. Today it is called the oldest lesbian bar on the East Coast and the second-oldest in the country. It is known for its beach volleyball court, live music and drag shows.",
+      "descriptor": "Long-running LGBTQ+ bar on W. Cary St in Carytown with a volleyball court",
+      "sources": [
+        "https://rvamag.com/queer-rva/still-queer-still-here-47-years-of-babes-in-carytown-the-bar-that-never-gave-up.html",
+        "https://en.wikipedia.org/wiki/Babes_of_Carytown"
+      ],
+      "writtenFor": {
+        "name": "Babe's of Carytown",
+        "lat": 37.55387,
+        "lng": -77.48236
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bamboo-cafe": {
+      "text": "A Fan institution since 1974, with pressed-tin ceilings, wooden booths and an old-fashioned bar. Its 1916 corner building was a confectionery before becoming a bar in the mid-1960s, and in its hippie-hangout days police sometimes broke up shows there.",
+      "descriptor": "Neighborhood bar and grill at Main and Mulberry in the Fan since 1974",
+      "sources": [
+        "https://rvamag.com/music/bamboo-cafe-50-years-of-when-the-going-gets-weird-the-weird-turn-pro.html"
+      ],
+      "writtenFor": {
+        "name": "Bamboo Cafe",
+        "lat": 37.55212,
+        "lng": -77.47439
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "banditos-burrito-lounge": {
+      "text": "Sean McClain opened Bandito's in 1997 at Cary and Laurel streets and moved it to Patterson Ave in 2002. Its stage has hosted punk names like The Dickies and Agent Orange alongside local bands.",
+      "descriptor": "Punk-friendly burrito bar and music venue on Patterson Ave since 2002",
+      "sources": [
+        "https://rvamag.com/music/venue-news/20-years-of-punk-metal-and-nachos-banditos-owner-sean-mcclain-reflects-ahead-of-saturdays-anniversary-party.html"
+      ],
+      "writtenFor": {
+        "name": "Bandito's Burrito Lounge",
+        "lat": 37.55979,
+        "lng": -77.4737
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bar-solita": {
+      "text": "",
+      "descriptor": "Mediterranean small plates and brunch on W. Broad St downtown, since 2018",
+      "sources": [
+        "https://www.wtvr.com/2018/10/08/bar-solita-richmond-bizsense"
+      ],
+      "writtenFor": {
+        "name": "Bar Solita",
+        "lat": 37.54647,
+        "lng": -77.44373
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "barcode": {
+      "text": "Barcode opened in 2001 and is one of Richmond's longest-running gay-owned and gay-operated businesses. Its parent company, Matthew Enterprises, is named in remembrance of Matthew Shepard. It has a kitchen that serves late and an outdoor patio.",
+      "descriptor": "Gay bar and restaurant on East Grace St downtown, open since 2001",
+      "sources": ["https://outxout.com/venue/barcoderichmond"],
+      "writtenFor": {
+        "name": "Barcode",
+        "lat": 37.54475,
+        "lng": -77.44245
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "basic-city-beer-co": {
+      "text": "Waynesboro's Basic City Beer Co. opened this Manchester taproom in 2018, its first outside its home city, in a building that earlier housed Blue Bee Cider and then Twisted Ales. In 2024 longtime employee Curtis Lee bought it. It stopped brewing on site and now runs as Basic City RVA, a bar and restaurant pouring Basic City beer and guest taps.",
+      "descriptor": "Manchester taproom of Waynesboro's Basic City Beer on W. Sixth St",
+      "sources": [
+        "https://richmondbizsense.com/2024/02/13/richmond-outpost-of-basic-city-beer-co-sold-to-longtime-employee/",
+        "https://richmondbizsense.com/2018/07/02/waynesboro-brewery-replacing-manchesters-twisted-ales/"
+      ],
+      "writtenFor": {
+        "name": "Basic City Beer Co.",
+        "lat": 37.52598,
+        "lng": -77.44204
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "battle-abbey": {
+      "text": "Finished in 1914 to hold the relics Confederate veterans brought to a nearby retirement home, Battle Abbey was designed by Philadelphia's Bissell & Sinkler, picked from 88 firms in a 1910 competition. For years its big draw was French painter Charles Hoffbauer's huge Confederate military murals, since conserved. The building is now the Virginia Museum of History & Culture.",
+      "descriptor": "1914 Greek Revival memorial hall, now home of the Virginia Museum of History & Culture",
+      "sources": [
+        "https://richmondbizsense.com/2022/06/03/guest-commentary-from-battle-abbey-to-virginia-museum-of-history-culture/"
+      ],
+      "writtenFor": {
+        "name": "Battle Abbey",
+        "lat": 37.55808,
+        "lng": -77.47384
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "beauvine-burger-concept": {
+      "text": "Beauvine opened in 2017 when the owners of Bellytimber Tavern, a longtime late-night Fan spot known for brick-oven pizza, closed it for the summer and reopened as a burger bar. Its 'Joe Beef' burger, with truffled mushrooms and steak sauce, is a nod to the Montreal restaurant of the same name. The milkshakes use Homestead Creamery ice cream and come spiked or plain.",
+      "descriptor": "Craft burger bar on W. Main St in the Fan, known for boozy milkshakes",
+      "sources": [
+        "https://rvamag.com/eatdrink/goodeats/with-burgers-shakes-bellytimber-tavern-owners-revamp-with-beauvine-burger-concept.html"
+      ],
+      "writtenFor": {
+        "name": "Beauvine Burger Concept",
+        "lat": 37.54695,
+        "lng": -77.45986
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "beijing-on-grove": {
+      "text": "From the early 1980s this Grove Avenue space was Peking, a Chinese restaurant run by the father of restaurateur Chris Tsui. Locals called it \"Peking on Grove\" to tell it apart from about six other Pekings in the area. In 2017 Tsui turned his Blue Goat back into an upscale Chinese restaurant here.",
+      "descriptor": "Upscale Chinese restaurant on Grove Ave in Westhampton",
+      "sources": [
+        "https://www.wtvr.com/2016/10/26/beijing-on-grove-will-replace-blue-goat-in-westhampton-neighborhood"
+      ],
+      "writtenFor": {
+        "name": "Beijing on Grove",
+        "lat": 37.57321,
+        "lng": -77.51773
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bell-tower": {
+      "text": "Built in 1824–25 as a guardhouse for the Virginia Public Guard, the Bell Tower's bell worked as Richmond's fire and emergency alarm. In the Civil War it called out defenders on 'Pawnee Sunday' (April 21, 1861) and again on February 7, 1864, sounding the alarm for Dahlgren's Raid on the city.",
+      "descriptor": "1824 brick guardhouse and bell tower on Capitol Square",
+      "sources": [
+        "https://vga.virginia.gov/visit/capitol-square/bell-tower-square/"
+      ],
+      "writtenFor": {
+        "name": "Bell Tower",
+        "lat": 37.53895,
+        "lng": -77.43529
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "belle-isle": {
+      "text": "This 54-acre island in the James River held Union prisoners of war from 1862 to 1865, and as many as 1,000 died here. Before the war it had a nail factory, and from 1904 to 1963 it ran a hydroelectric plant whose ruins still stand. Today you reach it on a suspension footbridge slung under the Lee Bridge.",
+      "descriptor": "James River island park reached by a footbridge under the Lee Bridge",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Belle_Isle_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Belle Isle",
+        "lat": 37.5292,
+        "lng": -77.45275
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "belmont-pizzeria": {
+      "text": "",
+      "descriptor": "Museum District pizzeria at Belmont & Patterson, opened 2010",
+      "sources": [
+        "https://richmondbizsense.com/2010/10/20/new-pizzeria-in-the-museum-district/"
+      ],
+      "writtenFor": {
+        "name": "Belmont Pizzeria",
+        "lat": 37.56094,
+        "lng": -77.47571
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "big-herms-kitchen": {
+      "text": "Owner Herman 'Big Herm' Baskerville started the business in 2011 and opened his 2nd Street storefront in Jackson Ward in 2012. He calls himself the 'Mayor of Two Street', looks out for the block and its neighbors, and even sends out a weekly Two Street newsletter.",
+      "descriptor": "Southern-style soul food kitchen",
+      "sources": ["https://rvamag.com/eatdrink/the-mayor-of-two-street.html"],
+      "writtenFor": {
+        "name": "Big Herm's Kitchen",
+        "lat": 37.57152,
+        "lng": -77.43563
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bill-bojangles-robinson-statue": {
+      "text": "Jackson Ward native Luther \"Bill Bojangles\" Robinson, the tap star who danced with Shirley Temple, paid over a thousand dollars for a traffic light at this corner after seeing a child nearly hit by a car on a visit home. The Astoria Beneficial Club put up his dancing statue at the same corner in 1973, and it is often called Richmond's first statue of a Black man.",
+      "descriptor": "1973 statue of tap legend Bill Robinson in Jackson Ward",
+      "sources": [
+        "https://www.nps.gov/places/bill-bojangles-robinson-statue.htm",
+        "https://www.wdbj7.com/2026/06/30/this-day-history-richmond-built-first-statue-black-man/"
+      ],
+      "writtenFor": {
+        "name": "Bill Bojangles Robinson Statue",
+        "lat": 37.54935,
+        "lng": -77.44036
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bingo-beer-co": {
+      "text": "Bingo is named for the bingo hall that used to be in its building at West Broad and North Sheppard. It opened in late 2018 as a 13,000-square-foot brewery, restaurant and arcade, with Skee-Ball, pool and air hockey. The flagship beer is Bingo Lager.",
+      "descriptor": "Lager brewery, arcade and restaurant at W Broad and Sheppard, Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2018/12/03/brewery-restaurant-arcade-make-bingo/"
+      ],
+      "writtenFor": {
+        "name": "Bingo Beer Co.",
+        "lat": 37.56368,
+        "lng": -77.47156
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "black-hand-coffee-co": {
+      "text": "The name is a jab: when the two original owners split and one walked off with the equipment, the other reopened as \"Black Hand,\" after early-1900s Italian organized crime. Founded in 2007, the roaster was bought by Clay Gilbert in 2009.",
+      "descriptor": "Coffee roaster and café at Patterson Ave & Belmont in the Museum District",
+      "sources": [
+        "https://dailycoffeenews.com/2017/03/16/black-hand-coffee-adding-cafe-nostra-to-new-richmond-roastery"
+      ],
+      "writtenFor": {
+        "name": "Black Hand Coffee Co",
+        "lat": 37.56045,
+        "lng": -77.47599
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "black-history-museum-and-cultural-center-of-virginia": {
+      "text": "The museum sits in the Leigh Street Armory, built in 1895 for the First Battalion Virginia Volunteers, a Black militia. It is believed to be the oldest surviving armory of a Black militia in the U.S. The building later served as the Monroe School and as a WWII center for African American soldiers. Founded by Carroll Anderson Sr., the museum moved here in 2016.",
+      "descriptor": "Museum of Virginia Black history in the 1895 Leigh Street Armory, Jackson Ward",
+      "sources": [
+        "https://www.nps.gov/articles/000/black-history-museum-and-cultural-center-of-virginia.htm",
+        "https://en.wikipedia.org/wiki/Black_History_Museum_and_Cultural_Center_of_Virginia"
+      ],
+      "writtenFor": {
+        "name": "Black History Museum and Cultural Center of Virginia",
+        "lat": 37.55005,
+        "lng": -77.44135
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "blanchards": {
+      "text": "David Blanchard founded Blanchard's Coffee Roasting Co. in Forest Hill in 2005. Its first cafe opened on West Broad Street in 2019. This Forest Hill Avenue cafe is in a mixed-use development where The Veil Brewing Co. also signed on for space.",
+      "descriptor": "Local coffee roaster's cafe on Forest Hill Ave in Forest Hill",
+      "sources": [
+        "https://richmondbizsense.com/2019/03/13/blanchards-expanding-forest-hill-near-scotts-addition/",
+        "https://dailycoffeenews.com/2019/11/25/after-years-of-refining-roasts-blanchards-coffee-opens-first-cafe-in-richmond"
+      ],
+      "writtenFor": {
+        "name": "Blanchard's",
+        "lat": 37.52189,
+        "lng": -77.49028
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "blanchards-coffee": {
+      "text": "David Blanchard started roasting coffee in 2005 while he still worked in finance, first selling to friends and family through a coffee-of-the-month club before landing private-label sales at Ukrop's. Nearly 15 years later, in 2019, the company opened its first cafe here on West Broad Street at the edge of Scott's Addition.",
+      "descriptor": "Local roaster's flagship cafe on W Broad St near Scott's Addition",
+      "sources": [
+        "https://www.grpva.com/news/trade-names-blanchards-coffee-turning-into-regional-force/",
+        "https://dailycoffeenews.com/2019/11/25/after-years-of-refining-roasts-blanchards-coffee-opens-first-cafe-in-richmond"
+      ],
+      "writtenFor": {
+        "name": "Blanchard's Coffee",
+        "lat": 37.56506,
+        "lng": -77.47412
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "blue-bee-cider": {
+      "text": "Courtney Mailey founded Blue Bee, which spent years in a Scott's Addition complex built of cobblestones that once paved Richmond streets. Two longtime employees bought the business in 2023 and moved it to this Henrico spot on Bethlehem Road, with plans for apple trees out front.",
+      "descriptor": "Cidery on Bethlehem Rd in Henrico, moved from Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2023/05/01/under-new-ownership-blue-bee-cider-set-to-move-from-scotts-addition-to-henrico/"
+      ],
+      "writtenFor": {
+        "name": "Blue Bee Cider",
+        "lat": 37.59167,
+        "lng": -77.48886
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "blues-armory": {
+      "text": "Finished in 1910 for the Richmond Light Infantry Blues, a militia company formed in 1789, the armory was built with a food market on the ground floor and a National Guard drill hall on top. The University of Richmond Spiders played home basketball games there from 1947 to 1950. In 1985 the lower level became part of the Sixth Street Marketplace.",
+      "descriptor": "1910 brick armory of the Richmond Light Infantry Blues at 6th & Marshall",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blues_Armory",
+        "https://www.dhr.virginia.gov/historic-registers/127-0278/"
+      ],
+      "writtenFor": {
+        "name": "Blues Armory",
+        "lat": 37.54337,
+        "lng": -77.43532
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bookbinders-seafood-and-steakhouse": {
+      "text": "Bookbinder's traces its name back to Samuel and Sarah Bookbinder's seafood house on the Philadelphia waterfront, opened as the Civil War was ending. The Taxin family took it over in 1945 and still runs it. The Richmond restaurant sits on Tobacco Row in the American Cigar Building, built around 1901.",
+      "descriptor": "Seafood and steakhouse in the 1901 American Cigar Building on Tobacco Row",
+      "sources": ["https://www.bookbindersrichmond.com/our-history"],
+      "writtenFor": {
+        "name": "Bookbinder's Seafood and Steakhouse",
+        "lat": 37.52898,
+        "lng": -77.42318
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bottoms-up-pizza": {
+      "text": "Founded in the early 1990s by Dirk Graham and Coalter Turpin, this Shockoe Bottom pizzeria still makes its pies from the original recipe. Flood damage from Hurricane Gaston in 2004 closed it for about a year. A new owner took over in 2026 and plans to keep the legacy going.",
+      "descriptor": "Multi-level Shockoe Bottom pizzeria at Dock & 17th St since the early 1990s",
+      "sources": [
+        "https://richmondbizsense.com/2026/09/15/bottoms-up-pizza-gets-new-owner-who-plans-improvements-aims-to-maintain-the-legacy/"
+      ],
+      "writtenFor": {
+        "name": "Bottoms Up Pizza",
+        "lat": 37.53231,
+        "lng": -77.4294
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "boulevard-burger-and-brew": {
+      "text": "This burger joint on the Boulevard sits in a building that was once Kelly's Jet System Hamburger and, more recently, the used-car lot Kar World. It opened in January 2016.",
+      "descriptor": "Burger and shake spot on N. Arthur Ashe Blvd",
+      "sources": [
+        "https://richmondbizsense.com/2016/01/07/burger-joint-opens-on-boulevard-with-dessert-on-the-way/"
+      ],
+      "writtenFor": {
+        "name": "Boulevard Burger and Brew",
+        "lat": 37.56697,
+        "lng": -77.46828
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "branch-house": {
+      "text": "Financier John Kerr Branch had this mansion at 2501 Monument Avenue built between 1916 and 1919, partly modeled on Compton Wynyates, an English country house. It was designed by John Russell Pope's firm, the architects of the Jefferson Memorial. Since 2015 it has housed the Branch Museum of Architecture and Design.",
+      "descriptor": "1919 Tudor Revival mansion on Monument Ave, now an architecture museum",
+      "sources": ["https://en.wikipedia.org/wiki/Branch_House"],
+      "writtenFor": {
+        "name": "Branch House",
+        "lat": 37.55819,
+        "lng": -77.46826
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "brenner-pass": {
+      "text": "Chef Brittanny Anderson of Metzger named the restaurant for the Brenner Pass, the Alpine road to Austria, Switzerland and Italy, and styled the room as a spring chalet. It was built on the site of the old Symbol Mattress factory in Scott's Addition. In 2025 Anderson closed it and opened the seafood shack Bar Buoy in its place.",
+      "descriptor": "Alpine-chalet restaurant on the old Symbol Mattress factory site in Scott's Addition",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/richmond-food-news/the-road-to-brenner-pass/",
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/metzger-bar-butchery-pink-room-closing/"
+      ],
+      "writtenFor": {
+        "name": "Brenner Pass",
+        "lat": 37.57047,
+        "lng": -77.46932
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "broad-street-station": {
+      "text": "John Russell Pope, who later designed the Jefferson Memorial, won a 1913 competition to design this union station. The first train left in January 1919. Passenger service ended in 1975, and by 1976 the building was home to the Science Museum of Virginia.",
+      "descriptor": "John Russell Pope's 1919 domed rail station, now the Science Museum of VA",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Broad_Street_Station_(Richmond)",
+        "https://www.dhr.virginia.gov/historic-registers/127-0226/"
+      ],
+      "writtenFor": {
+        "name": "Broad Street Station",
+        "lat": 37.56154,
+        "lng": -77.46551
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "browns-island": {
+      "text": "This island in the James was built by hand in 1789, when the Haxall Canal was dug. In the Civil War it held the Confederate States Laboratory, where an explosion on March 13, 1863 killed 50 workers, most of them young girls. Today it hosts Friday Cheers, RiverRock and the Richmond Folk Festival.",
+      "descriptor": "Man-made James River island park and festival grounds downtown",
+      "sources": ["https://en.wikipedia.org/wiki/Brown%27s_Island"],
+      "writtenFor": {
+        "name": "Brown's Island",
+        "lat": 37.53408,
+        "lng": -77.44238
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bryan-park": {
+      "text": "The Bryan family gave this land to the city as a memorial to newspaper publisher Joseph Bryan in the early 1910s. Its 17-acre azalea garden was begun in 1952, and since the 1990s the Friends of Bryan Park have helped revive the park after years of decline.",
+      "descriptor": "Northside park of roughly 260 acres, known for its azalea garden",
+      "sources": [
+        "https://friendsofbryanpark.org/pages/bryan-park-history.php",
+        "https://en.wikipedia.org/wiki/Bryan_Park_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Bryan Park",
+        "lat": 37.59343,
+        "lng": -77.47483
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "buskey-cider": {
+      "text": "Scott's Addition's first hard cidery, opened in 2016 by Will Correll, who started making cider in his dorm room at Hampden-Sydney College. Its Ruby Red Crab Apple cider won Best in Show at the 2024 Virginia Governor's Cup.",
+      "descriptor": "Craft cidery and taproom on W. Leigh St in Scott's Addition since 2016",
+      "sources": ["https://richmondbizsense.com/?p=174373"],
+      "writtenFor": {
+        "name": "Buskey Cider",
+        "lat": 37.56606,
+        "lng": -77.46919
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "byrd-park": {
+      "text": "The park was laid out between 1875 and 1888 around the city's waterworks reservoir and was first called New Reservoir Park. It was renamed for William Byrd II, whose family owned the land when Richmond was founded. Its best-known feature is the 240-foot Virginia War Memorial Carillon, a World War I memorial with 56 bells, and the Dogwood Dell amphitheater hosts a Fourth of July concert with cannon fire.",
+      "descriptor": "Lake-dotted city park with pedal boats, Dogwood Dell and the WWI Carillon",
+      "sources": ["https://en.wikipedia.org/wiki/Byrd_Park"],
+      "writtenFor": {
+        "name": "Byrd Park",
+        "lat": 37.54197,
+        "lng": -77.47896
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "byrd-theatre": {
+      "text": "Richmond's Movie Palace opened on Christmas Eve 1928 as one of the first theaters built for sound films. Over the auditorium hangs an 18-foot chandelier of about 2.5 tons with more than 5,000 crystals. Its Wurlitzer organ fills four rooms above the stage, and the console rises up to the stage on an elevator.",
+      "descriptor": "1928 movie palace in Carytown with a Wurlitzer organ",
+      "sources": ["https://en.wikipedia.org/wiki/Byrd_Theatre"],
+      "writtenFor": {
+        "name": "Byrd Theatre",
+        "lat": 37.55244,
+        "lng": -77.47785
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "can-can-brasserie": {
+      "text": "Opened in 2005 as a Paris-style brasserie, Can Can became a Carytown fixture, with its own bakery and pastry kitchens behind the dining room. Brothers John and Paul Kincaid IV bought it from the founding Ripp family's Restaurant Co. in 2020, and in 2024 it was sold to HOUSEpitality Family, the group behind The Boathouse.",
+      "descriptor": "Parisian-style brasserie and bakery on West Cary Street in Carytown since 2005",
+      "sources": [
+        "https://richmondbizsense.com/2020/09/22/brothers-with-can-do-spirit-take-over-can-can-brasserie-in-carytown/",
+        "https://www.wtvr.com/news/local-news/boathouse-owners-guy-can-can-brasserie-carytown-richmond-aug-17-2024"
+      ],
+      "writtenFor": {
+        "name": "Can Can Brasserie",
+        "lat": 37.55338,
+        "lng": -77.48096
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "capital-ale-house": {
+      "text": "This is the first Capital Ale House. It opened at 6th and Main in 2002 because its founders thought Richmond needed a 'beer oasis.' The bar opened with a strip of ice running its full length to keep drinks cold, and the brand later grew into a Virginia chain.",
+      "descriptor": "Craft beer hall on East Main St downtown, the chain's original 2002 location",
+      "sources": [
+        "https://localwiki.org/richmond-va/Capital_Ale_House",
+        "https://richmondbizsense.com/2019/10/11/capital-ale-house-expanding-into-nova/"
+      ],
+      "writtenFor": {
+        "name": "Capital Ale House",
+        "lat": 37.53922,
+        "lng": -77.43866
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "capitol-square": {
+      "text": "Thomas Jefferson modeled the Virginia State Capitol at the center of the square on the Maison Carrée, a Roman temple in Nîmes. Built in 1785-88, it later housed the Confederate government from 1861 to 1865. The grounds hold the 1858 Washington Monument, a statue of Edgar Allan Poe, the Virginia Women's Monument and an 1824 bell tower.",
+      "descriptor": "Grounds around Jefferson's 1788 Virginia State Capitol, downtown",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_State_Capitol"],
+      "writtenFor": {
+        "name": "Capitol Square",
+        "lat": 37.53863,
+        "lng": -77.43376
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "carenas": {
+      "text": "Owner Carena Ives grew up about 7 miles from Ocho Rios and opened Jamaica House on W. Broad St in the 1990s. She opened Carena's Jamaican Grille in 2007. On Food Network, Guy Fieri called its braised oxtail stew 'luscious.'",
+      "descriptor": "Jamaican grill on Midlothian Turnpike known for oxtail stew",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/q-a-carena-ives/",
+        "https://www.foodnetwork.com/restaurants/va/richmond/carenas-jamaican-grille-restaurant"
+      ],
+      "writtenFor": {
+        "name": "Carena's",
+        "lat": 37.50165,
+        "lng": -77.52692
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "carmax-park": {
+      "text": "This $110 million ballpark opened on April 7, 2026, replacing The Diamond next door as home of the Double-A Richmond Flying Squirrels. VCU baseball moves in starting in 2027. It seats about 9,600 for games.",
+      "descriptor": "Richmond Flying Squirrels' new ballpark on N. Arthur Ashe Blvd, opened 2026",
+      "sources": ["https://en.wikipedia.org/wiki/CarMax_Park"],
+      "writtenFor": {
+        "name": "CarMax Park",
+        "lat": 37.56929,
+        "lng": -77.46471
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "carpenter-theatre": {
+      "text": "Opened in 1928 as Loew's Theatre, a movie palace designed by John Eberson in a Spanish-Moorish style. It was hailed as the most up-to-date theater in the South. Eberson was known for 'atmospheric' theaters, and the auditorium still has a fake night sky with stars and moving clouds. It reopened in 2009 as the main hall of today's Dominion Energy Center.",
+      "descriptor": "1928 Loew's movie palace on East Grace Street, now Dominion Energy Center",
+      "sources": ["https://en.wikipedia.org/wiki/Carpenter_Theatre"],
+      "writtenFor": {
+        "name": "Carpenter Theatre",
+        "lat": 37.54162,
+        "lng": -77.43689
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "casa-del-barco": {
+      "text": "Opened in January 2013 by Kevin Healy of The Boathouse in a restored Italianate building at The Locks, the former Reynolds North Plant on the Canal Walk. It launched with a bar of 150+ agave tequilas, billed as the region's largest, under a tequila-bottle chandelier.",
+      "descriptor": "Upscale Mexican restaurant and tequila bar on the Canal Walk",
+      "sources": [
+        "https://rockettsvillage.com/blog/01/2013/the-boathouses-kevin-healy-opens-casa-del-barco"
+      ],
+      "writtenFor": {
+        "name": "Casa del Barco",
+        "lat": 37.53401,
+        "lng": -77.43692
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chanellos-pizza": {
+      "text": "Jerry Channell founded Chanello's in Hampton Roads in 1987. He spelled the name \"Chanello\" to make it sound more Italian, and the first shop served the nearby Norfolk Naval Base. It grew to more than 30 stores in Virginia and North Carolina, with the slogan \"Nothing beatza pizza\", and it stays open until 3 a.m., which makes it a go-to for late-night drunk food.",
+      "descriptor": "Late-night pizza shop from a Virginia chain founded in 1987",
+      "sources": [
+        "https://www.dictionary.com/e/pop-culture/chanellos",
+        "https://chanellospizza.com/"
+      ],
+      "writtenFor": {
+        "name": "Chanello's Pizza",
+        "lat": 37.5625,
+        "lng": -77.47082
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chez-foushee": {
+      "text": "Opened in 1989 as a small lunch deli and catering shop and grew into a French-Creole dining room. It's named for Foushee Street, which honors Richmond's first mayor, William Foushee (originally pronounced \"foo-SHAY\"). The lemon butter cake has been on the menu since 1989. Whitney Cardozo bought the restaurant from its founders in 2017.",
+      "descriptor": "French-Creole downtown restaurant at Grace and Foushee streets since 1989",
+      "sources": [
+        "https://rvanews.com/?p=84882",
+        "https://richmondbizsense.com/2017/12/18/chez-foushee-restaurant-sold-local-designer/"
+      ],
+      "writtenFor": {
+        "name": "Chez Foushee",
+        "lat": 37.5448,
+        "lng": -77.44257
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chicken-fiesta": {
+      "text": "A Richmond-grown chain that started on Midlothian Turnpike in 2006. This Broad Street shop, across from the Science Museum, opened in 2014 as its third location, in a building that used to be a Cameron's Seafood Market.",
+      "descriptor": "Peruvian rotisserie chicken and Tex-Mex on W. Broad St",
+      "sources": [
+        "https://richmondbizsense.com/2014/10/08/chicken-restaurant-hatches-third-location/"
+      ],
+      "writtenFor": {
+        "name": "Chicken Fiesta",
+        "lat": 37.55905,
+        "lng": -77.46517
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "childrens-museum-of-richmond": {
+      "text": "The museum began as the Richmond Children's Museum in the old Navy Hill School building downtown, and moved to its West Broad Street home in 2000. In 2010 it became the first children's museum in the country to open a satellite branch, in Short Pump.",
+      "descriptor": "Hands-on children's museum on W. Broad St",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Children%27s_Museum_of_Richmond"
+      ],
+      "writtenFor": {
+        "name": "Children's Museum of Richmond",
+        "lat": 37.56239,
+        "lng": -77.46726
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chimbo-sandwich-shoppe": {
+      "text": "The sandwiches here are famously huge: one food-tour guide says to picture the biggest sandwich you've seen and double it. The shop bakes its own baguettes, and a favorite is the Tuscan, with marinated grilled chicken, onion jam and arugula.",
+      "descriptor": "Church Hill sandwich shop with house-baked baguettes",
+      "sources": [
+        "https://discoverrichmondtours.com/best-sandwich-shops-in-richmond-va/"
+      ],
+      "writtenFor": {
+        "name": "Chimbo Sandwich Shoppe",
+        "lat": 37.5311,
+        "lng": -77.41593
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chimborazo-medical-museum": {
+      "text": "Chimborazo Hill was home to one of the Confederacy's largest and best-organized hospitals, which ran from 1861 to 1865. About 100 wooden buildings treated some 75,000 patients, and most of them were sick rather than wounded. The National Park Service now runs a museum on the hospital site.",
+      "descriptor": "Civil War medicine museum on the Chimborazo Hospital site in Church Hill",
+      "sources": [
+        "https://www.nps.gov/articles/chimborazo-hospital.htm",
+        "https://en.wikipedia.org/wiki/Chimborazo_Hospital"
+      ],
+      "writtenFor": {
+        "name": "Chimborazo Medical Museum",
+        "lat": 37.52683,
+        "lng": -77.4122
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chimborazo-park": {
+      "text": "In the Civil War this hilltop held Chimborazo Hospital, a huge Confederate hospital whose 90 wards admitted nearly 78,000 patients. The park has a National Park Service museum on Civil War medicine and a small Statue of Liberty replica. The name is said to come from Ecuador's Chimborazo volcano.",
+      "descriptor": "Hilltop park in Church Hill on the site of a Civil War hospital",
+      "sources": ["https://en.wikipedia.org/wiki/Chimborazo_Hospital"],
+      "writtenFor": {
+        "name": "Chimborazo Park",
+        "lat": 37.52544,
+        "lng": -77.41149
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chioccas": {
+      "text": "Mario Chiocca opened this Belmont Street deli in 1952. It is one of several Chiocca's restaurants his family ran around Richmond, the first dating to 1937. His children Tim and Maria ran it until 2010. It is known for the Beast Feast, a roast beef and pastrami sub.",
+      "descriptor": "Deli and bar on N. Belmont St in the Museum District since 1952",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/staying-the-course-02-04-2011/"
+      ],
+      "writtenFor": {
+        "name": "Chiocca's",
+        "lat": 37.55942,
+        "lng": -77.4763
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "christians-pizza": {
+      "text": "A Charlottesville slice-shop chain founded by Christian Tamm in 2000. This Village Shopping Center shop on Three Chopt Road opened in 2014 as the brand's first location outside Charlottesville, in a space that used to be a Cheeburger Cheeburger. It targeted University of Richmond students with specialty pizzas topped with things like feta and avocado.",
+      "descriptor": "Charlottesville-born slice shop in the Village Shopping Center on Three Chopt Rd",
+      "sources": [
+        "https://richmondbizsense.com/2014/01/09/charlottesville-pizzeria-takes-on-richmond/",
+        "https://richmondbizsense.com/2017/09/21/west-end-pizza-joint-gets-new-owners/"
+      ],
+      "writtenFor": {
+        "name": "Christian's Pizza",
+        "lat": 37.58965,
+        "lng": -77.5326
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "city-stadium": {
+      "text": "The city built this stadium for $80,000 in 1929, and it was the University of Richmond Spiders' football home for 80 years. Since 1995 it has hosted the Richmond Kickers soccer team. In 1996 it also hosted a U.S. World Cup qualifier, a 2-0 win over Trinidad and Tobago.",
+      "descriptor": "1929 stadium on Maplewood Ave, home of the Richmond Kickers",
+      "sources": ["https://en.wikipedia.org/wiki/City_Stadium_(Richmond)"],
+      "writtenFor": {
+        "name": "City Stadium",
+        "lat": 37.54964,
+        "lng": -77.48649
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "cobra-burger": {
+      "text": "Cobra Burger started in 2017 as backyard burger nights for friends and family. Its founders ran pop-ups at breweries and restaurants, and opened and closed Cardinal State Butchers in Bon Air, before taking over the old Dutch & Co. space in Church Hill in 2021. The signature burger is two Grayson Natural Farms patties with American cheese and Cobra sauce on a Martin's potato bun.",
+      "descriptor": "Smash-burger joint at 400 N. 27th St in Church Hill, opened in 2021",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/opening-soon-cobra-burger/",
+        "https://wtvr.com/eat-it-virginia/cobra-burger-opens-for-indoor-dining-in-richmond"
+      ],
+      "writtenFor": {
+        "name": "Cobra Burger",
+        "lat": 37.5316,
+        "lng": -77.41621
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "cobra-cabana": {
+      "text": "Opened in 2018 in Carver, in the former Black Sheep space, by Herbie Abernethy and Josh Novicki. The owners started it wanting a vegan version of everything on the menu, and the backyard music stage has hosted bands from France, Brazil and Italy.",
+      "descriptor": "Bar and grill on W. Marshall St in Carver with vegan versions of its menu",
+      "sources": [
+        "https://www.wtvr.com/news/local-news/cobra-cabana-richmond-march-4-2026"
+      ],
+      "writtenFor": {
+        "name": "Cobra Cabana",
+        "lat": 37.551,
+        "lng": -77.44888
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "continental-westhampton": {
+      "text": "It opened in 2012 in the old Phil's Continental Lounge space on Grove Avenue, after the Giavos restaurant family bought it. Phil's had planned to move to Innsbrook, then changed its mind and reopened a block up Grove, too late for the Giavoses to change the name. The walls carry photos in tribute to the original.",
+      "descriptor": "Retro American diner-bar on Grove Ave in Westhampton, opened 2012",
+      "sources": [
+        "https://rvanews.com/?p=57485",
+        "https://www.wtvr.com/2020/01/21/continental-westhampton-bizsense"
+      ],
+      "writtenFor": {
+        "name": "Continental Westhampton",
+        "lat": 37.57323,
+        "lng": -77.51735
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "coppolas-deli": {
+      "text": "A Carytown corner deli since 1982, often called one of Richmond's oldest institutions. Regulars order the Industrial, its version of an Italian hero, or the Cheese Colombo, made with three melted cheeses and grilled peppers.",
+      "descriptor": "Deli on the corner in Carytown since 1982",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/coppolas-deli-jeff-gray/"
+      ],
+      "writtenFor": {
+        "name": "Coppola's Deli",
+        "lat": 37.55221,
+        "lng": -77.47764
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "croakers-spot": {
+      "text": "The third generation of the Eggleston family, whose grandfather ran Jackson Ward's Eggleston Hotel, opened Croaker's Spot on April 9, 2001. It started on East Leigh Street in Jackson Ward and later moved to Hull Street in Manchester. It is recognized as Richmond's longest-standing Black-owned full-service restaurant and celebrated 25 years in 2026.",
+      "descriptor": "Soul seafood restaurant on Hull Street in Manchester, since 2001",
+      "sources": [
+        "https://www.wtvr.com/news/local-news/croakers-spot-celeebrates-25-years-in-richmond-april-11-2026",
+        "https://richmondbizsense.com/2016/08/11/mixed-use-project-marks-restaurants-return-to-jackson-ward/"
+      ],
+      "writtenFor": {
+        "name": "Croaker’s Spot",
+        "lat": 37.52146,
+        "lng": -77.443
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "crossroads-coffee-ice-cream": {
+      "text": "This neighborhood coffee and ice cream shop has stood on Forest Hill Avenue since about 2002. It briefly had a second shop in the Fan, which the owner put up for sale in 2013 to focus on this original location.",
+      "descriptor": "Coffee and ice cream shop on Forest Hill Avenue",
+      "sources": [
+        "https://richmondbizsense.com/2013/08/12/fan-coffeehouse-reaches-a-crossroads/"
+      ],
+      "writtenFor": {
+        "name": "Crossroads Coffee & Ice Cream",
+        "lat": 37.51539,
+        "lng": -77.47144
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "dcg-district-chicken-and-gyro": {
+      "text": "",
+      "descriptor": "Halal NY-style chicken-and-gyro platters on W. Grace St near VCU",
+      "sources": [
+        "https://startpage.mapquest.com/us/virginia/district-chicken-gyro-776260652"
+      ],
+      "writtenFor": {
+        "name": "DCG - District Chicken and Gyro",
+        "lat": 37.54712,
+        "lng": -77.44693
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "demis-mediterranean-kitchen": {
+      "text": "Demi's is run by Jimmy Tsamouras, who also owns Dot's Back Inn across the street on MacArthur Avenue.",
+      "descriptor": "Mediterranean restaurant on MacArthur Ave",
+      "sources": ["https://northofthejames.com/demis"],
+      "writtenFor": {
+        "name": "Demi's Mediterranean Kitchen",
+        "lat": 37.58909,
+        "lng": -77.45798
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "dinamo": {
+      "text": "Dinamo is one of restaurateur Ed Vasaio's spots, alongside Mamma 'Zu and Edo's Squid. It opened in April 2013 in the old 821 Cafe space at 821 W. Cary St., with a vintage propeller in the front window.",
+      "descriptor": "Ed Vasaio's bistro on W. Cary St. near VCU, since 2013",
+      "sources": [
+        "https://richmondbizsense.com/2013/04/12/eatery-energizes-cary-street-dining-scene/"
+      ],
+      "writtenFor": {
+        "name": "Dinamo",
+        "lat": 37.54439,
+        "lng": -77.45258
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "dogwood-dell-amphitheater": {
+      "text": "This terraced 2,400-seat amphitheater in Byrd Park is built from cobblestones salvaged from city streets. It has hosted the city's summer Festival of the Arts since 1956. The Dell and the nearby Carillon were built to honor Virginia's World War I dead, as part of a planned civic arts center.",
+      "descriptor": "Outdoor amphitheater in Byrd Park beside the Carillon",
+      "sources": [
+        "https://richmondmagazine.com/arts-entertainment/a-dell-of-an-anniversary/",
+        "https://en.wikipedia.org/wiki/Byrd_Park"
+      ],
+      "writtenFor": {
+        "name": "Dogwood Dell Amphitheater",
+        "lat": 37.54061,
+        "lng": -77.48262
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "dont-look-back-triple": {
+      "text": "Don't Look Back started as a Carytown taco joint. A July 2017 fire damaged that kitchen, and in 2018 the owners took over the Triple pool hall on West Broad, empty since 2011. They kept the old \"Triple\" sign and folded it into the name.",
+      "descriptor": "Taco and tequila bar in a former pool hall on W. Broad St, Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2018/02/14/carytown-born-taco-shop-fill-two-local-storefronts/"
+      ],
+      "writtenFor": {
+        "name": "Don't Look Back Triple",
+        "lat": 37.56727,
+        "lng": -77.4759
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "dots-back-inn": {
+      "text": "Cookie Giannini opened this Bellevue diner in 1990 and named it for her Aunt Dottie, who waitressed at the family's restaurant, Jimmy's, in the lower Fan. Guy Fieri featured it on Diners, Drive-Ins and Dives in 2008.",
+      "descriptor": "Retro-themed Bellevue diner on MacArthur Ave since 1990",
+      "sources": ["https://northofthejames.com/dots-back-inn"],
+      "writtenFor": {
+        "name": "Dot's Back Inn",
+        "lat": 37.58992,
+        "lng": -77.4585
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "e-claiborne-robins-stadium": {
+      "text": "Work on the University of Richmond's $28 million on-campus stadium began the day after the Spiders won the 2008 FCS national title, the school's first national championship in any sport. It brought football home from City Stadium, its home since 1929. The first game, on Sept. 18, 2010, was a 27-21 overtime win over Elon.",
+      "descriptor": "University of Richmond's on-campus football and lacrosse stadium, opened 2010",
+      "sources": ["https://en.wikipedia.org/wiki/E._Claiborne_Robins_Stadium"],
+      "writtenFor": {
+        "name": "E. Claiborne Robins Stadium",
+        "lat": 37.58092,
+        "lng": -77.53694
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "early-bird-biscuit": {
+      "text": "Tim Laxton started Early Bird in 2014 in a 378-square-foot shop on Lakeside Avenue. Demand outgrew the space, so he moved to this Robinson Street storefront in the Fan, where a good Saturday meant 500-plus biscuits.",
+      "descriptor": "Biscuit bakery on N. Robinson St in the Fan",
+      "sources": [
+        "https://richmondbizsense.com/2015/12/18/biscuit-baker-migrating-to-the-fan/",
+        "https://richmondbizsense.com/2014/07/17/biscuit-shop-brings-back-grandmas-recipe/"
+      ],
+      "writtenFor": {
+        "name": "Early Bird Biscuit",
+        "lat": 37.55361,
+        "lng": -77.47215
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "east-coast-provisions": {
+      "text": "This Carytown seafood house opened around 2009 as Water Grill. A West Coast business with a similar name objected, so its owners, Richmond Restaurant Group, renovated it and reopened it as East Coast Provisions in 2016. It later spun off a sister restaurant in Short Pump called West Coast Provisions.",
+      "descriptor": "Seafood restaurant on W. Cary St. in Carytown",
+      "sources": [
+        "https://richmondbizsense.com/2016/01/27/carytown-restaurant-shuts-down-for-rebrand/",
+        "https://richmondbizsense.com/2018/05/25/west-coast-provisions-debuts-greengate/"
+      ],
+      "writtenFor": {
+        "name": "East Coast Provisions",
+        "lat": 37.5546,
+        "lng": -77.48509
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "eazzy-burger": {
+      "text": "The ZZQ barbecue team and the owners of Ardent Craft Ales started this one together. Ardent had struggled to find a steady food partner after ZZQ's pop-up residency ended, so they turned a garage next to the brewery's beer garden into a 'pseudo-smash' burger counter priced to land between a boutique burger spot and Five Guys.",
+      "descriptor": "Smash-style burger joint beside Ardent's beer garden in Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2022/02/07/owners-of-zzq-and-ardent-are-flipping-into-the-burger-business/",
+        "https://wtvr.com/eat-it-virginia/zzq-and-ardent-brew-new-richmond-restaurant-eazzy-burger"
+      ],
+      "writtenFor": {
+        "name": "Eazzy Burger",
+        "lat": 37.56874,
+        "lng": -77.47199
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "edgar-allan-poe-museum": {
+      "text": "The museum is in the Old Stone House, built around 1740 and thought to be Richmond's oldest original house. Poe never lived there, but his Richmond homes and the Southern Literary Messenger office were a few blocks away. Black cats named Edgar and Pluto were found as kittens in its garden in 2012 and became museum residents.",
+      "descriptor": "Poe museum in Richmond's oldest house on E. Main St., opened 1922",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Edgar_Allan_Poe_Museum_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Edgar Allan Poe Museum",
+        "lat": 37.53216,
+        "lng": -77.42607
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "edos-squid": {
+      "text": "One of restaurateur Ed Vasaio's Italian restaurants, a sister to Dinamo, the two 8 1/2 locations and the late Mamma Zu, which closed during the pandemic.",
+      "descriptor": "Italian restaurant from Mamma Zu owner Ed Vasaio",
+      "sources": [
+        "https://richmondbizsense.com/2012/11/18/ed-vasaio-moves-forward-at-821-w-cary/",
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/arrivederci/"
+      ],
+      "writtenFor": {
+        "name": "Edo's Squid",
+        "lat": 37.55058,
+        "lng": -77.45335
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "el-chido": {
+      "text": "Cruz Albanil, from Guerrero, Mexico, started out selling tacos inside a Staples Mill Road nightclub, then opened his first El Chido food trailer in 2015. In 2022 he took over this W. Broad St building, home to Su Casa for more than 20 years. The local chain is known for birria tacos and tortas.",
+      "descriptor": "Taqueria on W. Broad St west of Scott's Addition known for birria tacos and tortas",
+      "sources": [
+        "https://richmondbizsense.com/2022/01/10/owners-of-3-local-mexican-restaurants-do-the-storefront-shuffle/",
+        "https://richmondbizsense.com/2024/06/04/el-chido-on-the-move-again-this-time-to-chesterfield/"
+      ],
+      "writtenFor": {
+        "name": "El Chido",
+        "lat": 37.5728,
+        "lng": -77.4831
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "el-pope": {
+      "text": "This family-run restaurant opened in 2017 and serves Salvadoran food, pupusas above all. VCU students know it for a Sunday brunch where every dish, including an El Salvador 'típico' plate with chorizo and fried plantains, cost $7 in 2022. The owner later opened The Nest Brunch Cafe a block away.",
+      "descriptor": "Family-run Salvadoran spot for pupusas on W. Main St. in the Fan, since 2017",
+      "sources": [
+        "https://commonwealthtimes.org/2022/08/24/nicks-picks-el-popes-7-sunday-brunch-is-unreal/",
+        "https://www.wtvr.com/eat-it-virginia/nest-brunch-cafe-richmond-august-25-2022"
+      ],
+      "writtenFor": {
+        "name": "El Pope",
+        "lat": 37.54818,
+        "lng": -77.46333
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "elephant-thai": {
+      "text": "Owner Tosaporn Thongpraiwan ran the original Elephant Thai on Cary St. for 15 years until 2019 and kept this W. Broad St. location open. The Elephant Thai in Short Pump belongs to a separate, unaffiliated group.",
+      "descriptor": "Thai restaurant on W. Broad St. near Willow Lawn",
+      "sources": [
+        "https://richmondbizsense.com/2019/07/22/cary-st-space-trading-elephant-thai-crazy-thai/"
+      ],
+      "writtenFor": {
+        "name": "Elephant Thai",
+        "lat": 37.57611,
+        "lng": -77.48727
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "emancipation-and-freedom-monument": {
+      "text": "Unveiled in September 2021, the two 12-foot bronzes show a freed man and a woman holding an infant and a paper dated January 1, 1863, the day of the Emancipation Proclamation. The pedestal honors ten Black Virginians, including Nat Turner, Dred Scott and Richmond editor John Mitchell Jr. State Sen. Jennifer McClellan called it the first state-funded monument to emancipation in the country.",
+      "descriptor": "2021 bronze monument to emancipation on Brown's Island",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Emancipation_and_Freedom_Monument"
+      ],
+      "writtenFor": {
+        "name": "Emancipation and Freedom Monument",
+        "lat": 37.53457,
+        "lng": -77.4433
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "en-su-boca": {
+      "text": "Opened in July 2013 in a building that had spent decades as the Triangle Adult Book Store, and before that a Texaco station whose old garage doors turned up during renovation. The name is Spanish for \"in your mouth.\"",
+      "descriptor": "Taco and Mexican spot with a patio on N. Arthur Ashe Blvd, open since 2013",
+      "sources": [
+        "https://rvanews.com/features/taco-porn-en-su-boca/102582?load",
+        "https://richmondbizsense.com/2020/03/04/en-su-boca-owners-secure-spot-for-similar-restaurant-near-vcu/"
+      ],
+      "writtenFor": {
+        "name": "En Su Boca",
+        "lat": 37.56371,
+        "lng": -77.46924
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "executive-mansion": {
+      "text": "Home to Virginia's governors since 1813, this is the oldest governor's mansion in the country still used for its original purpose. It was designed by Alexander Parris and first occupied by Gov. James Barbour. Visitors over the years have included Queen Elizabeth II and Winston Churchill.",
+      "descriptor": "Virginia governor's residence on Capitol Square, built 1813",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Executive_Mansion_(Virginia)",
+        "https://www.executivemansion.virginia.gov/new-about/"
+      ],
+      "writtenFor": {
+        "name": "Executive Mansion",
+        "lat": 37.53843,
+        "lng": -77.43215
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "fallout": {
+      "text": "Owner Jackie Bishop took over this Shockoe Bottom space in late 2014, when it was a private lifestyle space, and turned it into an LGBTQIA-focused nightclub she calls \"a community center with drinks.\" It's known for drag dance parties and fundraisers like Butch Lube Wrestling, and for a summer night when the club makes it rain indoors.",
+      "descriptor": "LGBTQIA nightclub and community space in Shockoe Bottom",
+      "sources": ["https://rvamag.com/?p=373544"],
+      "writtenFor": {
+        "name": "Fallout",
+        "lat": 37.53409,
+        "lng": -77.42608
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "fan-area-historic-district": {
+      "text": "The Fan is named for the way its streets spread west from Belvidere Street like an open fan, a name reportedly coined by a Richmond Times-Dispatch editorial. The area was laid out in 1817 as the village of Sydney, built up mostly between the Civil War and about 1920 as streetcar lines arrived, and was listed on the National Register in 1985.",
+      "descriptor": "Late-19th and early-20th-century residential neighborhood west of downtown, by VCU",
+      "sources": ["https://en.wikipedia.org/wiki/Fan_District"],
+      "writtenFor": {
+        "name": "Fan Area Historic District",
+        "lat": 37.55354,
+        "lng": -77.46471
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "fat-dragon-chinese-kitchen-bar": {
+      "text": "Fat Dragon came from the group behind The Blue Goat and Osaka Sushi & Steak, who bought the old Stronghill Dining Co. building outright. It was set to open in late 2012 as 'Urban Asian': Cantonese-influenced Chinese dishes with a modern twist, no MSG, and about two dozen craft beers on tap.",
+      "descriptor": "Cantonese-influenced Chinese restaurant with craft beer, Scott's Addition",
+      "sources": ["https://rvanews.com/?p=68189"],
+      "writtenFor": {
+        "name": "Fat Dragon Chinese Kitchen & Bar",
+        "lat": 37.5658,
+        "lng": -77.46869
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "fire-hops-pizza-co": {
+      "text": "It took over the old Stuzzi space, which closed in June 2018 after nearly eight years. It comes from the same owners as Sergio's Pizza & Craft Beer in Chesterfield, and a wood-burning oven anchors the room, alongside 24 beers on tap.",
+      "descriptor": "Wood-fired pizza and craft-beer taproom at 1 N. Belmont Ave., Museum District",
+      "sources": [
+        "https://richmondbizsense.com/2018/09/26/vacant-stuzzi-restaurant-space-lands-new-operator/",
+        "https://wtvr.com/2019/03/18/fire-and-hops-pizza/"
+      ],
+      "writtenFor": {
+        "name": "Fire & Hops Pizza Co.",
+        "lat": 37.5543,
+        "lng": -77.47915
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "first-freedom-center": {
+      "text": "It stands on the spot where the Virginia General Assembly passed Thomas Jefferson's Statute for Religious Freedom on January 16, 1786, a law James Madison pushed through and a model for the First Amendment's religion clauses. Look for the 27-foot spire and a wall etched with words from the statute. The museum opened in 2015, and the Valentine has run it since that July.",
+      "descriptor": "Religious-liberty museum in Shockoe Slip, run by the Valentine",
+      "sources": ["https://en.wikipedia.org/wiki/First_Freedom_Center"],
+      "writtenFor": {
+        "name": "First Freedom Center",
+        "lat": 37.53482,
+        "lng": -77.43252
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "forest-hill-park": {
+      "text": "Before it was a city park, this was Richmond's trolley-line amusement park, with a roller coaster, a carousel and a boating lake in an old quarry pond. That era ran from about 1889 until the Depression closed it in 1932. Its granite Old Stone House was built between 1836 and 1843 as jurist Holden Rhodes's estate, Boscobel, and still stands in the park.",
+      "descriptor": "105-acre historic park off Forest Hill Ave with a granite Stone House and lake",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Forest_Hill_Park_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Forest Hill Park",
+        "lat": 37.51944,
+        "lng": -77.47253
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "four-brothers-bistro-and-grill": {
+      "text": "Nader Hagez, who already ran Nader's Bistro & Grill on Glenside Drive, opened this small spot near VCU in 2015. He named it for his three sons plus a fourth child on the way. He modeled the menu on his favorite New York and Philadelphia delis: cheesesteaks, pastrami and corned beef sandwiches, and Reubens.",
+      "descriptor": "Deli-style grill on N. Lombardy St near VCU, across from Kroger",
+      "sources": [
+        "https://richmondbizsense.com/2015/01/21/restaurateur-plans-new-concept-near-vcu/",
+        "https://richmondbizsense.com/2020/06/12/four-brothers-owner-branches-out-in-tuckahoe/"
+      ],
+      "writtenFor": {
+        "name": "Four Brother’s Bistro and Grill",
+        "lat": 37.55451,
+        "lng": -77.45519
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "franks": {
+      "text": "Frank and Elisabetta Carollo opened Frank's in Stony Point in 1991. The family had been in Richmond's pizza business since buying Brother's Pizza in Willow Lawn in 1978. Their son Giuseppe now runs it, and his Detroit-style pies have made it famous in recent years.",
+      "descriptor": "Family Italian pizzeria on Stony Point Rd since 1991, known for Detroit-style pies",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-franks-ristorante-pizzeria/"
+      ],
+      "writtenFor": {
+        "name": "Frank's",
+        "lat": 37.53748,
+        "lng": -77.56558
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "full-kee-restaurant": {
+      "text": "",
+      "descriptor": "Cantonese restaurant on Horsepen Rd with cart dim sum and roast duck",
+      "sources": [
+        "https://wanderlog.com/place/details/1165663/full-kee-restaurant"
+      ],
+      "writtenFor": {
+        "name": "Full Kee Restaurant",
+        "lat": 37.59542,
+        "lng": -77.51531
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "galaxy-diner": {
+      "text": "",
+      "descriptor": "Diner on W. Cary St in Carytown with a full bar",
+      "sources": [
+        "https://www.dinerville.info/va/richmond/galaxy-diner",
+        "https://tablejourney.com/united-states/richmond/casual-dining/galaxy-diner/"
+      ],
+      "writtenFor": {
+        "name": "Galaxy Diner",
+        "lat": 37.5531,
+        "lng": -77.48082
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "gallery5": {
+      "text": "Gallery5 sits in the 1883 home of Steamer Company No. 5, which later housed a police and fire museum. The arts nonprofit opened there on April 15, 2005, with a party that also launched RVA Magazine's first issue.",
+      "descriptor": "Arts venue and gallery in the old Steamer Company No. 5 firehouse, Jackson Ward",
+      "sources": [
+        "https://richmondbizsense.com/2018/10/29/gallery5-building-jackson-ward-lands-new-owner-art-gallery-remain/",
+        "https://rvamag.com/?p=10990"
+      ],
+      "writtenFor": {
+        "name": "Gallery5",
+        "lat": 37.5477,
+        "lng": -77.44286
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "garnetts-cafe": {
+      "text": "Restaurateur Kendra Feather, who also ran Ipanema Cafe, opened Garnett's in 2009 at 2001 Park Avenue. The corner had seen several short-lived restaurants before it, including Credo's Park Avenue Cafe, Table 9 and Chiocca's Park Avenue Inn.",
+      "descriptor": "Fan District cafe at Park Ave and Meadow St, opened in 2009",
+      "sources": [
+        "https://richmondbizsense.com/2009/04/06/garnetts-cafe-coming-to-the-fan/"
+      ],
+      "writtenFor": {
+        "name": "Garnett’s Cafe",
+        "lat": 37.55422,
+        "lng": -77.46329
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "gelati-celesti": {
+      "text": "Peter Edmonds and his father, John, founded Gelati Celesti in Richmond in 1984. In 2010 Edmonds sold it to his friend Steve Rosser, who runs it with his wife Kim and has grown it into several Richmond shops. Its high-cream ice cream comes in more than 90 flavors, with about 36 on offer at a time.",
+      "descriptor": "Local ice cream maker since 1984, with dozens of rotating flavors",
+      "sources": [
+        "https://rvanews.com/?p=119565",
+        "https://richmondbizsense.com/2017/09/08/local-ice-cream-maker-goes-big-near-scotts-addition-eyes-va-beach/"
+      ],
+      "writtenFor": {
+        "name": "Gelati Celesti",
+        "lat": 37.53819,
+        "lng": -77.5644
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "general-assembly-of-virginia": {
+      "text": "Founded at Jamestown on July 30, 1619, Virginia's General Assembly is described as the oldest continuous law-making body in the New World. Today it meets in the Thomas Jefferson-designed State Capitol. Legislators' offices are in the new General Assembly Building across the street, which opened in 2023.",
+      "descriptor": "Virginia's legislature, meeting in the State Capitol at Capitol Square",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_General_Assembly"],
+      "writtenFor": {
+        "name": "General Assembly of Virginia",
+        "lat": 37.53471,
+        "lng": -77.43253
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "ginter-park-historic-district": {
+      "text": "Tobacco magnate Lewis Ginter bought the land north of Richmond in 1895 and developed this neighborhood, one of the city's streetcar suburbs. Newspaperman Joseph Bryan was its first well-known resident. Its Colonial Revival homes grew up around Union Presbyterian Seminary, and the district was listed on the National Register in 1986.",
+      "descriptor": "Early streetcar suburb in North Richmond around Union Presbyterian Seminary",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ginter_Park",
+        "https://www.dhr.virginia.gov/historic-registers/127-0201/"
+      ],
+      "writtenFor": {
+        "name": "Ginter Park Historic District",
+        "lat": 37.58904,
+        "lng": -77.44359
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "goatocado": {
+      "text": "It started around 2011 as a food truck from Chester native Ian Newell, known for healthy quinoa bowls, with spots on VCU's campus and inside Carytown Bicycle Co. It opened its first permanent home at 1823 W. Main St. in October 2016. The menu began vegetarian and vegan and added chicken later.",
+      "descriptor": "Quinoa-bowl and veggie spot on W. Main St. in the Fan that grew from a food truck",
+      "sources": [
+        "https://rvamag.com/?p=16152",
+        "https://www.wtvr.com/2016/09/07/goatacado-main-street"
+      ],
+      "writtenFor": {
+        "name": "Goatocado",
+        "lat": 37.54843,
+        "lng": -77.46439
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "godfreys": {
+      "text": "Godfrey's opened on July 4th weekend in 1997 under founder Jeff Willis. It started as a lunch spot meant as a safe space for the queer community. In 1999 it began drag brunches, which it says were among the first anywhere. The brunches now seat about 400 people each Saturday and Sunday, and the club has become a staple of local drag.",
+      "descriptor": "Downtown LGBTQ club on E. Grace St, known for its weekend drag brunch",
+      "sources": [
+        "https://rvamag.com/gay-rva/alvion-davenport-and-the-25-year-journey-of-godfreys.html"
+      ],
+      "writtenFor": {
+        "name": "Godfrey's",
+        "lat": 37.54301,
+        "lng": -77.43957
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "greek-on-cary": {
+      "text": "Alex Konstantinidis and his uncle opened it in 2012 as a takeout-only gyro window. After his uncle died in 2014, Konstantinidis became sole owner. In 2017 he took over the old Colley Bicycle Works storefront next door, more than doubling the space and adding a bar and about 80 seats.",
+      "descriptor": "Greek gyro spot and taverna on W. Cary St in Carytown since 2012",
+      "sources": [
+        "https://richmondbizsense.com/2017/04/19/carytown-greek-joint-orders-a-double/"
+      ],
+      "writtenFor": {
+        "name": "Greek on Cary",
+        "lat": 37.55307,
+        "lng": -77.48075
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "gwarbar": {
+      "text": "Richmond's own shock-rock band GWAR runs this bar. It fulfilled a promise from late frontman Oderus Urungus to open in 2014: the surviving members broke in on New Year's Eve 2014 with four hours to spare. The menu includes house-made Scumdogs sausages and McDuckets, nuggets of duck, chicken, cheese and truffle.",
+      "descriptor": "GWAR-owned bar serving gourmet junk food on W. Clay St in Jackson Ward",
+      "sources": [
+        "https://blabbermouth.net/news/gwar-members-open-gwarbar-in-richmond"
+      ],
+      "writtenFor": {
+        "name": "Gwarbar",
+        "lat": 37.54881,
+        "lng": -77.44296
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "hardywood-park-craft-brewery": {
+      "text": "Founded in 2011 by Eric McKay and Patrick Murtaugh. That November it released Gingerbread Stout, made with local baby ginger and honey. The brewery calls it the first commercially brewed gingerbread stout, and it won a World Beer Cup bronze. By the end of 2012 other brewers were making their own.",
+      "descriptor": "Craft brewery between the Diamond and Fan districts, maker of Gingerbread Stout",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hardywood_Park_Craft_Brewery",
+        "https://rvanews.com/?p=131682"
+      ],
+      "writtenFor": {
+        "name": "Hardywood Park Craft Brewery",
+        "lat": 37.56496,
+        "lng": -77.45754
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "harrison-street-cafe": {
+      "text": "Harrison Street Cafe serves an all-vegetarian menu with a wide selection of vegan options, including a vegan breakfast burrito and a soysage biscuit. It is open for breakfast and lunch only, a few blocks from Monroe Park.",
+      "descriptor": "All-vegetarian breakfast and lunch cafe on N. Harrison St. near VCU",
+      "sources": [
+        "https://commonwealthtimes.org/2022/11/11/nicks-picks-try-harrison-street-cafes-vegetarian-breakfast-and-lunch/"
+      ],
+      "writtenFor": {
+        "name": "Harrison Street Cafe",
+        "lat": 37.55059,
+        "lng": -77.45368
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "havana-59": {
+      "text": "Havana '59 is styled on Havana before Castro and sits in Shockoe Bottom, a former warehouse district. Cigar Aficionado reviewed it in autumn 1995 and noted the cigar girl who carried a well-worn leather tray of cigars between tables.",
+      "descriptor": "Cuban restaurant and cigar bar on N. 17th St in Shockoe Bottom",
+      "sources": [
+        "https://www.cigaraficionado.com/article/havana-59-richmond-virginia-7975"
+      ],
+      "writtenFor": {
+        "name": "Havana 59",
+        "lat": 37.53421,
+        "lng": -77.42837
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "helens-restaurant": {
+      "text": "The building began as a pharmacy. In 1927 Humbert and Marie Donati opened it as \"D's\", and in 1935 they handed it to their daughter Helen, who made it a popular beer bar and juke joint. After she died, her brother John renamed it Helen's Inn and ran it until selling in 1994.",
+      "descriptor": "Fan District neighborhood restaurant and bar on W. Main St., roots to 1927",
+      "sources": [
+        "https://www.boomermagazine.com/familiar-names-in-the-richmond-food-scene/"
+      ],
+      "writtenFor": {
+        "name": "Helen's Restaurant",
+        "lat": 37.55159,
+        "lng": -77.47327
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "hippodrome-theater": {
+      "text": "Opened in 1914, the Hippodrome was one of the leading attractions of the Deuce, the North Second Street strip in Jackson Ward, the neighborhood once called the 'Harlem of the South.' Billie Holiday, Louis Armstrong, Ella Fitzgerald, Nat King Cole and James Brown all played here. A 1945 fire gutted it, and it reopened in 1947 with an Art Deco makeover. Today it has been restored as a working performance venue.",
+      "descriptor": "Historic 1914 theater on North 2nd Street in Jackson Ward",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hippodrome_Theater_(Richmond,_Virginia)",
+        "https://www.nps.gov/places/the-hippodrome-theater-and-w-l-taylor-mansion.htm"
+      ],
+      "writtenFor": {
+        "name": "Hippodrome Theater",
+        "lat": 37.54726,
+        "lng": -77.43804
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "homemades-by-suzanne": {
+      "text": "Suzanne Wolstenholme left corporate secretary work and started the business in Ashland in the early 1980s. She sold home-style takeaway dinners to working women who had nowhere to pick up something wholesome on the way home. This downtown Richmond spot at the John Marshall Ballroom is a satellite of the Ashland original.",
+      "descriptor": "Home-style lunch and catering shop downtown; offshoot of the Ashland original",
+      "sources": ["https://www.ashlandvirginia.com/news/homemades-by-suzanne"],
+      "writtenFor": {
+        "name": "Homemades By Suzanne",
+        "lat": 37.54148,
+        "lng": -77.43861
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "institute-for-contemporary-art-at-virginia-commonwealth-university": {
+      "text": "Steven Holl Architects beat 64 other firms for the commission and designed a building of zinc and translucent glass blocks, known as the Markel Center. It opened in April 2018 as Richmond's signature non-collecting museum, meaning it stages rotating exhibitions and keeps no permanent collection.",
+      "descriptor": "VCU's zinc-and-glass contemporary art museum on W. Broad St, opened 2018",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Institute_for_Contemporary_Art,_Richmond"
+      ],
+      "writtenFor": {
+        "name": "Institute for Contemporary Art at Virginia Commonwealth University",
+        "lat": 37.54885,
+        "lng": -77.44796
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "irie-ting": {
+      "text": "Regulars come for the jerk chicken, the oxtail and the oxtail-and-mac-and-cheese egg rolls.",
+      "descriptor": "Jamaican grill at 100 E Cary St downtown, known for jerk chicken and oxtail",
+      "sources": ["https://irieting.com"],
+      "writtenFor": {
+        "name": "Irie Ting",
+        "lat": 37.54171,
+        "lng": -77.44408
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "island-shrimp-co": {
+      "text": "This riverfront shrimp shack opened in 2022 in the former Conch Republic building at Rocketts Landing. It's run by the owner of The Boathouse next door, and the renovated room gives every seat a James River view. The Virginia Capital Trail runs right past it.",
+      "descriptor": "Tropical-themed seafood spot at Rocketts Landing on the James River",
+      "sources": [
+        "https://rockettsvillage.com/blog/5/2022/island-shrimp-co-now-open-at-rocketts-landing"
+      ],
+      "writtenFor": {
+        "name": "Island Shrimp Co.",
+        "lat": 37.51746,
+        "lng": -77.4159
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "italian-garden": {
+      "text": "The Dooleys, who owned the Maymont estate, had this garden built in 1910, designed by the Richmond firm Noland and Baskervill. Its terraces are cut into a south-facing slope, and the stonework is local Petersburg granite. You enter under an arch inscribed 'Via Florum' (flowering way). The dome at the east end of the colonnaded pergola echoes even small sounds.",
+      "descriptor": "Terraced 1910 formal garden at Maymont with a granite pergola",
+      "sources": ["https://maymont.org/what-to-see/gardens/italian-garden/"],
+      "writtenFor": {
+        "name": "Italian Garden",
+        "lat": 37.53371,
+        "lng": -77.47663
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jack-browns": {
+      "text": "",
+      "descriptor": "Beer-and-burger joint on Grove Ave in the West End serving Wagyu burgers",
+      "sources": ["https://jackbrownsjoint.com/locations/richmond/"],
+      "writtenFor": {
+        "name": "Jack Brown's",
+        "lat": 37.5732,
+        "lng": -77.51893
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jackson-ward-historic-district": {
+      "text": "After the Civil War, Jackson Ward became known as the 'Black Wall Street of America.' Maggie L. Walker, the first Black woman in the U.S. to found a bank, lived here, and stars like Duke Ellington frequented the Hippodrome and other venues on Second Street ('The Deuce'). Building what is now I-95 through it in the 1950s destroyed about 1,000 homes. It became a National Historic Landmark district in 1978.",
+      "descriptor": "Historic Black neighborhood called the 'Harlem of the South'",
+      "sources": ["https://en.wikipedia.org/wiki/Jackson_Ward"],
+      "writtenFor": {
+        "name": "Jackson Ward Historic District",
+        "lat": 37.54843,
+        "lng": -77.44049
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jamaica-house": {
+      "text": "Carena Ives, who is from Brooklyn, opened Jamaica House at 1215 W. Broad in 1994, and VCU's Grace & Broad dorms were later built around it. After about 25 years VCU ended the lease, so Ives bought a two-story building up the street at 416 W. Broad and moved the curry goat, oxtail and jerk chicken there.",
+      "descriptor": "Jamaican restaurant on W. Broad St, serving oxtail and jerk since 1994",
+      "sources": [
+        "https://richmondbizsense.com/2019/02/25/jamaica-house-moving-vcu-owned-building-buys-new-home-street/"
+      ],
+      "writtenFor": {
+        "name": "Jamaica House",
+        "lat": 37.54822,
+        "lng": -77.4458
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "james-monroes-tomb": {
+      "text": "Locals call it \"The Birdcage\". The fifth president was first buried in New York City in 1831, and Virginia had his remains moved to Hollywood Cemetery. Architect Albert Lybrock designed the Gothic Revival cast-iron cage over his granite sarcophagus. It became a National Historic Landmark in 1971.",
+      "descriptor": "President Monroe's cast-iron Gothic tomb in Hollywood Cemetery's Presidents Circle",
+      "sources": [
+        "https://en.wikipedia.org/wiki/James_Monroe_Tomb",
+        "https://en.wikipedia.org/wiki/Hollywood_Cemetery_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "James Monroe's tomb",
+        "lat": 37.53376,
+        "lng": -77.45651
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "james-river-park-system-main-area": {
+      "text": "The park system began with river land that scout leader Joe Schaefer gave the city in 1966, after his troop was refused permission to camp on a James River island. Richmond formed the James River Park System in 1972. It now covers about 600 acres, and the Main Area includes the Buttermilk Trail and 22nd Street, the pedestrian access to Belle Isle.",
+      "descriptor": "Riverfront trails and rapids on the James's south bank, near 22nd St and Belle Isle",
+      "sources": ["https://en.wikipedia.org/wiki/James_River_Park_System"],
+      "writtenFor": {
+        "name": "James River Park System Main Area",
+        "lat": 37.53011,
+        "lng": -77.47823
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "japanese-garden": {
+      "text": "James and Sallie Dooley bought a wedge of the old Kanawha Canal in 1911 and hired the Japanese garden master Yonehachi Muto to build this garden, which was finished in 1912. It is one of the oldest public Japanese gardens on the East Coast. Stonework from the 1912 garden still sits at the base of the waterfall, on a former quarry site.",
+      "descriptor": "Maymont's Japanese garden by a waterfall in an old quarry, begun in 1912",
+      "sources": [
+        "https://maymont.org/what-to-see/gardens/japanese-garden/",
+        "https://www.styleweekly.com/?p=106535"
+      ],
+      "writtenFor": {
+        "name": "Japanese Garden",
+        "lat": 37.53258,
+        "lng": -77.47628
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jefferson-daviss-grave": {
+      "text": "The Confederate president died in New Orleans in 1889 and was moved here in 1893 after a funeral train that stopped in several Southern cities. His widow Varina chose Richmond over their flood-prone Mississippi plantation, and their children's remains were moved to the family plot.",
+      "descriptor": "Davis family plot with a bronze statue in Hollywood Cemetery",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Death_and_funeral_of_Jefferson_Davis",
+        "https://en.wikipedia.org/wiki/Hollywood_Cemetery_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Jefferson Davis's Grave",
+        "lat": 37.53194,
+        "lng": -77.45994
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jefferson-park": {
+      "text": "Jefferson Park sits in the southwest corner of Union Hill and looks out over the city below. Benches line the hilltop, and a steep staircase climbs up to it from East Marshall and Cedar Streets.",
+      "descriptor": "Hilltop park in Union Hill with views over downtown",
+      "sources": [
+        "https://historicrichmond.com/our-impact/union-hill/",
+        "https://discoverrichmondtours.com/best-views-overlooks-richmond-va/"
+      ],
+      "writtenFor": {
+        "name": "Jefferson Park",
+        "lat": 37.53549,
+        "lng": -77.42161
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "joes-inn": {
+      "text": "Joe Mencarini opened Joe's Inn on Shields Avenue in 1952. Nick Kafantaris bought it in 1977, and his family still runs it. Its Spaghetti à la Joe is a Fan date-night tradition, and generations of Richmonders have split an order of it.",
+      "descriptor": "Fan District Italian-Greek tavern on N. Shields Ave known for its spaghetti",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/staying-the-course-02-04-2011/"
+      ],
+      "writtenFor": {
+        "name": "Joe's Inn",
+        "lat": 37.55286,
+        "lng": -77.46645
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "joes-inn-bon-air": {
+      "text": "",
+      "descriptor": "Family-owned American and Greek restaurant on Buford Road in Bon Air",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/joes-inn-at-bon-air/169/"
+      ],
+      "writtenFor": {
+        "name": "Joe's Inn Bon Air",
+        "lat": 37.53431,
+        "lng": -77.5621
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "john-marshall-house": {
+      "text": "John Marshall built this brick house in 1790 and lived here until his death in 1835, through his 34 years as Chief Justice. The city bought it in 1907 intending to demolish it for John Marshall High School, but women's organizations saved it, and it has been in Preservation Virginia's care since 1911. It is a National Historic Landmark.",
+      "descriptor": "1790 Federal-style home of Chief Justice John Marshall at 9th & Marshall Sts",
+      "sources": ["https://en.wikipedia.org/wiki/John_Marshall_House"],
+      "writtenFor": {
+        "name": "John Marshall House",
+        "lat": 37.54192,
+        "lng": -77.43309
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "john-tylers-grave": {
+      "text": "The 10th president was buried in Hollywood Cemetery's Presidents Circle in 1862. Because he had sided with the Confederacy, Washington never officially recognized his death. With James Monroe also buried here, Hollywood is one of only three places in the US that hold two presidents. Congress dedicated his monument in 1915.",
+      "descriptor": "Grave of President John Tyler in Hollywood Cemetery's Presidents Circle",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hollywood_Cemetery_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "John Tyler's Grave",
+        "lat": 37.53374,
+        "lng": -77.45635
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jojos-pizza": {
+      "text": "Enrico \"Jo-Jo\" Armetta, a New Yorker who came to Richmond in the 1990s to work at his uncle's Franco's Ristorante, opened this pizza joint on the corner of 12th and Main in 2000. It has fed downtown office workers ever since, known for a two-slices-and-a-soda lunch special.",
+      "descriptor": "NY-style pizza and subs counter at 12th & Main downtown since 2000",
+      "sources": [
+        "https://richmondbizsense.com/2021/04/12/downtown-pizzeria-owner-has-a-southside-expansion-in-the-oven/"
+      ],
+      "writtenFor": {
+        "name": "JoJo's Pizza",
+        "lat": 37.53655,
+        "lng": -77.4338
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "juleps": {
+      "text": "Amy Ayers opened Julep's in Shockoe Bottom on East Franklin Street in 2003. In 2015 she moved it to the old Shield's Shoe building at 420 E. Grace St., a stretch that the building's seller said once had the \"highest women's fashion\" in Richmond.",
+      "descriptor": "Southern restaurant in the old Shield's Shoe building on East Grace St",
+      "sources": [
+        "https://richmondbizsense.com/2014/06/16/juleps-to-leave-the-bottom-for-new-restaurant-row/",
+        "https://richmondbizsense.com/2015/06/22/old-juleps-space-finds-new-restaurant-tenant/"
+      ],
+      "writtenFor": {
+        "name": "Julep's",
+        "lat": 37.54232,
+        "lng": -77.43839
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "kanawha-plaza": {
+      "text": "Landscape architect Robert Zion designed the plaza, conceived in 1972 to reconnect downtown with the James River, and completed in 1980 on a deck built over the Downtown Expressway. Its centerpiece is a tall, stepped, seven-sided fountain rising from a sunken pool at the end of Eighth Street.",
+      "descriptor": "Three-acre downtown plaza with a stepped fountain, between Canal & Byrd Sts",
+      "sources": ["https://tclf.org/landscapes/kanawha-plaza"],
+      "writtenFor": {
+        "name": "Kanawha Plaza",
+        "lat": 37.53668,
+        "lng": -77.4395
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "kuba-kuba": {
+      "text": "Chef Manny Mendez and restaurateur Johnny Giavos opened this bodega-café in 1998, in the old Stuart Circle Pharmacy building on Park Avenue. They had first looked at a space on Lombardy Street around the corner. Known for pressed Cuban sandwiches, ropa vieja and black bean soup, it serves breakfast all day. Some kitchen staff have worked there more than 20 years.",
+      "descriptor": "Cuban bodega-café on Park Ave in the Fan, serving Cuban sandwiches since 1998",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-kuba-kuba/"
+      ],
+      "writtenFor": {
+        "name": "Kuba Kuba",
+        "lat": 37.5513,
+        "lng": -77.45904
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "la-grotta-ristorante": {
+      "text": "Chef Antonio Capece came to the U.S. from Italy in 1987 and opened La Grotta (\"The Cave\") in 1994. After more than two decades in Shockoe Slip it moved in 2016 to its current home on Broad Street, in the old flagship of Miller & Rhoads, the downtown department store that closed in 1990.",
+      "descriptor": "Northern Italian dining room in the former Miller & Rhoads store on Broad St",
+      "sources": [
+        "https://stephentravels.com/daily-bread/la-grotta",
+        "https://rvahub.com/2016/08/10/weekly-food-news-peter-changs-noodles-dumplings-la-grottas-reopening-a-farewell-to-ted-santarella-and-more/"
+      ],
+      "writtenFor": {
+        "name": "La Grotta Ristorante",
+        "lat": 37.54238,
+        "lng": -77.4369
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "la-milpa": {
+      "text": "",
+      "descriptor": "Mexican restaurant and grocery market on Hull Street Road",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/la-milpa-mexican-restaurant-%26-market/139/"
+      ],
+      "writtenFor": {
+        "name": "La Milpa",
+        "lat": 37.47455,
+        "lng": -77.52167
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lamplighter-roasting-company": {
+      "text": "Lamplighter opened in December 2009 in an old gas station at 116 Addison St in the Fan. It once roasted its own beans and ran several cafes. Since 2022 its roasting has been handled by Afterglow, a co-op of former Lamplighter staff, and the original Addison Street shop is its only location.",
+      "descriptor": "Specialty coffee shop in a former gas station on Addison St in the Fan",
+      "sources": [
+        "https://rvanews.com/?p=89714",
+        "https://richmondmagazine.com/restaurants-in-richmond/same-but-different/"
+      ],
+      "writtenFor": {
+        "name": "Lamplighter Roasting Company",
+        "lat": 37.54888,
+        "lng": -77.47072
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "legend-brewing-company": {
+      "text": "Opened in 1994 in Manchester, Legend is billed as Richmond's oldest brewery, and its Brown Ale is one of its flagship beers. The patio is known for its view of the downtown skyline. In 2026 Legend licensed its Brown Ale to Hardywood, which now brews and distributes it.",
+      "descriptor": "Manchester craft brewery on W. Seventh St, brewing since 1994",
+      "sources": [
+        "https://richmondbizsense.com/2024/03/28/legend-brewing-puts-manchester-property-up-for-sale/",
+        "https://www.wtvr.com/news/local-news/richmond/hardywood-legend-brown-ale-june-22-2026"
+      ],
+      "writtenFor": {
+        "name": "Legend Brewing Company",
+        "lat": 37.52669,
+        "lng": -77.44297
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lemaire": {
+      "text": "Lemaire is named for Etienne Lemaire, who served as Thomas Jefferson's maître d'hôtel. It occupies what used to be the ladies' parlor of the historic Jefferson Hotel, and its menu leans on Virginia-grown ingredients and Southern flavors.",
+      "descriptor": "Fine-dining New American restaurant inside the Jefferson Hotel",
+      "sources": [
+        "https://www.historichotels.org/us/hotels-resorts/the-jefferson-hotel/dining.php"
+      ],
+      "writtenFor": {
+        "name": "Lemaire",
+        "lat": 37.54424,
+        "lng": -77.44508
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "libby-hill-park": {
+      "text": "Legend says this is 'the view that named Richmond': the bend of the James below was said to look like the Thames at Richmond-upon-Thames in England. One of the city's first parks, it was first called Marshall Square and soon became known as Libby Hill after landowner Luther Libby, whose house stood nearby.",
+      "descriptor": "Church Hill overlook park with a sweeping James River view",
+      "sources": [
+        "https://www.tclf.org/libby-hill-park",
+        "https://en.wikipedia.org/wiki/Libby_Hill,_Richmond"
+      ],
+      "writtenFor": {
+        "name": "Libby Hill Park",
+        "lat": 37.52676,
+        "lng": -77.41738
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "libby-prison": {
+      "text": "A former tobacco factory leased to Luther Libby's ship-supply and grocery firm, L. Libby & Sons, became one of the Civil War's most notorious prisons and was soon reserved for captured Union officers. On February 9, 1864, 109 officers escaped through a tunnel they had dug, and 59 reached Union lines. In the 1880s the building was taken apart and moved to Chicago, where it opened as a war museum in 1889.",
+      "descriptor": "Site of the notorious Confederate prison for Union officers, at 20th and Cary",
+      "sources": [
+        "https://encyclopediavirginia.org/entries/libby-prison/",
+        "https://www.hmdb.org/m.asp?m=47433"
+      ],
+      "writtenFor": {
+        "name": "Libby Prison",
+        "lat": 37.53064,
+        "lng": -77.4266
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lillian": {
+      "text": "An oyster hall from spouses Patrick Phelan and Megan Fitzroy Phelan, the chefs behind Longoven and Lost Letter, which opened in January 2024. It is named for their daughter, who was born three and a half months early. The format mixes counter-seat omakase intimacy with a neighborhood-diner feel.",
+      "descriptor": "Counter-seat oyster and cocktail bar on W. Leigh St in Scott's Addition",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/opening-soon-lillian/"
+      ],
+      "writtenFor": {
+        "name": "Lillian",
+        "lat": 37.5665,
+        "lng": -77.4703
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "little-mexico": {
+      "text": "",
+      "descriptor": "Mexican restaurant and margarita bar on W. Cary St in the Fan, with a patio",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/little-mexico-upgrades/"
+      ],
+      "writtenFor": {
+        "name": "Little Mexico",
+        "lat": 37.54554,
+        "lng": -77.4589
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "little-nickel": {
+      "text": "The Giavos family behind Stella's opened Little Nickel in 2018, pitching it as \"Trader Vic's for more modern tastes,\" with tiki cocktails and a flaming pu-pu platter. The name is a nod to the nearby Nickel Bridge.",
+      "descriptor": "Tiki-themed restaurant and bar on Forest Hill Ave",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/little-nickel-opening-soon-south-side/"
+      ],
+      "writtenFor": {
+        "name": "Little Nickel",
+        "lat": 37.52028,
+        "lng": -77.48639
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lolitas": {
+      "text": "Sisters Rosio and Karina Garcia, longtime owners of Little Mexico in the Fan, named Lolita's after their mother Dolores. It opened in a new building on the site of the fire-damaged former Don't Look Back taqueria, with an interior by Mexico City firm A-G, its first U.S. project.",
+      "descriptor": "Mexican restaurant in Carytown with handmade tortillas and mezcal",
+      "sources": [
+        "https://richmondbizsense.com/2019/09/30/little-mexico-owners-cooking-up-lolitas-in-carytown/"
+      ],
+      "writtenFor": {
+        "name": "Lolita's",
+        "lat": 37.55232,
+        "lng": -77.47864
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lopossum": {
+      "text": "Chef David Shannon trained at the Inn at Little Washington under Patrick O'Connell. He opened L'Opossum in Oregon Hill in 2014, and in 2018 Southern Living named it the South's Best Restaurant.",
+      "descriptor": "Fine-dining restaurant in Oregon Hill, opened in 2014",
+      "sources": ["https://wtvr.com/2018/03/20/lopossum-southern-living"],
+      "writtenFor": {
+        "name": "L'Opossum",
+        "lat": 37.53796,
+        "lng": -77.45036
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lora-robins-gallery-of-design-from-nature": {
+      "text": "The University of Richmond's natural science museum opened in 1977. It shows dinosaur fossils, rare gems, prehistoric shells and coins, many of them from Virginia. Its ultraviolet room shows a fluorescent-rock collection the university calls one of the largest in the country. The gallery reopened in 2025 after a full redesign.",
+      "descriptor": "Gem, mineral and fossil museum in UR's Boatwright Library",
+      "sources": [
+        "https://news.richmond.edu/releases/article/-/26849/university-of-richmond-museums-launches-fall-season-with-immersive-multimedia-exhibit-and-reopening-of-lora-robins-gallery.html"
+      ],
+      "writtenFor": {
+        "name": "Lora Robins Gallery of Design from Nature",
+        "lat": 37.57746,
+        "lng": -77.53901
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lost-letter": {
+      "text": "The Longoven team opened this easygoing Italian spot in January 2023 in the front half of their own tasting-menu space. Chef Andrew Manning cooked in Alba, Italy, for more than a decade, so the menu leans Piedmontese, with dishes like tajarin al ragù and rabbit alla Langarola.",
+      "descriptor": "Piedmont-leaning Italian restaurant on W. Clay St in Scott's Addition",
+      "sources": [
+        "https://www.fsrmagazine.com/industry-news/italian-concept-lost-letter-opens-richmond-virginia/"
+      ],
+      "writtenFor": {
+        "name": "Lost Letter",
+        "lat": 37.56562,
+        "lng": -77.47099
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lucky-af-asian-fusion-sushi": {
+      "text": "",
+      "descriptor": "Sushi and Asian fusion spot on W Leigh St in Scott's Addition",
+      "sources": [
+        "https://www.wtvr.com/eat-it-virginia/sushi-in-scotts-addition-eat-restaurant-partners-presents-lucky-af"
+      ],
+      "writtenFor": {
+        "name": "Lucky AF: Asian Fusion & Sushi",
+        "lat": 37.56739,
+        "lng": -77.47132
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lulus": {
+      "text": "Lulu's comes from Paul Keevil and Linda Lauby, the owners of Millie's Diner. When they toured the N. 17th St. space around 2007, it had sat empty since Hurricane Gaston wrecked Shockoe Bottom, and the ceiling was caving in. In 2017 they bought the building along with four others on the block.",
+      "descriptor": "Brunch spot on N. 17th St in Shockoe Bottom",
+      "sources": [
+        "https://richmondbizsense.com/2017/10/04/owners-millies-lulus-acquire-5-buildings-bottom/"
+      ],
+      "writtenFor": {
+        "name": "Lulu's",
+        "lat": 37.53398,
+        "lng": -77.42779
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "lumpkins-slave-jail": {
+      "text": "From the 1840s until the Civil War, Robert Lumpkin ran a slave jail here, remembered as \"the Devil's Half Acre.\" In 1867 his widow Mary, a formerly enslaved woman, leased it to a Baptist school that grew into Virginia Union University, and the old pen became \"God's Half Acre.\" Archaeologists dug up its foundations in 2008.",
+      "descriptor": "Shockoe Bottom site of Richmond's most notorious slave jail, now on the Slave Trail",
+      "sources": ["https://encyclopediavirginia.org/entries/lumpkins-jail/"],
+      "writtenFor": {
+        "name": "Lumpkin's Slave Jail",
+        "lat": 37.5366,
+        "lng": -77.42849
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "maggie-l-walker-national-historic-site": {
+      "text": "Maggie L. Walker founded the St. Luke Penny Savings Bank in 1903 and became the first African-American woman in the US to charter a bank and serve as its president. She expanded this rowhouse from 9 rooms to 28. It opened to the public in 1985 as the first national park site devoted to the life of an African-American woman.",
+      "descriptor": "Maggie Walker's restored 1883 rowhouse on East Leigh St in Jackson Ward",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Maggie_L._Walker_National_Historic_Site"
+      ],
+      "writtenFor": {
+        "name": "Maggie L. Walker National Historic Site",
+        "lat": 37.54788,
+        "lng": -77.43755
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mama-js-kitchen": {
+      "text": "Velma \"Mama J\" Johnson opened this soul food spot in Jackson Ward in 2009, and her son Lester works alongside her. People come for the fried chicken, catfish, collards and lemon pound cake, and it was a 2019 James Beard semifinalist for Outstanding Service.",
+      "descriptor": "Soul food restaurant in historic Jackson Ward since 2009",
+      "sources": ["https://virginialiving.com/food/welcome-home-to-mama-js"],
+      "writtenFor": {
+        "name": "Mama J's Kitchen",
+        "lat": 37.54646,
+        "lng": -77.43958
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "markel-building": {
+      "text": "Architect Haigh Jamgochian is said to have taken the idea from a foil-wrapped baked potato served at an architects' dinner. Each floor is wrapped in a single 555-foot sheet of aluminum, and Jamgochian hammered some of the top floor's wrinkles himself. It was built from 1964 to 1966 and listed on the National Register in 2017.",
+      "descriptor": "Crinkled-aluminum 1960s office building on Markel Rd, Henrico",
+      "sources": ["https://en.wikipedia.org/wiki/Markel_Building"],
+      "writtenFor": {
+        "name": "Markel Building",
+        "lat": 37.58455,
+        "lng": -77.49931
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mary-angelas-pizzeria": {
+      "text": "",
+      "descriptor": "New York- and Sicilian-style pizza by the slice or pie in Carytown",
+      "sources": [
+        "https://discoverrichmondtours.com/best-pizza-restaurants-richmond-va/"
+      ],
+      "writtenFor": {
+        "name": "Mary Angela's Pizzeria",
+        "lat": 37.5544,
+        "lng": -77.48454
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "maymont": {
+      "text": "Lawyer James Dooley and his wife Sallie finished their Gilded Age mansion here in 1893 and named the estate after her. When they died they left all 100 acres to the people of Richmond. Today it is a public park with the house museum, Italian and Japanese gardens, a carriage collection, native wildlife exhibits and a children's farm.",
+      "descriptor": "100-acre Gilded Age estate with mansion, gardens and wildlife exhibits",
+      "sources": ["https://en.wikipedia.org/wiki/Maymont"],
+      "writtenFor": {
+        "name": "Maymont",
+        "lat": 37.53578,
+        "lng": -77.47758
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "maymont-farm": {
+      "text": "Maymont wasn't a farm in the Dooleys' time. The park finished its first barn and pastures in 1960 and moved the farm to its current site in 1983. Today goats, sheep, pigs, cows, horses, chickens and a donkey greet visitors. Feed machines sell treats, and entry is free with a suggested donation.",
+      "descriptor": "Free hands-on barnyard at Maymont estate park, off Spottswood Road",
+      "sources": [
+        "https://maymont.org/what-to-see/maymont-farm/",
+        "https://en.wikipedia.org/wiki/Maymont"
+      ],
+      "writtenFor": {
+        "name": "Maymont Farm",
+        "lat": 37.53757,
+        "lng": -77.48003
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mccormacks-irish-pub": {
+      "text": "RVA Mag calls this Shockoe Bottom's resident oddball pub, where goths, punks and every misfit in between call home, and the first stop for a walk on the weird side of Richmond.",
+      "descriptor": "Irish dive pub on N. 18th St in Shockoe Bottom",
+      "sources": [
+        "https://rvamag.com/eatdrink/brews-spirits/drinksgiving-2024-survival-guide-richmonds-most-iconic-dive-bars.html"
+      ],
+      "writtenFor": {
+        "name": "McCormack's Irish Pub",
+        "lat": 37.5336,
+        "lng": -77.42728
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mcleans-restaurant": {
+      "text": "McLean's has served Richmond since 1965. It serves Southern classics such as homemade pancakes, fully loaded omelets, salmon cakes and collard greens.",
+      "descriptor": "Diner serving Southern breakfast classics in Richmond since 1965",
+      "sources": ["https://www.mcleansrestaurant.com/"],
+      "writtenFor": {
+        "name": "McLean's Restaurant",
+        "lat": 37.56579,
+        "lng": -77.47489
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "meadow-park": {
+      "text": "The largest of the wedge-shaped pocket parks along the Fan's diagonal Park Avenue, set where Park Avenue and Stuart Avenue meet. Brick walks circle it, it has a fountain, and a seven-foot bronze statue at its eastern tip honors the 1st Virginia Infantry Regiment.",
+      "descriptor": "Triangular Fan District pocket park where Park Ave and Stuart Ave meet",
+      "sources": [
+        "https://www.tclf.org/landscapes/fan-area-historic-district",
+        "https://architecturerichmond.com/pocket-parks-part-i/"
+      ],
+      "writtenFor": {
+        "name": "Meadow Park",
+        "lat": 37.55371,
+        "lng": -77.46269
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mekong": {
+      "text": "Mekong opened as a small Vietnamese restaurant in 1995. Owner An Bui's beer list later made it famous: CraftBeer.com readers named it the best beer bar in America more than once. Bui later opened The Answer Brewpub nearby.",
+      "descriptor": "Vietnamese restaurant and craft beer bar on West Broad Street since 1995",
+      "sources": [
+        "https://rvamag.com/eatdrink/rva-brewers-rally-around-mekong-owner-an-bui-as-the-restaurant-approaches-its-20th-anniversary.html"
+      ],
+      "writtenFor": {
+        "name": "Mekong",
+        "lat": 37.59344,
+        "lng": -77.50742
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "metzger-bar-and-butchery": {
+      "text": "Chef Brittanny Anderson and partners opened Metzger in 2014, in a building that opened as a grocery in 1892 and was later a shoe store, a gambling hall and a church commissary. It sits in Union Hill, once home to meatpacking companies and tanneries, and is known for Germanic dishes like Wiener schnitzel and house sausages.",
+      "descriptor": "German-inspired restaurant and bar in Union Hill, since 2014",
+      "sources": [
+        "https://gardenandgun.com/metzger-bar-butchery-goes-beyond-biergarten",
+        "https://www.starchefs.com/profiles/brittanny-anderson"
+      ],
+      "writtenFor": {
+        "name": "Metzger Bar and Butchery",
+        "lat": 37.53712,
+        "lng": -77.41624
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mexico-restaurant": {
+      "text": "Part of Mexico Restaurant, a local chain the Garcia family has run in the Richmond area since opening its first location in 1990.",
+      "descriptor": "Outpost of Mexico Restaurant, a local chain run by the Garcia family",
+      "sources": [
+        "https://richmondbizsense.com/2016/01/15/familys-restaurant-chain-expands-to-ashland/",
+        "https://www.richmonder.org/its-in-our-dna-meet-the-four-siblings-responsible-for-some-of-richmonds-best-mexican-food/"
+      ],
+      "writtenFor": {
+        "name": "Mexico Restaurant",
+        "lat": 37.53722,
+        "lng": -77.52446
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "millies-diner": {
+      "text": "Paul Keevil opened Millie's in 1989 in what was then a rough industrial stretch of East Main. He paid about $400 a month in rent, and people thought he was crazy. It grew into one of Richmond's best-known brunch spots, and in 2022 Keevil and his wife Linda Lauby bought the building.",
+      "descriptor": "Brunch and dinner spot on East Main Street near Libby Hill since 1989",
+      "sources": [
+        "https://richmondbizsense.com/2022/04/29/im-in-control-owners-of-millies-diner-become-their-own-landlords/"
+      ],
+      "writtenFor": {
+        "name": "Millie's Diner",
+        "lat": 37.52825,
+        "lng": -77.42036
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "miyabi-sushi": {
+      "text": "",
+      "descriptor": "Sushi and hibachi restaurant on East Main St in Shockoe Bottom",
+      "sources": [
+        "https://trip101.com/article/japanese-restaurants-in-richmond"
+      ],
+      "writtenFor": {
+        "name": "Miyabi Sushi",
+        "lat": 37.53345,
+        "lng": -77.42788
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "moms-siam": {
+      "text": "",
+      "descriptor": "Thai restaurant on West Cary Street in Carytown",
+      "sources": [
+        "https://www.aaa.com/tripcanvas/restaurant/moms-siam-authentic-thai-rest-AA91533"
+      ],
+      "writtenFor": {
+        "name": "Mom's Siam",
+        "lat": 37.55179,
+        "lng": -77.47713
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "monroe-park": {
+      "text": "The city bought the land in 1851, which makes Monroe Park Richmond's oldest park. Before it was a park it was the State Agricultural Fair Grounds, then a Confederate military camp and hospital during the Civil War. It also hosted the city's first baseball games. It is named for President James Monroe.",
+      "descriptor": "Richmond's oldest park, 7.5 acres at the heart of VCU's Monroe Park Campus",
+      "sources": ["https://en.wikipedia.org/wiki/Monroe_Park"],
+      "writtenFor": {
+        "name": "Monroe Park",
+        "lat": 37.5471,
+        "lng": -77.4513
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "monument-avenue-historic-district": {
+      "text": "Planned in the 1880s–90s, the avenue got its first monument in 1890, and its mansions mostly went up between 1900 and 1925. Paul DiPasquale's 1996 statue of tennis champion Arthur Ashe is the only statue standing on it today. The district has been a National Historic Landmark since 1997.",
+      "descriptor": "Tree-lined boulevard of Gilded Age mansions running through the Fan and Museum District",
+      "sources": ["https://en.wikipedia.org/wiki/Monument_Avenue"],
+      "writtenFor": {
+        "name": "Monument Avenue Historic District",
+        "lat": 37.55809,
+        "lng": -77.46785
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "monumental-church": {
+      "text": "This church stands where the Richmond Theatre burned on December 26, 1811, a fire that killed 72 people, including Governor George William Smith. It was the deadliest urban disaster in American history at the time. Robert Mills designed the church as a memorial, completed in 1814, and the victims' remains lie in a crypt beneath it.",
+      "descriptor": "1814 Greek Revival memorial church on E. Broad St by architect Robert Mills",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monumental_Church",
+        "https://encyclopediavirginia.org/entries/fire-richmond-theatre-1811/"
+      ],
+      "writtenFor": {
+        "name": "Monumental Church",
+        "lat": 37.53889,
+        "lng": -77.42984
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "moore-street-cafe": {
+      "text": "This Scott's Addition diner sits in a space that has housed a restaurant since it was carved out of a warehouse in 1929. Harold Stutzman sold it in 2016 to Amy Quidley and Charlie Hughes, two longtime Tobacco Company bartenders.",
+      "descriptor": "Breakfast-and-lunch diner on W. Moore St in Scott's Addition, home of the Moore Mosa",
+      "sources": [
+        "https://richmondbizsense.com/2016/06/08/new-owners-take-helm-of-scotts-addition-eatery/",
+        "https://www.visitrichmondva.com/listing/moore-street-caf%C3%A9/14522/"
+      ],
+      "writtenFor": {
+        "name": "Moore Street Café",
+        "lat": 37.56693,
+        "lng": -77.46863
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "natalies": {
+      "text": "Two VCU Health doctors founded this restaurant in 2016 and named it for their daughter Natalie, who has Williams syndrome. They wanted to give her a fulfilling job, and the staff includes other young adults with special needs. It moved from Innsbrook to the Stratford Hills Shopping Center in 2022.",
+      "descriptor": "Lebanese restaurant in Stratford Hills Shopping Center off Forest Hill Ave",
+      "sources": [
+        "https://richmondbizsense.com/2022/02/23/lebanese-restaurant-leaves-innsbrook-area-for-spot-in-stratford-hills/"
+      ],
+      "writtenFor": {
+        "name": "Natalie's",
+        "lat": 37.53872,
+        "lng": -77.51845
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "nates-bagels": {
+      "text": "Founder Nate Mathews, a former engineer, spent two years perfecting his bagel recipe, traveling back and forth to New York and New Jersey for research. He started in 2016 with pop-ups, farmers' markets and a Bagel Club subscription. The Nosher named his the best bagel in Virginia, and the Fan shop at Cary and Allen opened on May 16, 2018.",
+      "descriptor": "Bagel shop at W. Cary St & S. Allen Ave in the Fan since 2018",
+      "sources": ["https://natesbagelsrva.squarespace.com/faq-1"],
+      "writtenFor": {
+        "name": "Nate's Bagels",
+        "lat": 37.54727,
+        "lng": -77.46381
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "new-york-deli": {
+      "text": "The story of Richmond's Sailor sandwich dates to 1943, when Navy V-12 trainees at the University of Richmond kept ordering pastrami and knockwurst on rye with Swiss and spicy mustard here. The counter would call for a \"sandwich for the sailors,\" and the deli eventually put it on the menu.",
+      "descriptor": "Carytown deli, home of Richmond's Sailor sandwich",
+      "sources": [
+        "https://virginialiving.com/culture/whatever-floats-your-boat_1"
+      ],
+      "writtenFor": {
+        "name": "New York Deli",
+        "lat": 37.55239,
+        "lng": -77.47817
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "otooles-restaurant-pub": {
+      "text": "Jim and Marie O'Toole met in New York and moved to Richmond in 1959. They opened a pub on Forest Hill Avenue in 1966, first called Gay 90's, an 1890s-style club with Dixieland bands. About six years later it became O'Toole's, and in the early 1990s their son John added Irish dishes.",
+      "descriptor": "Family-run Irish pub on Forest Hill Ave, open since 1966",
+      "sources": [
+        "https://richmondmagazine.com/news/sunday-story/a-banger-with-mash/"
+      ],
+      "writtenFor": {
+        "name": "O'Toole's Restaurant & Pub",
+        "lat": 37.52052,
+        "lng": -77.48744
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "penny-lane-pub-restaurant": {
+      "text": "Owner Terry O'Neill is a Liverpool native nicknamed \"Big Scouse\". He says he knew the Beatles from their Quarrymen days, when he managed clubs and worked as a bouncer back home. His downtown English pub shows a photo he took of John Lennon and a \"Working Class Hero\" lyric print that Yoko Ono gave him. It has long been a gathering spot for Richmond's soccer fans.",
+      "descriptor": "Liverpool-style English pub at 5th & E. Franklin St downtown",
+      "sources": [
+        "https://www.boomermagazine.com/penny-lane-pub-beatle-connection/",
+        "https://rvamag.com/community/big-scouse-how-a-liverpool-native-built-richmonds-soccer-embassy.html"
+      ],
+      "writtenFor": {
+        "name": "Penny Lane Pub Restaurant",
+        "lat": 37.54119,
+        "lng": -77.43928
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pepes-mexican-restaurant": {
+      "text": "",
+      "descriptor": "Family Mexican restaurant on Midlothian Turnpike, known for chips and white salsa",
+      "sources": [
+        "https://maps.roadtrippers.com/us/richmond-va/food-drink/pepes-mexican-restaurant-richmond"
+      ],
+      "writtenFor": {
+        "name": "Pepe's Mexican Restaurant",
+        "lat": 37.50187,
+        "lng": -77.57266
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "perlys": {
+      "text": "Named for its original owner, Mr. Perlstein, Perly's was a downtown lunch institution for more than 50 years. It closed in 2013, and Kevin Roberts of The Black Sheep saw the closing sign, signed a lease and reopened it in 2014. The menu kept deli staples like matzo ball soup and added Yiddish-named dishes like the Benny Goodman: latkes, smoked salmon and dill hollandaise.",
+      "descriptor": "Jewish deli and brunch spot on E. Grace St downtown, latkes and pastrami",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/perlys-restaurant-reopens/",
+        "https://www.wvtf.org/news/2019-05-09/jewish-deli-fare-delights-in-virginia"
+      ],
+      "writtenFor": {
+        "name": "Perly’s",
+        "lat": 37.54379,
+        "lng": -77.44152
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "peter-chang-scotts-addition": {
+      "text": "Chef Peter Chang cooked at the Chinese Embassy in Washington, D.C., until he left it in 2003. He then moved from kitchen to kitchen across the Southeast, with food fans tracking him down. Calvin Trillin's 2010 New Yorker piece 'Where's Chang?' told the story of that chase. This Szechuan spot opened June 5, 2016.",
+      "descriptor": "Peter Chang restaurant in the Hofheimer Building on W. Broad St, Scott's Addition",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Peter_Chang_(chef)",
+        "https://richmondbizsense.com/2015/05/05/peter-chang-headed-for-scotts-addition/"
+      ],
+      "writtenFor": {
+        "name": "Peter Chang Scott's Addition",
+        "lat": 37.56315,
+        "lng": -77.47084
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pho-lucas": {
+      "text": "The name is a play on co-owner Nga 'Lucy' Nguyen's nickname, which customers gave her when she worked as an esthetician. She and her husband, Dominic Pham, opened it in December 2019 in the former Hai Y'all space. Pham and his brother had earlier founded Pho Vet Dem in Houston's Little Saigon.",
+      "descriptor": "Vietnamese pho shop at 2915 W Cary St in Carytown, opened 2019",
+      "sources": [
+        "https://richmondbizsense.com/2019/11/08/hai-yawl-says-bye-yall-in-carytown-to-be-replaced-by-new-pho-restaurant/",
+        "https://rvamag.com/eatdrink/noodle-time-vegan-pho-at-pho-lucas.html"
+      ],
+      "writtenFor": {
+        "name": "Pho Luca's",
+        "lat": 37.55222,
+        "lng": -77.47834
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "piccola-italy-pizza-subs": {
+      "text": "",
+      "descriptor": "Longtime college pizza-and-subs shop on West Main St near VCU",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/piccola-italy-pizza-and-sub/254/"
+      ],
+      "writtenFor": {
+        "name": "Piccola Italy Pizza & Subs",
+        "lat": 37.54603,
+        "lng": -77.45545
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pizza-and-beer-of-richmond": {
+      "text": "",
+      "descriptor": "Craft-beer pizza spot at W Cary & Robinson with 48 taps and a big patio",
+      "sources": [],
+      "writtenFor": {
+        "name": "Pizza and Beer of Richmond",
+        "lat": 37.55051,
+        "lng": -77.47367
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "poes-pub": {
+      "text": "Named for Edgar Allan Poe, who grew up in Richmond, this Church Hill tavern sits beside Libby Hill Park and down the street from the Poe Museum. Michael Britt opened it in 1994 and bought the building two years later.",
+      "descriptor": "Poe-themed tavern on E. Main St by Libby Hill Park",
+      "sources": [
+        "https://richmondbizsense.com/2020/01/02/poes-pub-up-for-grabs/"
+      ],
+      "writtenFor": {
+        "name": "Poe's Pub",
+        "lat": 37.52789,
+        "lng": -77.41909
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pony-pasture-park": {
+      "text": "The name is literal. Until Richmond annexed the area from Chesterfield County in 1970, local families kept ponies and horses here, and passersby stopped to pet them through the fence. Today it is a James River Park System favorite for swimming and paddling the Class II Pony Pasture Rapids.",
+      "descriptor": "James River Park riverbank by the Pony Pasture Rapids, below Huguenot Bridge",
+      "sources": [
+        "https://jamesriverpark.org/pony-pastures-history-is-in-its-name/",
+        "https://en.wikipedia.org/wiki/Pony_Pasture_Rapids"
+      ],
+      "writtenFor": {
+        "name": "Pony Pasture Park",
+        "lat": 37.54921,
+        "lng": -77.51577
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pony-pasture-park-wetland-park": {
+      "text": "The name is literal. Before Richmond annexed the land from Chesterfield County in 1970, it really was a pony pasture, and passersby stopped to pet the ponies through the fence. Today the Class II Pony Pasture Rapids make it one of the James River Park System's most popular spots for tubing, paddling and sunbathing.",
+      "descriptor": "James River park off Riverside Drive with Class II rapids and wetland trails",
+      "sources": [
+        "https://jamesriverpark.org/pony-pastures-history-is-in-its-name/",
+        "https://jamesriverpark.org/explore-the-park-pony-pasture/"
+      ],
+      "writtenFor": {
+        "name": "Pony Pasture Park - Wetland Park",
+        "lat": 37.54474,
+        "lng": -77.50961
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "proper-pie": {
+      "text": "Chef Neil Smith grew up in New Zealand, where a meat pie is as everyday as pizza or a burger. In 2012 he and Nikki Price set out to bring family-size fruit pies and handheld meat pies to Church Hill, helped by a $10,000 Bon Secours grant.",
+      "descriptor": "New Zealand-style savory and sweet pie shop on E. Broad St in Church Hill",
+      "sources": [
+        "https://richmondbizsense.com/2012/07/11/a-proper-addition-to-church-hill/"
+      ],
+      "writtenFor": {
+        "name": "Proper Pie",
+        "lat": 37.53134,
+        "lng": -77.41854
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pump-house-park": {
+      "text": "The Gothic Revival Pump House was built in 1883 to pump James River and Kanawha Canal water up to the Byrd Park reservoir. City engineer Wilfred Cutshaw designed it with an open-air dance hall above the waterworks, and canal boats brought partygoers right to the site. Pumping stopped in 1924.",
+      "descriptor": "Canal-side park around the 1883 Gothic Revival Pump House near Byrd Park",
+      "sources": [
+        "https://historicrichmond.com/byrd-park-pump-house/",
+        "https://en.wikipedia.org/wiki/New_Pump_House"
+      ],
+      "writtenFor": {
+        "name": "Pump House Park",
+        "lat": 37.5377,
+        "lng": -77.48717
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "pupatella-neapolitan-pizza": {
+      "text": "Pupatella was founded in Arlington by Naples native Enzo Algarme and grew beyond Northern Virginia. It is one of the few Washington-area pizzerias with Verace Pizza Napoletana verification. Richmond native Zeeshan Kaba opened this franchise in the former Rancho T space, baking 11-inch pies in a wood-fired oven at 800 to 1,000 degrees.",
+      "descriptor": "Wood-fired Neapolitan pizzeria at Main & N. Morris St in the Fan",
+      "sources": [
+        "https://richmondbizsense.com/2017/03/29/d-c-area-pizza-burger-joints-hungry-for-a-move-south/",
+        "https://www.washingtonian.com/articles/cheap-eats/pupatella/"
+      ],
+      "writtenFor": {
+        "name": "Pupatella Neapolitan Pizza",
+        "lat": 37.54632,
+        "lng": -77.45636
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "quirk-gallery": {
+      "text": "Quirk Gallery opened on Broad Street in 2005. Owner Katie Ukrop and her husband Ted later turned a 1916 dry-goods building into the art-filled Quirk Hotel, and in 2015 the gallery moved from down the street to the space next door.",
+      "descriptor": "Contemporary art gallery and craft shop next to the Quirk Hotel on W. Broad St",
+      "sources": [
+        "https://calendar.richmondcultureworks.org/venue/quirk-gallery/",
+        "https://www.12onyourside.com/story/30099719/new-quirk-hotel-also-serves-as-art-gallery/"
+      ],
+      "writtenFor": {
+        "name": "Quirk Gallery",
+        "lat": 37.54669,
+        "lng": -77.44408
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "rappahannock-restaurant": {
+      "text": "The Croxton family's oyster business dates to 1899, when James Arthur Croxton leased about two acres of Rappahannock River bottom. Cousins Ryan and Travis Croxton took over the family's expiring leases in 2001–02, and in December 2012 they opened this downtown restaurant to serve oysters from their own farms.",
+      "descriptor": "Oyster bar and Virginia seafood restaurant on East Grace Street since 2012",
+      "sources": [
+        "https://www.rroysters.com/timeline.html",
+        "https://www.afar.com/places/rappahannock-restaurant-richmond"
+      ],
+      "writtenFor": {
+        "name": "Rappahannock Restaurant",
+        "lat": 37.5428,
+        "lng": -77.43921
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "reconciliation-statue": {
+      "text": "One of three identical bronze sculptures by Stephen Broadbent, unveiled in 2007 near Richmond's former slave market. Its sisters stand in Liverpool and Benin, the other two points of the transatlantic slave-trade triangle. The two embracing figures stand for reconciliation, and the three benches around them trace the triangular trade route.",
+      "descriptor": "Bronze reconciliation sculpture at 15th & E. Main St in Shockoe Bottom",
+      "sources": ["https://www.theclio.com/entry/23141"],
+      "writtenFor": {
+        "name": "Reconciliation Statue",
+        "lat": 37.53486,
+        "lng": -77.43043
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "reservoir-distillery": {
+      "text": "Childhood friends Jay Carpenter and David Cuttino founded Reservoir in 2008 at 1800 Summit Ave., and its first bottles reached Virginia ABC stores in November 2010. All of its whiskeys are made from locally sourced grains. The tasting room opened in 2016, once state law allowed distilleries to have one. By 2019 the barrels had outgrown the building, so they moved to a 20,000-square-foot warehouse in Southside.",
+      "descriptor": "Small-batch bourbon, rye and wheat whiskey distillery in Scott's Addition",
+      "sources": [
+        "https://rvamag.com/eatdrink/scotts-addition-distillery-finds-success-with-small-batch-whiskey-varieties.html",
+        "https://richmondbizsense.com/2019/05/09/bourbon-maker-spilling-southside/"
+      ],
+      "writtenFor": {
+        "name": "Reservoir Distillery",
+        "lat": 37.5698,
+        "lng": -77.46853
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "richards-rendezvous": {
+      "text": "",
+      "descriptor": "Casual sandwich-and-chili lunch spot on Altamont Ave",
+      "sources": ["https://places.singleplatform.com/richards-rendezvous/menu"],
+      "writtenFor": {
+        "name": "Richard's Rendezvous",
+        "lat": 37.5695,
+        "lng": -77.46716
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "richmond-raceway": {
+      "text": "The track opened in 1946 as a half-mile oval at the Atlantic Rural Exposition, which is now the State Fair of Virginia. Lee Petty won its first NASCAR Grand National race in 1953. In 1988 it was rebuilt as today's 0.75-mile D-shaped oval, and NASCAR has owned it since 2019.",
+      "descriptor": "0.75-mile D-shaped NASCAR short track on East Laburnum Avenue",
+      "sources": ["https://en.wikipedia.org/wiki/Richmond_Raceway"],
+      "writtenFor": {
+        "name": "Richmond Raceway",
+        "lat": 37.59233,
+        "lng": -77.41933
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "richmond-vampire-tomb": {
+      "text": "Legend says a vampire sleeps in the 1913 W. W. Pool mausoleum in Hollywood Cemetery, a story first printed in VCU's student paper in 1976. A later version ties it to the 1925 Church Hill Tunnel collapse. The real Pool was a Mississippi-born bookkeeper who died of pneumonia in 1922.",
+      "descriptor": "W. W. Pool mausoleum in Hollywood Cemetery, home of a local vampire legend",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Richmond_Vampire",
+        "https://commonwealthtimes.org/2020/10/28/richmond-vampire-cemetery-houses-urban-legend-born-from-historic-tragedy/"
+      ],
+      "writtenFor": {
+        "name": "Richmond Vampire Tomb",
+        "lat": 37.53757,
+        "lng": -77.45423
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "rosie-connollys-pub-restaurant": {
+      "text": "Liverpool-born bartender Tommy Goulding took over this space in late August 2004, just as Tropical Storm Gaston flooded Shockoe Bottom. He described the water as going \"over the top of the roof.\" He named the pub after his mother, Rosie Connolly, following a dream about her, and opened it in March 2005, days before St. Patrick's Day.",
+      "descriptor": "Irish pub on East Main Street in Shockoe Bottom since 2005",
+      "sources": ["https://rvanews.com/?p=86097"],
+      "writtenFor": {
+        "name": "Rosie Connolly's Pub & Restaurant",
+        "lat": 37.53406,
+        "lng": -77.42851
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "rostovs-coffee-tea": {
+      "text": "Jay Rostov started the business in Carytown in 1979. After he died in the late '90s, his daughter Tammy renamed it Rostov's, and in the mid-2000s she moved it to the Trolley Shops building near Main and Lombardy. She sold the shop in 2025.",
+      "descriptor": "Coffee and tea shop selling beans by the pound on West Main St in the Fan",
+      "sources": [
+        "https://richmondbizsense.com/2025/10/29/rostovs-coffee-shop-under-new-ownership/"
+      ],
+      "writtenFor": {
+        "name": "Rostov's Coffee & Tea",
+        "lat": 37.5479,
+        "lng": -77.46156
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sabai": {
+      "text": "Sabai, which means 'relax' in Thai, opened in 2015 at 2727 W. Broad St. in the former Yummy Chinese Restaurant space. Co-owner Joe Kiatsuranon also owned My Noodle & Bar. The menu leans toward Northern Thai street food, with more spice and less sugar and coconut, and the bar is known for fruit-forward cocktails and a Sno-Cone machine.",
+      "descriptor": "Late-night Thai street-food spot and cocktail lounge on W. Broad St",
+      "sources": [
+        "https://richmondbizsense.com/2015/06/02/late-night-thai-spot-launches-on-broad/",
+        "https://richmondmagazine.com/restaurants-in-richmond/restaurant-reviews/heartbeat-city/"
+      ],
+      "writtenFor": {
+        "name": "Sabai",
+        "lat": 37.56158,
+        "lng": -77.46902
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sally-bells-kitchen": {
+      "text": "Sally Bell's opened in 1924 as Sarah Lee Kitchen. It is still known for its boxed lunch, tied with twine: a sandwich, potato or macaroni salad, a deviled egg wrapped in tissue, a cheese wafer topped with a pecan, and a glazed cupcake. The James Beard Foundation named it one of America's Classics in 2015. It moved from West Grace Street to West Broad in 2016.",
+      "descriptor": "Boxed-lunch bakery since 1924, now on West Broad St",
+      "sources": [
+        "https://www.jamesbeard.org/blog/2015-americas-classics-sally-bells-kitchen",
+        "https://en.wikipedia.org/wiki/Sally_Bell%27s_Kitchen"
+      ],
+      "writtenFor": {
+        "name": "Sally Bell's Kitchen",
+        "lat": 37.55953,
+        "lng": -77.46586
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "science-museum-of-virginia": {
+      "text": "The museum is in the former Broad Street Station, a neoclassical rail terminal built in 1917 and designed by John Russell Pope. When The Dome opened in 1983, its 76-foot screen was the largest in the world. An SR-71 Blackbird spy plane hangs inside, and the world's first aluminum submarine sits outside.",
+      "descriptor": "Hands-on science museum and giant-dome theater in the old Broad Street Station",
+      "sources": ["https://en.wikipedia.org/wiki/Science_Museum_of_Virginia"],
+      "writtenFor": {
+        "name": "Science Museum of Virginia",
+        "lat": 37.56112,
+        "lng": -77.46582
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "shagbark": {
+      "text": "Chef Walter Bundy spent 15 years as executive chef of Lemaire at the Jefferson Hotel before opening Shagbark in 2016. The name comes from a Civil War-era shagbark hickory that stood on his in-laws' property for generations, and that tree became the communal table by the entrance. The menu leans on Virginia farms and game.",
+      "descriptor": "Southern fine dining from chef Walter Bundy at Libbie Mill, since 2016",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/walter-bundy-new-richmond-restaurant-shagbark/"
+      ],
+      "writtenFor": {
+        "name": "Shagbark",
+        "lat": 37.59074,
+        "lng": -77.49389
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "shockoe-hill-african-burying-ground": {
+      "text": "The city opened it in 1816 for free and enslaved Black Richmonders, and more than 22,000 people may lie here, likely the largest such burial ground in the US. Descendant Lenora McQueen led the push that got the city to buy a parcel of it in 2021.",
+      "descriptor": "1816 city burial ground for free and enslaved Black Richmonders, near N. 5th St",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shockoe_Hill_African_Burying_Ground"
+      ],
+      "writtenFor": {
+        "name": "Shockoe Hill African Burying Ground",
+        "lat": 37.55186,
+        "lng": -77.42846
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "shockoe-slip-historic-district": {
+      "text": "The name comes from the narrow passage that ran from Main Street down to the James River and Kanawha Canal docks. Retreating Confederates set fires in April 1865 that destroyed the district, and the Italianate warehouses standing today went up in the rebuilding that followed. Its centerpiece is a 1909 fountain dedicated to 'one who loved animals.'",
+      "descriptor": "Cobblestoned 19th-century warehouse district turned dining and nightlife hub",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shockoe_Slip",
+        "https://www.dhr.virginia.gov/historic-registers/127-0219/"
+      ],
+      "writtenFor": {
+        "name": "Shockoe Slip Historic District",
+        "lat": 37.53463,
+        "lng": -77.43422
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sine-irish-pub-restaurant": {
+      "text": "Siné has poured pints in a three-story 1872 Shockoe Slip building since 1999. When a local developer bought the building for $4.5 million in 2025, it said the pub would keep operating there long-term.",
+      "descriptor": "Irish pub in an 1872 warehouse on East Cary Street in Shockoe Slip",
+      "sources": [
+        "https://richmondbizsense.com/2025/02/21/local-developer-buys-sine-building-in-shockoe-for-4-5m/"
+      ],
+      "writtenFor": {
+        "name": "Siné Irish Pub & Restaurant",
+        "lat": 37.5346,
+        "lng": -77.43286
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "soul-taco-shockoe-slip": {
+      "text": "Soul Taco started in Jackson Ward in 2019 when its three owners went looking for a spot for a grilled-cheese joint and took a Second Street space instead. This Main Street outpost followed soon after. The menu mixes Southern, California and Tex-Mex food; its al pastor taco uses root beer-braised oxtail.",
+      "descriptor": "Southern-meets-Tex-Mex taco spot on E. Main St in Shockoe Slip",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/restaurant-reviews/quick-take-soul-taco/"
+      ],
+      "writtenFor": {
+        "name": "Soul Taco - Shockoe Slip",
+        "lat": 37.53628,
+        "lng": -77.43336
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "southern-kitchen-restaurant": {
+      "text": "Shane Roberts-Thomas started Southern Kitchen in Shockoe Bottom around 2014, known for chicken and waffles. It moved to Jackson Ward's Eggleston Plaza in 2019, then to Stony Point Fashion Park in 2024, where it has nearly twice the space.",
+      "descriptor": "Southern and soul food restaurant at Stony Point Fashion Park",
+      "sources": [
+        "https://www.wtvr.com/podcast/2019/06/04/southern-kitchen-bizsense",
+        "https://www.wtvr.com/news/local-news/southern-kitchen-stony-point-sept-30-2024"
+      ],
+      "writtenFor": {
+        "name": "Southern Kitchen Restaurant",
+        "lat": 37.55096,
+        "lng": -77.57165
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "southern-railway-taphouse": {
+      "text": "The pub fills the last surviving 166-foot piece of the Southern Railway freight depot, built after 1914 on the site of the railroad's 14th Street passenger station. Most of the depot was torn down after the 1980s merger that formed Norfolk Southern. The taphouse opened in 2013 and later added an upstairs arcade.",
+      "descriptor": "Two-level pub in an old Southern Railway freight depot on Canal St",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Southern_Railway_Depot_(Richmond,_Virginia)",
+        "https://richmondbizsense.com/2026/06/04/southern-railway-taphouse-rolling-on-under-new-ownership/"
+      ],
+      "writtenFor": {
+        "name": "Southern Railway Taphouse",
+        "lat": 37.53372,
+        "lng": -77.43289
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sports-backers-stadium": {
+      "text": "Opened in August 1999, it was home to VCU soccer and track and to Virginia Union, and it hosted the CAA women's soccer finals in 2004 and 2005. The city bought it for $25 million in June 2026, and demolition began soon after to make room for the Diamond District redevelopment.",
+      "descriptor": "Former 3,250-seat track and soccer stadium in the Diamond District, opened 1999",
+      "sources": ["https://en.wikipedia.org/wiki/Sports_Backers_Stadium"],
+      "writtenFor": {
+        "name": "Sports Backers Stadium",
+        "lat": 37.56993,
+        "lng": -77.46236
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "st-johns-church-old-and-historic-district": {
+      "text": "At St. John's Church, built in 1741, Patrick Henry ended his speech to the Second Virginia Convention on March 23, 1775 with \"Give me liberty or give me death!\" The church gave the Church Hill neighborhood its name. Edgar Allan Poe's mother, Eliza, is buried in the churchyard, though the exact spot of her grave is unknown.",
+      "descriptor": "Church Hill historic district around 1741 St. John's Church",
+      "sources": [
+        "https://en.wikipedia.org/wiki/St._John%27s_Episcopal_Church_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "St John's Church Old and Historic District",
+        "lat": 37.52956,
+        "lng": -77.41771
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "stanleys": {
+      "text": "Stanley's took over the old Robin Inn, a Fan restaurant that ran for nearly 60 years before it closed in 2022. Co-owner James Kohler named it after his grandfather, who came to the Northeast from Poland. He wanted an everyday neighborhood spot that brought back the Robin Inn's spirit, serving hoagies, cheesesteaks, chicken cutlet sandwiches and tomato pie.",
+      "descriptor": "Philly-style hoagie and cheesesteak shop on Park Ave in the Fan",
+      "sources": [
+        "https://richmondbizsense.com/2023/01/11/robin-inn-to-be-replaced-by-new-restaurant/",
+        "https://www.wtvr.com/eat-it-virginia/stanleys-rva-january-11-2023"
+      ],
+      "writtenFor": {
+        "name": "Stanley's",
+        "lat": 37.55797,
+        "lng": -77.46977
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "station-2": {
+      "text": "This burger bar fills an 1899 firehouse, Richmond's second city-owned fire station, which housed Engine Company 2 until a modern station replaced it in 1962. Baja Bean owner Ron Morse opened it in the restored building, part of an apartment and retail development covering the block.",
+      "descriptor": "Burgers and craft beer in an 1899 firehouse on E. Main St, Shockoe Bottom",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/station-2/2744/",
+        "https://richmondbizsense.com/2011/01/14/fuel-for-the-firehouse/"
+      ],
+      "writtenFor": {
+        "name": "Station 2",
+        "lat": 37.53162,
+        "lng": -77.42503
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "stellas": {
+      "text": "Named for Stella Dikos, who came to Richmond from Trikala, Greece, in 1962. She first won a following cooking at the Fan's Village Cafe, then ran Stella's restaurants on Harrison Street and Main Street. Her daughter Katrina Giavos and son-in-law Johnny opened this Lafayette Street location around 2012, and Dikos died in 2024.",
+      "descriptor": "Greek restaurant on Lafayette Street, known for spanakopita and pastichio",
+      "sources": [
+        "https://virginialiving.com/?p=30263",
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/stella-dikos-remembrance/"
+      ],
+      "writtenFor": {
+        "name": "Stella's",
+        "lat": 37.56756,
+        "lng": -77.48642
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sticky-rice": {
+      "text": "Jason Henry and John Yamashita opened Sticky Rice in 1999 as a 'less formal,' rock 'n' roll sushi bar in the former Gumbo Ya-Ya space. Gumbo Ya-Ya's old seafood-boil buckets became the vessels for its signature bucket of tater tots, which is now a Fan staple.",
+      "descriptor": "Rock 'n' roll sushi bar at Main and Strawberry in the Fan, famous for tater tots",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-sticky-rice/"
+      ],
+      "writtenFor": {
+        "name": "Sticky Rice",
+        "lat": 37.5506,
+        "lng": -77.46935
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "strangeways-brewing-rva-scotts-addition": {
+      "text": "Strangeways opened its first taproom on Dabney Road in 2013. Founder Neil Burton helped push for the state law that let brewers serve beer on site. This Leigh Street outpost opened in 2019 as the home of its small-batch, barrel-finished beers. The Dabney taproom closed in 2025, leaving this as the brand's Richmond spot.",
+      "descriptor": "Taproom on W. Leigh St in Scott's Addition, home of Strangeways' barrel-aged beers",
+      "sources": [
+        "https://richmondbizsense.com/2025/11/03/strangeways-brewing-closing-2-of-its-4-locations-including-original-spot-on-dabney/",
+        "https://richmondbizsense.com/2019/05/31/strangeways-taps-new-scotts-addition-outpost/"
+      ],
+      "writtenFor": {
+        "name": "Strangeways Brewing RVA-Scott's Addition",
+        "lat": 37.56784,
+        "lng": -77.47139
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "stuart-c-siegel-center": {
+      "text": "VCU's arena opened in 1999 at a cost of $30.1 million, $7 million of it donated by Richmond businessman Stuart C. Siegel. It brought Rams basketball back on campus from the Richmond Coliseum. Known as 'The Stu,' it sold out 166 straight games from 2011 to 2021.",
+      "descriptor": "VCU's ~7,600-seat basketball arena on W. Broad St, opened 1999",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Siegel_Center",
+        "https://vcuathletics.com/sports/2020/6/24/about-the-stuart-c-siegel-center.aspx"
+      ],
+      "writtenFor": {
+        "name": "Stuart C. Siegel Center",
+        "lat": 37.55283,
+        "lng": -77.45265
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sugar-shack-donuts": {
+      "text": "This is where the Sugar Shack chain started. Former fine-dining chef Ian Kelley was inspired by Portland's Voodoo Doughnut and opened this shop on Lombardy Street with partner Casey Ward in June 2013. Demand was so high that after four days it had to shut, having run out of flour, sugar and staff.",
+      "descriptor": "Original Sugar Shack doughnut shop on N. Lombardy St in Carver, since 2013",
+      "sources": [
+        "https://www.wvtf.org/business-industry/2014-12-23/forget-duck-dynasty-its-a-donut-dynasty-in-virginia",
+        "https://richmondbizsense.com/2013/06/12/new-doughnut-shop-hits-the-sweet-spot/"
+      ],
+      "writtenFor": {
+        "name": "Sugar Shack Donuts",
+        "lat": 37.55715,
+        "lng": -77.45306
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sugar-twine": {
+      "text": "Beth Orcutt opened Sugar & Twine in 2015 by buying and rebranding Capital Coffee and Desserts on the Byrd Theatre's block. The pandemic shut its dining room, so it served through a walk-up window until 2024, when it opened a sit-down café in the old Bits + Pixels storefront next door.",
+      "descriptor": "Carytown bakery and coffee shop on W. Cary St near the Byrd Theatre",
+      "sources": [
+        "https://richmondbizsense.com/2024/10/10/sugar-twine-brings-back-indoor-seating-with-storefront-expansion/"
+      ],
+      "writtenFor": {
+        "name": "Sugar & Twine",
+        "lat": 37.55249,
+        "lng": -77.47843
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sugars-crab-shack": {
+      "text": "",
+      "descriptor": "Seafood shack on Chamberlayne Ave",
+      "sources": [],
+      "writtenFor": {
+        "name": "Sugar's Crab Shack",
+        "lat": 37.5636,
+        "lng": -77.44413
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tarrants-downtown": {
+      "text": "Tarrant's was a drugstore from 1873 until 1987, and the building then sat empty for nearly 20 years. New Yorker Ted Santarella reopened it as a restaurant in 2006 and kept the old name in the stained glass over the door.",
+      "descriptor": "Downtown American cafe in a former drugstore on W. Broad St",
+      "sources": [
+        "https://richmondbizsense.com/2016/08/12/a-restaurateurs-tale-ted-santarella-tarrants-and-tough-love/",
+        "https://www.gayot.com/restaurants/menu/tarrants-cafe-richmond-va-23220_68ri071101.html"
+      ],
+      "writtenFor": {
+        "name": "Tarrant's Downtown",
+        "lat": 37.54557,
+        "lng": -77.44217
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tazza-kitchen": {
+      "text": "Tazza Kitchen is a homegrown Richmond chain that started in 2013. This Scott's Addition branch is in a building at 1500 Roseneath Road that takes up nearly a whole city block between Roseneath Road and Moore and West Leigh streets. Its patio fronting Roseneath Road had to go through the city's Urban Design Committee in 2016.",
+      "descriptor": "Tazza Kitchen restaurant at 1500 Roseneath Rd in Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2016/10/31/another-restaurant-eyes-scotts-addition/"
+      ],
+      "writtenFor": {
+        "name": "Tazza Kitchen",
+        "lat": 37.57016,
+        "lng": -77.47379
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tbt-el-gallo": {
+      "text": "Chef Carlos Ordaz-Nunez was born in Mexico and raised in Mechanicsville. He started out selling tacos from a folding table and grill at farmers markets and Richmond breweries, working up to four to six pop-ups a week before opening a spot on Cary St. in the Fan.",
+      "descriptor": "Fan District taqueria on Cary St",
+      "sources": [
+        "https://www.wtvr.com/i-have-a-story/TBT-El-Gallo-Carlos-Ordaz-Nunez",
+        "https://www.wtvr.com/eat-it-virginia/carlos-ordaz-nunez-brings-traditional-tacos-to-the-fan"
+      ],
+      "writtenFor": {
+        "name": "TBT El Gallo",
+        "lat": 37.55109,
+        "lng": -77.47452
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "texas-inn": {
+      "text": "Richmond's branch of the Lynchburg hot-dog-and-burger counter that dates to the 1930s, known for the Cheesy Western: a burger with a fried egg, cheese and mustard relish. It opened in 2024 in an art deco building in the Museum District.",
+      "descriptor": "Lynchburg-born burger and chili counter on Park Ave in the Museum District",
+      "sources": [
+        "https://richmondbizsense.com/2026/10/30/texas-inn-employees-band-together-to-buy-save-the-museum-district-diner-from-closure/",
+        "https://www.lynchburgvirginia.org/lyh-shines-a-spotlight-on-the-legendary-texas-inn/"
+      ],
+      "writtenFor": {
+        "name": "Texas Inn",
+        "lat": 37.56015,
+        "lng": -77.47328
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "thai-top-ten": {
+      "text": "",
+      "descriptor": "Thai restaurant on W. Grace St near VCU; curries, noodles and satay",
+      "sources": ["https://places.singleplatform.com/thai-top-ten/menu"],
+      "writtenFor": {
+        "name": "Thai Top Ten",
+        "lat": 37.55026,
+        "lng": -77.45215
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-answer-brewpub": {
+      "text": "Owner An Bui's family opened Mekong, the Vietnamese restaurant next door, in 1995 and grew it into an beer bar known for the slogan 'Beer is the answer.' In 2014 Bui and his siblings took over the weekend nightclub space next to Mekong and opened this brewpub, built around serving fresh IPAs.",
+      "descriptor": "Craft brewpub on W. Broad St next to sister Vietnamese restaurant Mekong",
+      "sources": [
+        "https://www.goodbeerhunting.com/blog/2017/9/7/critical-drinking-with-an-bui-of-the-answer-brewpub",
+        "https://richmondbizsense.com/2014/08/05/qa-beer-is-the-answer/"
+      ],
+      "writtenFor": {
+        "name": "The Answer Brewpub",
+        "lat": 37.5932,
+        "lng": -77.5071
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-block": {
+      "text": "From the 1940s to the late 1970s, this stretch of downtown around First, Franklin, Main and Foushee streets was 'The Block,' the heart of Richmond's underground gay nightlife. State ABC rules let the board pull a bar's license if it became a gay 'meeting place,' so its bars were under constant pressure. Those rules weren't removed until 1993.",
+      "descriptor": "Historic downtown blocks that were Richmond's mid-century gay nightlife hub",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Block_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "The Block",
+        "lat": 37.54323,
+        "lng": -77.44352
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-boathouse": {
+      "text": "The Boathouse sits on the upper floors of a renovated power plant that once ran Richmond's trolley system, and the brick smokestack still stands. From its balcony and big windows, diners look upriver at the skyline, Tobacco Row and Church Hill. It is a sibling of restaurateur Kevin Healy's Boathouse at Sunday Park in Midlothian.",
+      "descriptor": "Riverside restaurant at Rocketts Landing on the James",
+      "sources": ["https://virginialiving.com/food/the-long-view"],
+      "writtenFor": {
+        "name": "The Boathouse",
+        "lat": 37.51809,
+        "lng": -77.41606
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-broadberry": {
+      "text": "Opened in April 2014 by The Camel's Rand Burgess and Lucas Fritz with Joe's Inn's Matt McDonald. The building had a long nightlife past before that: Much More in the 1980s, then The Cellar Door, Nations and Nu Nightclub.",
+      "descriptor": "Live music venue on W. Broad St, open since 2014",
+      "sources": [
+        "https://rvamag.com/politics/owner-of-the-camel-set-to-open-new-venue-on-broad-st-the-broadberry.html",
+        "https://rvamag.com/?p=5796"
+      ],
+      "writtenFor": {
+        "name": "The Broadberry",
+        "lat": 37.56174,
+        "lng": -77.4693
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-canal-club": {
+      "text": "",
+      "descriptor": "Two-level music venue at 17th and E. Cary St in Shockoe Bottom",
+      "sources": [
+        "https://www.gpsmycity.com/attractions/canal-club-36775.html"
+      ],
+      "writtenFor": {
+        "name": "The Canal Club",
+        "lat": 37.53256,
+        "lng": -77.42964
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-cask": {
+      "text": "Four friends opened The Cask Café in November 2013, and co-founder David Garrett called it 'a coffee shop for beer.' The building was once two businesses, a barber shop and a salon. Co-owner Jason McClellan built the bar, tables, floor and light fixtures himself.",
+      "descriptor": "Beer café on S. Robinson St in the Fan",
+      "sources": ["https://rvanews.com/?p=112507"],
+      "writtenFor": {
+        "name": "The Cask",
+        "lat": 37.54956,
+        "lng": -77.47473
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-country-club-of-virginia-westhampton": {
+      "text": "The Country Club of Virginia got its charter on July 23, 1908, after dropping its first choice of name, \"Old Dominion Country Club,\" because similar names were taken. Its first clubhouse and the Herbert Barker-designed Westhampton course were finished in 1910, on land in the area then called Rio Vista, next to the Westhampton Park trolley park and overlooking the James.",
+      "descriptor": "Private club's original 1910 golf course and clubhouse off River Rd in the West End",
+      "sources": ["https://en.wikipedia.org/wiki/The_Country_Club_of_Virginia"],
+      "writtenFor": {
+        "name": "The Country Club of Virginia - Westhampton",
+        "lat": 37.57187,
+        "lng": -77.52986
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-daily-kitchen-bar": {
+      "text": "The Daily opened in 2013 on the corner of Cary and Sheppard streets, where Glass & Powder Boardshop sold wakeboards and snowboards in the early 2000s. Richmond Restaurant Group, which also owns The Hard Shell, owns the building. It closed after 13 years on Sept. 6, 2026, so the building could be fully renovated for a new concept.",
+      "descriptor": "Kitchen and bar at Cary & Sheppard in Carytown (2013–2026)",
+      "sources": [
+        "https://richmondbizsense.com/2026/08/28/the-daily-kitchen-in-carytown-to-close-next-month-be-replaced-by-new-concept/"
+      ],
+      "writtenFor": {
+        "name": "The Daily Kitchen & Bar",
+        "lat": 37.55256,
+        "lng": -77.47864
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-hard-shell": {
+      "text": "The Hard Shell opened in 1995, the year Michelle Williams, Jared Golden and Ted Wallof formed Richmond Restaurant Group. Williams was in her early twenties and has said a female chef-owner was \"unheard of\" at the time.",
+      "descriptor": "Seafood restaurant and raw bar on East Cary St, open since 1995",
+      "sources": [
+        "https://wtvr.com/2016/08/23/michelle-williams-of-richmond-restaurant-group-takes-over-cbs-6-instagram-2"
+      ],
+      "writtenFor": {
+        "name": "The Hard Shell",
+        "lat": 37.53404,
+        "lng": -77.43203
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-headman": {
+      "text": "Paul DiPasquale's statue honors the Black boatmen who steered canal boats through Richmond. The fiberglass original, put up in 1988, was stolen in 1989, and donations paid for the bronze replacement that stands here now.",
+      "descriptor": "Bronze statue of a canal boatman by Paul DiPasquale on Brown's Island",
+      "sources": [
+        "https://www.wtvr.com/2017/12/28/the-richmond-monument-that-was-hacked-down-stolen-and-shot-400-times"
+      ],
+      "writtenFor": {
+        "name": "The Headman",
+        "lat": 37.53455,
+        "lng": -77.44296
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-hill-cafe": {
+      "text": "Open at Broad and N. 28th streets since 1989, the Hill Cafe is known as the 'Cheers' of Church Hill, with an everybody-is-welcome charm that keeps both regulars and longtime staff. Regulars come for blue plates of fried chicken and meatloaf with gravy.",
+      "descriptor": "Church Hill neighborhood restaurant at Broad & 28th; comfort food since 1989",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/remember-that-place-the-hill-cafe/"
+      ],
+      "writtenFor": {
+        "name": "The Hill Café",
+        "lat": 37.53005,
+        "lng": -77.41582
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-jasper": {
+      "text": "Opened in 2018 by Carytown Cupcakes owner Kevin Liu with bartenders Mattias Hägglund and Thomas Leggett, in a former carpet store. The bar is named for Jasper Crouch, a freed Richmond man who was a celebrated bartender and caterer, and Chief Justice John Marshall's top drink maker at the riverside Quoit Club.",
+      "descriptor": "Craft cocktail bar on W. Cary St. in Carytown, opened 2018",
+      "sources": [
+        "https://richmondbizsense.com/2018/02/02/cary-st-sweet-shop-owner-launches-bar-next-door/"
+      ],
+      "writtenFor": {
+        "name": "The Jasper",
+        "lat": 37.55315,
+        "lng": -77.48095
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-jefferson-hotel": {
+      "text": "Tobacco baron Lewis Ginter opened this luxury hotel in 1895, and a 1901 fire gutted about three-fifths of it. Live alligators once lived in the lobby pools; David Niven recalled seeing one in the late 1930s, and the last one, Old Pompey, lived until 1948. Bronze alligators around the hotel remember them.",
+      "descriptor": "Grand 1895 hotel downtown, famed for its one-time lobby alligators",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jefferson_Hotel_(Richmond,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "The Jefferson Hotel",
+        "lat": 37.54427,
+        "lng": -77.44549
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-lab-by-alchemy-coffee": {
+      "text": "Eric Spivack started Alchemy in 2012 as a teardrop-shaped coffee trailer parked at VCU and farmers markets. In 2014 he opened The Lab, its first brick-and-mortar shop, on the ground floor of a VCU building on West Broad. Everything was made in-house, down to the scones and bread.",
+      "descriptor": "Specialty coffee bar at 814 W. Broad St near VCU, opened 2014",
+      "sources": [
+        "https://richmondbizsense.com/2014/08/28/coffee-connoisseur-opens-his-lab/",
+        "https://richmondbizsense.com/2022/10/31/downtown-coffee-shop-alchemy-plans-transition-to-co-op-model/"
+      ],
+      "writtenFor": {
+        "name": "The Lab by Alchemy Coffee",
+        "lat": 37.55001,
+        "lng": -77.44886
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-locker-room": {
+      "text": "A Forest Hill Avenue dive with roughly 40 years under one family. Donny Guza bought it in 1979 and ran it with his sister; her daughter Lisa Ann Peters runs it now. Smoking is still allowed indoors, there's a dart room, and a ledge of photos honors regulars who have died.",
+      "descriptor": "Wood-paneled smoking dive bar on Forest Hill Ave with darts, trivia and karaoke",
+      "sources": [
+        "https://rvamag.com/eatdrink/the-locker-room-isnt-just-a-bar-its-family.html"
+      ],
+      "writtenFor": {
+        "name": "The Locker Room",
+        "lat": 37.52202,
+        "lng": -77.48964
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-mantu": {
+      "text": "Owner Hamid Noori had dreamed of opening a restaurant since his childhood in Afghanistan, and this one opened in 2019 in the former Burger Bach space off Carytown, across the lot from Ellwood Thompson's.",
+      "descriptor": "Afghan restaurant on S. Thompson St. near Carytown",
+      "sources": ["https://wtvr.com/2019/05/13/the-mantu-carytown/"],
+      "writtenFor": {
+        "name": "The Mantu",
+        "lat": 37.55661,
+        "lng": -77.48883
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-national": {
+      "text": "Opened on November 11, 1923, before a crowd of about 2,000 that included the governor and the mayor, the National is the only one of the three original theaters on Broad Street's old 'Theatre Row' still standing. It closed in 1983, and after a $15 million renovation it reopened in 2008 as a live music venue.",
+      "descriptor": "Restored 1923 Renaissance Revival theater on E. Broad St, now a concert hall",
+      "sources": [
+        "https://en.wikipedia.org/wiki/National_Theater,_Richmond,_Virginia"
+      ],
+      "writtenFor": {
+        "name": "The National",
+        "lat": 37.54201,
+        "lng": -77.43511
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-november-theatre": {
+      "text": "The theatre opened on Christmas Day 1911 as the Empire, and Virginia Rep calls it Richmond's first integrated theatre after Reconstruction. It later became the Strand and then the Booker T Theatre. Theatre IV restored it, and it was renamed in 2012 for donors Sara Belle and Neil November.",
+      "descriptor": "1911 downtown playhouse, home of Virginia Repertory Theatre",
+      "sources": ["https://va-rep.org/history/"],
+      "writtenFor": {
+        "name": "The November Theatre",
+        "lat": 37.54686,
+        "lng": -77.44327
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-park-rva": {
+      "text": "Opened in late 2022 in a call center that closed during the pandemic, above CodeRVA high school near The Diamond. The roughly 55,000-square-foot venue has 18 duckpin lanes, mini golf, a food hall and a 60-foot main bar rumored to be the largest in Virginia.",
+      "descriptor": "Duckpin bowling, mini golf and food hall complex on Cummings Dr near The Diamond",
+      "sources": [
+        "https://richmondbizsense.com/2022/07/25/the-park-at-rva-entertainment-venue-in-the-works-near-the-diamond/",
+        "https://richmondbizsense.com/2024/11/12/indoor-entertainment-venue-the-park-rva-expanding-with-new-outdoor-deck/"
+      ],
+      "writtenFor": {
+        "name": "The Park RVA",
+        "lat": 37.56742,
+        "lng": -77.45509
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-robinson-theater": {
+      "text": "Built in 1937 as a movie house for Richmond's Black community and named for Richmond-born tap dancer Bill \"Bojangles\" Robinson. It closed in the 1980s and sat vacant for almost two decades. A $1.2 million rehab, including a marquee rebuilt from old photos, reopened it as a community arts center.",
+      "descriptor": "1937 Art Deco movie house turned community arts center on Q St in Church Hill",
+      "sources": [
+        "https://www.nps.gov/articles/robinson-theater-va.htm",
+        "https://cinematreasures.org/theaters/23733"
+      ],
+      "writtenFor": {
+        "name": "The Robinson Theater",
+        "lat": 37.53592,
+        "lng": -77.40856
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-roosevelt": {
+      "text": "The Roosevelt opened in Church Hill in 2011 with chef Lee Gregory and restaurateur Kendra Feather among its owners. It helped put Richmond on the national dining map: Southern Living named it one of the 100 Best Restaurants in the South, and Gregory earned three straight James Beard nominations for Best Chef Mid-Atlantic.",
+      "descriptor": "Southern restaurant and cocktail bar on N. 25th Street in Church Hill since 2011",
+      "sources": [
+        "https://richmondmagazine.com/restaurants-in-richmond/food-news/lee-gregory-leaves-the-roosevelt/"
+      ],
+      "writtenFor": {
+        "name": "The Roosevelt",
+        "lat": 37.53493,
+        "lng": -77.41545
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-sidewalk-cafe": {
+      "text": "A Fan fixture at 2101 W. Main St. since 1991. It is run by the Giavos family, who also own Stella's, Continental and Lafayette Tavern.",
+      "descriptor": "Fan District neighborhood restaurant on West Main Street since 1991",
+      "sources": ["https://richmondbizsense.com/?p=172898"],
+      "writtenFor": {
+        "name": "The Sidewalk Cafe",
+        "lat": 37.54953,
+        "lng": -77.46728
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-tobacco-company-restaurant": {
+      "text": "The Tobacco Company opened in 1977 in a restored 1866 tobacco warehouse. Inside, a three-story atrium holds an exposed antique elevator and a brass chandelier that came from a Federal Reserve Bank in Cincinnati.",
+      "descriptor": "Restaurant and bar in an 1866 tobacco warehouse in Shockoe Slip",
+      "sources": [
+        "https://stephentravels.com/daily-bread/tobacco-company-restaurant/"
+      ],
+      "writtenFor": {
+        "name": "The Tobacco Company Restaurant",
+        "lat": 37.53571,
+        "lng": -77.43461
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-valentine": {
+      "text": "The Valentine opened in 1898 as Richmond's first private museum. Mann S. Valentine II paid for it with his fortune from Valentine's Meat Juice and left his collection and the Wickham House to the city to start it. The 1812 house's first owner was lawyer John Wickham, and the museum collects and interprets the city's history.",
+      "descriptor": "Richmond history museum and the 1812 Wickham House",
+      "sources": ["https://en.wikipedia.org/wiki/The_Valentine"],
+      "writtenFor": {
+        "name": "The Valentine",
+        "lat": 37.54149,
+        "lng": -77.43112
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-veil-brewing-co": {
+      "text": "The Veil moved into an 11,000-square-foot building on Roseneath Road that had most recently been Unity Baptist Church. Co-founder Matt Tarpey had apprenticed at Cantillon, the Brussels lambic brewery. The name comes from the protein membrane that forms on top of souring beer.",
+      "descriptor": "Scott's Addition brewery in a former church on Roseneath Rd",
+      "sources": [
+        "https://grpva.com/news/new-brewery-planned-for-scotts-addition"
+      ],
+      "writtenFor": {
+        "name": "The Veil Brewing Co.",
+        "lat": 37.57141,
+        "lng": -77.47469
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-veil-forest-hill": {
+      "text": "The Veil Brewing taproom anchors a development on Forest Hill Ave that took shape in 2020 on a site that once housed a Standard Drug Co. The project's apartments are called Hill Standard, after the Forest and Westover Hills neighborhoods and the old drugstore.",
+      "descriptor": "Veil Brewing taproom on Forest Hill Ave",
+      "sources": [
+        "https://richmondbizsense.com/2020/04/29/project-snapshot-veil-brewing-anchored-development-takes-shape-in-forest-hill/"
+      ],
+      "writtenFor": {
+        "name": "The Veil - Forest Hill",
+        "lat": 37.52161,
+        "lng": -77.48985
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-village-cafe": {
+      "text": "Stella and Stavros Dikos opened the Village Café at Grace and Harrison in the 1950s, and for years it was the Fan's bohemian hangout. Later it turned up on Food Network's \"Diners, Drive-ins and Dives,\" where its onion rings, battered in PBR and stout, got the attention.",
+      "descriptor": "Long-running Fan diner at Grace & Harrison near VCU, open since the 1950s",
+      "sources": [
+        "https://richmondbizsense.com/2026/08/14/lafayette-tavern-old-school-charm-and-family-legacy-guest-commentary/",
+        "https://www.visitrichmondva.com/listing/the-village-caf%C3%A9/271/"
+      ],
+      "writtenFor": {
+        "name": "The Village Cafe",
+        "lat": 37.55086,
+        "lng": -77.45341
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "three-notchd-rva-collab-house": {
+      "text": "Charlottesville's Three Notch'd Brewing opened this Scott's Addition taproom in 2016 as its third location. It was built around collaboration: roughly three-quarters of the beer from its small 3.5-barrel brewhouse was planned to be brewed with local restaurants, bottle shops and community groups.",
+      "descriptor": "Brewery taproom on W. Broad St. in Scott's Addition, opened 2016",
+      "sources": [
+        "https://rvamag.com/eatdrink/brews-spirits/sneak-peek-into-three-notchd-brewings-rva-collab-house-before-grand-opening-this-weekend.html",
+        "https://richmondbizsense.com/2022/05/05/three-notchd-brewing-to-spill-into-adjacent-space-in-scotts-addition"
+      ],
+      "writtenFor": {
+        "name": "Three Notch’d RVA Collab House",
+        "lat": 37.56446,
+        "lng": -77.47227
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "toast": {
+      "text": "Jessica and Josh Bufford bought the West End bar City Limit in the Village Shopping Center off Three Chopt Road in 2012, closed it, and reopened the space in August 2012 as Toast. It sits near the University of Richmond.",
+      "descriptor": "New American gastropub in the Village Shopping Center on Three Chopt Rd",
+      "sources": [
+        "https://wtvr.com/2012/08/08/toast-restaurant-to-open-near-university-of-richmond/"
+      ],
+      "writtenFor": {
+        "name": "Toast",
+        "lat": 37.58976,
+        "lng": -77.53259
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tredegar-iron-works": {
+      "text": "By 1860 Tredegar, opened in 1837, was the largest ironworks in the South. It made about half the Confederacy's artillery and the iron plating for the ironclad CSS Virginia. It was named for a Welsh town that supplied many of its early workers, and it now houses the American Civil War Museum.",
+      "descriptor": "Riverfront 1837 ironworks, now the American Civil War Museum",
+      "sources": ["https://en.wikipedia.org/wiki/Tredegar_Iron_Works"],
+      "writtenFor": {
+        "name": "Tredegar Iron Works",
+        "lat": 37.53475,
+        "lng": -77.44367
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "triple-crossing": {
+      "text": "This is one of only two places in North America where three railroad lines cross each other at different heights at the same spot. A Norfolk Southern line runs at ground level, CSX's former Seaboard main line crosses on an 18-foot trestle, and the 36-foot C&O viaduct of 1901 passes over both. It has long drawn railfans, and the local Triple Crossing brewery is named after it.",
+      "descriptor": "Rail landmark where three train lines cross at three levels near Shockoe Bottom",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Triple_Crossing",
+        "https://richmondbizsense.com/2013/06/20/plans-on-track-for-new-downtown-brewery/"
+      ],
+      "writtenFor": {
+        "name": "Triple Crossing",
+        "lat": 37.53196,
+        "lng": -77.43139
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "triple-crossing-beer-downtown": {
+      "text": "Triple Crossing poured its first pints on April 11, 2014. It was the first brewery to open downtown since Richbrau closed in 2010, and it moved into the former CrossFitRVA building. The name comes from Richmond's railroad Triple Crossing near Shockoe Bottom, which the founders called \"the only place in the world where three trains cross at one time.\"",
+      "descriptor": "Original Triple Crossing taproom and brewery on S. Foushee St, open since 2014",
+      "sources": [
+        "https://richmondbizsense.com/2014/04/11/downtown-brewery-pops-the-cork/",
+        "https://richmondbizsense.com/2013/06/20/plans-on-track-for-new-downtown-brewery/"
+      ],
+      "writtenFor": {
+        "name": "Triple Crossing Beer - Downtown",
+        "lat": 37.54159,
+        "lng": -77.44552
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "triple-crossing-fulton": {
+      "text": "Triple Crossing's flagship opened in December 2016. At 30,000 square feet it was about 10 times the size of the brewery's original 2,800-square-foot downtown taproom on Foushee St. Along with its pizza kitchen, it gave the brewery room to expand draft and canning, and it pours the flagship Falcon Smash IPA.",
+      "descriptor": "Railroad-themed brewpub on Hatcher St in Fulton, home of Falcon Smash IPA",
+      "sources": [
+        "https://richmondbizsense.com/2016/12/19/triple-crossing-brewing-opens-new-taproom-production-facility/",
+        "https://pastemagazine.com/drink/craft-beer/richmond-virginia-breweries-guide-rva-the-veil-triple-crossing-hardywood"
+      ],
+      "writtenFor": {
+        "name": "Triple Crossing Fulton",
+        "lat": 37.51261,
+        "lng": -77.40689
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "ukrops-market-hall": {
+      "text": "Joseph Ukrop founded Ukrop's Super Markets in 1937. The chain stayed closed on Sundays and never sold alcohol, and it sold its stores to Martin's in 2010. Its prepared-foods arm later opened this food hall at Horsepen and Patterson, bringing back old favorites like the fried chicken and potato wedges.",
+      "descriptor": "Ukrop's food hall at Patterson Ave & Horsepen Rd in Henrico's West End",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ukrop%27s_Food_Group",
+        "https://www.wtvr.com/news/local-news/ukrops-market-hall-to-open-tuesday-in-henricos-west-end"
+      ],
+      "writtenFor": {
+        "name": "Ukrop's Market Hall",
+        "lat": 37.59295,
+        "lng": -77.53395
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "union-market": {
+      "text": "Three Church Hill neighbors, Gillian Field, Hunter Robertson and Shawn Tunstall, opened it in January 2014 so residents could shop without driving to the West End. It is half corner grocery, half café and bar with taps for beer, cider and kombucha. The space was once a soul food restaurant.",
+      "descriptor": "Corner grocery, deli and café on Jefferson Ave in Church Hill since 2014",
+      "sources": [
+        "https://richmondbizsense.com/2013/11/18/trio-forms-union-to-open-east-end-grocery/",
+        "https://richmondbizsense.com/2014/01/28/grocery-stores-open-in-fan-and-church-hill/"
+      ],
+      "writtenFor": {
+        "name": "Union Market",
+        "lat": 37.53511,
+        "lng": -77.41802
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "urban-farmhouse-market-cafe": {
+      "text": "The first Urban Farmhouse. Founder Kathleen Richardson, a Richmond native who spent years at chains like Starbucks and Panera, opened it on East Cary Street in 2010 as a quick-serve spot for fresh, local food. It grew into a small local chain.",
+      "descriptor": "Farm-to-table café and market on E Cary St in Shockoe Slip since 2010",
+      "sources": [
+        "https://richmondbizsense.com/2016/12/16/urban-farmhouse-owner-reflects-on-recent-speedbumps/",
+        "https://www.toasttab.com/the-urban-farmhouse"
+      ],
+      "writtenFor": {
+        "name": "Urban Farmhouse Market & Cafe",
+        "lat": 37.53535,
+        "lng": -77.43404
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "urban-hang-suite": {
+      "text": "Kelli Lemon opened this 'social cafe' in 2018, exactly a year after signing the lease. She named it after Maxwell's debut album, 'Maxwell's Urban Hang Suite.' Her podcast 'Coffee with Strangers' helped shape the idea: a front room for eating and coffee, and a dimmer back 'hang suite' with a couch, board games and a stage for live music.",
+      "descriptor": "Social cafe on E. Broad St in Jackson Ward",
+      "sources": [
+        "https://commonwealthtimes.org/2018/11/28/cozy-new-restaurant-opens-in-jackson-ward/"
+      ],
+      "writtenFor": {
+        "name": "Urban Hang Suite",
+        "lat": 37.54418,
+        "lng": -77.43881
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "vasen-brewing-company": {
+      "text": "Founded by cousins Joey Darragh and Tony Giordano, Väsen takes its name from a Swedish word for \"inner essence\" or \"animal spirit.\" The big reindeer mural you see as you walk in honors their Swedish ancestry. It opened in 2017 with farmhouse ales, sours and a Flemish red, and no IPA at all.",
+      "descriptor": "Scandinavian-inspired farmhouse and sour brewery in Scott's Addition",
+      "sources": [
+        "https://www.hopculture.com/?p=7701",
+        "https://rvamag.com/?p=68133"
+      ],
+      "writtenFor": {
+        "name": "Väsen Brewing Company",
+        "lat": 37.57004,
+        "lng": -77.47288
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-holocaust-museum": {
+      "text": "Three founders, among them Kovno Ghetto survivor Jay Ipson, started the museum in 1997 in a temple's education building. It moved into the old American Tobacco Company warehouse in 2003. Visitors can step inside an authentic WWII German freight car and a recreation of Nuremberg's Courtroom 600, which Gov. Tim Kaine opened in 2008.",
+      "descriptor": "Holocaust museum in a former tobacco warehouse on E Cary St, Shockoe",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_Holocaust_Museum"],
+      "writtenFor": {
+        "name": "Virginia Holocaust Museum",
+        "lat": 37.53091,
+        "lng": -77.42596
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-house": {
+      "text": "Built from the ruins of a 12th-century priory in Warwick, England, which diplomat Alexander Weddell and his wife Virginia bought in 1925, shipped across the Atlantic and rebuilt above the James. One wing copies Sulgrave Manor, the English home of George Washington's ancestors. The Weddells left it to the Virginia Historical Society, which runs it as a museum.",
+      "descriptor": "Tudor Revival house museum in Windsor Farms overlooking the James, built 1925–29",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_House"],
+      "writtenFor": {
+        "name": "Virginia House",
+        "lat": 37.55353,
+        "lng": -77.50308
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-museum-of-fine-arts": {
+      "text": "Opened in 1936, VMFA is owned by the Commonwealth of Virginia and charges nothing for its permanent collection. It holds the largest public collection of Fabergé eggs outside Russia, including five Imperial Easter Eggs. Since 2019, Kehinde Wiley's bronze statue 'Rumors of War' has stood on its front lawn.",
+      "descriptor": "State-run art museum on the Boulevard in the Museum District, opened 1936",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_Museum_of_Fine_Arts"],
+      "writtenFor": {
+        "name": "Virginia Museum of Fine Arts",
+        "lat": 37.55604,
+        "lng": -77.47492
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-museum-of-history-and-culture": {
+      "text": "The state's history museum traces back to a society founded in 1831 with Chief Justice John Marshall as a founder. Its home on Arthur Ashe Boulevard began as Battle Abbey, finished in 1914 partly to hold Confederate veterans' documents, weapons and relics. The historical society's collections moved in in 1947.",
+      "descriptor": "Virginia's statewide history museum on Arthur Ashe Boulevard",
+      "sources": [
+        "https://richmondbizsense.com/2022/06/03/guest-commentary-from-battle-abbey-to-virginia-museum-of-history-culture/"
+      ],
+      "writtenFor": {
+        "name": "Virginia Museum of History and Culture",
+        "lat": 37.55803,
+        "lng": -77.47363
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-repertory-theatre": {
+      "text": "Virginia Rep's home, the November Theatre, opened as the Empire on Christmas Day 1911 and calls itself the state's oldest major stage house. It was later the Strand movie house and then the Booker T Theatre for decades. Theatre IV bought and restored it, and it took the November name after a $2 million gift when Theatre IV and Barksdale merged into Virginia Rep in 2012.",
+      "descriptor": "Professional theater company in the 1911 November Theatre on W. Broad St.",
+      "sources": [
+        "https://va-rep.org/history/",
+        "https://en.wikipedia.org/wiki/Virginia_Repertory_Theatre"
+      ],
+      "writtenFor": {
+        "name": "Virginia Repertory Theatre",
+        "lat": 37.54668,
+        "lng": -77.44327
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-war-memorial-carillon": {
+      "text": "The Carillon is Virginia's World War I memorial, a Georgian-style take on an Italian bell tower by Ralph Adams Cram's firm, Cram and Ferguson. Planning began as early as 1922, but public campaigns reshaped the design and it wasn't finished until 1932. Its bells were meant to ring out patriotic tunes familiar to the Virginians it honors.",
+      "descriptor": "WWI memorial bell tower in Byrd Park, completed 1932",
+      "sources": ["https://www.dhr.virginia.gov/historic-registers/127-0387/"],
+      "writtenFor": {
+        "name": "Virginia War Memorial Carillon",
+        "lat": 37.54086,
+        "lng": -77.48347
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-washington-monument": {
+      "text": "Thomas Crawford designed it, and it was the second equestrian Washington statue unveiled in the US. Crawford died in 1857, so Randolph Rogers completed the monument in 1869. Around the base stand six other Virginians of the Revolution, including Jefferson, Patrick Henry, John Marshall and George Mason.",
+      "descriptor": "Bronze equestrian Washington statue in Capitol Square, finished 1869",
+      "sources": ["https://en.wikipedia.org/wiki/Virginia_Washington_Monument"],
+      "writtenFor": {
+        "name": "Virginia Washington Monument",
+        "lat": 37.53952,
+        "lng": -77.43397
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "virginia-womens-monument": {
+      "text": "Voices from the Garden was billed as the nation's first monument honoring the full scope of women's achievements. It was unveiled on October 14, 2019, and now has 11 life-size bronze statues, including Pamunkey chief Cockacoeske, Maggie L. Walker and Martha Washington, plus a glass Wall of Honor with more than 200 other names.",
+      "descriptor": "Bronze statue garden honoring Virginia women on Capitol Square, dedicated 2019",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Virginia_Women%27s_Monument",
+        "https://dgs.virginia.gov/dgs/updates/newsroom/2026/voices-from-the-garden"
+      ],
+      "writtenFor": {
+        "name": "Virginia Women's Monument",
+        "lat": 37.53946,
+        "lng": -77.43447
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "whisk": {
+      "text": "Morgan Botwinick, a former assistant pastry chef at The Jefferson hotel, opened Whisk in 2015. She saw Shockoe Bottom as lacking a quality bakery. Billy Bryan bought the business in 2022 and kept the cafe going, adding Italian rainbow cookies to the case of croissants, breads and cakes.",
+      "descriptor": "French-inspired bakery cafe on E. Main St in Shockoe Bottom since 2015",
+      "sources": [
+        "https://richmondbizsense.com/2022/03/11/new-owner-rises-to-take-over-whisk-bakery-in-shockoe-bottom/",
+        "https://richmondbizsense.com/2015/06/01/bakery-rising-in-shockoe-bottom/"
+      ],
+      "writtenFor": {
+        "name": "Whisk",
+        "lat": 37.53128,
+        "lng": -77.42471
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "white-house-of-the-confederacy": {
+      "text": "Built in 1818 for banker John Brockenbrough, the mansion was rented to the Confederate government, and Jefferson Davis's family lived here from 1861 to 1865. On April 4, 1865, the day after Union troops took Richmond, Abraham Lincoln spent about two hours inside. It is now a National Historic Landmark run by the American Civil War Museum.",
+      "descriptor": "1818 Court End mansion, Jefferson Davis's wartime residence",
+      "sources": ["https://acwm.org/white-house-of-the-confederacy/"],
+      "writtenFor": {
+        "name": "White House of the Confederacy",
+        "lat": 37.54071,
+        "lng": -77.4296
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "willow-oaks-country-club": {
+      "text": "This private club along the James River opened in 1957, and its golf course formally opened in June 1959. In a 2008 renovation, stones left over from the property's mining days were built into the course, including a big stone wall at the first and eighth tees.",
+      "descriptor": "Private country club with an 18-hole course on the James River off Forest Hill Ave",
+      "sources": [
+        "https://vsga.org/courselisting/12012",
+        "https://richmondbizsense.com/2025/05/09/willow-oaks-country-club-tees-up-11m-upgrade-expansion-project/"
+      ],
+      "writtenFor": {
+        "name": "Willow Oaks Country Club",
+        "lat": 37.5401,
+        "lng": -77.50521
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "wilton-house-museum": {
+      "text": "Built around 1753 for William Randolph III, Wilton was the manor house of a 2,000-acre tobacco plantation east of Richmond, where the Randolphs enslaved more than 100 people. With development encroaching and foreclosure looming, the Colonial Dames bought it, took it apart and rebuilt it on a site overlooking the James a few miles upriver. It has been open to the public since 1952.",
+      "descriptor": "1750s Georgian plantation house, moved upriver to a site over the James",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wilton_House_Museum",
+        "https://www.nps.gov/articles/wilton.htm"
+      ],
+      "writtenFor": {
+        "name": "Wilton House Museum",
+        "lat": 37.56254,
+        "lng": -77.51976
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "wpa-bakery": {
+      "text": "Baker David Rohrer named it after the Depression-era Works Progress Administration. It started in Church Hill in 2012, added this Semmes Avenue shop in 2016, and moved everything here in 2020. It's known for coconut cream pie, cheesecakes and cookies.",
+      "descriptor": "Scratch bakery on Semmes Ave in Forest Hill, known for pies and pastries",
+      "sources": [
+        "https://richmondbizsense.com/2016/06/14/wpa-rises-on-the-southside/",
+        "https://richmondbizsense.com/2020/08/26/wpa-bakerys-church-hill-store-is-toast-but-two-employees-will-use-the-space-to-open-jjs-makery/"
+      ],
+      "writtenFor": {
+        "name": "WPA Bakery",
+        "lat": 37.5156,
+        "lng": -77.46969
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "yen-ching-chinese-restaurant": {
+      "text": "",
+      "descriptor": "Chinese restaurant on Midlothian Turnpike",
+      "sources": [],
+      "writtenFor": {
+        "name": "Yen Ching Chinese Restaurant",
+        "lat": 37.50232,
+        "lng": -77.51751
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "zorch-pizza": {
+      "text": "Zorch started in December 2018 as a weekend food truck. University of Richmond grad Rob Zorch, who had been making pizza as a hobby, wanted to bring New York-style slices to Richmond. The Carytown shop opened in 2020.",
+      "descriptor": "New York-style pizza-by-the-slice shop on West Cary Street in Carytown",
+      "sources": [
+        "https://richmondbizsense.com/2018/12/27/ur-grads-cooks-mobile-pizza-venture/",
+        "https://richmondbizsense.com/2024/06/26/carytowns-zorch-pizza-expanding-to-forest-hill/"
+      ],
+      "writtenFor": {
+        "name": "Zorch Pizza",
+        "lat": 37.55225,
+        "lng": -77.47842
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "zzq-texas-craft-barbeque": {
+      "text": "Architects Chris Fultz, a Central Texas native, and Alex Graf ran ZZQ as a pop-up at Ardent Craft Ales from 2015. In 2018 they opened their own restaurant next door at W. Moore St and Highpoint Ave. Its smokehouse holds three 1,000-gallon smokers made by Texas-based Austin Smoke Works.",
+      "descriptor": "Central Texas-style brisket smokehouse on W. Moore St in Scott's Addition",
+      "sources": [
+        "https://richmondbizsense.com/2018/03/02/barbecue-popup-returns-restaurant-form-weekend/"
+      ],
+      "writtenFor": {
+        "name": "ZZQ Texas Craft Barbeque",
+        "lat": 37.56873,
+        "lng": -77.47153
+      },
+      "writtenOn": "2026-12-07"
+    }
+  }
+}
