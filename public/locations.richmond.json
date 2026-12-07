@@ -5685,19 +5685,6 @@
       "attribution": "OpenStreetMap ODbL"
     },
     {
-      "id": "ghostprint-gallery",
-      "name": "Ghostprint Gallery",
-      "lat": 37.547223,
-      "lng": -77.444173,
-      "category": "museum",
-      "inPlay": false,
-      "fameScore": 25,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
-    },
-    {
       "id": "gigi-tea-time",
       "name": "Gigi Tea Time",
       "lat": 37.55348,
@@ -12344,17 +12331,17 @@
       "attribution": "OpenStreetMap ODbL"
     },
     {
-      "id": "the-queens-library",
-      "name": "The Queen’s Library",
-      "lat": 37.54346,
-      "lng": -77.445282,
+      "id": "the-queens-library-tea-room",
+      "name": "The Queen's Library Tea Room",
+      "lat": 37.5504943,
+      "lng": -77.5719792,
       "category": "cafe",
       "inPlay": false,
       "fameScore": 25,
       "clue": null,
       "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL"
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL (Nominatim: Stony Point Fashion Park)"
     },
     {
       "id": "the-riviere",

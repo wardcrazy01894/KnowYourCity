@@ -8081,13 +8081,13 @@
   },
   {
     "id": "ghostprint-gallery",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 25,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "gallery since 1999, in Scott's Addition since 2015; shows through 2021 seen"
+    "statusNote": "pin is the old 220 W Broad St space; the gallery moved to Scott's Addition in 2015 and no activity is found after 2021 (web check 2026-12-07)"
   },
   {
     "id": "ginger-juice",
@@ -8707,7 +8707,7 @@
     "reviewCount": 470,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "listed at 110 N 5th St with ~466 reviews; no closure news, sources thin"
+    "statusNote": "listed at 110 N 5th St with ~466 reviews; no closure news, sources thin; web check 2026-12-07: directory listings only, no closure report; status unresolved"
   },
   {
     "id": "kahlos-taqueria-bar",
@@ -9137,7 +9137,7 @@
     "reviewCount": 400,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "2007 W Broad St in the Fan; one aggregator asks if closed, unconfirmed"
+    "statusNote": "2007 W Broad St in the Fan; one aggregator asks if closed, unconfirmed; web check 2026-12-07: no closure report, but newest dated reviews are 2021; status unresolved"
   },
   {
     "id": "liberty-bar",
@@ -10407,7 +10407,7 @@
     "reviewCount": 60,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "listed on Uber Eats/MapQuest, no closure report found; sister of Nuccio's Ristorante on Courthouse Rd"
+    "statusNote": "listed on Uber Eats/MapQuest, no closure report found; sister of Nuccio's Ristorante on Courthouse Rd; web check 2026-12-07: Slice lists it open with a May 2026 review; no closure report"
   },
   {
     "id": "nuccios-ristorante-pizza",
@@ -10537,7 +10537,7 @@
     "reviewCount": 183,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Midlothian Tpke, Restaurantji lists current hours, 4.6 rating"
+    "statusNote": "Midlothian Tpke, Restaurantji lists current hours, 4.6 rating; web check 2026-12-07: Restaurantji lists current hours; Uber Eats shows Viet Huong at the same address, unresolved"
   },
   {
     "id": "pho-95-hai-ky-mi-gia",
@@ -10667,7 +10667,7 @@
     "reviewCount": 300,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Cary St spot opened 2017; no closure report found, only hours-status listings"
+    "statusNote": "Cary St spot opened 2017; no closure report found, only hours-status listings; web check 2026-12-07: live Toast ordering page, no closure report"
   },
   {
     "id": "shagbark",
@@ -12131,13 +12131,13 @@
   },
   {
     "id": "the-queens-library",
-    "status": "open",
+    "status": "closed",
     "currentName": "The Queen's Library Tea Room",
     "fameScore": 25,
     "reviewCount": 400,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "tea room moved from Jackson Ward to Stony Point Fashion Park"
+    "statusNote": "moved out of this pin: relocated to Stony Point Fashion Park in April 2026 — re-added as the-queens-library-tea-room"
   },
   {
     "id": "the-riviere",
@@ -12538,5 +12538,15 @@
     "hasWikipedia": false,
     "isNationalChain": false,
     "statusNote": "opened May 2024 in the Fan per BizSense; Toast ordering active"
+  },
+  {
+    "id": "the-queens-library-tea-room",
+    "status": "open",
+    "currentName": "",
+    "fameScore": 25,
+    "reviewCount": 400,
+    "hasWikipedia": false,
+    "isNationalChain": false,
+    "statusNote": "tea room relocated from 221 E Clay St (Jackson Ward) to Stony Point Fashion Park, space 128, April 2026 (Richmond Magazine; Stony Point press release 2026-04-15); fame carried from the old row by judgement, no Google call"
   }
 ]

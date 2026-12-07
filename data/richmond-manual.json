@@ -1,0 +1,16 @@
+{
+  "note": "Curated entries for Richmond. Coordinates from Nominatim (OSM); no Google calls. Matching ids replace OSM candidates on a build-city rebuild.",
+  "locations": [
+    {
+      "id": "the-queens-library-tea-room",
+      "name": "The Queen's Library Tea Room",
+      "lat": 37.5504943,
+      "lng": -77.5719792,
+      "category": "cafe",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL (Nominatim: Stony Point Fashion Park)"
+    }
+  ]
+}
