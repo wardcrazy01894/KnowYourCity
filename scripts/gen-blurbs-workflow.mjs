@@ -23,6 +23,9 @@
 // - [--limit N]: research at most N batches this run — size a run to finish
 //   inside one session-limit window (agents mid-flight when the limit hits
 //   lose their work; a run that completes loses nothing).
+// - [--lanes N]: how many agents run at once (default 3, the owner's cap).
+// - [--model sonnet|opus|haiku|fable]: run every agent on this model. Default:
+//   inherit the session model (blurbs are prose that ships to players).
 // - [--pre researched.json]: rows already RESEARCHED but not yet fact-checked
 //   (harvested from a previous run's transcripts) — they skip research and go
 //   straight to the fact-check stage. Their ids are excluded from research.
@@ -43,9 +46,16 @@ import { isWritten } from './apply-blurbs-lib.mjs'
 
 const args = process.argv.slice(2)
 // Flag VALUES (`--ids a,b`, `--skip file.json`) are not positionals.
-const flagValueIdx = new Set(['--ids', '--skip', '--pre', '--limit'])
+const valueFlags = new Set([
+  '--ids',
+  '--skip',
+  '--pre',
+  '--limit',
+  '--lanes',
+  '--model',
+])
 const positional = args.filter(
-  (a, i) => !a.startsWith('--') && !flagValueIdx.has(i),
+  (a, i) => !a.startsWith('--') && !valueFlags.has(args[i - 1]),
 )
 const [CITY, OUT_PATH, BATCH_ARG] = positional
 if (!CITY || !OUT_PATH)
@@ -53,6 +63,14 @@ if (!CITY || !OUT_PATH)
     'Usage: node scripts/gen-blurbs-workflow.mjs <cityId> <out.workflow.js> [batchSize] [--ids a,b]',
   )
 const BATCH = Number(BATCH_ARG) || 6
+const lanesFlag = args.indexOf('--lanes')
+const LANES = (lanesFlag >= 0 && Number(args[lanesFlag + 1])) || 3
+const modelFlag = args.indexOf('--model')
+const MODEL = modelFlag >= 0 ? args[modelFlag + 1] : null
+if (MODEL && !['sonnet', 'opus', 'haiku', 'fable'].includes(MODEL))
+  throw new Error(`--model must be sonnet, opus, haiku or fable (got ${MODEL})`)
+// Spliced into every agent() call's options; empty = inherit the session model.
+const MODEL_OPT = MODEL ? `model: '${MODEL}', ` : ''
 const idsFlag = args.indexOf('--ids')
 const onlyIds =
   idsFlag >= 0 ? new Set(args[idsFlag + 1].split(',').filter(Boolean)) : null
@@ -193,21 +211,33 @@ const checkPrompt = (r) => \`Fact-check these draft blurbs for \${CITY} against 
 
 \${JSON.stringify(r.results, null, 1)}\`
 
-// pipeline() (a documented Workflow hook, unlike the fame pass's parallel+then)
-// lets a batch's fact-check start the moment its research finishes. No model
-// pin: the fame pass pins sonnet for cheap scoring; blurbs are prose that
-// ships to players, so they inherit the session model. The fact-check is
+// At most LANES agents at once (the owner's standing cap on concurrent
+// background agents; --lanes N to change it for a run). Each lane takes its
+// share of the batches in turn: research, then that batch's fact-check. No
+// model pin: the fame pass pins sonnet for cheap scoring; blurbs are prose
+// that ships to players, so they inherit the session model unless --model
+// names one. The fact-check is
 // mechanical (fetch each source, compare) so it runs at low effort — research
 // is the expensive stage.
-const results = await pipeline(
-  batches,
-  (batch, _b, i) => agent(researchPrompt(batch, i), { label: \`research:\${i + 1}/\${batches.length}\`, phase: 'Research', schema: SCHEMA }),
-  (r, _b, i) => r ? agent(checkPrompt(r), { label: \`check:\${i + 1}/\${batches.length}\`, phase: 'Fact-check', schema: SCHEMA, effort: 'low' }) : null,
-)
+const LANES = ${LANES}
 const preBatches = []
 for (let i = 0; i < PRE.length; i += BATCH) preBatches.push(PRE.slice(i, i + BATCH))
-const preChecked = await parallel(preBatches.map((rows, i) => () =>
-  agent(checkPrompt({ results: rows }), { label: \`check-pre:\${i + 1}/\${preBatches.length}\`, phase: 'Fact-check', schema: SCHEMA, effort: 'low' })))
+const jobs = [
+  ...batches.map((batch, i) => async () => {
+    const r = await agent(researchPrompt(batch, i), { label: \`research:\${i + 1}/\${batches.length}\`, phase: 'Research', ${MODEL_OPT}schema: SCHEMA })
+    return r ? agent(checkPrompt(r), { label: \`check:\${i + 1}/\${batches.length}\`, phase: 'Fact-check', ${MODEL_OPT}schema: SCHEMA, effort: 'low' }) : null
+  }),
+  ...preBatches.map((rows, i) => () =>
+    agent(checkPrompt({ results: rows }), { label: \`check-pre:\${i + 1}/\${preBatches.length}\`, phase: 'Fact-check', ${MODEL_OPT}schema: SCHEMA, effort: 'low' })),
+]
+const done = new Array(jobs.length).fill(null)
+await parallel(Array.from({ length: LANES }, (_, lane) => async () => {
+  for (let i = lane; i < jobs.length; i += LANES) {
+    try { done[i] = await jobs[i]() } catch (e) { log(\`job \${i + 1} failed: \${e}\`) }
+  }
+}))
+const results = done
+const preChecked = []
 const all = [...results, ...preChecked].filter(Boolean).flatMap((r) => r.results)
 const stories = all.filter((r) => r.text.trim()).length
 const described = all.filter((r) => r.descriptor.trim()).length

@@ -528,7 +528,9 @@ web-research pass → 55, plus **12 manual must-includes** in
 `data/midlothian-manual.json` (a suburb's landmarks are its shopping centers,
 schools and hospital, which the tourism/historic/leisure landmark query does not
 pull; coordinates from Nominatim, fame set by judgement and marked as such in
-`data/fame-midlothian.json`). **Richmond, VA is in progress** and not yet in
+`data/fame-midlothian.json`). Its rows carry **no `lastVerified` stamp** — that
+field records a Google Places check, and none was made; status rests on the
+2026-12-06 web-research notes in the fame cache. **Richmond, VA is in progress** and not yet in
 `cities.json`: its research stopped at the session's web-search cap with 539 of
 1254 rows unchecked — see `BACKLOG.md`. (Seattle gained back 12 relocated venues re-added at their verified
 current in-bounds location — see `data/seattle-manual.json`.)
@@ -913,6 +915,7 @@ The same crash-safe shape as the fame pass (§4b), with no Google Places calls:
 ```bash
 npm run gen-blurbs -- stpete scripts/tmp/blurbs-stpete.workflow.js   # in-play rows without a blurb, famous first
 npm run gen-blurbs -- stpete <out.js> --all                          # ALSO benched rows (inPlay:false)
+npm run gen-blurbs -- stpete <out.js> --lanes 3 --model opus         # agents at once (default 3) · model for every agent (default: session model)
 # launch the generated script with the Workflow tool (scriptPath) — batches of 6:
 #   Research agent: web search + fetch (Wikipedia, venue site, local press), 1–3
 #   sentences, 1–2 https sources, confidence high|medium|low, "" if nothing reliable
@@ -996,7 +999,7 @@ Rewind St Pete is a different business with its own write-up).
 **State College is complete end to end too — all 229 dataset rows** (200 in
 play plus 29 benched), 190 with a story and every row with a descriptor. That story rate is essentially the
 same as St. Pete's (320 of 373, 86%), so a college town does not obviously
-leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete — 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too — 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five cities are now covered in play.** Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims — and a few their only source — to an unreadable citation.
+leave a deeper paper trail than a beach town at this sample size. **Seattle's in-play set is complete — 500 of 500**, with 550 blurbs in total (525 carrying a story) because 50 rows that later left the play set keep theirs. Its 1962 benched rows are not researched (see `--all` above). **Chicago's in-play set is complete too — 700 of 700**, 667 with a story. Its benched rows are not researched (see `--all` above) and the owner has said they are not a priority. **All five main cities are now covered in play**, and the bonus city **Midlothian is complete — 67 of 67 rows** (all 60 in play plus the 7 benched), 49 with a story and every row with a descriptor (researched 2026-12-06 on Opus via `--model opus`). Chicago's story rate trails the others for a mechanical reason rather than a documentary one: `chicago.eater.com` and several venue sites block automated fetches, so a number of entries lost claims — and a few their only source — to an unreadable citation.
 
 ---
 

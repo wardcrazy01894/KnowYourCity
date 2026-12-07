@@ -2,48 +2,16 @@
   "generatedFrom": "midlothian",
   "dryRun": false,
   "totalEligible": 8,
-  "totalWithPolygon": 2,
-  "totalPointOnly": 6,
-  "newMatchesThisRun": 2,
+  "totalWithPolygon": 6,
+  "totalPointOnly": 2,
+  "newMatchesThisRun": 0,
   "pointOnly": [
-    {
-      "id": "independence-golf-club",
-      "name": "Independence Golf Club",
-      "city": "midlothian",
-      "lat": 37.543997,
-      "lng": -77.684624,
-      "reason": "fetch-error"
-    },
-    {
-      "id": "mid-lothian-mines-park",
-      "name": "Mid-lothian Mines Park",
-      "city": "midlothian",
-      "lat": 37.493132,
-      "lng": -77.642878,
-      "reason": "fetch-error"
-    },
     {
       "id": "midlothian-village-park",
       "name": "Midlothian Village Park",
       "city": "midlothian",
       "lat": 37.506724,
       "lng": -77.654379,
-      "reason": "fetch-error"
-    },
-    {
-      "id": "robious-athletic-complex",
-      "name": "Robious Athletic Complex",
-      "city": "midlothian",
-      "lat": 37.530479,
-      "lng": -77.611959,
-      "reason": "fetch-error"
-    },
-    {
-      "id": "salisbury-country-club",
-      "name": "Salisbury Country Club",
-      "city": "midlothian",
-      "lat": 37.52469,
-      "lng": -77.6553,
       "reason": "fetch-error"
     },
     {

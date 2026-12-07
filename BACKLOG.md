@@ -22,13 +22,12 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       worker**. Owner asked for minimal/no Google spend; a free alternative for
       open/closed status (the Overture Maps places dataset) was not tried —
       needs the owner's go-ahead.
-- [ ] **Midlothian follow-ups.** (a) Blurbs — no `public/blurbs.midlothian.json`
-      yet, so the day recap shows the "not researched" placeholder. (b) Park/golf
-      polygons — backfill is partial (Overpass fetch errors on 2026-12-06);
-      re-run `npm run add-polygons -- --city midlothian`, then ledger any
-      point-only rows and add the city to `complete` in
-      `data/point-only-by-design.json`. (c) The 12 manual landmarks carry
-      judgement-set fame — recalibrate if the owner (a local) disagrees.
+- [ ] **Midlothian follow-ups.** (a) Park/golf polygons — 6 of 8 in-play rows have one; Midlothian Village Park and Wishing Well Park (the
+      last two) hit Overpass fetch errors on 2026-12-06 across four runs. Re-run
+      `npm run add-polygons -- --city midlothian`, then ledger any point-only
+      rows and add the city to `complete` in `data/point-only-by-design.json`.
+      (b) The 12 manual landmarks carry judgement-set fame — recalibrate if the
+      owner (a local) disagrees. (Blurbs are done: 67 of 67.)
 - [ ] **Leaderboard: server-side "you" row + a stats page** (found comparing
       with SpicyMusicTrivia, 2026-12-06; accounts/sync themselves are at parity
       or ahead). The board read is anonymous, so the client guesses the viewer's

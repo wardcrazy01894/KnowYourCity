@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "city": "midlothian",
+  "blurbs": {
+    "123-dzo-sports-bar": {
+      "text": "",
+      "descriptor": "Sports bar serving Vietnamese food on Robious Rd",
+      "sources": [
+        "https://startpage.mapquest.com/us/virginia/123-dzo-sports-bar-750128196"
+      ],
+      "writtenFor": {
+        "name": "123 DZO Sports Bar",
+        "lat": 37.52057,
+        "lng": -77.61032
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "acac-fitness-wellness-center": {
+      "text": "acac was founded in Charlottesville in 1984, and its first Richmond-area club opened in Midlothian in 2005. A Short Pump club followed in 2012.",
+      "descriptor": "Family fitness and wellness club in Midlothian",
+      "sources": ["https://topworkplaces.com/company/acac/richmond/"],
+      "writtenFor": {
+        "name": "acac Fitness & Wellness Center",
+        "lat": 37.52173,
+        "lng": -77.61795
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "angelos": {
+      "text": "A family-run Italian restaurant that has served Midlothian for more than 30 years. After its original spot closed, it reopened just down the road at 13137 Midlothian Turnpike.",
+      "descriptor": "Family-run Italian restaurant with NY-style and Sicilian pizza on Midlothian Tpke",
+      "sources": ["https://www.angelosmidlo.com/"],
+      "writtenFor": {
+        "name": "Angelo's",
+        "lat": 37.50184,
+        "lng": -77.64208
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bell-greek": {
+      "text": "Greek restaurant on Polo Place. Ibo Pinar, who once ran the Central Virginia Qdoba franchise, bought it in 2015. He has since grown Bell Greek into a small local chain, adding Chester in 2018 and the West End in 2022, and buying Mechanicsville's More Than Greek in 2023.",
+      "descriptor": "Greek restaurant on Polo Place in Midlothian",
+      "sources": [
+        "https://richmondbizsense.com/2021/09/10/greek-restaurant-chain-owners-cooking-up-new-west-end-location/",
+        "https://richmondbizsense.com/2023/04/17/bell-greek-owner-buys-mechanicsville-restaurant-in-continued-expansion/"
+      ],
+      "writtenFor": {
+        "name": "Bell Greek",
+        "lat": 37.52484,
+        "lng": -77.60535
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "bon-secours-st-francis-medical-center": {
+      "text": "Opened in 2005, St. Francis is a 185-bed Bon Secours acute care hospital in Midlothian. Construction on a $108 million expansion began in January 2022 and was completed in the summer of 2024.",
+      "descriptor": "Catholic-affiliated Bon Secours hospital in Midlothian, opened in 2005",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bon_Secours_St._Francis_Medical_Center"
+      ],
+      "writtenFor": {
+        "name": "Bon Secours St. Francis Medical Center",
+        "lat": 37.46677,
+        "lng": -77.65943
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "brick-house-diner": {
+      "text": "The Routsis brothers (Vic, Bill, John and Nick) opened the Midlothian Brick House in 2004. Their parents ran a restaurant called Four Brothers Steak House. The diner is known for big breakfasts like scramblers served over home fries, and for beignets fried to order.",
+      "descriptor": "Family-run breakfast and lunch diner in Midlothian, opened 2004",
+      "sources": [
+        "https://richmondbizsense.com/2022/10/24/brick-house-diner-to-take-over-kitchen-64-spot-move-midlo-location/",
+        "https://northofthejames.com/brick-house-diner"
+      ],
+      "writtenFor": {
+        "name": "Brick House Diner",
+        "lat": 37.51229,
+        "lng": -77.69582
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "brightpoint-community-college-midlothian": {
+      "text": "The college opened in 1967 as John Tyler Community College. Its Midlothian campus opened in 2000 on 126 acres donated by the Louis Reynolds Marital Trust, because state policy required community college land to be donated rather than bought. The school took the name Brightpoint Community College on July 1, 2022.",
+      "descriptor": "Community college campus on Charter Colony Parkway, opened 2000",
+      "sources": ["https://www.brightpoint.edu/about/history"],
+      "writtenFor": {
+        "name": "Brightpoint Community College – Midlothian Campus",
+        "lat": 37.48935,
+        "lng": -77.66494
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "canastas": {
+      "text": "",
+      "descriptor": "Peruvian-style charcoal rotisserie chicken on Midlothian Turnpike",
+      "sources": [
+        "https://richmondbizsense.com/2019/10/18/peruvian-chicken-joints-flock-to-opposite-ends-of-henrico/"
+      ],
+      "writtenFor": {
+        "name": "Canastas",
+        "lat": 37.50671,
+        "lng": -77.60855
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "candelas-pizzeria": {
+      "text": "",
+      "descriptor": "NY-style pizzeria and Italian ristorante on Midlothian Turnpike",
+      "sources": [
+        "https://www.slicelife.com/restaurants/va/midlothian/23113/candela-s-italian/menu/"
+      ],
+      "writtenFor": {
+        "name": "Candela's Pizzeria",
+        "lat": 37.5047,
+        "lng": -77.66569
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "capital-ale-house": {
+      "text": "This is an outpost of a Richmond craft-beer chain that started on East Main Street downtown in 2002. The Midlothian pub has an 80-foot concrete bar with the chain's signature ice rail, a frozen strip that keeps drinks cold, plus more than 80 drafts and 250+ bottled beers.",
+      "descriptor": "Craft-beer pub in Village Square with 80+ drafts and an ice-rail bar",
+      "sources": [
+        "https://www.virginia.org/listing/capital-ale-house-midlothian/3329/amp/",
+        "https://richmondbizsense.com/2019/10/11/capital-ale-house-expanding-into-nova/"
+      ],
+      "writtenFor": {
+        "name": "Capital Ale House",
+        "lat": 37.50332,
+        "lng": -77.6568
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "cc-wok-chinese-cafe": {
+      "text": "",
+      "descriptor": "Small family Chinese takeout cafe on West Huguenot Road",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/c-c-wok-chinese-caf%C3%A9/3254/"
+      ],
+      "writtenFor": {
+        "name": "C.C. Wok Chinese Cafe",
+        "lat": 37.52518,
+        "lng": -77.6096
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chesterfield-towne-center": {
+      "text": "It opened in 1975 as Chesterfield Mall with Miller & Rhoads as its only anchor, and early traffic was so slow that some called it the \"Chesterfield Morgue.\" Renamed Chesterfield Towne Center in 1987, it grew past a million square feet as stores left nearby Cloverleaf Mall. It was sold in December 2025 for $80 million to buyers weighing redevelopment.",
+      "descriptor": "Enclosed regional mall on Midlothian Turnpike, opened in 1975",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chesterfield_Towne_Center",
+        "https://richmondbizsense.com/2025/12/15/chesterfield-towne-center-sells-for-80m-to-out-of-town-buyers-mulling-potential-redevelopment/"
+      ],
+      "writtenFor": {
+        "name": "Chesterfield Towne Center",
+        "lat": 37.50892,
+        "lng": -77.60866
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "chicano-boy-taco": {
+      "text": "California native Justin Hershey started Chicano Boy in Staunton around 2015. This shop, opened in October 2021, was the brand's second and its test of whether the concept could grow. It is known for big California Mission-style burritos.",
+      "descriptor": "Mission-style burrito and taco shop in Huguenot Village Shopping Center",
+      "sources": [
+        "https://richmondbizsense.com/2021/10/08/staunton-based-chicano-boy-taco-debuts-in-chesterfield/"
+      ],
+      "writtenFor": {
+        "name": "Chicano Boy Taco",
+        "lat": 37.52042,
+        "lng": -77.61358
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "colony-park": {
+      "text": "",
+      "descriptor": "Neighborhood park with a playground and beach volleyball court on Charter Park Dr",
+      "sources": ["https://mypacer.com/parks/145503/colony-park-midlothian"],
+      "writtenFor": {
+        "name": "Colony Park",
+        "lat": 37.49395,
+        "lng": -77.67089
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "el-cerro-azul": {
+      "text": "This is a family-run Mexican restaurant from Karina Benavides and her husband, Everardo Fonseca. The couple also runs a second El Cerro Azul in Powhatan and Abuelita's on Richmond's Southside.",
+      "descriptor": "Family-run Mexican restaurant on Midlothian Turnpike",
+      "sources": [
+        "https://richmondbizsense.com/2018/11/15/southside-restaurant-veterans-open-spot-city/",
+        "https://www.richmonder.org/its-in-our-dna-meet-the-four-siblings-responsible-for-some-of-richmonds-best-mexican-food/"
+      ],
+      "writtenFor": {
+        "name": "El Cerro Azul",
+        "lat": 37.50212,
+        "lng": -77.65094
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "extra-billys-smokehouse-brewery": {
+      "text": "Extra Billy's opened its Midlothian brewpub in 2000 and is called the Richmond region's second-oldest brewery. It was brewing more than a decade before Virginia changed the law to allow on-site sales and tastings at breweries, the change that set off the state's craft-beer boom.",
+      "descriptor": "Barbecue restaurant and brewpub on Alverser Dr, open since 2000",
+      "sources": ["https://experiencechesterfield.com/?p=586"],
+      "writtenFor": {
+        "name": "Extra Billy's Smokehouse & Brewery",
+        "lat": 37.50724,
+        "lng": -77.61842
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "four-seasons": {
+      "text": "This spot is an offshoot of a Powhatan restaurant that has served Greek and Italian food on Old Buckingham Road since 2004. Owner Jimmy Vlasidis says customers drive in from Midlothian and the Tri-Cities just for the cheesecake.",
+      "descriptor": "Greek-Italian family restaurant at Winterfield Crossing, known for cheesecake",
+      "sources": [
+        "https://richmondbizsense.com/2021/09/07/powhatan-eatery-four-seasons-cycling-gym-to-open-spots-in-midlothian/",
+        "https://visitrichmondva.com/listing/four-seasons-restaurant-midlothian/12691"
+      ],
+      "writtenFor": {
+        "name": "Four Seasons",
+        "lat": 37.50731,
+        "lng": -77.66644
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "fuji-sushi": {
+      "text": "",
+      "descriptor": "Sushi and Japanese restaurant on Midlothian Turnpike",
+      "sources": [
+        "https://www.foodboss.com/richmond-va/fuji-sushi-13555-midlothian-turnpike-midlothian-delivery",
+        "https://order.online/store/-1280107/"
+      ],
+      "writtenFor": {
+        "name": "Fuji Sushi",
+        "lat": 37.50221,
+        "lng": -77.65091
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "game-plan-kitchen-bar": {
+      "text": "Game Plan opened in April 2025 from the four co-owners of local fried-chicken chain Cocky Rooster. It took over the former Burger Bach space, which closed in 2024 after eight years. Expect Cocky Rooster-style wings and sauces, nine $3-$4 slider builds, and stadium seating in part of the dining room.",
+      "descriptor": "Sports bar with wings and sliders on Heaths Way Rd, opened 2025",
+      "sources": [
+        "https://richmondbizsense.com/2025/04/02/cocky-rooster-co-owners-form-game-plan-sports-bar-in-midlothian/"
+      ],
+      "writtenFor": {
+        "name": "Game Plan Kitchen & Bar",
+        "lat": 37.5022,
+        "lng": -77.63769
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "hunan-wok": {
+      "text": "",
+      "descriptor": "Chinese takeout in Sycamore Square shopping center",
+      "sources": [
+        "https://startpage.mapquest.com/us/virginia/hunan-wok-2846974"
+      ],
+      "writtenFor": {
+        "name": "Hunan Wok",
+        "lat": 37.50465,
+        "lng": -77.6523
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "independence-golf-club": {
+      "text": "Independence is the only daily-fee course in Virginia designed by Tom Fazio. It opened in 2001 and for years doubled as a headquarters for the Virginia State Golf Association, whose foundation owned it until a 2013 sale. It has hosted the State Open of Virginia, and its clubhouse houses the Museum of Virginia Golf History.",
+      "descriptor": "Tom Fazio-designed public golf course in Midlothian, opened 2001",
+      "sources": [
+        "https://vsga.org/about",
+        "https://www.golfpass.com/travel-advisor/articles/big-is-the-buzz-word-at-muscular-independence-golf-club-just-west-of-richmond-virginia"
+      ],
+      "writtenFor": {
+        "name": "Independence Golf Club",
+        "lat": 37.544,
+        "lng": -77.68462
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "ivymont-square": {
+      "text": "",
+      "descriptor": "Kroger-anchored shopping center across from Winterfield Crossing",
+      "sources": [
+        "https://richmondbizsense.com/2021/12/20/chipotle-first-tenant-signed-at-new-midlothian-retail-center/"
+      ],
+      "writtenFor": {
+        "name": "Ivymont Square",
+        "lat": 37.50532,
+        "lng": -77.66455
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "jo-jos-famous-pizza": {
+      "text": "Jo Jo's began in 2000 on East Main Street downtown, run by New York-raised Enrico \"Jo-Jo\" Armetta, who came to Richmond in the 1990s to work at his uncle's Franco's Ristorante. In 2021 he opened this Midlothian location in the former A N.Y. Slice space, adding wings, pasta and beer and wine to the menu.",
+      "descriptor": "New York-style pizzeria on Browns Way Rd, Southside outpost of a downtown shop",
+      "sources": [
+        "https://richmondbizsense.com/2021/04/12/downtown-pizzeria-owner-has-a-southside-expansion-in-the-oven/"
+      ],
+      "writtenFor": {
+        "name": "Jo-Jo's Famous Pizza",
+        "lat": 37.50197,
+        "lng": -77.63821
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "kabuto-japanese-steakhouse": {
+      "text": "",
+      "descriptor": "Hibachi steakhouse and sushi bar on Midlothian Turnpike",
+      "sources": [
+        "https://localwiki.org/richmond-va/Kabuto_Japanese_House_of_Steaks_Midlothian"
+      ],
+      "writtenFor": {
+        "name": "Kabuto Japanese Steakhouse",
+        "lat": 37.50454,
+        "lng": -77.64273
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "katana-sushi": {
+      "text": "",
+      "descriptor": "Sushi bar serving rolls, nigiri and sashimi on Village Place Dr",
+      "sources": [
+        "https://startpage.mapquest.com/us/virginia/katana-sushi-365194538"
+      ],
+      "writtenFor": {
+        "name": "Katana Sushi",
+        "lat": 37.50354,
+        "lng": -77.65655
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "la-cucina-italian-restaurant": {
+      "text": "Run by chef-owner Vito Bellantuono, who was born in Italy, came to the US in 1973, and started out working in his family's restaurants in Brooklyn. He has owned La Cucina since 2010. The signature dish is Pasta Michaelangelo: chicken, shrimp, sausage, red peppers and artichoke in a light pink sauce.",
+      "descriptor": "Italian restaurant at the Shoppes at Bellgrade on W Huguenot Rd",
+      "sources": [
+        "https://info.lizmoore.com/blog/our-favorite-places-la-cucina"
+      ],
+      "writtenFor": {
+        "name": "La Cucina Italian Restaurant",
+        "lat": 37.52565,
+        "lng": -77.60933
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "latitude-seafood-company": {
+      "text": "This is the original Latitude Seafood Co., founded in 2015 by Kevin Grubbs, Jonathan Knizatko and Jenatha Robinson. It grew into a local chain, adding Stony Point in 2018 and Bel Air, Maryland in 2023, with a fourth planned on Swift Creek Reservoir.",
+      "descriptor": "Casual seafood restaurant at Westchester Commons",
+      "sources": [
+        "https://richmondbizsense.com/2024/02/22/latitude-seafood-adding-new-restaurant-along-swift-creek-reservoir/"
+      ],
+      "writtenFor": {
+        "name": "Latitude Seafood Company",
+        "lat": 37.51383,
+        "lng": -77.69306
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "luther-burger": {
+      "text": "From the team behind Richmond's Sugar Shack Donuts, it's named for the 'Luther burger': a burger served between glazed doughnuts instead of a bun. The dish is said to have been invented by, or at least loved by, R&B singer Luther Vandross. The first Luther Burger opened in 2018 inside Sugar Shack's Huguenot Road shop.",
+      "descriptor": "Burger counter from Sugar Shack Donuts, known for glazed-doughnut buns",
+      "sources": ["https://wtvr.com/2018/03/26/luther-burger-opens"],
+      "writtenFor": {
+        "name": "Luther Burger",
+        "lat": 37.52016,
+        "lng": -77.61469
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mezeh-mediterranean-grill": {
+      "text": "This location opened in February 2021 as the Fairfax-based chain's first Richmond-area restaurant outside Henrico County, next door to The Habit Burger Grill.",
+      "descriptor": "Fast-casual Mediterranean bowls and pitas chain on Midlothian Turnpike",
+      "sources": [
+        "https://richmondbizsense.com/2021/02/18/mediterranean-chain-mezeh-opens-location-on-midlothian-turnpike/"
+      ],
+      "writtenFor": {
+        "name": "Mezeh Mediterranean Grill",
+        "lat": 37.50523,
+        "lng": -77.60573
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "mid-lothian-mines-park": {
+      "text": "These woods hide the Grove Shaft, whose stone ruins date to roughly 1835-1870 and may be the oldest standing coal-mining structure in the country. Coal was mined commercially in Chesterfield County by 1730, and an 1882 explosion trapped 32 men in the shaft. The land was donated to Chesterfield County and opened as a park in 2004; a replica headstock was added in 2012.",
+      "descriptor": "42-acre county park around the stone ruins of a 19th-century coal mine",
+      "sources": [
+        "https://energy.virginia.gov/mineral-mining/MidLothianMinePark.shtml"
+      ],
+      "writtenFor": {
+        "name": "Mid-lothian Mines Park",
+        "lat": 37.49313,
+        "lng": -77.64288
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-chefs-kitchen": {
+      "text": "Chef David Dunlap opened this restaurant with his wife Brittany in early 2021, after the Quirk Hotel laid him off early in the COVID-19 pandemic. It grew into the storefront next door within months and later dropped its prepared-meals market to focus on dine-in. Dunlap has since planned a second, French-inspired restaurant called 1870 in a 19th-century building nearby.",
+      "descriptor": "Chef-owned restaurant in the Courthouse Crossing center on Busy St",
+      "sources": [
+        "https://richmondbizsense.com/2023/11/08/midlothian-chefs-kitchen-owner-to-open-new-french-inspired-concept-in-nearby-19th-century-building/"
+      ],
+      "writtenFor": {
+        "name": "Midlothian Chef's Kitchen",
+        "lat": 37.50255,
+        "lng": -77.60828
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-high-school": {
+      "text": "The school dates to 1911, when it was a two-story, four-room wooden schoolhouse on Route 60 with 25 students and three teachers; its first graduating class, in 1923, had three students. It moved to this Charter Colony Parkway campus in 1984, and the old building became Midlothian Middle School.",
+      "descriptor": "Public high school on Charter Colony Parkway, home of the Trojans",
+      "sources": ["https://midlothianhs.oneccps.org/page/about/"],
+      "writtenFor": {
+        "name": "Midlothian High School",
+        "lat": 37.49659,
+        "lng": -77.66032
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-library": {
+      "text": "The current 25,000-square-foot library opened in January 2024 on the same site as the old branch, which closed in 2021 to make way for it. The new building is about two-thirds larger than the old one. It has an outdoor reading garden and an outdoor classroom with musical sculptures, and its design was shaped by community input sessions held in 2019.",
+      "descriptor": "Chesterfield County public library branch at Millworks Crossing, rebuilt 2024",
+      "sources": [
+        "https://richmondfamilymagazine.com/community/press/chesterfield-county-midlothian-library/"
+      ],
+      "writtenFor": {
+        "name": "Midlothian Library",
+        "lat": 37.4944,
+        "lng": -77.6528
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-middle-school": {
+      "text": "This was once Midlothian High School, which earned accreditation in 1924 with three graduates that year. When the high school moved to a new Charter Colony campus in 1984, the old Route 60 building became Midlothian Middle School. In 2016 it was named a model middle school by the national Schools to Watch program.",
+      "descriptor": "Public middle school on Midlothian Turnpike, the former Midlothian High site",
+      "sources": [
+        "https://midlothianms.oneccps.org/page/about/",
+        "https://en.wikipedia.org/wiki/Midlothian_High_School_(Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Midlothian Middle School",
+        "lat": 37.50154,
+        "lng": -77.64878
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-village-park": {
+      "text": "",
+      "descriptor": "7-acre neighborhood park with paved walking trails and a basketball court",
+      "sources": [
+        "https://www.mypacer.com/parks/172308/midlothian-village-park-midlothian"
+      ],
+      "writtenFor": {
+        "name": "Midlothian Village Park",
+        "lat": 37.50672,
+        "lng": -77.65438
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "midlothian-village-square": {
+      "text": "This retail center was developed in 2007 in a traditional Virginia Colonial style. It has gas-lamp lighting, about 3,000 square feet of covered patio and three outdoor wood-burning fireplaces.",
+      "descriptor": "Colonial-style brick shopping center on Midlothian Tpke near Route 288",
+      "sources": [
+        "https://www.cimls.com/sale-listing/121226/shopping-center-13811-village-place-drive-Midlothian-VA"
+      ],
+      "writtenFor": {
+        "name": "Midlothian Village Square",
+        "lat": 37.50334,
+        "lng": -77.65606
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "moody-conservation-area": {
+      "text": "",
+      "descriptor": "Wooded conservation tract in the Midlothian area of Chesterfield",
+      "sources": ["https://www.chesterfield.gov/863/Conservation-Areas"],
+      "writtenFor": {
+        "name": "Moody Conservation Area",
+        "lat": 37.4985,
+        "lng": -77.61087
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "napa-kitchen-and-wine": {
+      "text": "Dennis Barbaro, founder of Sedona Taphouse, planned this West Coast-inspired restaurant for early 2022 with a $2.1 million buildout, near where he opened his first Sedona Taphouse in 2011. Its draw is a self-serve wine bar pouring two dozen wines, mostly from California.",
+      "descriptor": "California-style restaurant and wine bar at Westchester Commons",
+      "sources": [
+        "https://richmondbizsense.com/2021/11/02/taphouse-owner-uncorking-wine-centric-restaurant-at-westchester-commons/"
+      ],
+      "writtenFor": {
+        "name": "Napa Kitchen and Wine",
+        "lat": 37.51539,
+        "lng": -77.69278
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "new-peking": {
+      "text": "",
+      "descriptor": "Chinese takeout and dine-in spot on Midlothian Turnpike",
+      "sources": [
+        "https://www.city-data.com/restaurants/VA/NEW-PEKING-1-RESTAURANT.html"
+      ],
+      "writtenFor": {
+        "name": "New Peking",
+        "lat": 37.50437,
+        "lng": -77.64177
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "otooles-restaurant-irish-pub": {
+      "text": "The Midlothian sibling of O'Toole's on Forest Hill Avenue, which Jim O'Toole opened in 1966. The family announced this Charter Colony location in 2018, with about 160 seats and the same Irish pub menu as the original.",
+      "descriptor": "Irish pub and restaurant in Charter Colony Shopping Center, Midlothian Tpke",
+      "sources": [
+        "https://richmondbizsense.com/2018/02/28/otooles-looks-spread-irish-charm/",
+        "https://richmondmagazine.com/news/sunday-story/a-banger-with-mash/"
+      ],
+      "writtenFor": {
+        "name": "O'Tooles Restaurant & Irish Pub",
+        "lat": 37.50456,
+        "lng": -77.66107
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "outpost-pizza-co": {
+      "text": "Launched in 2025 by owners from Richmond's Flyin' Pig and Wood & Iron, in a former Noodles & Company at Westchester Commons. The sourdough crust was developed with Ashland's La Bella Vita Bakery, and the pies bake in an air-impingement oven. Wood & Iron favorites like smoked wings and cheesesteak egg rolls came along too.",
+      "descriptor": "Sourdough pizzeria with a full bar in Westchester Commons",
+      "sources": [
+        "https://richmondbizsense.com/2025/04/03/flyin-pig-wood-iron-owners-branching-out-with-outpost-pizza-concept-in-chesterfield/"
+      ],
+      "writtenFor": {
+        "name": "Outpost Pizza Co.",
+        "lat": 37.51475,
+        "lng": -77.69223
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "philip-spencer-hancock-monument": {
+      "text": "Dr. Philip Hancock was Midlothian's doctor and served for many years as Worshipful Master of Masonic Lodge No. 211. Soon after he died in 1893, about 800 people came to dedicate this monument to his service. It now stands on the lodge's grounds.",
+      "descriptor": "1890s monument to Midlothian's doctor, on Masonic Lodge 211's grounds",
+      "sources": ["https://www.midlothian211.org/about-our-lodge"],
+      "writtenFor": {
+        "name": "Philip Spencer Hancock Monument",
+        "lat": 37.50632,
+        "lng": -77.6495
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "plaza-azteca": {
+      "text": "An outpost of Plaza Azteca, a Mexican restaurant chain from Hampton Roads that has spread to several other states. This Westchester Commons location was already open by 2012, when the chain had only three restaurants in the Richmond area.",
+      "descriptor": "Mexican restaurant chain outpost in Westchester Commons",
+      "sources": [
+        "https://richmondbizsense.com/2012/01/16/plaza-azteca-ads-fourth-location/",
+        "https://www.mallsinamerica.com/virginia/westchester-commons/plaza-azteca"
+      ],
+      "writtenFor": {
+        "name": "Plaza Azteca",
+        "lat": 37.515,
+        "lng": -77.69278
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "poke-me": {
+      "text": "",
+      "descriptor": "Build-your-own poke bowl and ramen shop on Browns Way Rd",
+      "sources": [
+        "https://startpage.mapquest.com/us/virginia/poke-me-sushi-bowl-ramen-521337258"
+      ],
+      "writtenFor": {
+        "name": "Poke Me",
+        "lat": 37.50219,
+        "lng": -77.63823
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "river-city-diner": {
+      "text": "An outpost of a small Richmond diner chain whose original opened in Shockoe Bottom in 1994. Original owner Scott Poates sold that downtown location in 2017 but kept running this Huguenot Road diner and the one on Parham Road.",
+      "descriptor": "Diner on W Huguenot Rd, a branch of Richmond's River City Diner",
+      "sources": [
+        "https://richmondbizsense.com/2017/08/03/chris-tsui-buys-into-the-bottom/"
+      ],
+      "writtenFor": {
+        "name": "River City Diner",
+        "lat": 37.52378,
+        "lng": -77.60919
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "robious-athletic-complex": {
+      "text": "",
+      "descriptor": "Youth ball fields complex on Robious Crossing Dr",
+      "sources": ["https://postsixbaseball.com/sites/ccllbaseball/locations"],
+      "writtenFor": {
+        "name": "Robious Athletic Complex",
+        "lat": 37.53048,
+        "lng": -77.61196
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "rutba-indian-kitchen": {
+      "text": "Opened in summer 2025 in a former Wendy's in Midlothian Village Square. It is the second Richmond-area restaurant from Jassi Singh and Charanjeet Ghotra, whose Anokha Unique Cuisine of India has been near Short Pump Town Center since 2008.",
+      "descriptor": "Indian restaurant in Midlothian Village Square",
+      "sources": [
+        "https://www.wtvr.com/eat-it-virginia/rutba-indian-kitchen-aug-5-2025",
+        "https://www.visitrichmondva.com/listing/rutba-indian-kitchen/15940/"
+      ],
+      "writtenFor": {
+        "name": "Rutba Indian Kitchen",
+        "lat": 37.50403,
+        "lng": -77.6561
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "saheb-indian-bistro": {
+      "text": "Saheb opened in 2021 in the space where Pescados, a Latin-Caribbean seafood restaurant, had run for 18 years until it closed the previous December.",
+      "descriptor": "Indian bistro on Midlothian Turnpike",
+      "sources": ["https://www.wtvr.com/open/saheb-indian-bistro"],
+      "writtenFor": {
+        "name": "Saheb Indian Bistro",
+        "lat": 37.50438,
+        "lng": -77.64161
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "salisbury-country-club": {
+      "text": "Salisbury Country Club (1963) sits on the grounds of Salisbury plantation, where Governor Patrick Henry rented the house from 1784 to 1786 because Richmond's governor's residence was too small for his family. The house burned in 1923. The club's clubhouse stands near the old house site, and its central section was built to look like the original Salisbury.",
+      "descriptor": "Private country club on the old Salisbury plantation, est. 1963",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Salisbury_(Chesterfield_County,_Virginia)"
+      ],
+      "writtenFor": {
+        "name": "Salisbury Country Club",
+        "lat": 37.52469,
+        "lng": -77.6553
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sedona-tap-house": {
+      "text": "This is where Sedona Taphouse began: Dennis Barbaro opened his first one here at Westchester Commons more than a decade ago, and it has since grown into a chain. Its Monday Dine Out for Charity nights, with discounted steaks that benefit a featured charity each month, have raised over $1 million.",
+      "descriptor": "Craft-beer gastropub at Westchester Commons, the chain's original location",
+      "sources": ["https://www.restaurantnews.com/?p=187190"],
+      "writtenFor": {
+        "name": "Sedona Tap House",
+        "lat": 37.51537,
+        "lng": -77.69114
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "siam-paragon": {
+      "text": "",
+      "descriptor": "Thai restaurant on Midlothian Turnpike",
+      "sources": [
+        "https://www.visitrichmondva.com/listing/siam-paragon/4473/",
+        "https://www.allmenus.com/va/midlothian/385415-siam-paragon-thai-cuisine/menu/"
+      ],
+      "writtenFor": {
+        "name": "Siam Paragon",
+        "lat": 37.50439,
+        "lng": -77.64146
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sportspage-bar-grille": {
+      "text": "This is the original Sportspage, opened in 2003. The family-run sports bar, co-owned by Rob and Karee Jones and Karee's father Ron Newcome, has since spread to Mechanicsville, Ashland, Tappahannock and Goochland.",
+      "descriptor": "Family-owned sports bar, the Sportspage chain's original since 2003",
+      "sources": [
+        "https://richmondbizsense.com/2021/03/19/sportspage-bar-and-grille-slides-into-new-home-in-goochland-county/"
+      ],
+      "writtenFor": {
+        "name": "Sportspage Bar & Grille",
+        "lat": 37.50477,
+        "lng": -77.66601
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "stonehenge-country-club": {
+      "text": "A member-owned private club founded in the 1970s. ClubCorp (later Invited Clubs) ran it from 1995 until 2025, when members voted to end the deal early and run the club themselves. It has about 650 members.",
+      "descriptor": "Private member-owned golf and country club in Midlothian",
+      "sources": [
+        "https://richmondbizsense.com/2025/06/20/stonehenge-golf-country-club-begins-new-era-after-breaking-away-from-outside-management-firm/"
+      ],
+      "writtenFor": {
+        "name": "Stonehenge Country Club",
+        "lat": 37.49518,
+        "lng": -77.62609
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sugar-shack-donuts": {
+      "text": "The Charter Colony branch of Sugar Shack Donuts, a Richmond doughnut shop that Ian Kelley and Casey Ward opened in 2013 on N. Lombardy St. in the Carver neighborhood. On its first day every variety cost $1, with a limit of six per customer.",
+      "descriptor": "Charter Colony branch of the Richmond doughnut shop founded in 2013",
+      "sources": [
+        "https://www.eatsugarshack.com/locations",
+        "https://richmondbizsense.com/2013/06/12/new-doughnut-shop-hits-the-sweet-spot/"
+      ],
+      "writtenFor": {
+        "name": "Sugar Shack Donuts",
+        "lat": 37.52023,
+        "lng": -77.61462
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "sycamore-square": {
+      "text": "Billed as having \"the atmosphere of a village square,\" this cluster of locally owned shops sits on Midlothian Turnpike at the heart of Midlothian's namesake village. One of its restaurant buildings is reported to date to 1745; it had housed Crab Louie's Seafood Tavern for more than 25 years as of 2013.",
+      "descriptor": "Village-style shopping center of local shops on Midlothian Turnpike",
+      "sources": [
+        "https://richmondmagazine.com/news/features/driving-development/",
+        "https://richmondbizsense.com/2013/07/11/longtime-seafood-joint-gets-new-skippers/"
+      ],
+      "writtenFor": {
+        "name": "Sycamore Square",
+        "lat": 37.50477,
+        "lng": -77.65193
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "takara-restaurant": {
+      "text": "",
+      "descriptor": "Japanese ramen and sushi spot at Westchester Commons, known for miso ramen",
+      "sources": [
+        "https://phoenix.aws.mapquest.com/us/virginia/takara-ramen-westchester-422400932"
+      ],
+      "writtenFor": {
+        "name": "Takara Restaurant",
+        "lat": 37.51489,
+        "lng": -77.69216
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tavern-19": {
+      "text": "Tavern 19 is the rebranded bar of Independence Golf Club's clubhouse. It opened in early 2015 as part of the club's renovation by brothers Giff and Alan Breed, who bought the Tom Fazio-designed course in 2013. Style Weekly named its pizza 'Family-Favorite Pizza' in 2016.",
+      "descriptor": "Clubhouse tavern and restaurant at Independence Golf Club",
+      "sources": [
+        "https://richmondbizsense.com/2015/03/10/high-end-upgrades-change-golf-clubs-game/",
+        "https://www.virginia.org/listing/independence-golf-club/7665/amp/"
+      ],
+      "writtenFor": {
+        "name": "Tavern 19",
+        "lat": 37.54343,
+        "lng": -77.68482
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tazza-kitchen": {
+      "text": "Tazza Kitchen opened here on July 14, 2015, in the space that had been Belle Vie and before that Bookbinder's Grill. It was the Richmond-born chain's fifth restaurant, and at 4,600 sq ft its largest at the time. Its Mediterranean and Mexican dishes come out of wood-fired ovens.",
+      "descriptor": "Wood-fired pizzas, tacos and seasonal plates at Alverser Plaza since 2015",
+      "sources": [
+        "https://richmondbizsense.com/2015/07/31/local-restaurant-chain-launches-midlothian-outpost/"
+      ],
+      "writtenFor": {
+        "name": "Tazza Kitchen",
+        "lat": 37.51005,
+        "lng": -77.61571
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-hard-shell": {
+      "text": "This is the second Hard Shell, a spinoff of the Richmond Restaurant Group's seafood house in Shockoe Slip. Announced in 2011, it took the space next to Ruth's Chris at Bellgrade, replacing an Outer Banks seafood restaurant that lasted less than a year.",
+      "descriptor": "Seafood and steak house at the Shoppes at Bellgrade, off Huguenot Rd",
+      "sources": ["https://richmondbizsense.com/2011/05/03/heading-south/"],
+      "writtenFor": {
+        "name": "The Hard Shell",
+        "lat": 37.52485,
+        "lng": -77.61045
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "the-shoppes-at-bellgrade": {
+      "text": "The center stands on the last 161 acres of Bellgrade Plantation, once a 1,000-acre estate. A developer bought the land in 1989 and built the Kroger-anchored shops in 1991. The restored plantation house next door is now a Ruth's Chris Steak House.",
+      "descriptor": "Kroger-anchored shopping center at Huguenot and Robious roads, built 1991",
+      "sources": [
+        "https://slnusbaum.com/?p=9687",
+        "https://richmondbizsense.com/2016/11/09/nusbaum-drops-11m-for-local-shopping-center/"
+      ],
+      "writtenFor": {
+        "name": "The Shoppes at Bellgrade",
+        "lat": 37.52493,
+        "lng": -77.60955
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "tops-china": {
+      "text": "",
+      "descriptor": "Chinese takeout restaurant in Ivymont Square on Midlothian Turnpike",
+      "sources": ["https://frankiapp.com/business/tops-china-723502.md"],
+      "writtenFor": {
+        "name": "Tops China",
+        "lat": 37.5047,
+        "lng": -77.66483
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "two-compadres-taqueria": {
+      "text": "Set to open in mid-July 2020, after pandemic construction delays, in the Village Place Drive space that had been Café Caturra for about a decade. Co-owner Eduardo 'Lalo' Macias also runs Lalo's Cocina, Chicanos Cocina and The Patron around Richmond.",
+      "descriptor": "Mexican taqueria and bar on Village Place Drive, opened 2020",
+      "sources": [
+        "https://richmondbizsense.com/2020/06/26/restaurateur-launching-fourth-local-spot-in-former-cafe-caturra-space-in-midlothian/",
+        "https://www.wtvr.com/eat-it-virginia/two-compadres-taqueria-bar-grill-to-open-in-midlothian"
+      ],
+      "writtenFor": {
+        "name": "Two Compadres Taqueria",
+        "lat": 37.50428,
+        "lng": -77.65644
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "unplugged-games-cafe": {
+      "text": "A family-run board game restaurant that opened in Sycamore Square in October 2021, billed as the first of its kind in Southern Virginia. A play pass gets you into a library of more than 600 games, and the staff will teach you the rules.",
+      "descriptor": "Board game cafe and restaurant in Sycamore Square, opened 2021",
+      "sources": [
+        "https://www.12onyourside.com/2021/10/23/elementary-school-teacher-set-open-new-family-owned-business-midlothian/",
+        "https://wtvr.com/news/local-news/unplugged-games-cafe-now-open-midlothian"
+      ],
+      "writtenFor": {
+        "name": "Unplugged Games Cafe",
+        "lat": 37.50502,
+        "lng": -77.6509
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "westchester-commons": {
+      "text": "Ohio-based Zaremba Group opened this cinema-anchored center in 2009 on land zoned in 2006 for a \"mixed-use lifestyle center.\" The California teachers' pension fund, CalSTRS, bought out Zaremba's stake in 2014. With about 650,000 square feet of retail including a Regal theater and a Target, it has since been filling in with apartments and townhomes.",
+      "descriptor": "Shopping center at Midlothian Turnpike and Route 288, opened 2009",
+      "sources": [
+        "https://richmondbizsense.com/2021/05/27/210-townhomes-planned-for-westchester-commons-shopping-center/",
+        "https://richmondbizsense.com/2023/04/04/new-retail-anchor-space-in-store-for-westchester-commons"
+      ],
+      "writtenFor": {
+        "name": "Westchester Commons",
+        "lat": 37.51539,
+        "lng": -77.69272
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "wishing-well-park": {
+      "text": "Local volunteers, residents and businesses built this park at Winterfield and Salisbury Roads, which has been open since 2006, and volunteers still maintain it. Besides an accessible, nature-themed playground, it has a basketball hoop, four-square courts and a walking path around the edge.",
+      "descriptor": "Volunteer-built neighborhood playground at Winterfield & Salisbury Rds",
+      "sources": ["https://wishingwellpark.com"],
+      "writtenFor": {
+        "name": "Wishing Well Park",
+        "lat": 37.52422,
+        "lng": -77.66327
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "wongs-tacos": {
+      "text": "Wong's Tacos is an Asian-Mexican taco concept from Chris Tsui's EAT Restaurant Partners. The first one opened in Short Pump in 2019. This Midlothian branch, the second, opened in 2023 beside a pond and shares a boardwalk with a Triple Crossing taproom.",
+      "descriptor": "Asian-Mexican fusion taco spot at Winterfield Crossing",
+      "sources": [
+        "https://richmondbizsense.com/2021/06/01/eat-cooking-up-second-wongs-tacos-at-winterfield-crossing-in-midlothian/",
+        "https://richmondbizsense.com/2024/10/01/wongs-tacos-adding-another-location-this-time-in-hanover/"
+      ],
+      "writtenFor": {
+        "name": "Wong's Tacos",
+        "lat": 37.50777,
+        "lng": -77.66513
+      },
+      "writtenOn": "2026-12-07"
+    },
+    "wood-iron-gameday": {
+      "text": "The owners of Flyin' Pig and Asado opened this sports bar in the old Brew American Gastropub space, with about 28 flat screens and the motto \"Every day is game day.\" The name is a play on two signature items: smoked wings and flatiron sandwiches.",
+      "descriptor": "Sports bar with about 28 TVs at the Shoppes at Bellgrade on Huguenot Rd",
+      "sources": [
+        "https://richmondbizsense.com/2016/12/05/flying-pig-asado-owners-to-open-third-eatery-in-midlothian/"
+      ],
+      "writtenFor": {
+        "name": "Wood & Iron Gameday",
+        "lat": 37.52556,
+        "lng": -77.60952
+      },
+      "writtenOn": "2026-12-07"
+    }
+  }
+}
