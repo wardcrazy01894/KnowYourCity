@@ -114,7 +114,9 @@ score — one human = one competitor.)
 - **Official games only.** The client submits **only** the real daily challenge.
   Shuffle (`?shuffle`) and date overrides (`?date=`) never submit, and the worker
   independently rejects unknown cities and any date outside a ±1-day window of
-  the city-local "today" (it recomputes the date itself — see `CITY_TZ`).
+  the city-local "today" (it recomputes the date itself — see `CITY_TZ`, which
+  must list every city in `cities.json`; a test enforces it, and the worker must
+  be **redeployed** after a city is added).
 - **Fails closed** the same way: the per-IP rate limit in
   `wrangler.leaderboard.toml` is on by default, so a fresh deploy isn't
   wide-open. **Anti-cheat is a documented non-goal** (`docs/PLAN.md` §6): scores

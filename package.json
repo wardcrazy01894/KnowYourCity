@@ -6,7 +6,7 @@
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
-  "description": "A daily 'where is it?' map-guessing game for local landmarks — St. Pete, State College, Ann Arbor, Seattle, Chicago.",
+  "description": "A daily 'where is it?' map-guessing game for local landmarks — St. Pete, State College, Ann Arbor, Seattle, Chicago, plus bonus city Midlothian, VA.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -19,6 +19,7 @@
     "fetch-pois": "node scripts/fetch-pois.mjs",
     "fetch-food": "node scripts/fetch-food.mjs",
     "build-city": "node scripts/build-city.mjs",
+    "prescore-fame": "node scripts/fame-prescore.mjs",
     "check-chains": "node scripts/check-chains.mjs",
     "add-polygons": "node scripts/add-polygons.mjs",
     "pin-day": "node --experimental-strip-types scripts/pin-day.ts",

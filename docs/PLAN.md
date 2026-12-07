@@ -44,7 +44,8 @@ Browser (static site, no backend)
  ├─ lib/log.ts                   ← console + buffered logging (kycDumpLogs)
  └─ components/
      ├─ App          → load data, resolve the day, mute toggle, render Game
-     ├─ CityPicker   → landing screen: choose a city (see §9)
+     ├─ CityPicker   → landing screen: choose a city; bonus cities in a drop-down (see §9)
+     ├─ LeaderboardBrowser → today's board for any city, no finished game needed (§11)
      ├─ Game         → 5-round flow (guess → reveal → next → results)
      ├─ MapGuess     → Leaflet + free satellite tiles, pin + reveal line
      ├─ Results      → totals, streak, share string, "Learn about today's locations"
@@ -97,6 +98,7 @@ KnowYourCity/
 │   ├─ check-chains.mjs         flag national chains that leaked past the fame pass
 │   ├─ assign-flagship-pins.mjs flagship-branch pin assignment for chains
 │   ├─ places-freshness.mjs · places-apply.mjs · places-vet-apply.mjs   Google Places open/closed sweep
+│   ├─ fame-prescore.mjs        score the obscure tail from Wikipedia pageviews (free) before research
 │   ├─ gen-fame-workflow.mjs · harvest-fame-transcripts.mjs   crash-safe fame pass
 │   ├─ nearby-sweep.mjs         block-radius sweep around a new location
 │   └─ protect-main.sh          (re)apply branch protection
@@ -247,8 +249,9 @@ by `fetch-food` — alongside notable landmarks from `fetch-pois`.
 
 Difficulty is added **one city at a time** (each needs its own fame pass). A city
 without it keeps the legacy category plan, so partial rollout is safe.
-**Status: all 5 cities enriched — St. Petersburg, State College, Ann Arbor,
-Seattle, and Chicago. The difficulty rollout is complete.**
+**Status: all 5 main cities enriched — St. Petersburg, State College, Ann Arbor,
+Seattle, and Chicago — plus the bonus city Midlothian (playCap 60). The
+difficulty rollout is complete for every registered city.**
 Re-run a city's pass when its dataset changes materially, and any newly-added
 locations must be scored too (the percentile buckets are city-relative, so they
 shift when membership changes — same tradeoff as §5.2). The pass is now driven by
@@ -528,13 +531,24 @@ http://localhost:5173/ (the site serves from the root — `base: '/'`).
 
 ## 9. Multi-city (implemented)
 
-The app ships **5 cities**: St. Pete, State College, Ann Arbor, Seattle, Chicago.
+The app ships **5 main cities** — St. Pete, State College, Ann Arbor, Seattle,
+Chicago — and **1 bonus city**, Midlothian, VA (Richmond, VA is in progress:
+its fame research is unfinished — `BACKLOG.md`).
 A **landing picker** (`CityPicker`) chooses the city; the choice is saved
 (localStorage `kyc:city` + `?city=` in the URL). Each city is data:
 
 ```
-City = { id, name, short, timeZone, bounds, target, playCap? }   // cities.json (+ cities.ts)
+City = { id, name, short, timeZone, bounds, target, playCap?, bonus? }   // cities.json (+ cities.ts)
 ```
+
+**Bonus cities.** A city with `bonus: true` is left out of the picker's main
+buttons and offered in a collapsed **"Bonus cities" drop-down** below them
+(`MAIN_CITIES` / `BONUS_CITIES` in `cities.ts`; a native `<details>`, so it works
+without script state and is keyboard-accessible). The flag is presentation
+only: a bonus city has its own dataset, daily lineup, streak, leaderboard and
+account sync exactly like a main one, and `?city=midlothian` opens it directly.
+The "is a place in the game?" search and the leaderboards screen list bonus
+cities in their own group.
 
 (`target` caps the raw fetch — `null` = uncapped; `playCap` caps the daily play
 set after enrichment — see §5.1 and `docs/DATA-SOURCING.md` §4c.)
@@ -598,7 +612,11 @@ streaks[]}` (top 100, desc, equal scores in a stable order so the three
   they played, else 0, and a row shows it as 🔥N from 2 days up). The account
   routes (`POST /register`, `/login`, `/logout`, `/me`, `/name`, `/password`)
   are on the same worker — §11.7. The "🏆 View leaderboard" button on the
-  results screen opens it; the client assigns display ranks (ties share a rank)
+  results screen opens it, and a "🏆 Leaderboards" link on the city picker and
+  in the game header opens the same board for **any city** without a finished
+  game (`LeaderboardBrowser`: a city chooser over the read-only `Leaderboard`,
+  each city on its own calendar day; with no score of the viewer's passed in,
+  no row is highlighted). The client assigns display ranks (ties share a rank)
   and highlights the viewer's own row. The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
@@ -645,7 +663,10 @@ set; **shuffle (`?shuffle`) and date overrides (`?date=`) never submit**, so the
 board isn't polluted by results from a different set of places. Defence in depth,
 the worker independently **rejects unknown cities** and any **date outside a
 ±1-day window** of the city-local "today" (it recomputes the date itself from an
-inlined `CITY_TZ` map — keep it in step with `cities.json`).
+inlined `CITY_TZ` map — keep it in step with `cities.json`; a test in
+`worker/leaderboard.test.mjs` compares the two, and because the worker is
+deployed by hand, **a new city has no leaderboard, server streak or synced
+result until the worker is redeployed** — OPERATIONS §Leaderboard worker).
 
 **Anti-cheat remains a non-goal** (§6): scores are client-computed, so a
 determined actor can POST a fake total or inflate the "of Y" denominator. v1

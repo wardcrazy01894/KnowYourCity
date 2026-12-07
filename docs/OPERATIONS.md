@@ -130,6 +130,13 @@ spoken for; PLAN §11 Retention).
 wrangler deploy -c worker/wrangler.leaderboard.toml
 ```
 
+**After adding a city, redeploy this worker.** It keeps its own list of cities
+(`CITY_TZ` in `worker/leaderboard-lib.mjs`; CI fails if it drifts from
+`cities.json`) and answers `400 unknown city` for any other — so until the
+deploy, the new city plays normally but has no leaderboard, no server-side
+streak and no cross-device sync of its results, and its board reads "No scores
+yet today". No migration is needed: `city` is just a key in the existing tables.
+
 **Apply D1 migrations** (`worker/migrations/*.sql`, run in order; idempotent
 `CREATE … IF NOT EXISTS`):
 

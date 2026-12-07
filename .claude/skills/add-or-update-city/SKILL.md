@@ -11,6 +11,11 @@ Drives a city from nothing (or a stale dataset) to a **difficulty-enriched**
 then opens a PR. This is the repeatable version of the St. Pete and State College
 passes. Read `docs/DATA-SOURCING.md` §4b and `docs/PLAN.md` §5.1b/§5.3b first.
 
+> **Google spend is opt-in (owner, 2026-12-06).** Richmond and Midlothian were
+> built with **no Google calls at all** — status from the web-research pass,
+> coordinates from OSM/Nominatim. Ask before spending on Places for a new city;
+> the directive below applies when the owner says credits are available.
+
 > **OSM alone is stale — cross-check with Google Places** (owner directive). The
 > Overpass pull seeds candidates, but verify each venue's `business_status` /
 > current name / `userRatingCount` against the Google Places API
@@ -49,6 +54,14 @@ Each city is one object: `id` (kebab slug), `name`, `short`, `timeZone` (IANA),
   the fame pass drops closed/junk/chains, so the final count self-selects.
 - `target` is typed `number | null` in `src/lib/cities.ts` — keep both in sync
   (the app reads `cities.ts`, the build script reads `cities.json`).
+- **`bonus: true`** puts the city in the picker's "Bonus cities" drop-down
+  instead of the main buttons (ask the owner which it is).
+- **Add the city to `CITY_TZ` in `worker/leaderboard-lib.mjs`** (a test fails
+  until you do) and to `public/_headers`, the dataset imports in
+  `src/lib/locations.test.ts`, and `LOCAL_PRESS` in `gen-blurbs-workflow.mjs`.
+  **Tell the owner to redeploy the leaderboard worker after merge**
+  (`wrangler deploy -c worker/wrangler.leaderboard.toml`) — until then the new
+  city has no leaderboard, server streak or account sync.
 
 ## 2. Fetch the dataset — `npm run build-city -- <id>`
 
@@ -66,6 +79,16 @@ npx vitest run src/lib/locations.test.ts
 (Unenriched cities pass under the legacy category plan.)
 
 ## 3. Fame + status pass (agentic web research)
+
+**First, pre-score for free:** `npm run prescore-fame -- <id> <outDir>` scores
+the obscure landmark tail from Wikipedia pageviews (no agent, no key) and writes
+`tuples-<id>.json` — research only those. Generate the workflow with
+`node scripts/gen-fame-workflow.mjs "<City, ST>" <outDir>/tuples-<id>.json
+<out.workflow.js> 25` (add the city's anchors to `ANCHORS` first; it runs **3
+agents at a time**, the owner's cap). After the run, **check the tool-use
+count** — a run with no searches answered from memory and must be thrown away —
+then merge `prescored-<id>.json` into the harvested results before step 4.
+Details: `docs/DATA-SOURCING.md` §4b.
 
 Fan out subagents (~20 locations each) that, per location, return:
 `status` (open|closed|renamed|uncertain), `currentName` (if renamed),

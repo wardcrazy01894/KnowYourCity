@@ -19,7 +19,9 @@ export const MAX_ROUND_SCORE = 100
 
 /**
  * City → IANA timezone. The worker recomputes the city-local date itself to
- * validate submissions, so this MUST be kept in step with cities.json. (Only the
+ * validate submissions, so this MUST be kept in step with cities.json — a test
+ * (leaderboard.test.mjs) compares the two, and the worker must be REDEPLOYED
+ * after a city is added or its leaderboard answers "unknown city". (Only the
  * timezone is needed here; the rest of a city's config stays client-side.)
  */
 export const CITY_TZ = {
@@ -28,6 +30,7 @@ export const CITY_TZ = {
   annarbor: 'America/Detroit',
   seattle: 'America/Los_Angeles',
   chicago: 'America/Chicago',
+  midlothian: 'America/New_York',
 }
 
 /** City-local calendar day ("YYYY-MM-DD") for `now` — mirrors the client's

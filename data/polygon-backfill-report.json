@@ -1,9 +1,26 @@
 {
-  "generatedFrom": "statecollege",
+  "generatedFrom": "midlothian",
   "dryRun": false,
-  "totalEligible": 50,
-  "totalWithPolygon": 50,
-  "totalPointOnly": 0,
-  "newMatchesThisRun": 17,
-  "pointOnly": []
+  "totalEligible": 8,
+  "totalWithPolygon": 6,
+  "totalPointOnly": 2,
+  "newMatchesThisRun": 0,
+  "pointOnly": [
+    {
+      "id": "midlothian-village-park",
+      "name": "Midlothian Village Park",
+      "city": "midlothian",
+      "lat": 37.506724,
+      "lng": -77.654379,
+      "reason": "fetch-error"
+    },
+    {
+      "id": "wishing-well-park",
+      "name": "Wishing Well Park",
+      "city": "midlothian",
+      "lat": 37.52422,
+      "lng": -77.663266,
+      "reason": "fetch-error"
+    }
+  ]
 }

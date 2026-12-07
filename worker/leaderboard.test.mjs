@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
 import {
   MAX_TOTAL,
   CITY_TZ,
@@ -22,6 +23,10 @@ import {
  * path (fail-closed, rate limit, Turnstile, D1 batch) is covered in
  * leaderboard.handler.test.mjs.
  */
+
+const cities = JSON.parse(
+  readFileSync(new URL('../cities.json', import.meta.url), 'utf8'),
+)
 
 describe('dateKeyFor', () => {
   it('formats a city-local calendar day as YYYY-MM-DD', () => {
@@ -74,14 +79,13 @@ describe('isValidClientId', () => {
 })
 
 describe('CITY_TZ', () => {
-  it('covers exactly the five live cities', () => {
-    expect(Object.keys(CITY_TZ).sort()).toEqual([
-      'annarbor',
-      'chicago',
-      'seattle',
-      'statecollege',
-      'stpete',
-    ])
+  // The worker rejects any city it does not list ("unknown city"): no score, no
+  // board, no synced streak. Checked against the registry itself so a city
+  // added to cities.json cannot ship without its leaderboard.
+  it('lists every city in cities.json, with the same timezone', () => {
+    expect(CITY_TZ).toEqual(
+      Object.fromEntries(cities.map((c) => [c.id, c.timeZone])),
+    )
   })
 })
 

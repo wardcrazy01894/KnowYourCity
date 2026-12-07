@@ -1,0 +1,137 @@
+{
+  "note": "Curated must-includes for Midlothian (2026-12-06): the suburb's real landmarks are its shopping centers, schools and hospital, which the OSM landmark query (tourism/historic/leisure) does not pull. Coordinates from Nominatim (OSM). Matching ids replace OSM candidates on a build-city rebuild.",
+  "locations": [
+    {
+      "id": "westchester-commons",
+      "name": "Westchester Commons",
+      "lat": 37.51539,
+      "lng": -77.6927244,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "sycamore-square",
+      "name": "Sycamore Square",
+      "lat": 37.5047747,
+      "lng": -77.6519277,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "midlothian-high-school",
+      "name": "Midlothian High School",
+      "lat": 37.496594,
+      "lng": -77.6603231,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "chesterfield-towne-center",
+      "name": "Chesterfield Towne Center",
+      "lat": 37.5089153,
+      "lng": -77.6086605,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "bon-secours-st-francis-medical-center",
+      "name": "Bon Secours St. Francis Medical Center",
+      "lat": 37.4667708,
+      "lng": -77.6594268,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "midlothian-library",
+      "name": "Midlothian Library",
+      "lat": 37.4943981,
+      "lng": -77.6528,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "midlothian-middle-school",
+      "name": "Midlothian Middle School",
+      "lat": 37.5015441,
+      "lng": -77.6487761,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "ivymont-square",
+      "name": "Ivymont Square",
+      "lat": 37.5053156,
+      "lng": -77.66455,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "the-shoppes-at-bellgrade",
+      "name": "The Shoppes at Bellgrade",
+      "lat": 37.524934,
+      "lng": -77.6095549,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "acac-fitness-wellness-center",
+      "name": "acac Fitness & Wellness Center",
+      "lat": 37.521728,
+      "lng": -77.6179532,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "brightpoint-community-college-midlothian",
+      "name": "Brightpoint Community College – Midlothian Campus",
+      "lat": 37.4893518,
+      "lng": -77.6649396,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    },
+    {
+      "id": "midlothian-village-square",
+      "name": "Midlothian Village Square",
+      "lat": 37.5033418,
+      "lng": -77.6560638,
+      "category": "landmark",
+      "clue": null,
+      "photoUrl": null,
+      "source": "manual",
+      "attribution": "OpenStreetMap ODbL"
+    }
+  ]
+}
