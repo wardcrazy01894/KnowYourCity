@@ -54,7 +54,7 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       `dough-bros-pizzeria-sub-shop`, `diva`, `burrito-house`,
       `brightwok-kitchen-river-north`, `loba-pastry-coffee` (closed in 2021 to
       move nearby; reopening unconfirmed), `poke-poke-streeterville` (no
-      readable source at all). Confirmed closures get marked
+      readable source at all). From batch 3: `noodlebird`, `joey-gs-mac-n-cheese`, `nobodys-darling` (one listing says closed), `randolph-tavern`, `rocks`, `takie-outit`, `del-toro`, `baobing`, `the-dugout-bar` (current name unverified), `halsted-street-deli`. Confirmed closures get marked
       closed in the fame cache and re-run `apply-difficulty` (pin the day
       first).
 
