@@ -5,15 +5,26 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
 
 ## In progress / next
 
-- [ ] **Seattle benched blurbs — in progress.** Researched with `--all` in
+- [x] **Seattle benched blurbs — done 2026-12-07.** Researched with `--all` in
       batches of 500, famous first. Batch 1 (2026-12-07): 497 rows written, 3
       closures removed (Havana, Portage Bay Cafe - Junction, Carrello). Batch 2
       (2026-12-07, stopped early): 405 rows written, 2 closures removed (The
       Collins Pub, Club Comedy Seattle). Batch 3 (2026-12-07): 445 rows written,
       3 closures removed (Wheelie Pop Brewing, Luigi's, Great American Diner &
       Bar, which left its Junction address with a relocation announced). Batch 4
-      (2026-12-07): 443 rows written, no closures confirmed. 114 benched rows
-      still have no blurb.
+      (2026-12-07): 443 rows written, no closures confirmed. Batch 5
+      (2026-12-07): the last 110 rows written. 2450 of 2454 rows now have a
+      blurb.
+- [ ] **Seattle: `caffe-ladro-ballard` is named for the wrong neighborhood.**
+      The row is called "Caffe Ladro - Ballard" but its pin reverse-geocodes
+      to 2240 California Ave SW in West Seattle. The blurb describes the pin;
+      the display name still needs correcting (pin the day first). Benched, so
+      it cannot appear in a lineup meanwhile.
+- [ ] **Seattle: four benched rows with no web trace.** `xing-long`,
+      `wild-child-burger`, `cafe-three03` and `gangnam-burger` came back empty
+      from two blurb research passes: no listing, site or press mention was
+      found. Check whether each exists (they may be stale OSM entries) and
+      mark closed in the fame cache if not.
 - [ ] **Seattle: status-check 78 benched rows the blurb research flagged.** A
       listing or the chain's own location list suggests each may be closed,
       renamed or moved; none was verified, so all stay in the dataset (benched,
