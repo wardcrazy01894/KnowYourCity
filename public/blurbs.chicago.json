@@ -534,7 +534,7 @@
       "writtenOn": "2026-12-08"
     },
     "alices-lounge": {
-      "text": "Alice Boron and her family opened this wood-paneled Avondale bar in 1986, and its karaoke nights became some of the best-known in the city. In 2022, after nearly 40 years, she sold it to new owners who kept the original staff and the karaoke.",
+      "text": "Alice Boron and her family opened this wood-paneled Avondale bar in 1986, and it became known for its karaoke nights. In 2022, after nearly 40 years, she sold it to new owners who kept the original staff and the karaoke.",
       "descriptor": "Wood-paneled Avondale karaoke bar on Belmont Ave, open since 1986",
       "sources": [
         "https://whatnow.com/chicago/restaurants/alices-lounge-changes-owners-after-nearly-40-years/",
@@ -1512,7 +1512,7 @@
       "writtenOn": "2026-12-08"
     },
     "bacci-pizzeria-near-west-side": {
-      "text": "Bacci started in 1996 in Chicago's Little Italy and became known for its jumbo slice. The slice was first cut from a 24-inch pie and sold with a soda for just over $2. Today it comes from a 30-inch pie that weighs more than 10 pounds, and the chain has about a dozen Chicago shops.",
+      "text": "Bacci started in 1996 in Chicago's Little Italy and became known for its jumbo slice. Today it comes from a 30-inch pie that weighs more than 10 pounds, and the chain has about a dozen Chicago shops.",
       "descriptor": "Jumbo-slice pizza counter on the Near West Side, part of a chain born in Little Italy",
       "sources": [
         "https://pizzatoday.com/?p=131325",
@@ -1548,7 +1548,7 @@
       "writtenOn": "2026-12-08"
     },
     "back-of-the-yards-coffeehouse": {
-      "text": "Neighborhood natives Jesse Iñiguez and Mayra Hernandez started roasting in 2016 and opened their first café in 2017, aiming to bring jobs and investment to the neighborhood. A vegetarian sandwich honors Upton Sinclair, whose The Jungle depicted Back of the Yards. In March 2025 they opened a second shop at 47th and Marshfield, inside a historic Goldblatt's building.",
+      "text": "Neighborhood natives Jesse Iñiguez and Mayra Hernandez started roasting in 2016 and opened their first café in 2017, aiming to bring jobs and investment to the neighborhood. A vegetarian sandwich honors Upton Sinclair, whose The Jungle depicted Back of the Yards. This shop, opened in March 2025 at 47th and Marshfield inside a historic Goldblatt's building, is their second.",
       "descriptor": "Latino-owned coffee roaster's café on W. 47th St in Back of the Yards",
       "sources": [
         "https://dailycoffeenews.com/2018/02/23/coffee-a-vehicle-for-change-at-back-of-the-yards-on-chicagos-south-side/",
@@ -3831,10 +3831,7 @@
     "cafe-deko": {
       "text": "",
       "descriptor": "Art Deco-themed coffee shop at Diversey and Halsted",
-      "sources": [
-        "https://cafedeko.com",
-        "https://ritual.co/order/cafe-deko-diversey-halsted-chicago/80df"
-      ],
+      "sources": ["https://cafedeko.com"],
       "writtenFor": {
         "name": "Cafe Deko - Lake View East",
         "lat": 41.93285,
@@ -5898,7 +5895,7 @@
       "writtenOn": "2026-12-08"
     },
     "coffee-hip-hop-mental-health": {
-      "text": "Chicago hip-hop artist Christopher LeMark opened this nonprofit café in Lakeview in November 2020. Its coffee sales help pay for therapy for South Side residents. When the landlord ended its temporary arrangement for the first space, it started raising money to move and planned to stay in Lakeview.",
+      "text": "Chicago hip-hop artist Christopher LeMark opened this nonprofit café in Lakeview in November 2020. Its coffee sales help pay for therapy for South Side residents.",
       "descriptor": "Nonprofit hip-hop café in Lakeview that funds free therapy",
       "sources": [
         "https://abc7chicago.com/coffee-hip-hop-and-mental-health-shop-lakeview-services/10978412/",
@@ -6166,7 +6163,7 @@
       "writtenOn": "2026-09-09"
     },
     "connies-pizza-garfield-ridge": {
-      "text": "This is the Midway Airport outpost of Connie's Pizza, the Chicago pizza name whose original restaurant is on South Archer Avenue and which has been around for about six decades. It sits in the airport's central food court and is run by NorthAmerican Concessions.",
+      "text": "This is the Midway Airport outpost of Connie's Pizza, the Chicago pizza name whose flagship restaurant is on South Archer Avenue and which has been around for about six decades. It sits in the airport's central food court and is run by NorthAmerican Concessions.",
       "descriptor": "Midway Airport food-court branch of Connie's, the Archer Ave pizza chain",
       "sources": [
         "https://whatnow.com/chicago/restaurants/northamerican-concessions-is-opening-another-location-of-connies-pizza-at-midway-international-airport/"
@@ -7824,9 +7821,9 @@
       "writtenOn": "2026-12-08"
     },
     "edgebrook-golf-course": {
-      "text": "It began as a private club. In 1919 it became the first golf course the Cook County Forest Preserve Commission ever bought, and the county still runs it as a public, par-66, 18-hole course beside the Edgebrook Woods.",
+      "text": "",
       "descriptor": "Public par-66 Forest Preserves golf course on N Central Ave in Edgebrook",
-      "sources": ["https://www.chicagogolfreport.com/directory/?p=19768"],
+      "sources": [],
       "writtenFor": {
         "name": "Edgebrook Golf Course",
         "lat": 41.99361,
@@ -9649,9 +9646,7 @@
     "fred-jacks": {
       "text": "",
       "descriptor": "Fast-food grill at 76th & Yale in Chatham: burritos, hot dogs, cheese fries",
-      "sources": [
-        "https://www.menupix.com/chicago/restaurants/1325135/Fred-and-Jacks-Chicago-IL"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Fred & Jack's",
         "lat": 41.75617,
@@ -13186,9 +13181,7 @@
     "joe-willies": {
       "text": "",
       "descriptor": "Seafood boil and fried-fish takeout on S Sacramento Blvd, West Side",
-      "sources": [
-        "https://whatnow.com/chicago/restaurants/joe-willies-seafood-bar-opening-third-location-in-south-side/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Joe Willie's",
         "lat": 41.87627,
@@ -15949,7 +15942,7 @@
     "loving-heart": {
       "text": "",
       "descriptor": "All-vegan cafe on Montrose Ave serving wraps, curry bowls and Buddha bowls",
-      "sources": ["https://www.plantspack.com/place/loving-heart-chicago"],
+      "sources": [],
       "writtenFor": {
         "name": "Loving Heart",
         "lat": 41.96193,
@@ -18465,7 +18458,7 @@
     "no18-karaoke": {
       "text": "",
       "descriptor": "Second-floor karaoke bar with private rooms on Wentworth Ave in Chinatown",
-      "sources": ["https://foresyteapp.com/no18-karaoke-bar-chicago/"],
+      "sources": [],
       "writtenFor": {
         "name": "No.18 Karaoke",
         "lat": 41.85263,
@@ -18888,7 +18881,7 @@
       "writtenOn": "2026-12-08"
     },
     "odonovans": {
-      "text": "For more than a century this spot was Schulien's, a saloon that ran a Prohibition speakeasy in its basement and was known for its house magician doing tricks at diners' tables. O'Donovan's kept the magic going with Al James, who drove around the block blindfolded at the opening and recreated Houdini's milk-can escape in the parking lot.",
+      "text": "This spot was long home to Schulien's, a saloon business more than a century old that was known for its house magician doing tricks at diners' tables. O'Donovan's kept the magic going with Al James, who drove around the block blindfolded at the opening and recreated Houdini's milk-can escape in the parking lot.",
       "descriptor": "Irish pub on Irving Park Rd in North Center with tableside magic and a beer garden",
       "sources": ["https://chibarproject.com/reviews/oDonovans/"],
       "writtenFor": {
@@ -19402,9 +19395,7 @@
     "pancake-cafe": {
       "text": "",
       "descriptor": "Pancake-focused breakfast and brunch cafe on N. Broadway in Lakeview",
-      "sources": [
-        "https://whatnow.com/chicago/restaurants/the-pancake-cafe-to-open-outpost-in-lincolnshire/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Pancake Cafe",
         "lat": 41.95134,
@@ -19896,9 +19887,7 @@
     "petes-pizza": {
       "text": "",
       "descriptor": "Late-night pizza-by-the-slice and gelato shop on Granville near Loyola",
-      "sources": [
-        "https://www.airbnb.com/things-to-do/places/fc5e386b-aa45-4564-a007-34f1ba12c88a"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Pete's Pizza",
         "lat": 41.9947,
@@ -20654,7 +20643,7 @@
     "porkchop": {
       "text": "",
       "descriptor": "Midway Airport branch of the Porkchop BBQ chain, Concourse B near Gate B14",
-      "sources": ["https://www.lookbookair.com/mdw-airport/restaurants"],
+      "sources": [],
       "writtenFor": {
         "name": "Porkchop",
         "lat": 41.78726,
@@ -22332,7 +22321,7 @@
       "writtenOn": "2026-09-09"
     },
     "sabroso-mexican-grill": {
-      "text": "Sabroso began in Garden Grove, California, in 2012, and that restaurant was featured on Food Network's \"Diners, Drive-Ins and Dives.\" Owner Norato Munoz brought the family recipes to Chicago in 2017 with a spot on Damen Avenue. Today the menu runs from chile rellenos to Sabroso! beans topped with homemade chorizo.",
+      "text": "Sabroso began in Garden Grove, California, in 2012, and that restaurant was featured on Food Network's \"Diners, Drive-Ins and Dives.\" Owner Norato Munoz brought the family recipes to Chicago in 2017. Today the menu runs from chile rellenos to Sabroso! beans topped with homemade chorizo.",
       "descriptor": "Family-run Mexican grill on N Ashland Ave in West Town",
       "sources": [
         "https://www.dnainfo.com/chicago/20170518/east-village/sabraso",
@@ -22459,7 +22448,7 @@
       "writtenOn": "2026-12-08"
     },
     "sals-trattoria": {
-      "text": "Opened around 2017 in a roughly century-old building that was once a funeral parlor, an accordion school and a liquor/grocery store. In the 1960s–70s it housed a brothel called Le Pink Pussy Cat, and a cocktail on the menu is named for it. Its gelato is made at sister restaurant Butcher & the Burger.",
+      "text": "Opened around 2017 in a roughly century-old building that was once a funeral parlor, an accordion school and a liquor/grocery store. Its gelato is made at sister restaurant Butcher & the Burger.",
       "descriptor": "Family-friendly Italian trattoria in Lakeview",
       "sources": ["https://blog.resy.com/2025/07/sals-trattoria/"],
       "writtenFor": {
@@ -23786,7 +23775,7 @@
       "writtenOn": "2026-09-09"
     },
     "some-like-it-black": {
-      "text": "This 43rd Street space in Bronzeville was formerly known as Some Like It Black. By 2024 it had become Thee Beauty Bar, a craft-cocktail spot with a Miami-esque vibe that also sells cosmetics and serves tacos in the evening.",
+      "text": "",
       "descriptor": "Bronzeville craft-cocktail bar at 810 E 43rd St",
       "sources": [
         "https://WBEZ.org/stories/a-neighborhood-guide-for-bronzeville-chicago/9ee4da19-27fb-4980-acb3-3fc64a30a81b"
@@ -24053,7 +24042,7 @@
     "splash": {
       "text": "",
       "descriptor": "Gay dance club on North Halsted in Northalsted (Boystown) with drag shows",
-      "sources": ["https://outxout.com/venue/splashchicago"],
+      "sources": [],
       "writtenFor": {
         "name": "Splash",
         "lat": 41.94297,
@@ -25205,9 +25194,7 @@
     "tacos-el-pastor-53": {
       "text": "",
       "descriptor": "Counter-service taqueria on Hyde Park Blvd known for its al pastor",
-      "sources": [
-        "https://joinpearl.co/restaurants/chicago/tacos-el-pastor-53"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Tacos El Pastor 53",
         "lat": 41.7991,
@@ -25765,11 +25752,9 @@
       "writtenOn": "2026-12-08"
     },
     "taylor-street-tap": {
-      "text": "A no-cover blues bar in Little Italy, opened by Brian Fadden, a former manager of Buddy Guy's Legends, and Dylan MacWilliams. It opened just before the Chicago Blues Festival. Early bills included Chicago blues names like Lurrie Bell and Jimmy Burns.",
+      "text": "",
       "descriptor": "Live-blues bar on W Taylor St in Little Italy, near Loomis",
-      "sources": [
-        "https://csolrisol.pages.dev/posts/former-buddy-guy-s-legends-manager-opens-a-blues-bar-in-little-italy-422879"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Taylor Street Tap",
         "lat": 41.86948,
@@ -26089,7 +26074,7 @@
       "writtenOn": "2026-09-10"
     },
     "the-bad-apple-lincoln-park": {
-      "text": "The North Center burger bar planned its second location for the corner of Belden and Lincoln Park West, the former home of John Barleycorn. A saloon had stood in the 1890 building since it was built, and it became John Barleycorn in 1963 before closing in 2014.",
+      "text": "This second location of the North Center burger bar is at Belden and Lincoln, in the former home of John Barleycorn. A saloon had stood in the 1890 building since it was built, and it became John Barleycorn in 1963 before closing in 2014.",
       "descriptor": "Burger bar in the old John Barleycorn building on Belden Ave",
       "sources": [
         "https://www.dnainfo.com/chicago/20140418/lincoln-park/john-barleycorn-closing-original-lincoln-park-location",
@@ -26129,10 +26114,7 @@
     "the-barn-hockey-bar": {
       "text": "The hockey bar replaced the Ogden, once one of the area's most popular sports bars, in 2023, lining up its opening with the Blackhawks' season opener. It sits near the United Center and is packed with hockey memorabilia.",
       "descriptor": "Blackhawks-themed hockey bar on Ogden Ave near the United Center",
-      "sources": [
-        "https://www.timeout.com/chicago/bars/the-ogden",
-        "https://whatnow.com/?p=190033"
-      ],
+      "sources": ["https://whatnow.com/?p=190033"],
       "writtenFor": {
         "name": "The Barn Hockey Bar",
         "lat": 41.87959,
@@ -26714,10 +26696,9 @@
       "writtenOn": "2026-09-09"
     },
     "the-goddess-and-grocer-fulton-market-district": {
-      "text": "Founder Debbie Sharpe is an Australian who toured the world cooking for rock stars, including the Rolling Stones, before settling in Chicago. She opened the original Goddess and Grocer on Damen in the mid-2000s. In 2014 it moved across the street into a former Dairy Queen, which she called moving to 'the sunny side' of Damen. The shop is known for its rainbow cake.",
-      "descriptor": "Gourmet grocer and deli on Damen Ave, run by the Goddess Restaurant Group",
+      "text": "Founder Debbie Sharpe is an Australian who toured the world cooking for rock stars, including the Rolling Stones, before settling in Chicago and founding the Goddess and Grocer. The shops are known for their rainbow cake.",
+      "descriptor": "Gourmet grocer and deli, a Goddess and Grocer shop in Bucktown",
       "sources": [
-        "https://www.dnainfo.com/chicago/20140306/wicker-park/goddess-grocer-readies-for-move-sunny-side-of-damen-avenue",
         "https://thirdcoastreview.com/food/2025/07/01/interview-debbie-sharpe-on-rainbow-cake-fame-giving-back-and-menu-wishes"
       ],
       "writtenFor": {
@@ -26880,9 +26861,7 @@
     "the-l-station": {
       "text": "",
       "descriptor": "Family-run soul food restaurant (Luxe + Soul) on N. Wells St near the L tracks",
-      "sources": [
-        "https://ww2.aaa.com/tripcanvas/restaurant/the-l-station-AA60712"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "The L Station",
         "lat": 41.88536,
@@ -28361,9 +28340,7 @@
     "two-hearted-queen": {
       "text": "",
       "descriptor": "Women-owned coffeehouse and roastery at Roscoe & Racine in Lakeview",
-      "sources": [
-        "https://www.cityof.com/il/chicago/two-hearted-queen-2367901"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Two Hearted Queen",
         "lat": 41.94338,
@@ -28752,7 +28729,7 @@
       "writtenOn": "2026-12-08"
     },
     "veggie-house": {
-      "text": "It's the only vegetarian Chinese restaurant in Chinatown, and it's known for mock-meat versions of the classics, like mushroom 'orange chicken' and plant-based Mongolian 'beef'.",
+      "text": "The Infatuation calls it the only vegetarian Chinese restaurant in Chinatown, and it's known for mock-meat versions of the classics, like mushroom 'orange chicken' and plant-based Mongolian 'beef'.",
       "descriptor": "Vegetarian Chinese restaurant on S China Pl in Chinatown",
       "sources": ["https://theinfatuation.com/chicago/reviews/veggie-house"],
       "writtenFor": {
