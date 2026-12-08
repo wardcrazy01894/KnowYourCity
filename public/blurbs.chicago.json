@@ -26112,9 +26112,12 @@
       "writtenOn": "2026-12-08"
     },
     "the-barn-hockey-bar": {
-      "text": "The hockey bar replaced the Ogden, once one of the area's most popular sports bars, in 2023, lining up its opening with the Blackhawks' season opener. It sits near the United Center and is packed with hockey memorabilia.",
+      "text": "The hockey bar replaced the Ogden, once one of the area's most popular sports bars in 2023. It sits near the United Center and is packed with hockey memorabilia.",
       "descriptor": "Blackhawks-themed hockey bar on Ogden Ave near the United Center",
-      "sources": ["https://whatnow.com/?p=190033"],
+      "sources": [
+        "https://www.timeout.com/chicago/bars/the-ogden",
+        "https://whatnow.com/?p=190033"
+      ],
       "writtenFor": {
         "name": "The Barn Hockey Bar",
         "lat": 41.87959,
@@ -26696,7 +26699,7 @@
       "writtenOn": "2026-09-09"
     },
     "the-goddess-and-grocer-fulton-market-district": {
-      "text": "Founder Debbie Sharpe is an Australian who toured the world cooking for rock stars, including the Rolling Stones, before settling in Chicago and founding the Goddess and Grocer. The shops are known for their rainbow cake.",
+      "text": "Founder Debbie Sharpe is an Australian who toured the world cooking for rock stars before settling in Chicago and founding the Goddess and Grocer. The shops are known for their rainbow cake.",
       "descriptor": "Gourmet grocer and deli, a Goddess and Grocer shop in Bucktown",
       "sources": [
         "https://thirdcoastreview.com/food/2025/07/01/interview-debbie-sharpe-on-rainbow-cake-fame-giving-back-and-menu-wishes"
