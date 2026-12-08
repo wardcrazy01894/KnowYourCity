@@ -12641,20 +12641,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "great-american-diner-bar",
-      "name": "Great American Diner & Bar",
-      "lat": 47.559483,
-      "lng": -122.386608,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 24,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "great-notion",
       "name": "Great Notion",
       "lat": 47.66586,
@@ -18832,20 +18818,6 @@
       "source": "overpass",
       "attribution": "OpenStreetMap ODbL",
       "lastVerified": "2026-06-16"
-    },
-    {
-      "id": "luigis",
-      "name": "Luigi’s",
-      "lat": 47.600401,
-      "lng": -122.334397,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 24,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
     },
     {
       "id": "lula-coffee",
@@ -37578,20 +37550,6 @@
       "category": "cafe",
       "inPlay": false,
       "fameScore": 26,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
-      "id": "wheelie-pop-brewing",
-      "name": "Wheelie Pop Brewing",
-      "lat": 47.665229,
-      "lng": -122.371432,
-      "category": "bar",
-      "inPlay": false,
-      "fameScore": 28,
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
