@@ -564,9 +564,9 @@
       "writtenOn": "2026-09-09"
     },
     "alsdorf-gallaries": {
-      "text": "These Art Institute galleries opened in December 2008, when Renzo Piano opened up and raised the ceiling of Gunsaulus Hall, a windowless passage that once held European arms and armor. They show more than 430 works of Indian, Southeast Asian, Himalayan and Islamic art, many given by collectors James and Marilynn Alsdorf, including a 12th-century stone Buddha from South India.",
+      "text": "",
       "descriptor": "Art Institute galleries of Indian, Southeast Asian, Himalayan and Islamic art",
-      "sources": ["https://artdaily.com/news/27578/images/close.gif"],
+      "sources": [],
       "writtenFor": {
         "name": "Alsdorf Gallaries",
         "lat": 41.87958,
@@ -2246,7 +2246,7 @@
       "writtenOn": "2026-12-08"
     },
     "bonyeon": {
-      "text": "Billed as Chicago's only beef omakase, this 12-seat counter serves a tasting menu of about 14 courses built around Korean beef traditions, and each meal starts with a box showing the cuts you're about to eat. It is from Sangtae and Kate Park, who also run the Michelin-starred Omakase Yume.",
+      "text": "Billed as Chicago's only beef omakase, this 12-seat counter serves a tasting menu of about 14 courses built around Korean beef traditions, and each meal starts with a box showing the cuts you're about to eat. It is from Sangtae and Kate Park, who also run Omakase Yume.",
       "descriptor": "12-seat Korean beef omakase on W Washington Blvd in the West Loop",
       "sources": ["https://www.timeout.com/chicago/restaurants/bon-yeon"],
       "writtenFor": {
@@ -3209,7 +3209,7 @@
       "writtenOn": "2026-09-09"
     },
     "camp-douglas": {
-      "text": "Camp Douglas opened in 1861 as a Union training camp next to land owned by Sen. Stephen Douglas. From 1862 it held Confederate prisoners of war, about 26,000 by 1865. Official records count about 4,450 prisoner deaths, which earned it the nickname \"the North's Andersonville.\" It was razed in 1865, and in 1867 the dead were reburied in Oak Woods Cemetery's Confederate Mound.",
+      "text": "Camp Douglas opened in 1861 as a Union training camp next to land owned by Sen. Stephen Douglas. From 1862 it held Confederate prisoners of war, about 26,000 by 1865. Official records count about 4,450 prisoner deaths, which earned it the nickname \"the North's Andersonville.\" It was razed in 1865, and the dead were later reburied in Oak Woods Cemetery's Confederate Mound.",
       "descriptor": "Site of a Civil War Union camp and Confederate POW prison in Bronzeville",
       "sources": ["https://en.wikipedia.org/wiki/Camp_Douglas_(Chicago)"],
       "writtenFor": {
@@ -5132,7 +5132,7 @@
       "writtenOn": "2026-09-09"
     },
     "dairy-star": {
-      "text": "This walk-up soft-serve stand on Devon Avenue sits right next to the Bunny Hutch, another retro spot. Its ice cream is certified kosher, which draws large Orthodox Jewish families.",
+      "text": "This walk-up soft-serve stand on Devon Avenue sits near the Bunny Hutch, another retro spot. Its ice cream is certified kosher, which draws large Orthodox Jewish families.",
       "descriptor": "Retro kosher soft-serve stand on Devon Ave in Lincolnwood, near Bunny Hutch",
       "sources": [
         "https://www.timeout.com/chicago/restaurants/dairy-star",
@@ -5314,9 +5314,7 @@
     "declans": {
       "text": "",
       "descriptor": "Irish pub on Wells Street in Old Town with a big sidewalk patio",
-      "sources": [
-        "https://evisitorguide.com/chicago/brochures/declans-irish-pub-bar-old-town-chicago.php"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Declan's",
         "lat": 41.90507,
@@ -5380,9 +5378,7 @@
     "depaul-art-museum": {
       "text": "",
       "descriptor": "DePaul University art museum on Fullerton Ave",
-      "sources": [
-        "https://www.timeout.com/chicago/news/depaul-art-museum-will-close-in-juneheres-what-to-see-before-it-shutters-030526"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "DePaul Art Museum",
         "lat": 41.92514,
@@ -7423,8 +7419,8 @@
     },
     "friends-sushi-rush-division": {
       "text": "",
-      "descriptor": "Sushi and maki restaurant on Rush St",
-      "sources": ["https://www.timeout.com/chicago/restaurants/friends-sushi"],
+      "descriptor": "Sushi and maki restaurant at State St and Chicago Ave",
+      "sources": [],
       "writtenFor": {
         "name": "Friends Sushi - Rush & Division",
         "lat": 41.89696,
@@ -9624,11 +9620,10 @@
       "writtenOn": "2026-12-08"
     },
     "jj-thai-street-food": {
-      "text": "Chef Jina, a former cook at Yuzu Sushi, opened this tiny open-kitchen Thai spot in early 2016 in Yuzu's old space, with the Yuzu owners' help. CBS Chicago once called it the city's highest-rated Thai restaurant on Yelp.",
+      "text": "Chef Jina, a former cook at Yuzu Sushi, opened this tiny open-kitchen Thai spot in early 2016 in Yuzu's old space, with the Yuzu owners' help.",
       "descriptor": "Small Thai street-food spot on W Chicago Ave known for khao man gai and pork shank",
       "sources": [
-        "https://chibbqking.blogspot.com/2016/02/jj-thai-street-food.html?m=0",
-        "https://www.cbsnews.com/chicago/news/here-are-chicagos-top-4-thai-spots-that-deliver"
+        "https://chibbqking.blogspot.com/2016/02/jj-thai-street-food.html?m=0"
       ],
       "writtenFor": {
         "name": "JJ Thai Street Food",
@@ -10995,11 +10990,10 @@
       "writtenOn": "2026-12-08"
     },
     "loba-pastry-coffee": {
-      "text": "Loba is Spanish for 'she-wolf', a nod to Bad Wolf Coffee, where self-taught baker Val Ballado started by turning up at 4 a.m. to bake beside owner Jonathan Ory. She took over his Lincoln Ave shop in 2015. In 2021 it closed to move to a new location nearby, with a GoFundMe covering the move.",
+      "text": "Loba is Spanish for 'she-wolf', a nod to Bad Wolf Coffee, where self-taught baker Val Ballado started by turning up at 4 a.m. to bake beside owner Jonathan Ory. She took over his Lincoln Ave shop in 2015.",
       "descriptor": "Pastry-driven coffee shop in Lakeview",
       "sources": [
-        "https://www.dnainfo.com/chicago/20151119/lakeview/bad-wolf-coffees-baker-taking-over-shop-will-open-loba-pastry-coffee",
-        "https://blockclubchicago.org/2021/08/12/loba-pastry-cafe-in-lakeview-closes-for-now-as-owner-fundraises-to-open-nearby-location-this-fall/"
+        "https://www.dnainfo.com/chicago/20151119/lakeview/bad-wolf-coffees-baker-taking-over-shop-will-open-loba-pastry-coffee"
       ],
       "writtenFor": {
         "name": "Loba Pastry + Coffee",
@@ -15634,9 +15628,7 @@
     "see-thru-chinese-kitchen": {
       "text": "",
       "descriptor": "Chinese restaurant on S. Stony Island Ave in South Shore",
-      "sources": [
-        "https://www.cleanplatechicago.com/restaurant/see-thru-chinese-kitchen-2641388"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "See Thru Chinese Kitchen - Grand Crossing",
         "lat": 41.77267,
@@ -18589,10 +18581,7 @@
     "the-tin-lizzie": {
       "text": "This Lincoln Park sports bar has run turtle races for more than 20 years. Racers named after the Teenage Mutant Ninja Turtles crawl across a round checkered table under a spotlight. Michigan native Rob Dalton bought the bar in 2019, kept the races going, and made it a home base for Michigan State and Detroit fans.",
       "descriptor": "Lincoln Park sports bar on N. Clark St, open since 1998 and known for turtle races",
-      "sources": [
-        "https://news.medill.northwestern.edu/chicago/wp-json/wp/v2/posts/82077",
-        "https://www.timeout.com/chicago/bars/tin-lizzie"
-      ],
+      "sources": ["https://www.timeout.com/chicago/bars/tin-lizzie"],
       "writtenFor": {
         "name": "The Tin Lizzie",
         "lat": 41.9277,
