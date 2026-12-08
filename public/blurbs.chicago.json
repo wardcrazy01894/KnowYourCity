@@ -18581,7 +18581,10 @@
     "the-tin-lizzie": {
       "text": "This Lincoln Park sports bar has run turtle races for more than 20 years. Racers named after the Teenage Mutant Ninja Turtles crawl across a round checkered table under a spotlight. Michigan native Rob Dalton bought the bar in 2019, kept the races going, and made it a home base for Michigan State and Detroit fans.",
       "descriptor": "Lincoln Park sports bar on N. Clark St, open since 1998 and known for turtle races",
-      "sources": ["https://www.timeout.com/chicago/bars/tin-lizzie"],
+      "sources": [
+        "https://news.medill.northwestern.edu/chicago/lincoln-park-bar-continues-quirky-tradition-under-new-ownership/",
+        "https://www.timeout.com/chicago/bars/tin-lizzie"
+      ],
       "writtenFor": {
         "name": "The Tin Lizzie",
         "lat": 41.9277,
