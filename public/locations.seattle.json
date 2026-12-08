@@ -27586,20 +27586,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "rotunda-espresso",
-      "name": "Rotunda Espresso",
-      "lat": 47.650955,
-      "lng": -122.310785,
-      "category": "cafe",
-      "inPlay": false,
-      "fameScore": 10,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "rough-tumble",
       "name": "Rough & Tumble",
       "lat": 47.667089,

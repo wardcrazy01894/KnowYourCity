@@ -9456,6 +9456,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "gangnam-burger": {
+      "text": "",
+      "descriptor": "Korean-inspired burger counter on 4th Ave S in SoDo",
+      "sources": [],
+      "writtenFor": {
+        "name": "Gangnam Burger",
+        "lat": 47.56668,
+        "lng": -122.3299
+      },
+      "writtenOn": "2026-12-08"
+    },
     "gangnam-korean-restaurant-catering": {
       "text": "",
       "descriptor": "Korean restaurant on 6th Ave S in the Chinatown-International District",
@@ -21708,17 +21719,6 @@
       },
       "writtenOn": "2026-12-08"
     },
-    "rotunda-espresso": {
-      "text": "",
-      "descriptor": "UW Dining Starbucks espresso bar in the Health Sciences Center's I-Court",
-      "sources": ["https://hfs.uw.edu/eat/locations-and-hours/the-rotunda"],
-      "writtenFor": {
-        "name": "Rotunda Espresso",
-        "lat": 47.65096,
-        "lng": -122.31078
-      },
-      "writtenOn": "2026-12-08"
-    },
     "rough-tumble": {
       "text": "Seattle's first bar dedicated to women's sports. Owner Jen Barnes opened it on December 9, 2022, in the old Kickin Boot Whiskey Kitchen space. Its 18 screens put the Storm, the Reign and women's college games first. In 2025 it announced a second location in Columbia City, making it the first women's sports bar with two locations.",
       "descriptor": "Women's sports pub on 22nd Ave NW in Ballard, opened 2022",
@@ -29643,6 +29643,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "wild-child-burger": {
+      "text": "",
+      "descriptor": "Halal burger stand on Lake City Way NE in Maple Leaf",
+      "sources": [],
+      "writtenFor": {
+        "name": "Wild Child Burger",
+        "lat": 47.68797,
+        "lng": -122.31125
+      },
+      "writtenOn": "2026-12-08"
+    },
     "wild-ginger-mckenzie": {
       "text": "Wild Ginger has been a Seattle Pan-Asian institution since 1989, and Zagat's 2009 survey named it the city's most popular restaurant. This location opened in 2018 at the base of the McKenzie apartment tower in the Denny Triangle, next to Amazon's headquarters campus.",
       "descriptor": "Pan-Asian restaurant at the base of the McKenzie tower, 8th & Blanchard",
@@ -29978,6 +29989,17 @@
         "lng": -122.33741
       },
       "writtenOn": "2026-09-09"
+    },
+    "xing-long": {
+      "text": "",
+      "descriptor": "Chinese takeout restaurant on 23rd Ave S in the Central District",
+      "sources": [],
+      "writtenFor": {
+        "name": "Xing Long",
+        "lat": 47.59994,
+        "lng": -122.30165
+      },
+      "writtenOn": "2026-12-08"
     },
     "xtadium": {
       "text": "",
@@ -30425,6 +30447,18 @@
       },
       "writtenOn": "2026-09-09",
       "retiredOn": "2026-09-10"
+    },
+    "rotunda-espresso": {
+      "text": "",
+      "descriptor": "UW Dining Starbucks espresso bar in the Health Sciences Center's I-Court",
+      "sources": ["https://hfs.uw.edu/eat/locations-and-hours/the-rotunda"],
+      "writtenFor": {
+        "name": "Rotunda Espresso",
+        "lat": 47.65096,
+        "lng": -122.31078
+      },
+      "writtenOn": "2026-12-08",
+      "retiredOn": "2026-12-08"
     }
   }
 }
