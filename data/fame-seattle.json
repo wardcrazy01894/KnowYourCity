@@ -14631,13 +14631,13 @@
   },
   {
     "id": "rotunda-espresso",
-    "status": "open",
-    "currentName": "",
+    "status": "renamed",
+    "currentName": "The Rotunda",
     "fameScore": 10,
     "reviewCount": 22,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "UW Health Sciences cafeteria espresso bar (The Rotunda), not an independent cafe"
+    "statusNote": "duplicate of The Rotunda (the-rotunda): the espresso bar inside the same UW Health Sciences cafe, pinned about 8 m away; collapsed at the owner's direction 2026-12-07"
   },
   {
     "id": "rough-tumble",
