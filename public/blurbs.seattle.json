@@ -16,6 +16,44 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "12th-ave-square-park": {
+      "text": "A 7,332-square-foot pocket park that opened in 2016, funded partly by city parks levies and wedged between Ba Bar and Cherry Street Coffee House. Its centerpiece is \"Cloud Veil,\" a sculptural canopy by artist Ellen Sollod that hovers over a rounded concrete pillow, designed with Hewitt Architects and the neighbors.",
+      "descriptor": "Plaza-style pocket park at 12th Ave & E James Ct, Squire Park, opened 2016",
+      "sources": [
+        "https://parkways.seattle.gov/2016/02/04/12th-avenue-square-park-opens/"
+      ],
+      "writtenFor": {
+        "name": "12th Ave Square Park",
+        "lat": 47.60728,
+        "lng": -122.31645
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "12th-avenue-south-viewpoint": {
+      "text": "A quiet lawn on north Beacon Hill with a wide view west over downtown, the Duwamish River's industrial shipping, Elliott Bay and the Olympic Mountains.",
+      "descriptor": "Hillside lawn viewpoint with two benches on 12th Ave S, North Beacon Hill",
+      "sources": [
+        "https://www.seattle.gov/parks/allparks/twelfth-avenue-south-viewpoint",
+        "https://www.yearofseattleparks.com/2010/12/02/twelfth-avenue-south-viewpoint/"
+      ],
+      "writtenFor": {
+        "name": "12th Avenue South Viewpoint",
+        "lat": 47.5779,
+        "lng": -122.3175
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "12th-west-and-west-howe-park": {
+      "text": "",
+      "descriptor": "Wooded hillside park with stairs linking Interbay to upper Queen Anne",
+      "sources": ["https://www.yearofseattleparks.com/?p=108"],
+      "writtenFor": {
+        "name": "12th West and West Howe Park",
+        "lat": 47.63648,
+        "lng": -122.37332
+      },
+      "writtenOn": "2026-12-08"
+    },
     "13-coins": {
       "text": "",
       "descriptor": "All-day American-Italian restaurant in Pioneer Square",
@@ -70,6 +108,32 @@
         "name": "1928 Tap and Grill",
         "lat": 47.60709,
         "lng": -122.33357
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "28th-avenue-northwest-street-end": {
+      "text": "This was once a plain street end marked by two wooden guardrails. Volunteers and donated materials turned it into a pocket park on Salmon Bay with seating, a kayak launch, native plantings that filter street runoff, and gravel laid in the water for spawning salmon.",
+      "descriptor": "Shoreline street-end pocket park with a kayak launch on Salmon Bay, Ballard",
+      "sources": [
+        "https://sdotblog.seattle.gov/2015/05/11/28th-ave-nw-community-planting-party-update/"
+      ],
+      "writtenFor": {
+        "name": "28th Avenue Northwest Street End",
+        "lat": 47.66745,
+        "lng": -122.39285
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "3001-e-madison-park": {
+      "text": "Named for its precise street address, this 0.34-acre park is little more than a long strip of grass and a row of trees, so it is easy to miss. It sits on a pleasant walking and biking route where Lake Washington Boulevard winds down from E Madison St toward Lakeview, Denny Blaine and Viretta parks.",
+      "descriptor": "Small strip of grass and trees at 3001 E Madison St",
+      "sources": [
+        "https://www.yearofseattleparks.com/2012/02/07/3001-e-madison/"
+      ],
+      "writtenFor": {
+        "name": "3001 E Madison Park",
+        "lat": 47.62512,
+        "lng": -122.29301
       },
       "writtenOn": "2026-12-08"
     },
@@ -184,6 +248,17 @@
         "lng": -122.3245
       },
       "writtenOn": "2026-12-07"
+    },
+    "6th-avenue-northwest-pocket-park": {
+      "text": "This corner lot used to be a Seattle City Light substation. Once the utility no longer needed it, the Parks Department took it over and turned it into a 0.21-acre neighborhood pocket park with a lawn, benches and native shrubs.",
+      "descriptor": "Pocket park with lawn and benches at 6th Ave NW and NW 76th St",
+      "sources": ["https://www.yearofseattleparks.com/?p=135"],
+      "writtenFor": {
+        "name": "6th Avenue Northwest Pocket Park",
+        "lat": 47.68422,
+        "lng": -122.36362
+      },
+      "writtenOn": "2026-12-08"
     },
     "74th-street-alehouse": {
       "text": "A corner pub that opened around 1991. Its founders, Jeff Eagan and Jeff Reich, based it on pubs they saw traveling in Europe and were among the first in Seattle to embrace craft beer. In 2019 it passed to longtime staffers Kathy Christopher and Morgan McDowell, a married couple who met working there, and they kept the best-selling Reuben on the menu.",
@@ -357,6 +432,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "accidental-park": {
+      "text": "An unofficial park that neighbors made themselves: in 2018 three of them set a few chairs on a scrap of hillside at the top of the North 43rd Street stairs. It runs on the honor system, with donated tables and chairs, Olympic Mountain sunset views, and the occasional birthday or wedding. When the city once hauled the furniture away after a complaint, officials agreed it broke no laws, and the chairs came back.",
+      "descriptor": "Neighbor-made hilltop sitting spot above the N 43rd St stairs, Upper Fremont",
+      "sources": [
+        "https://fremontneighbor.com/where-fremont-gathers-accidental-park/"
+      ],
+      "writtenFor": {
+        "name": "Accidental Park",
+        "lat": 47.65952,
+        "lng": -122.35554
+      },
+      "writtenOn": "2026-12-08"
+    },
     "act-theatre": {
       "text": "Gregory Falls founded ACT in 1965, and since 1996 it has occupied Kreielsheimer Place inside the Eagles Auditorium Building, built in 1924-25 — a National Register landmark where Martin Luther King Jr. spoke in 1961 and the Grateful Dead played eight times in 1967-68. In 2025 ACT merged with Seattle Shakespeare Company to form the Union Arts Center.",
       "descriptor": "Nonprofit theater in the 1920s Eagles Auditorium Building on Union St",
@@ -467,6 +555,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "agc-marina": {
+      "text": "",
+      "descriptor": "Private marina beside the AGC of Washington building, 1200 Westlake Ave N, Lake Union",
+      "sources": ["https://app.agcwa.com/posts/2544"],
+      "writtenFor": {
+        "name": "AGC Marina",
+        "lat": 47.62977,
+        "lng": -122.33938
+      },
+      "writtenOn": "2026-12-08"
+    },
     "agelgil": {
       "text": "Agelgil is named for the Amharic word for a lunchbox. The Infatuation calls it an institution for meat-forward dishes like berbere-spiced key wot and collard greens stewed with short ribs.",
       "descriptor": "Ethiopian restaurant on E Cherry St in the Central District",
@@ -520,6 +619,17 @@
         "lng": -122.34662
       },
       "writtenOn": "2026-12-07"
+    },
+    "al-rochesters-podium": {
+      "text": "A memorial speaker's podium for Al Rochester, the Seattle city councilman who in the early 1950s proposed the world's fair that became Century 21, the 1962 Seattle World's Fair. His family organized its dedication on April 14, 2001, on a city triangle at 3rd Avenue and Denny Way, a few blocks from the fairgrounds.",
+      "descriptor": "Memorial speaker's podium on a city triangle at 3rd Ave & Denny Way, dedicated 2001",
+      "sources": ["https://www.historylink.org/File/2253"],
+      "writtenFor": {
+        "name": "Al Rochester's Podium",
+        "lat": 47.61848,
+        "lng": -122.35079
+      },
+      "writtenOn": "2026-12-08"
     },
     "aladdin-charburger": {
       "text": "",
@@ -909,6 +1019,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "anas-cafe": {
+      "text": "",
+      "descriptor": "Small espresso bar with pastries and tamales on S Plum St",
+      "sources": ["https://www.atly.com/location/Ana's-cafe"],
+      "writtenFor": {
+        "name": "Ana's Cafe",
+        "lat": 47.58537,
+        "lng": -122.30145
+      },
+      "writtenOn": "2026-12-08"
+    },
     "anchored-ship": {
       "text": "",
       "descriptor": "Small coffee bar with a patio on historic Ballard Ave NW",
@@ -972,6 +1093,30 @@
         "name": "Andare",
         "lat": 47.61463,
         "lng": -122.33431
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "andover-place": {
+      "text": "The Grad family donated this sliver of waterfront in 1948 so the public could reach the water. It is a 0.2-acre park squeezed between two homes, with native plants and a little path down to the beach, which makes it a quiet spot for beachcombing at low tide.",
+      "descriptor": "Narrow public beach-access path between homes on Beach Drive SW",
+      "sources": ["https://www.yearofseattleparks.com/?p=277"],
+      "writtenFor": {
+        "name": "Andover Place",
+        "lat": 47.56855,
+        "lng": -122.40962
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "anna-thomsen-milburn-memorial": {
+      "text": "A stone seating area built in the 1940s in the Washington Park Arboretum to honor Anna T. Milburn, a past president of the Seattle Garden Club.",
+      "descriptor": "1940s stone seating memorial in the Washington Park Arboretum",
+      "sources": [
+        "https://botanicgardens.uw.edu/about/blog/2019/09/15/memorials"
+      ],
+      "writtenFor": {
+        "name": "Anna Thomsen Milburn Memorial",
+        "lat": 47.63334,
+        "lng": -122.29559
       },
       "writtenOn": "2026-12-08"
     },
@@ -1060,6 +1205,17 @@
         "lng": -122.32112
       },
       "writtenOn": "2026-12-07"
+    },
+    "arapahoe-triangle": {
+      "text": "",
+      "descriptor": "Tiny grass street triangle on Arapahoe Place W in Magnolia",
+      "sources": [],
+      "writtenFor": {
+        "name": "Arapahoe Triangle",
+        "lat": 47.65129,
+        "lng": -122.40913
+      },
+      "writtenOn": "2026-12-08"
     },
     "arashi-ramen-ballard": {
       "text": "",
@@ -1378,6 +1534,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "atlantic-street-park": {
+      "text": "",
+      "descriptor": "0.74-acre playground park with LifeTrail adult fitness stations at 21st Ave S & S Atlantic",
+      "sources": ["https://yearofseattleparks.com/?p=279"],
+      "writtenFor": {
+        "name": "Atlantic Street Park",
+        "lat": 47.58908,
+        "lng": -122.30564
+      },
+      "writtenOn": "2026-12-08"
+    },
     "atoma": {
       "text": "Johnny and Sarah Courtney opened Atoma in November 2023 in the Wallingford space that was once Tilth. In 2024 it was named Seattle Met's Restaurant of the Year and won Eater Seattle's Best New Restaurant. The New York Times named its rosette cookie with farmer's cheese and Walla Walla onion jam one of 2023's best dishes.",
       "descriptor": "New American fine dining in Wallingford's former Tilth space, opened 2023",
@@ -1671,6 +1838,20 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "bagley-viewpoint": {
+      "text": "This tiny overlook was once the west entrance to Interlaken Boulevard, and the Olmsted Brothers' 1908 drawings planned a grand concourse with walks, gates and shelters here. Building the SR 520 floating bridge in the 1960s largely cut it off. It's named for Dr. Herman B. Bagley, one of the region's first homeopathic physicians, whose widow gave an ornamental lighted drinking fountain in his memory.",
+      "descriptor": "Tiny overlook off Delmar Dr E above SR 520 and Portage Bay, Eastlake/Montlake",
+      "sources": [
+        "https://seattleolmsted.org/?p=1084",
+        "https://www.yearofseattleparks.com/?p=310"
+      ],
+      "writtenFor": {
+        "name": "Bagley Viewpoint",
+        "lat": 47.64303,
+        "lng": -122.31845
+      },
+      "writtenOn": "2026-12-08"
+    },
     "bahn-thai": {
       "text": "Bahn Thai has been in the orange house-like building on Roy Street in lower Queen Anne since 1984, which makes it the oldest Thai restaurant in Seattle. It was started by the uncles of current co-owner Sean Ekavithvorakul, who took over running it after his father died in 2020 — the place still keeps no social media and runs largely on four decades of regulars.",
       "descriptor": "Thai restaurant on Roy Street in lower Queen Anne, open since 1984",
@@ -1933,6 +2114,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "banner-way-triangles": {
+      "text": "Several small grass triangles beside I-5 in Maple Leaf, land set aside for public use because of the way the streets run in this corner of the neighborhood. Together they add up to about 0.15 acres of green space.",
+      "descriptor": "Grass street triangles along Banner Way NE beside I-5 in Maple Leaf",
+      "sources": ["https://www.yearofseattleparks.com/?p=142"],
+      "writtenFor": {
+        "name": "Banner Way Triangles",
+        "lat": 47.68546,
+        "lng": -122.32327
+      },
+      "writtenOn": "2026-12-08"
+    },
     "bar-bayonne": {
       "text": "",
       "descriptor": "French all-day cafe, cocktail bar and wine shop on E Jefferson St",
@@ -2175,6 +2367,28 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "bayview-playground": {
+      "text": "",
+      "descriptor": "Interbay neighborhood playfield with a ballfield, hoops and a play area",
+      "sources": ["https://www.seattle.gov/parks/allparks/bayview-playground"],
+      "writtenFor": {
+        "name": "Bayview Playground",
+        "lat": 47.64384,
+        "lng": -122.38678
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "beacon-place": {
+      "text": "An undeveloped bit of parkland on Dearborn Street, tucked between the I-5 and 12th Ave. Jose Rizal Bridge underpasses. It was originally donated by Edward F. Wittler (1851-1917), a prominent Seattle businessman and real estate developer.",
+      "descriptor": "Undeveloped open space on S Dearborn St under I-5 and the Jose Rizal Bridge",
+      "sources": ["https://www.seattle.gov/parks/allparks/beacon-place"],
+      "writtenFor": {
+        "name": "Beacon Place",
+        "lat": 47.59615,
+        "lng": -122.31869
+      },
+      "writtenOn": "2026-12-08"
+    },
     "bean-espresso": {
       "text": "In 2025 Bean Espresso took over the tiny walk-up coffee window below the Casa Del Ray apartments on Broadway that was once Espresso Vivace's famed sidewalk bar.",
       "descriptor": "Grab-and-go espresso window at 321 Broadway E on Capitol Hill",
@@ -2263,6 +2477,17 @@
         "lng": -122.29203
       },
       "writtenOn": "2026-12-07"
+    },
+    "bellevue-place": {
+      "text": "This 1.4-acre hidden park on a steep slope sits behind an old apartment building at the end of a tiny dead-end street on Capitol Hill. Its three benches look out over downtown Seattle and Queen Anne Hill to the Olympic Mountains beyond.",
+      "descriptor": "Hidden steep hillside park with views of downtown on Capitol Hill",
+      "sources": ["https://www.yearofseattleparks.com/?p=148"],
+      "writtenFor": {
+        "name": "Bellevue Place",
+        "lat": 47.62705,
+        "lng": -122.32757
+      },
+      "writtenOn": "2026-12-08"
     },
     "belltown-cottage-park": {
       "text": "The park's cottages were built in 1916 and are the last of 11 homes that once filled this quarter block. They are the last wood-frame houses left in downtown Seattle, and they mark the 1850s shoreline.",
@@ -2385,6 +2610,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "benvenuto-viewpoint": {
+      "text": "One of the parks built atop the I-90 lid, this 1.66-acre perch between Sam Smith Park and the Stokes Overlook looks straight down on cars and trucks pouring into the I-90 tunnel, with a small slice of downtown view.",
+      "descriptor": "Small I-90 lid viewpoint up a short stair off 23rd Ave S",
+      "sources": ["https://www.yearofseattleparks.com/?p=233"],
+      "writtenFor": {
+        "name": "Benvenuto Viewpoint",
+        "lat": 47.59013,
+        "lng": -122.30383
+      },
+      "writtenOn": "2026-12-08"
+    },
     "bequest-coffee-co": {
       "text": "A family-owned coffee shop that started in Mill Creek, where the first shop opened three days before the 2020 Covid shutdown and stayed open through the pandemic. This Madison Street café is the second location. It pours a house blend roasted by South Seattle's Middle Fork Roasters and makes its breakfasts, paninis, pastries and syrups in house.",
       "descriptor": "Family-run café on E Madison St with a house blend and paninis made in house",
@@ -2408,6 +2644,17 @@
         "lng": -122.38443
       },
       "writtenOn": "2026-12-07"
+    },
+    "berlin-wall-fragment": {
+      "text": "This slab of the Berlin Wall is said to come from Potsdamer Platz. A coin dealer first showed it in Seattle at the American Numismatic Association's money fair in August 1990, then it toured the US and Canada before coming back to Seattle Center's Center House, now the Armory.",
+      "descriptor": "Berlin Wall segment at Seattle Center's Armory",
+      "sources": ["https://en.the-wall-net.org/seattle-wa/"],
+      "writtenFor": {
+        "name": "Berlin Wall Fragment",
+        "lat": 47.6215,
+        "lng": -122.35087
+      },
+      "writtenOn": "2026-12-08"
     },
     "berliner-doner-kebab": {
       "text": "Owner Victor Twu got hooked on döner kebab from Berlin street vendors and opened The Berliner in Pioneer Square in 2010; this South Lake Union shop on Westlake became its second location. Like in Berlin, the döner, the Turkish cousin of the gyro, comes on fladenbrot, a light seeded flatbread.",
@@ -2434,6 +2681,20 @@
         "name": "Berry Much - Roosevelt",
         "lat": 47.67569,
         "lng": -122.31365
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "berry-much-downtown": {
+      "text": "A downtown outpost of a small Seattle-owned açaí shop that first opened across from Roosevelt High School in November 2024. Its owners say all of their ingredients are organic.",
+      "descriptor": "Açaí bowl and smoothie café on Western Ave near Pike Place",
+      "sources": [
+        "https://www.berrymuch.net/locations-1",
+        "https://rooseveltseattle.org/2025/01/berry-much/"
+      ],
+      "writtenFor": {
+        "name": "Berry Much - Downtown",
+        "lat": 47.61089,
+        "lng": -122.34405
       },
       "writtenOn": "2026-12-08"
     },
@@ -2621,6 +2882,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "birches-poplars": {
+      "text": "",
+      "descriptor": "Birch and poplar tree collection in Washington Park Arboretum",
+      "sources": [
+        "https://botanicgardens.uw.edu/washington-park-arboretum/plants/core-collections/"
+      ],
+      "writtenFor": {
+        "name": "Birches & Poplars",
+        "lat": 47.63247,
+        "lng": -122.29534
+      },
+      "writtenOn": "2026-12-08"
+    },
     "birreria-jalisco": {
       "text": "",
       "descriptor": "Birria taco stand in a parking lot on Broadway E, Capitol Hill",
@@ -2779,6 +3053,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "blaine-place": {
+      "text": "This small street triangle was given to the city in 1886 by founders David Thomas Denny and Louisa Boren Denny, which makes it one of Seattle's oldest bits of park land.",
+      "descriptor": "Tiny street-triangle park on Queen Anne's west side",
+      "sources": ["https://seattle.gov/parks/allparks/blaine-place"],
+      "writtenFor": {
+        "name": "Blaine Place",
+        "lat": 47.62682,
+        "lng": -122.36413
+      },
+      "writtenOn": "2026-12-08"
+    },
     "blazing-grill": {
       "text": "",
       "descriptor": "Mediterranean and Greek counter on 15th Ave NW serving falafel and Greek fries",
@@ -2830,6 +3115,19 @@
         "lng": -122.40545
       },
       "writtenOn": "2026-12-07"
+    },
+    "blue-star-memorial-highway": {
+      "text": "Beside southbound Aurora Avenue, just north of Woodland Park Zoo, this roadside monument marks State Route 99's 1951 name: the Blue Star Memorial Highway. It reads 'A Tribute to the Nation's Armed Forces that served in World War II.' The Snoqualmie District of the Washington State Federation of Garden Clubs placed it.",
+      "descriptor": "WWII tribute marker beside southbound Aurora Ave north of the zoo",
+      "sources": [
+        "https://mynorthwest.com/3002579/seattles-roadside-artifacts-whisper-of-phantom-highways/"
+      ],
+      "writtenFor": {
+        "name": "Blue Star Memorial Highway",
+        "lat": 47.67587,
+        "lng": -122.34714
+      },
+      "writtenOn": "2026-12-08"
     },
     "blue-water-taco-grill": {
       "text": "This cafeteria-style coastal Mexican spot on lower Queen Anne belongs to a small local chain that also has SoDo and downtown locations. Seattle Weekly singled out its barbacoa tacos and its small back patio, one of the few in the neighborhood.",
@@ -3008,6 +3306,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "boren-place": {
+      "text": "This little street triangle, named for adjacent Boren Avenue, was donated to the city in 1890 as a site for a fire station. It was transferred to the Parks Department in 1912.",
+      "descriptor": "Small street-triangle park at Broadway & Boren Ave on First Hill",
+      "sources": ["https://www.seattle.gov/parks/allparks/boren-place"],
+      "writtenFor": {
+        "name": "Boren Place",
+        "lat": 47.60508,
+        "lng": -122.32103
+      },
+      "writtenOn": "2026-12-08"
+    },
     "botecco-brasil": {
       "text": "",
       "descriptor": "Small Brazilian restaurant on Nickerson St at the north foot of Queen Anne",
@@ -3076,6 +3385,17 @@
         "name": "Boxcar Ale House",
         "lat": 47.65059,
         "lng": -122.38227
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "boylston-place": {
+      "text": "This small pocket park at Broadway and Boylston Ave. E. sits near Swedish Hospital's main entrance on First Hill, and hundreds of people pass through it every day on their way in.",
+      "descriptor": "Small street-triangle pocket park at Broadway & Boylston on First Hill",
+      "sources": ["https://www.yearofseattleparks.com/?p=222"],
+      "writtenFor": {
+        "name": "Boylston Place",
+        "lat": 47.60984,
+        "lng": -122.32106
       },
       "writtenOn": "2026-12-08"
     },
@@ -3828,6 +4148,20 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "caffe-ladro-ballard": {
+      "text": "Ballard outpost of Caffe Ladro, the local chain Jack Kelly and Bob Ohly started on Upper Queen Anne in 1994. 'Ladro' is Italian for 'coffee thief.' The company says the first cafe opened near a coffee giant and set out to steal hearts with better beans and pastries.",
+      "descriptor": "Caffe Ladro espresso cafe on NW Market St in Ballard",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Caffe_Ladro",
+        "https://caffeladro.com/pages/about-us"
+      ],
+      "writtenFor": {
+        "name": "Caffe Ladro - Ballard",
+        "lat": 47.66885,
+        "lng": -122.38668
+      },
+      "writtenOn": "2026-12-08"
+    },
     "caffe-ladro-downtown": {
       "text": "Caffe Ladro, Italian for 'coffee thief,' is a Seattle-grown chain founded on Queen Anne in 1994 by Jack Kelly and Bob Ohly. In 2002 it became the first multi-unit chain in the US to sell only fair trade coffee.",
       "descriptor": "Local Seattle espresso chain's café at 15th Ave E and Republican St",
@@ -4296,6 +4630,32 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "carleton-center": {
+      "text": "",
+      "descriptor": "Tiny grassy street triangle with benches on Magnolia's Westmont Way W",
+      "sources": [
+        "https://www.mountaineers.org/books/books/discovering-seattle-parks-a-locals-guide/resources/seattle-parks-list/@@download/file/SEAParks_FullParkListings.pdf"
+      ],
+      "writtenFor": {
+        "name": "Carleton Center",
+        "lat": 47.63941,
+        "lng": -122.4064
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "carleton-highlands": {
+      "text": "",
+      "descriptor": "Small wooded natural area on Magnolia's western slope",
+      "sources": [
+        "https://www.mypacer.com/parks/290108/carleton-highlands-park-seattle"
+      ],
+      "writtenFor": {
+        "name": "Carleton Highlands",
+        "lat": 47.65003,
+        "lng": -122.41591
+      },
+      "writtenOn": "2026-12-08"
+    },
     "carmelos": {
       "text": "Carmelo Gaspar and Raul Delfin started Carmelo's Tacos in 2018 as a taco counter tucked inside Hillcrest Market on Capitol Hill, and the Mexico City-style al pastor and campechano built a following fast — The Daily Meal named it the best taco in Washington in 2020. It has since grown to three Seattle locations.",
       "descriptor": "Mexico City-style taco spot on E Olive Way, Capitol Hill",
@@ -4333,6 +4693,19 @@
         "lng": -122.31324
       },
       "writtenOn": "2026-12-07"
+    },
+    "carr-park": {
+      "text": "This play area sits beside Seattle's rebuilt North Transfer Station, a $108 million garbage facility that opened in 2016. Wallingford neighbors agreed to the rebuild only if it came with community benefits, and they had Seattle Public Utilities sign a binding contract to secure them.",
+      "descriptor": "Playground beside the North Transfer Station off Carr Pl N",
+      "sources": [
+        "https://www.kuow.org/stories/seattles-new-garbage-dump-boasts-fancy-playground"
+      ],
+      "writtenFor": {
+        "name": "Carr Park",
+        "lat": 47.64946,
+        "lng": -122.33907
+      },
+      "writtenOn": "2026-12-08"
     },
     "cascade-playground": {
       "text": "",
@@ -4384,6 +4757,17 @@
         "name": "Cashew",
         "lat": 47.62384,
         "lng": -122.35688
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "cayton-corner-park": {
+      "text": "Named in 2014 for the Cayton family, early Black settlers in the neighborhood. Horace Cayton's newspaper, The Seattle Republican, was one of the city's most-read papers in the 1890s. The small park, with a lawn and picnic tables, was completed in 2025.",
+      "descriptor": "Small neighborhood park named for the pioneering Black Cayton family",
+      "sources": ["https://www.seattle.gov/parks/allparks/cayton-corner-park"],
+      "writtenFor": {
+        "name": "Cayton Corner Park",
+        "lat": 47.61638,
+        "lng": -122.30768
       },
       "writtenOn": "2026-12-08"
     },
@@ -4439,6 +4823,20 @@
         "lng": -122.3359
       },
       "writtenOn": "2026-09-09"
+    },
+    "center-table": {
+      "text": "UW's North Campus dining hall opened in 2018 as the central food hub for five new residence halls. Graham Baba Architects designed it as a food hall with branded food stations and tall windows, set among landscaped grounds backed by old-growth trees.",
+      "descriptor": "UW North Campus student dining hall with multiple food stations",
+      "sources": [
+        "https://www.architectmagazine.com/project-gallery/center-table-at-uw-north-campus/",
+        "https://foodservicedirector.com/foodservice-design/take-a-tour-of-uw-s-super-stylish-new-center-table"
+      ],
+      "writtenFor": {
+        "name": "Center Table",
+        "lat": 47.65992,
+        "lng": -122.30421
+      },
+      "writtenOn": "2026-12-08"
     },
     "central-cafe": {
       "text": "Garfield High alum Bridgette Johnson opened the café on January 18, 2020, weeks before COVID lockdowns, on the spot where the Barbeque Pit once stood off Cherry Street. She wanted to bring back the welcoming gathering places she knew growing up. In 2023 it added a second location in the Seattle Municipal Tower.",
@@ -4516,6 +4914,17 @@
         "name": "Channel Marker Cider",
         "lat": 47.66662,
         "lng": -122.37649
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "charles-cowen-park-gate": {
+      "text": "Charles Cowen, an English-born landowner, gave the city this 12-acre park in 1906, and a rustic wooden arch first marked its entrance. When the arch decayed in the early 1920s and the city still hadn't honored his gift, Cowen replaced it with these stone columns himself. They are inscribed in his memory and end with 'Man shall not live by bread alone.'",
+      "descriptor": "Stone memorial gateway at Cowen Park, University Way NE & Ravenna Blvd",
+      "sources": ["https://pauldorpat.com/2009/08/02/cowen-park-portal/"],
+      "writtenFor": {
+        "name": "Charles Cowen Park Gate",
+        "lat": 47.67134,
+        "lng": -122.31318
       },
       "writtenOn": "2026-12-08"
     },
@@ -5306,6 +5715,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "college-street-park": {
+      "text": "",
+      "descriptor": "Small neighborhood park at S College St near 29th Ave S, Mount Baker area",
+      "sources": ["https://seattle.gov/parks/parks/college-street-park"],
+      "writtenFor": {
+        "name": "College Street Park",
+        "lat": 47.58271,
+        "lng": -122.29463
+      },
+      "writtenOn": "2026-12-08"
+    },
     "coltiva": {
       "text": "Restaurateur Garrett McAleese opened Coltiva Pizzeria e Barra in November 2018 with fewer than 30 seats. Its pizzas use organic tomatoes from his family's farm in Oregon.",
       "descriptor": "Small Italian pizzeria and bar in Lower Queen Anne",
@@ -5509,6 +5929,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "corliss-place": {
+      "text": "Named for Corliss P. Stone, Seattle's third mayor, who left office in February 1873 accused of embezzling about $15,000 from his business partner. Stone Way N and Corliss Ave N in Wallingford also carry his name.",
+      "descriptor": "Small grass-and-trees triangle at N 50th St & Keystone Pl N, Wallingford",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Corliss_P._Stone",
+        "https://yearofseattleparks.com/?p=169"
+      ],
+      "writtenFor": {
+        "name": "Corliss Place",
+        "lat": 47.66524,
+        "lng": -122.33085
+      },
+      "writtenOn": "2026-12-08"
+    },
     "cormorant-cove": {
       "text": "The park is named for the cormorants that sometimes gather here, and a mosaic of the bird decorates its upper viewing platform. It's a small rocky-sandy beach with lively tidepools, and it stays quieter than nearby Lincoln Park.",
       "descriptor": "Tiny pocket beach park on Beach Drive SW in West Seattle",
@@ -5631,6 +6065,17 @@
         "lng": -122.31328
       },
       "writtenOn": "2026-09-09"
+    },
+    "cottage-grove-park": {
+      "text": "",
+      "descriptor": "Small Delridge neighborhood park and garden at SW Brandon St & 26th Ave SW",
+      "sources": ["https://www.seattle.gov/parks/parks/cottage-grove-park"],
+      "writtenFor": {
+        "name": "Cottage Grove Park",
+        "lat": 47.55437,
+        "lng": -122.36523
+      },
+      "writtenOn": "2026-12-08"
     },
     "cotto": {
       "text": "",
@@ -5774,6 +6219,17 @@
         "lng": -122.34008
       },
       "writtenOn": "2026-09-09"
+    },
+    "crescent-place": {
+      "text": "At 0.02 acres, this is one of Seattle's tiniest parks: a rusted metal sculpture rising from a well-trimmed circular hedge near Green Lake.",
+      "descriptor": "Tiny circular hedge-and-sculpture park at N 75th St and Orin Ct N near Green Lake",
+      "sources": ["https://www.yearofseattleparks.com/?p=143"],
+      "writtenFor": {
+        "name": "Crescent Place",
+        "lat": 47.68431,
+        "lng": -122.33304
+      },
+      "writtenOn": "2026-12-08"
     },
     "cultivate": {
       "text": "This is the University of Washington's sit-down gastropub-style restaurant in Elm Hall, focused on sustainable, locally sourced food. Each quarter it offers seasonal specials made with ingredients from the UW Farm.",
@@ -6191,6 +6647,19 @@
         "name": "Delridge Playfield",
         "lat": 47.56292,
         "lng": -122.3642
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "demonstration-garden-at-el-centro-de-la-raza-name-tbd": {
+      "text": "Volunteers from the King County Master Gardener program tend this plot at El Centro de la Raza, and its harvest goes to the food bank. It was long called the Cesar Chavez Demonstration Garden and was renamed the El Centro Demonstration Garden in 2026.",
+      "descriptor": "Master Gardener demonstration garden at El Centro de la Raza, Beacon Hill",
+      "sources": [
+        "https://southseattleemerald.org/news/2026/08/26/beacon-hill-garden-drops-cesar-chavezs-name-as-south-park-weighs-park-renaming"
+      ],
+      "writtenFor": {
+        "name": "Demonstration Garden at El Centro de la Raza (name TBD)",
+        "lat": 47.58047,
+        "lng": -122.31185
       },
       "writtenOn": "2026-12-08"
     },
@@ -7021,6 +7490,20 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "east-boston-street-end": {
+      "text": "One of Seattle's 149 official shoreline street ends, this one is little more than the sidewalk on Fairview Avenue. It has no water access, but a gap in the greenery frames Eastlake houseboats with Queen Anne across Lake Union.",
+      "descriptor": "Shoreline street-end viewpoint on Fairview Ave E over Lake Union houseboats",
+      "sources": [
+        "https://www.theurbanist.org/seattle-street-ends-eastlake/",
+        "https://en.wikipedia.org/wiki/Shoreline_street_ends_in_Seattle"
+      ],
+      "writtenFor": {
+        "name": "East Boston Street End",
+        "lat": 47.63828,
+        "lng": -122.32954
+      },
+      "writtenOn": "2026-12-08"
+    },
     "east-duwamish-greenbelt": {
       "text": "A chain of forested parks running along Beacon Hill's western edge beside I-5. It shields nearby neighborhoods from freeway heat and pollution. The Duwamish called the hill qWátSéécH, 'greenish-yellow spine,' after its bigleaf maples, alders and willows.",
       "descriptor": "Forested natural area along I-5 on Beacon Hill's western slope",
@@ -7031,6 +7514,20 @@
         "name": "East Duwamish Greenbelt",
         "lat": 47.57784,
         "lng": -122.31736
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "east-edgar-street-end": {
+      "text": "This public shoreline street end is part of a known gap in the Cheshiahud Lake Union Loop. A private marina has used parts of the Edgar and Fairview rights-of-way under a city permit first issued in 1957, so walkers are sent up Yale Terrace E, an alley too steep for ADA standards and out of sight of the lake.",
+      "descriptor": "Public street end on Lake Union's east shore at Fairview Ave E",
+      "sources": [
+        "https://eastlakeseattle.org/archives/shoreline-pathway-gap-edgar-hamlin",
+        "https://www.theurbanist.org/seattle-street-ends-eastlake/"
+      ],
+      "writtenFor": {
+        "name": "East Edgar Street End",
+        "lat": 47.64447,
+        "lng": -122.31652
       },
       "writtenOn": "2026-12-08"
     },
@@ -7093,6 +7590,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "eastlake-triangle": {
+      "text": "",
+      "descriptor": "Small green traffic triangle along Eastlake Ave E",
+      "sources": ["https://localwiki.org/seattle/map/Eastlake_Triangle"],
+      "writtenFor": {
+        "name": "Eastlake Triangle",
+        "lat": 47.62816,
+        "lng": -122.32902
+      },
+      "writtenOn": "2026-12-08"
+    },
     "eastlake-zoo-tavern": {
       "text": "The Zoo opened in 1974 and is still a worn-green, deep-set neighborhood room. It packs in three pool tables, snooker, ping-pong, darts, shuffleboard, pinball, arcade games, foosball and Skee-Ball, runs an annual spring \"Zoo Olympics\" with local breweries, and keeps a worn 1977 Northwest Pool League city runner-up plaque on one of its wooden booths.",
       "descriptor": "Eastlake tavern since 1974, packed with pool tables and games",
@@ -7103,6 +7611,17 @@
         "lng": -122.3261
       },
       "writtenOn": "2026-09-09"
+    },
+    "eastmont-place": {
+      "text": "",
+      "descriptor": "Tiny circle of grass at Eastmont Way W & Westmont Way W, Magnolia",
+      "sources": ["https://yearofseattleparks.com/?p=248"],
+      "writtenFor": {
+        "name": "Eastmont Place",
+        "lat": 47.63772,
+        "lng": -122.40557
+      },
+      "writtenOn": "2026-12-08"
     },
     "edgars-cantina": {
       "text": "Named for Mariners Hall of Famer Edgar Martinez, this cantina behind the ballpark's left-field wall got a revamp in 2013, when the park was still Safeco Field. Its signature cocktails, created by Rob Roy owner Anu Apte, were all made with Zac, a mezcal that Martinez and partner Gene Juarez import from Mexico.",
@@ -7836,6 +8355,30 @@
         "name": "Fairmount Park",
         "lat": 47.55301,
         "lng": -122.3815
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "fairmount-playfield": {
+      "text": "",
+      "descriptor": "West Seattle playfield beside Fairmount Park Elementary, with ballfields",
+      "sources": ["https://www.seattle.gov/parks/parks/fairmount-playground"],
+      "writtenFor": {
+        "name": "Fairmount Playfield",
+        "lat": 47.55406,
+        "lng": -122.38053
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "fairview-avenue-east-street-end": {
+      "text": "Fairview Ave E looks like it keeps going along Lake Union here, but it dead-ends at a gate and a private marina; much of the public right-of-way runs over water. Eastlake neighbors want to reopen a shoreline path that was cut off in 1957, because walkers on the Cheshiahud Lake Union Loop have to detour up steep Hamlin St.",
+      "descriptor": "Lake Union shoreline street end on Fairview Ave E in Eastlake, near E Edgar St",
+      "sources": [
+        "https://eastlakeseattle.org/archives/shoreline-pathway-gap-edgar-hamlin"
+      ],
+      "writtenFor": {
+        "name": "Fairview Avenue East Street End",
+        "lat": 47.64336,
+        "lng": -122.32864
       },
       "writtenOn": "2026-12-08"
     },
@@ -9203,6 +9746,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "gerber-park": {
+      "text": "This tiny triangle park is named for Sidney Gerber, a Seattle businessman and art collector who died in the 1960s. Its eight 12-foot mosaic pillars, sometimes called \"urban totems,\" were made by local kids in 2002.",
+      "descriptor": "Small triangle pocket park with mosaic pillars",
+      "sources": ["https://www.yearofseattleparks.com/?p=243"],
+      "writtenFor": {
+        "name": "Gerber Park",
+        "lat": 47.6074,
+        "lng": -122.29655
+      },
+      "writtenOn": "2026-12-08"
+    },
     "ghost-note-coffee": {
       "text": "Christos Andrews and Lee Hampton opened Ghost Note in 2017 in a cafe bought from Broadcast Coffee, which also became its roaster. It is known for drinks that look like cocktails but have no alcohol, like the Sun Ship (grapefruit-rosemary syrup, coconut water and lime), which Andrews first made for Coffee Masters NYC. The name refers to a musical 'ghost note', a beat with rhythm but no clear pitch.",
       "descriptor": "Capitol Hill coffee bar on Bellevue Ave known for zero-proof 'coffee cocktails'",
@@ -9238,6 +9792,19 @@
         "lng": -122.36755
       },
       "writtenOn": "2026-12-07"
+    },
+    "gilman-avenue-west-street-end": {
+      "text": "This public street end just west of the Ballard Locks gives a close view of the Salmon Bay Bridge, built in 1914, near where the ship canal changes from salt water to fresh at the locks.",
+      "descriptor": "Salmon Bay shoreline street end in Magnolia, just west of the Ballard Locks",
+      "sources": [
+        "https://www.theurbanist.org/2024/04/02/seattle-street-ends-south-ship-canal/"
+      ],
+      "writtenFor": {
+        "name": "Gilman Avenue West Street End",
+        "lat": 47.66601,
+        "lng": -122.40243
+      },
+      "writtenOn": "2026-12-08"
     },
     "gilman-playground": {
       "text": "",
@@ -9375,6 +9942,33 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "good-turn-park": {
+      "text": "Named for the Boy Scouts slogan 'Do a Good Turn Daily.' In 1991 neighbors Homer Bergren and Jim Nordstrom raised money and got the city's plan to pave most of this street end for parking turned into green space instead. It was finished in 1998, and a granite boulder by the shore has the park's history carved into it.",
+      "descriptor": "Wooded Lake Union street-end park at E Martin St & Fairview Ave E, Eastlake",
+      "sources": [
+        "https://eastlakeseattle.org/land/eastlake-shoreline-walking-guide",
+        "https://www.theurbanist.org/seattle-street-ends-eastlake/"
+      ],
+      "writtenFor": {
+        "name": "Good Turn Park",
+        "lat": 47.65063,
+        "lng": -122.32364
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "goodfellow-grove": {
+      "text": "A demonstration garden at UW's Center for Urban Horticulture that shows how native plants can work in a city landscape. It shifts from a formal grid by Merrill Hall to loose, naturalistic plantings toward the Union Bay Natural Area. Its serviceberry grove blooms white in April and turns orange-red in fall.",
+      "descriptor": "Native-plant garden at UW's Center for Urban Horticulture by Union Bay",
+      "sources": [
+        "https://botanicgardens.uw.edu/center-for-urban-horticulture/gardens/goodfellow-grove/"
+      ],
+      "writtenFor": {
+        "name": "Goodfellow Grove",
+        "lat": 47.65755,
+        "lng": -122.29098
+      },
+      "writtenOn": "2026-12-08"
+    },
     "gorgeous-georges": {
       "text": "A tiny Greenwood dining room run by its chef, George. The Stranger called it the clear winner among Greenwood's Mediterranean spots.",
       "descriptor": "Mediterranean restaurant on Greenwood Ave N",
@@ -9434,6 +10028,19 @@
         "name": "Grand Army of the Republic Cemetery",
         "lat": 47.63644,
         "lng": -122.31631
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "grand-pacific-hotel-plaque": {
+      "text": "This marker sits on one of the few Richardsonian Romanesque buildings left outside Pioneer Square. It went up in 1890, during the rebuilding boom after the Great Seattle Fire, and was designed by architect William E. Boone. It is a Seattle landmark, listed on the National Register in 1982, and is now joined to the neighboring Colonial Hotel as the Colonial Grand Pacific.",
+      "descriptor": "Historic marker on 1890 Romanesque hotel building at 1115 First Ave",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Grand_Pacific_Hotel_(Seattle)"
+      ],
+      "writtenFor": {
+        "name": "Grand Pacific Hotel plaque",
+        "lat": 47.60575,
+        "lng": -122.33745
       },
       "writtenOn": "2026-12-08"
     },
@@ -10043,6 +10650,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "harvard-millerroanoke-annex": {
+      "text": "",
+      "descriptor": "Small lawn near Harvard Ave E & E Miller St, north Capitol Hill",
+      "sources": ["https://www.yearofseattleparks.com/?p=309"],
+      "writtenFor": {
+        "name": "Harvard-Miller/Roanoke Annex",
+        "lat": 47.64133,
+        "lng": -122.3217
+      },
+      "writtenOn": "2026-12-08"
+    },
     "harvest-beat": {
       "text": "A family-run gourmet vegan supper club opened in 2017 by Aaron and Jan Geibel. All guests sit down together, a gong opens the meal, and the five-course seasonal prix fixe is served to the whole room at once, with the chef explaining the dishes and the local farms and foragers behind them.",
       "descriptor": "Vegan five-course prix-fixe supper club on N 45th St in Wallingford",
@@ -10282,6 +10900,17 @@
         "name": "Highland Drive Parkway",
         "lat": 47.62988,
         "lng": -122.35304
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "highland-place": {
+      "text": "",
+      "descriptor": "Tiny grassy traffic triangle with boulders on Highland Dr, Queen Anne",
+      "sources": ["https://www.seattle.gov/parks/allparks/highland-place"],
+      "writtenFor": {
+        "name": "Highland Place",
+        "lat": 47.62966,
+        "lng": -122.35549
       },
       "writtenOn": "2026-12-08"
     },
@@ -10852,6 +11481,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "hybrid-rhododendrons": {
+      "text": "This is the Puget Sound Rhododendron Hybrid Garden, set along Azalea Way in the Washington Park Arboretum. It honors a region with more than 2,000 documented hybrid rhododendrons. It was dedicated in 2000 on the site of a late-1970s hybrid garden, with plants donated by local hybridizers and grouped by era from the 1940s to the 1990s.",
+      "descriptor": "Arboretum showcase of locally bred hybrid rhododendrons on Azalea Way",
+      "sources": [
+        "https://botanicgardens.uw.edu/about/blog/2016/11/29/glimpse-into-the-past-puget-sound-rhododendron-hybrid-garden"
+      ],
+      "writtenFor": {
+        "name": "Hybrid Rhododendrons",
+        "lat": 47.63561,
+        "lng": -122.2963
+      },
+      "writtenOn": "2026-12-08"
+    },
     "hyson-boba-tea": {
       "text": "",
       "descriptor": "Organic, house-made boba shop on E Madison St",
@@ -11299,6 +11941,20 @@
         "lng": -122.37013
       },
       "writtenOn": "2026-12-07"
+    },
+    "jack-perry-memorial-park": {
+      "text": "Billed by the Port of Seattle as the first public shoreline access south of downtown, this small park looks right onto the Harbor Island container terminal and a Coast Guard station. It is named for a Port of Seattle employee who died on the job in 1988. Madronas sprout from its riprap.",
+      "descriptor": "Port of Seattle shoreline park with kayak access facing Harbor Island",
+      "sources": [
+        "https://www.portseattle.org/places/jack-perry-park",
+        "https://www.yearofseattleparks.com/?p=2308"
+      ],
+      "writtenFor": {
+        "name": "Jack Perry Memorial Park",
+        "lat": 47.58816,
+        "lng": -122.34209
+      },
+      "writtenOn": "2026-12-08"
     },
     "jacks-bbq": {
       "text": "Jack Timmons grew up in Texas, moved to Seattle, and got serious enough about barbecue to attend Texas A&M's meat-science BBQ summer camp and tour the Central Texas pits before running a Seattle brisket pop-up and opening this SODO flagship in 2014. He hauls in Texas post oak, mesquite and hickory to smoke everything low and slow.",
@@ -12253,6 +12909,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "kellogg-island": {
+      "text": "One of the last natural pieces of the Duwamish River, with the dredged navigation channel on one side and a natural channel on the other. In the 19th century it was known as Mud Island. Property records show David Kellogg bought it in 1865; he and his brother ran Seattle's first drugstore.",
+      "descriptor": "Duwamish River island, one of the river's last natural remnants",
+      "sources": [
+        "https://mynorthwest.com/2933502/all-over-the-map-mystery-kellogg-island-solved-local-historian/"
+      ],
+      "writtenFor": {
+        "name": "Kellogg Island",
+        "lat": 47.55771,
+        "lng": -122.34684
+      },
+      "writtenOn": "2026-12-08"
+    },
     "kells-irish-restaurant-bar": {
       "text": "The McAleese family opened Kells in 1983 in the Butterworth Building, Seattle's first purpose-built mortuary — a 1903 funeral house whose elevator, the first on the West Coast, was installed to move bodies. The building's haunted reputation earned it a Ghost Adventures episode in 2010; Kells answers with live music from local talent every weekend.",
       "descriptor": "Irish pub near Pike Place Market, McAleese family-run since 1983",
@@ -12315,6 +12984,17 @@
         "lng": -122.33107
       },
       "writtenOn": "2026-12-07"
+    },
+    "keystone-place": {
+      "text": "",
+      "descriptor": "Small triangular lawn at N 57th St and Keystone Pl N in Wallingford",
+      "sources": [],
+      "writtenFor": {
+        "name": "Keystone Place",
+        "lat": 47.67029,
+        "lng": -122.33375
+      },
+      "writtenOn": "2026-12-08"
     },
     "kha-bar": {
       "text": "Kha-Bar is the first restaurant from husband-and-wife Manash and Lekha Majhi, who thought about opening it for nearly ten years first. The name is Bengali: 'khabar' means food and 'kha' means 'eat.' The menu gives dishes like jackfruit tacos and wasabi prawns extra spice, and the cocktails lean on Indian whiskeys.",
@@ -12502,6 +13182,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "kinnear-place": {
+      "text": "",
+      "descriptor": "Street-triangle green where W Queen Anne Dr meets Queen Anne Ave N",
+      "sources": ["https://seattle.gov/parks/parks/kinnear-place"],
+      "writtenFor": {
+        "name": "Kinnear Place",
+        "lat": 47.62614,
+        "lng": -122.35718
+      },
+      "writtenOn": "2026-12-08"
+    },
     "kipos": {
       "text": "Opened in 2024 by Greek-born Dino Bekris, who grew up in a Seattle restaurant family. It took over the old Tangerine Thai space on Phinney Avenue to serve modern Greek street food, gyros above all.",
       "descriptor": "Fast-casual Greek street-food and gyro counter on Phinney Ave since 2024",
@@ -12628,6 +13319,20 @@
         "name": "Kiwanis Memorial Preserve Park",
         "lat": 47.66231,
         "lng": -122.40087
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "kiwanis-ravine-overlook": {
+      "text": "A viewpoint over Kiwanis Ravine, which was long Seattle's largest great blue heron nesting site, with more than 50 nests some seasons. Seattle Kiwanis donated part of the land to the city in the 1950s.",
+      "descriptor": "Magnolia viewpoint over a forested heron ravine at W Government Way",
+      "sources": [
+        "https://www.yearofseattleparks.com/2010/04/11/kiwanis-ravine-overlook/",
+        "https://en.wikipedia.org/wiki/Kiwanis_Ravine"
+      ],
+      "writtenFor": {
+        "name": "Kiwanis Ravine Overlook",
+        "lat": 47.66021,
+        "lng": -122.40302
       },
       "writtenOn": "2026-12-08"
     },
@@ -14339,6 +15044,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "madison-valley-stormwater-project": {
+      "text": "It looks like a park, but in heavy rain it fills up as a pond holding about 1.9 million gallons. It is part of a nearly $35M system the city built after years of flooding in low-lying Madison Valley, including the record storms of 2004 and 2006.",
+      "descriptor": "Park that doubles as a stormwater pond at 30th Ave E and E John St",
+      "sources": [
+        "https://www.knkx.org/environment/2013-09-06/seattle-park-is-giant-storm-drain"
+      ],
+      "writtenFor": {
+        "name": "Madison Valley Stormwater Project",
+        "lat": 47.62238,
+        "lng": -122.29366
+      },
+      "writtenOn": "2026-12-08"
+    },
     "maggie-bluffs": {
       "text": "Maggie Bluffs sits at Elliott Bay Marina, the 1,200-slip Magnolia marina that opened in 1991 after 17 years in the planning and permit process. Its white-tablecloth neighbor Palisade, at 2601 W Marina Place, was run by Restaurants Unlimited until Houston-based Landry's picked it up out of the 2019 bankruptcy.",
       "descriptor": "Casual waterfront grill at Elliott Bay Marina in Magnolia",
@@ -14366,6 +15084,17 @@
         "lng": -122.40697
       },
       "writtenOn": "2026-12-07"
+    },
+    "magnolia-manor-dog-park": {
+      "text": "",
+      "descriptor": "Fenced off-leash dog area in Magnolia Manor Park, 28th Ave W in Magnolia",
+      "sources": ["https://www.seattle.gov/parks/allparks/magnolia-manor-park"],
+      "writtenFor": {
+        "name": "Magnolia Manor Dog Park",
+        "lat": 47.6516,
+        "lng": -122.39241
+      },
+      "writtenOn": "2026-12-08"
     },
     "magnolia-manor-park": {
       "text": "",
@@ -14614,6 +15343,30 @@
         "lng": -122.2997
       },
       "writtenOn": "2026-09-09"
+    },
+    "maple-school-ravine": {
+      "text": "The 158-step concrete Lucile Stairway crosses this neighborhood natural area on Beacon Hill's western edge, running from 18th Ave S up to 20th Ave S. Cleveland High School's eco-club visits regularly to work here.",
+      "descriptor": "Wooded Beacon Hill ravine crossed by the 158-step Lucile Stairway",
+      "sources": ["https://greenseattle.org/forest-stairways"],
+      "writtenFor": {
+        "name": "Maple School Ravine",
+        "lat": 47.55038,
+        "lng": -122.30771
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "maple-wood-playfield": {
+      "text": "Reopened in 2026 after a $7M renovation that added two natural-turf baseball fields, accessible play areas and a picnic shelter with a mural. Students, educators and neighbors from nearby Maple Wood Elementary pushed for its reopening.",
+      "descriptor": "Beacon Hill playfield with two ball fields at 4801 Corson Ave S",
+      "sources": [
+        "https://parkways.seattle.gov/2026/06/29/seattle-parks-and-recreation-opens-maple-wood-playfield/"
+      ],
+      "writtenFor": {
+        "name": "Maple Wood Playfield",
+        "lat": 47.5601,
+        "lng": -122.31872
+      },
+      "writtenOn": "2026-12-08"
     },
     "marco-polo": {
       "text": "This bar opened in 1950 and has made broasted chicken its house specialty for decades. It uses a real pressure-frying broaster, not an ordinary pressure cooker. The chicken started as a salty snack to go with beer.",
@@ -14926,6 +15679,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "mcclellan-place": {
+      "text": "",
+      "descriptor": "Tiny triangle park at Beacon Ave S and S McClellan St on Beacon Hill",
+      "sources": [],
+      "writtenFor": {
+        "name": "McClellan Place",
+        "lat": 47.57874,
+        "lng": -122.31192
+      },
+      "writtenOn": "2026-12-08"
+    },
     "mccoys-firehouse-bbq": {
       "text": "Seattle firefighter Pat McCoy and his wife Chrystal own this Pioneer Square bar, which is filled with a growing collection of firefighting memorabilia. Its historic building was first a brothel, then a hotel, and later several restaurants and taverns.",
       "descriptor": "Firefighter-owned bar and grill on S Washington St in Pioneer Square",
@@ -15180,6 +15944,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "meridian-playground": {
+      "text": "This park is the grounds of the 1906 Home of the Good Shepherd, a Catholic school for girls that ran until 1973. The Classical Revival building is now the Good Shepherd Center, on the National Register since 1978 and a Seattle Landmark since 1984. Its old apple orchard still stands, now surrounded by a playground, a P-Patch and a Tilth Alliance demonstration garden.",
+      "descriptor": "Wallingford park and apple orchard around the Good Shepherd Center",
+      "sources": ["https://en.wikipedia.org/wiki/Meridian_Playground"],
+      "writtenFor": {
+        "name": "Meridian Playground",
+        "lat": 47.66406,
+        "lng": -122.33207
+      },
+      "writtenOn": "2026-12-08"
+    },
     "mermaid-lounge": {
       "text": "",
       "descriptor": "Under-the-sea themed Fremont lounge with DJ, karaoke and open mic nights",
@@ -15272,6 +16047,20 @@
         "name": "Michael Birawer Gallery",
         "lat": 47.60479,
         "lng": -122.33657
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "microsoft-cafe": {
+      "text": "The espresso-and-sandwich café on the undergraduate-focused main floor of UW's Bill & Melinda Gates Center, which opened in 2019. Microsoft and 13 couples who are friends of the Gateses named the $110 million building.",
+      "descriptor": "UW espresso and sandwich café in the Gates Center for Computer Science",
+      "sources": [
+        "https://hfs.washington.edu/eat/locations-and-hours/microsoft-cafe",
+        "https://www.washington.edu/news/2019/02/28/gates-center-open/"
+      ],
+      "writtenFor": {
+        "name": "Microsoft Café",
+        "lat": 47.65311,
+        "lng": -122.30501
       },
       "writtenOn": "2026-12-08"
     },
@@ -15433,6 +16222,17 @@
         "name": "Miller Playfield",
         "lat": 47.62154,
         "lng": -122.30604
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "miller-triangle": {
+      "text": "",
+      "descriptor": "Narrow green strip on E Thomas St across from Miller Playfield, Capitol Hill",
+      "sources": ["https://www.seattle.gov/parks/parks/miller-triangle"],
+      "writtenFor": {
+        "name": "Miller Triangle",
+        "lat": 47.62035,
+        "lng": -122.30557
       },
       "writtenOn": "2026-12-08"
     },
@@ -16771,6 +17571,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "northeast-60th-street-park": {
+      "text": "",
+      "descriptor": "Narrow 0.33-acre green strip with shade trees along I-5 at 5th Ave NE",
+      "sources": [
+        "https://www.yearofseattleparks.com/2012/09/26/n-e-60th-st-park/"
+      ],
+      "writtenFor": {
+        "name": "Northeast 60th Street Park",
+        "lat": 47.67112,
+        "lng": -122.32253
+      },
+      "writtenOn": "2026-12-08"
+    },
     "northlake-park": {
       "text": "",
       "descriptor": "Small street-end park on NE Northlake Way at Lake Union, near the University Bridge",
@@ -16779,6 +17592,19 @@
         "name": "Northlake Park",
         "lat": 47.65438,
         "lng": -122.3209
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "northwest-60th-street-viewpoint": {
+      "text": "This tiny park is just two benches, a boulder and a patch of lawn above Shilshole Bay, but it looks out on Magnolia Bluff, Bainbridge Island and the Olympic Mountains. Trains rumble along the tracks across the street.",
+      "descriptor": "Pocket viewpoint overlooking Shilshole Bay",
+      "sources": [
+        "https://www.seattle.gov/parks/parks/northwest-60th-viewpoint"
+      ],
+      "writtenFor": {
+        "name": "Northwest 60th Street Viewpoint",
+        "lat": 47.67231,
+        "lng": -122.40615
       },
       "writtenOn": "2026-12-08"
     },
@@ -16944,6 +17770,20 @@
         "lng": -122.30991
       },
       "writtenOn": "2026-12-07"
+    },
+    "oak-family": {
+      "text": "The Washington Park Arboretum built its oak collection in 1936–38 and asked eastern arboreta for seed, so big deciduous oaks from eastern North America dominate. The collection is diverse enough to rank as a nationally accredited plant collection, and the Garry oak is its only species native to the area.",
+      "descriptor": "Oak (Quercus) collection in Washington Park Arboretum",
+      "sources": [
+        "https://www.internationaloaksociety.org/content/brief-introduction-oak-collection-seattle%E2%80%99s-washington-park-arboretum",
+        "https://botanicgardens.uw.edu/?p=27019"
+      ],
+      "writtenFor": {
+        "name": "Oak Family",
+        "lat": 47.64024,
+        "lng": -122.29562
+      },
+      "writtenOn": "2026-12-08"
     },
     "oasis-tea-zone": {
       "text": "Opened by the Liu family in 2001, Oasis bills itself as the longest-running boba shop in the Pacific Northwest. Beyond milk teas, smoothies and snacks, the CID original works as a hangout, with arcade games, board games and a pinball machine.",
@@ -17993,6 +18833,34 @@
         "lng": -122.34964
       },
       "writtenOn": "2026-12-07"
+    },
+    "park-home-circle": {
+      "text": "This small circle park sits at the center of Candy Cane Lane, where the 23 homes on NE Park Road have put up holiday decorations every year since 1949. It started with a Christmas-lights contest run by the Seattle Times. Each December a carousel spins around the holly bush in the middle. Louise and William Beck, whose Beck Builders put up the area's first houses in 1923, deeded the little park to the city.",
+      "descriptor": "Ravenna circle park at the heart of Candy Cane Lane",
+      "sources": [
+        "https://www.knkx.org/arts-culture/2021-12-24/a-winter-wonderland-since-1949-ravennas-candy-cane-lane-is-still-going-strong",
+        "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=96"
+      ],
+      "writtenFor": {
+        "name": "Park Home Circle",
+        "lat": 47.67004,
+        "lng": -122.30547
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "parkmont-place": {
+      "text": "A long strip park in Magnolia with benches about every 50 feet, facing Puget Sound and the Olympics. Locals come to watch ships and ferries go by, and one Seattle parks blogger called its bus stop one of the prettiest places in the city to wait for a ride.",
+      "descriptor": "Long strip park with Sound and Olympic views in Magnolia",
+      "sources": [
+        "https://seattle.gov/parks/parks/parkmont-place",
+        "https://www.yearofseattleparks.com/?p=250"
+      ],
+      "writtenFor": {
+        "name": "Parkmont Place",
+        "lat": 47.64009,
+        "lng": -122.41015
+      },
+      "writtenOn": "2026-12-08"
     },
     "parrington-lawn": {
       "text": "In the 1960s this lawn by 15th Ave NE was known as 'Hippie Hill'. In September 1967, after a North Seattle resident suggested police night sticks, UW President Charles Odegaard publicly refused, writing that it was 'unthinkable to close the campus' to someone who chooses not to conform to modes of dress.",
@@ -19174,6 +20042,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "poke-square": {
+      "text": "Opened in May 2017 in a former pot shop at 17th and Market. Owners Daniel Pham and Loc Nguyen came from mortgage and banking jobs and learned to make poke from Nguyen's Hawaiian relatives.",
+      "descriptor": "Build-your-own poke bowl shop at NW Market St and 17th Ave NW in Ballard",
+      "sources": ["https://www.myballard.com/?p=85517"],
+      "writtenFor": {
+        "name": "Poke Square",
+        "lat": 47.66851,
+        "lng": -122.37908
+      },
+      "writtenOn": "2026-12-08"
+    },
     "pokerrito-ya": {
       "text": "",
       "descriptor": "Sushi burrito and poke bowl counter on S King St in the Chinatown-ID",
@@ -19297,6 +20176,19 @@
         "lng": -122.31838
       },
       "writtenOn": "2026-09-10"
+    },
+    "portage-bay-vista": {
+      "text": "UW's Southwest Campus plan, approved in 1994, called for 'a scenic vista overlooking Portage Bay similar to Rainier Vista,' and vacated the last block of University Way and moved 15th Ave NE to make room.",
+      "descriptor": "UW South Campus open space and view corridor toward Portage Bay",
+      "sources": [
+        "https://magazine.washington.edu/after-years-of-debate-southwest-campus-plan-wins-approval"
+      ],
+      "writtenFor": {
+        "name": "Portage Bay Vista",
+        "lat": 47.65187,
+        "lng": -122.31243
+      },
+      "writtenOn": "2026-12-08"
     },
     "post-alley-pizza": {
       "text": "It's one of the businesses lining Post Alley, the 2,000-foot brick lane running from Virginia to Seneca that Wikipedia calls Seattle's best-known alley — named for the city's first post office, opened in 1880, and home to Pike Place Market's Gum Wall.",
@@ -19512,6 +20404,17 @@
         "lng": -122.387
       },
       "writtenOn": "2026-12-07"
+    },
+    "puget-boulevard-commons": {
+      "text": "",
+      "descriptor": "Pocket park with a play area at 26th Ave SW and Puget Blvd SW, Delridge",
+      "sources": ["https://seattle.gov/parks/allparks/puget-boulevard-commons"],
+      "writtenFor": {
+        "name": "Puget Boulevard Commons",
+        "lat": 47.55511,
+        "lng": -122.3643
+      },
+      "writtenOn": "2026-12-08"
     },
     "puget-creek-greenspace": {
       "text": "",
@@ -19990,6 +20893,17 @@
         "name": "Ravenna Park Bridge",
         "lat": 47.67189,
         "lng": -122.30651
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "ravenna-park-triangle": {
+      "text": "",
+      "descriptor": "Small triangular pocket of green in the Ravenna neighborhood",
+      "sources": [],
+      "writtenFor": {
+        "name": "Ravenna Park Triangle",
+        "lat": 47.66817,
+        "lng": -122.30351
       },
       "writtenOn": "2026-12-08"
     },
@@ -20513,6 +21427,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "roanoke-street-mini-park": {
+      "text": "A quarter-acre pocket park looking out over Lake Union, with a couple of benches for watching the lake traffic. There's no easy shore access.",
+      "descriptor": "Quarter-acre Eastlake pocket park overlooking Lake Union",
+      "sources": ["https://www.yearofseattleparks.com/?p=322"],
+      "writtenFor": {
+        "name": "Roanoke Street Mini Park",
+        "lat": 47.64313,
+        "lng": -122.32893
+      },
+      "writtenOn": "2026-12-08"
+    },
     "rob-roy": {
       "text": "Rob Roy is Anu Apte's Belltown cocktail bar, built around the classics, and it was nominated for the James Beard Foundation's Outstanding Bar award in 2023. Apte also runs its sibling spot, Vinnie's Raw Bar.",
       "descriptor": "Classic cocktail bar on 2nd Ave in Belltown",
@@ -20686,6 +21611,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "roosevelt-p-patch": {
+      "text": "",
+      "descriptor": "Neighborhood P-Patch community garden in Roosevelt",
+      "sources": [],
+      "writtenFor": {
+        "name": "Roosevelt P-Patch",
+        "lat": 47.67995,
+        "lng": -122.3153
+      },
+      "writtenOn": "2026-12-08"
+    },
     "roosters-espresso": {
       "text": "",
       "descriptor": "Espresso stand on Lake City Way NE in Maple Leaf",
@@ -20746,6 +21682,17 @@
         "lng": -122.3247
       },
       "writtenOn": "2026-09-09"
+    },
+    "ross-playground": {
+      "text": "This Fremont playfield sits on the site of Ross School. The school began in 1873 when Mary Jane Ross set up a classroom in a spare upstairs room of her house and hired a teacher. The school board leased the land to the park board in 1939 \"for playground purposes\", the school closed in 1940, and the building was torn down in 1941.",
+      "descriptor": "Fremont playfield on the old Ross School site",
+      "sources": ["https://www.historylink.org/File/10583"],
+      "writtenFor": {
+        "name": "Ross Playground",
+        "lat": 47.65971,
+        "lng": -122.36133
+      },
+      "writtenOn": "2026-12-08"
     },
     "rotary-viewpoint": {
       "text": "This pocket park's 18-foot thunderbird totem pole was carved by Robin Young in 1976. In 2009 an art collector posing as a city art restorer hauled the pole away. West Seattle Rotarians tracked it down, and he paid for its restoration.",
@@ -21240,6 +22187,19 @@
         "name": "Santo Coffee Co.",
         "lat": 47.67569,
         "lng": -122.31335
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "sbqwa-park-and-shoreline-habitat": {
+      "text": "Its Lushootseed name, sbəq̓ʷaʔ, means great blue heron. The site sits near c̓əqas, where the original Duwamish River split into two channels. It held a King County sewage plant (1940–68) and then a Port cargo terminal (1987–95). Today it has restored marsh and a small-boat launch on the Lower Duwamish.",
+      "descriptor": "Port of Seattle Duwamish shoreline park and boat launch on Diagonal Ave S",
+      "sources": [
+        "https://www.portseattle.org/places/terminal-108-park-diagonal-avenue-public-access"
+      ],
+      "writtenFor": {
+        "name": "sbəq̓ʷaʔ Park and Shoreline Habitat",
+        "lat": 47.56057,
+        "lng": -122.34381
       },
       "writtenOn": "2026-12-08"
     },
@@ -22752,6 +23712,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "snoqualmie-p-patch": {
+      "text": "",
+      "descriptor": "Beacon Hill P-Patch community garden",
+      "sources": [],
+      "writtenFor": {
+        "name": "Snoqualmie P-Patch",
+        "lat": 47.56208,
+        "lng": -122.31644
+      },
+      "writtenOn": "2026-12-08"
+    },
     "social-tea": {
       "text": "",
       "descriptor": "Capitol Hill bubble tea shop on Pine St serving oat-milk drinks and macarons",
@@ -23089,6 +24060,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "spring-street-mini-park": {
+      "text": "",
+      "descriptor": "0.3-acre tot-lot park at 15th Ave and E Spring St on Capitol Hill",
+      "sources": ["https://www.yearofseattleparks.com/?p=126"],
+      "writtenFor": {
+        "name": "Spring Street Mini Park",
+        "lat": 47.6118,
+        "lng": -122.31241
+      },
+      "writtenOn": "2026-12-08"
+    },
     "spruce-cafe": {
       "text": "",
       "descriptor": "Breakfast and brunch cafe in the Paramount Hotel on Pine St, known for Benedicts",
@@ -23099,6 +24081,19 @@
         "name": "Spruce Cafe",
         "lat": 47.61308,
         "lng": -122.33353
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "spruce-street-mini-park": {
+      "text": "In 2023 the city renovated this small Central District park with new play equipment picked through a community design process. It also added a mural by artists Ari Glass and Craig Cundiff, paid for with the city's 1% for Art funds.",
+      "descriptor": "Central District mini park at 160 21st Ave with a play area and community mural",
+      "sources": [
+        "https://parkways.seattle.gov/2023/06/16/seattle-parks-and-recreation-opens-renovated-spruce-st-mini-park/"
+      ],
+      "writtenFor": {
+        "name": "Spruce Street Mini Park",
+        "lat": 47.60311,
+        "lng": -122.30464
       },
       "writtenOn": "2026-12-08"
     },
@@ -23201,6 +24196,17 @@
         "lng": -122.3184
       },
       "writtenOn": "2026-12-07"
+    },
+    "stevens-place": {
+      "text": "",
+      "descriptor": "Shady triangle with a bench at Beacon Ave S & 17th Ave S",
+      "sources": ["https://www.yearofseattleparks.com/?p=189"],
+      "writtenFor": {
+        "name": "Stevens Place",
+        "lat": 47.57718,
+        "lng": -122.31047
+      },
+      "writtenOn": "2026-12-08"
     },
     "stevies-famous": {
       "text": "Stevie's Famous is a New York-style slice shop from the people behind Fremont's Lupo, and its original location is in Burien. This Beacon Hill spot is a second counter inside the Clock-Out Lounge music venue.",
@@ -23399,6 +24405,17 @@
         "name": "Streissguth Gardens",
         "lat": 47.6346,
         "lng": -122.32086
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "sturgus-park": {
+      "text": "",
+      "descriptor": "Wooded hillside park on Sturgus Ave S near the José Rizal Bridge",
+      "sources": [],
+      "writtenFor": {
+        "name": "Sturgus Park",
+        "lat": 47.59416,
+        "lng": -122.31499
       },
       "writtenOn": "2026-12-08"
     },
@@ -24549,6 +25566,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "terminal-102-park": {
+      "text": "A 1.2-acre Port of Seattle park on a small half-moon peninsula in the Duwamish, between West Seattle and SODO. A paved path runs along about 600 feet of shoreline lined with pleasure boats. By car you reach it by looping under the West Seattle Bridge.",
+      "descriptor": "Small Port of Seattle Duwamish shoreline park on Klickitat Way SW",
+      "sources": ["https://www.yearofseattleparks.com/?p=6"],
+      "writtenFor": {
+        "name": "Terminal 102 Park",
+        "lat": 47.56996,
+        "lng": -122.3487
+      },
+      "writtenOn": "2026-12-08"
+    },
     "terminal-18-park": {
       "text": "An unmarked, roughly one-acre public access park run by the Port of Seattle, squeezed beside the West Seattle Bridge approach on Harbor Island. It has about 310 feet of shoreline and looks out over the Duwamish and the downtown skyline while cranes unload container ships next door.",
       "descriptor": "Port of Seattle shoreline pocket park on Harbor Island, Klickitat Ave SW",
@@ -25002,6 +26030,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "the-bottom-line": {
+      "text": "",
+      "descriptor": "Seattle University campus café in the Pigott Building's PACCAR Atrium",
+      "sources": [
+        "https://www.seattleu.edu/office-directory/university-events/event-spaces/reception-spaces/"
+      ],
+      "writtenFor": {
+        "name": "The Bottom Line",
+        "lat": 47.61059,
+        "lng": -122.31853
+      },
+      "writtenOn": "2026-12-08"
+    },
     "the-burnt-coffee-co": {
       "text": "",
       "descriptor": "Interbay coffee shop pouring Ethiopian, Kenyan, Ugandan and Tanzanian beans",
@@ -25023,6 +26064,32 @@
         "lng": -122.33853
       },
       "writtenOn": "2026-09-09"
+    },
+    "the-buzz": {
+      "text": "The Buzz is a student-run coffee shop in UW's College of Built Environments, and all of its profits go to CBE student scholarships.",
+      "descriptor": "Student-run coffee shop in UW's College of Built Environments",
+      "sources": [
+        "https://intranet.be.uw.edu/facultystaff/the-buzz-coffee-catering"
+      ],
+      "writtenFor": {
+        "name": "The Buzz",
+        "lat": 47.65495,
+        "lng": -122.31251
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "the-byte-cafe": {
+      "text": "",
+      "descriptor": "Seattle University's café on the 2nd floor of Lemieux Library",
+      "sources": [
+        "https://library.seattleu.edu/spaces/study/find-a-study-space"
+      ],
+      "writtenFor": {
+        "name": "The Byte Cafe",
+        "lat": 47.60901,
+        "lng": -122.3187
+      },
+      "writtenOn": "2026-12-08"
     },
     "the-camp-west": {
       "text": "A camping-themed bar that opened in November 2022 in the old West 5 space in the Junction. Co-owner Patrick Haight previously ran Tacoma's Camp Bar, which inspired the theme. An elk head named Rocky hangs over the bar, and the charcuterie comes in a fishing tackle box called the Snacklebox.",
@@ -25713,6 +26780,17 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "the-park-at-onni-south-lake-union": {
+      "text": "Before the towers, this corner was the Seattle Times Park, a small green spot beside the newspaper's parking lot. Onni first planned to remove it, and neighbors and preservationist Peter Steinbrueck objected. A revised 2014 plan kept the park in exchange for taller buildings, and it was expanded when the complex opened in 2022.",
+      "descriptor": "Historic pocket park at the Onni towers on Denny Way, the old Seattle Times Park",
+      "sources": ["https://en.wikipedia.org/wiki/1120_Denny_Way"],
+      "writtenFor": {
+        "name": "The Park at Onni South Lake Union",
+        "lat": 47.61945,
+        "lng": -122.33481
+      },
+      "writtenOn": "2026-12-08"
+    },
     "the-pen": {
       "text": "This standing-room fan zone beside the Mariners bullpens opened in 1999 as the Bullpen Market. It was rebranded before the 2011 season with celebrity-chef concessions. Fans can watch relievers warm up up close, and since 2019 it opens early with pregame happy hour specials.",
       "descriptor": "Bullpen-side food and drink area in the outfield at T-Mobile Park",
@@ -26257,6 +27335,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "thomas-street-mini-park": {
+      "text": "",
+      "descriptor": "Grassy corner mini park at Bellevue Ave E and E Thomas St on Capitol Hill",
+      "sources": ["https://www.yearofseattleparks.com/?p=360"],
+      "writtenFor": {
+        "name": "Thomas Street Mini Park",
+        "lat": 47.62103,
+        "lng": -122.32626
+      },
+      "writtenOn": "2026-12-08"
+    },
     "thomas-street-warehouse": {
       "text": "",
       "descriptor": "Brick-walled South Lake Union bar and grill on Thomas St with burgers and DJs",
@@ -26267,6 +27356,17 @@
         "name": "Thomas Street Warehouse",
         "lat": 47.62075,
         "lng": -122.33924
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "thorndyke-park": {
+      "text": "",
+      "descriptor": "1.4-acre grassy patch with tall trees at Thorndyke Ave W, SE Magnolia",
+      "sources": ["https://www.yearofseattleparks.com/?p=368"],
+      "writtenFor": {
+        "name": "Thorndyke Park",
+        "lat": 47.63501,
+        "lng": -122.39017
       },
       "writtenOn": "2026-12-08"
     },
@@ -26321,6 +27421,19 @@
       },
       "writtenOn": "2026-12-07"
     },
+    "thyme-patch-park": {
+      "text": "From the sidewalk this tiny Ballard park looks like someone's front yard set between two older homes. A winding path leads past a Master Gardener demonstration garden at the front to 15 P-Patch community garden plots at the back.",
+      "descriptor": "Tiny Ballard garden park on NW 58th St with P-Patch plots",
+      "sources": [
+        "https://www.yearofseattleparks.com/2010/03/24/thyme-patch-park/"
+      ],
+      "writtenFor": {
+        "name": "Thyme Patch Park",
+        "lat": 47.67072,
+        "lng": -122.3952
+      },
+      "writtenOn": "2026-12-08"
+    },
     "ti22": {
       "text": "",
       "descriptor": "Thai restaurant on 4th Ave in Belltown",
@@ -26351,6 +27464,17 @@
         "name": "Tiger Sugar",
         "lat": 47.60894,
         "lng": -122.33828
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "tikvahs-garden": {
+      "text": "An outdoor classroom on the UW Fisheries lawn by Wallace Hall, made in memory of Tikvah Weiner, a Program on the Environment administrator who had asked that the area be used for student learning. A landscape architecture design-build studio and students planned it for spring 2017, with a rain garden and native and culturally significant plants.",
+      "descriptor": "9,000 sq ft UW teaching garden with a rain garden near Wallace Hall",
+      "sources": ["https://csf.uw.edu/node/712"],
+      "writtenFor": {
+        "name": "Tikvah's Garden",
+        "lat": 47.65292,
+        "lng": -122.31569
       },
       "writtenOn": "2026-12-08"
     },
@@ -26750,6 +27874,17 @@
         "lng": -122.35083
       },
       "writtenOn": "2026-12-07"
+    },
+    "tribal-elder-bernice-white-place": {
+      "text": "",
+      "descriptor": "Small West Seattle green space named for tribal elder Bernice White",
+      "sources": [],
+      "writtenFor": {
+        "name": "Tribal Elder Bernice White Place",
+        "lat": 47.57146,
+        "lng": -122.35547
+      },
+      "writtenOn": "2026-12-08"
     },
     "trolley-hill-park": {
       "text": "The park is named for a streetcar line that once ran along 5th Avenue N up Queen Anne Hill. It has a P-Patch community garden, an entrance framed by stone pillars with wood carvings, and a link to the Northeast Queen Anne Greenbelt.",
@@ -27190,6 +28325,20 @@
         "name": "University of Washington Golf Driving Range",
         "lat": 47.65974,
         "lng": -122.29776
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "university-playground": {
+      "text": "A 1913 city archives photo labels this spot the 'first fenced playground.' Today its best-known feature is Richard Beyer's 1982 sculpture 'Sasquatch Pushing Over a House', an aluminum Bigfoot shoving a house frame at NE 50th St and 9th Ave NE, commissioned by Seattle Parks.",
+      "descriptor": "U District park with the 'Sasquatch Pushing Over a House' sculpture",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sasquatch_Pushing_Over_a_House",
+        "https://courses.washington.edu/hstaa208/exhibits/show/block-52/past-and-future"
+      ],
+      "writtenFor": {
+        "name": "University Playground",
+        "lat": 47.66443,
+        "lng": -122.31931
       },
       "writtenOn": "2026-12-08"
     },
@@ -28119,6 +29268,84 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "waterway-15": {
+      "text": "Hidden next to Ivar's Salmon House on the Burke-Gilman Trail, this pocket park is a 1993 public artwork by Elizabeth Conner celebrating Lake Union's maritime past. Historic Seattle photos are set into its stones, and its 16-foot bench is shaped like a wooden boat under construction, built by Dick Wagner and Carl Lind of the Center for Wooden Boats.",
+      "descriptor": "Lake Union pocket park and public artwork by Ivar's on the Burke-Gilman Trail",
+      "sources": [
+        "https://4culture.org/?p=54953",
+        "https://www.yearofseattleparks.com/?p=3338"
+      ],
+      "writtenFor": {
+        "name": "Waterway 15",
+        "lat": 47.6536,
+        "lng": -122.32456
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "waterway-18-park": {
+      "text": "This tiny 0.3-acre street-end park is a neighbor-built project. In 2010 the Friends of Waterway 18 worked with the state Department of Natural Resources and the Seattle Parks Foundation to pull invasive plants, plant natives and reshape the shoreline. It is now a popular launch for kayaks, canoes and outrigger canoes.",
+      "descriptor": "Pocket park and hand-launch beach on Lake Union's north shore, east of Gas Works",
+      "sources": ["https://www.yearofseattleparks.com/?p=3123"],
+      "writtenFor": {
+        "name": "Waterway 18 Park",
+        "lat": 47.64934,
+        "lng": -122.33152
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "waterway-19": {
+      "text": "",
+      "descriptor": "Public waterway lot on Lake Union's north shore, east side of Gas Works Park",
+      "sources": [
+        "https://wallyhood.org/2022/07/walking-wallingfords-waterways"
+      ],
+      "writtenFor": {
+        "name": "Waterway 19",
+        "lat": 47.64703,
+        "lng": -122.33313
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "waterway-21": {
+      "text": "One of Lake Union's 23 numbered waterways, shoreline parcels set aside partly so neighbors could reach the water. This one is a widened spot off Northlake Way: a deck over the steep bank with planter boxes, a simple bench and a narrow view toward Queen Anne.",
+      "descriptor": "Small Lake Union viewpoint deck off N Northlake Way",
+      "sources": [
+        "https://wallyhood.org/2022/07/walking-wallingfords-waterways"
+      ],
+      "writtenFor": {
+        "name": "Waterway 21",
+        "lat": 47.64733,
+        "lng": -122.33978
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "waterway-21-viewpoint": {
+      "text": "Lake Union has 23 numbered waterways, shoreline lots now managed by the state Department of Natural Resources. This one is a widened spot off Northlake Way with a deck, planters and a bench that give a narrow view toward Queen Anne. It has no signage, which makes it a waterway hiding in plain sight.",
+      "descriptor": "Deck and bench viewpoint off Northlake Way on north Lake Union",
+      "sources": [
+        "https://wallyhood.org/2022/07/walking-wallingfords-waterways"
+      ],
+      "writtenFor": {
+        "name": "Waterway 21 Viewpoint",
+        "lat": 47.64735,
+        "lng": -122.33976
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "waterway-22": {
+      "text": "A shoreline lot on the Wallingford–Fremont line that was once an overgrown city right-of-way, with blackberry hiding a steep slope down to the lake. In 2015 Friends of North Lake Union proposed clearing it and replanting with natives. By 2022 a neighborhood tour found it small but well landscaped, with plantings and paths leading to the water.",
+      "descriptor": "Small landscaped shoreline lot next to Ivar's on north Lake Union",
+      "sources": [
+        "https://wallyhood.org/2015/03/47384",
+        "https://wallyhood.org/2022/07/walking-wallingfords-waterways"
+      ],
+      "writtenFor": {
+        "name": "Waterway 22",
+        "lat": 47.64803,
+        "lng": -122.34268
+      },
+      "writtenOn": "2026-12-08"
+    },
     "waz": {
       "text": "An intimate kaiseki restaurant with counter seating on Cedar Street in Belltown, near the Space Needle. The menu changes every month and usually runs to about eight courses, and the signature dish is deep-fried sesame tofu.",
       "descriptor": "Kaiseki tasting-menu restaurant on Cedar St in Belltown",
@@ -28172,6 +29399,20 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "wedgwood-square": {
+      "text": "Wedgwood's first official park after Dahl Field, this tiny triangle was set aside by developer Albert Balch in the neighborhood's original 1941 plat. A boulder placed here recalls Wedgwood Rock, the glacial erratic a few blocks away. The neighborhood's name was chosen by Mrs. Balch, reflecting her interest in ceramics and Josiah Wedgwood's English pottery.",
+      "descriptor": "Tiny triangular traffic-island park at 31st Ave NE and NE 82nd St",
+      "sources": [
+        "https://www.seattle.gov/parks/allparks/wedgwood-square",
+        "https://wedgwoodinseattlehistory.com/2012/03/15/parks-in-wedgwood/"
+      ],
+      "writtenFor": {
+        "name": "Wedgwood Square",
+        "lat": 47.68821,
+        "lng": -122.29476
+      },
+      "writtenOn": "2026-12-08"
+    },
     "werise-wines": {
       "text": "Founded by former tech worker Jamila Conley, WeRise pours bottles from women-, BIPOC- and queer-owned producers, many hard to find in stores. The name comes from Maya Angelou's poem \"Still I Rise,\" and the bar hosts events like the Dream Show Cabaret.",
       "descriptor": "Wine bar on 2nd Ave in downtown Seattle, with bottles to take home",
@@ -28196,6 +29437,19 @@
         "name": "West Bay",
         "lat": 47.58344,
         "lng": -122.37456
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "west-ewing-mini-park": {
+      "text": "",
+      "descriptor": "Small park with Ship Canal views near Seattle Pacific University",
+      "sources": [
+        "https://www.yearofseattleparks.com/2010/01/28/west-ewing-mini-park/"
+      ],
+      "writtenFor": {
+        "name": "West Ewing Mini Park",
+        "lat": 47.65203,
+        "lng": -122.36043
       },
       "writtenOn": "2026-12-08"
     },
@@ -28436,6 +29690,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "williams-place": {
+      "text": "",
+      "descriptor": "Pocket park and bus stop plaza at 15th Ave E and E John St, Capitol Hill",
+      "sources": ["https://www.seattle.gov/parks/allparks/williams-place"],
+      "writtenFor": {
+        "name": "Williams Place",
+        "lat": 47.61981,
+        "lng": -122.31315
+      },
+      "writtenOn": "2026-12-08"
+    },
     "willmotts-ghost": {
       "text": "James Beard Award winner Renee Erickson's Italian restaurant sits on the ground floor of Amazon's glass Spheres, beneath a three-story indoor jungle, and serves Roman-style pizza al taglio with aperitivo cocktails. The name comes from a thistle-like flower named after the Victorian horticulturalist Ellen Willmott, a nod to the plants growing overhead.",
       "descriptor": "Renee Erickson's Roman pizza al taglio spot inside the Amazon Spheres",
@@ -28540,6 +29805,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "womens-fastpitch-softball-building": {
+      "text": "Home of Washington Huskies softball, the stadium east of Husky Stadium opened on April 8, 1994, with a game against Willamette. It seats 1,500, bleachers add about 500 more, and it has hosted NCAA regionals as recently as 2023.",
+      "descriptor": "UW's Husky Softball Stadium beside Husky Stadium, opened 1994",
+      "sources": ["https://en.wikipedia.org/wiki/Husky_Softball_Stadium"],
+      "writtenFor": {
+        "name": "Women's Fastpitch Softball Building",
+        "lat": 47.65068,
+        "lng": -122.29997
+      },
+      "writtenOn": "2026-12-08"
+    },
     "wonder-ethiopian-restaurant-sport-bar": {
       "text": "",
       "descriptor": "Ethiopian restaurant and sports bar on S Jackson St in the Central District",
@@ -28574,6 +29850,20 @@
         "name": "Woodland Coffee",
         "lat": 47.66779,
         "lng": -122.37515
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "woodland-garden": {
+      "text": "A small valley inside the Washington Park Arboretum that holds the Arboretum's prized collection of more than 70 Japanese maple varieties. Two small ponds joined by a seasonal stream sit under tall native conifers, and fall is when the maples are at their best.",
+      "descriptor": "Japanese maple valley in the Washington Park Arboretum",
+      "sources": [
+        "https://arboretumfoundation.org/?p=12839",
+        "https://botanicgardens.uw.edu/washington-park-arboretum/plants/"
+      ],
+      "writtenFor": {
+        "name": "Woodland Garden",
+        "lat": 47.63806,
+        "lng": -122.29584
       },
       "writtenOn": "2026-12-08"
     },
@@ -28713,6 +30003,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "yale-avenue-north-street-end": {
+      "text": "One of Seattle's 140-plus shoreline street ends, where a city street runs out at the water and the right-of-way becomes public shore access. This one, #85, is a quiet leafy spot with a bench on Lake Union's south shore, and it sits on the seven-mile Cheshiahud Lake Union Loop.",
+      "descriptor": "Leafy shoreline street end with a bench on Lake Union's south shore",
+      "sources": [
+        "https://www.theurbanist.org/2025/10/11/seattle-street-ends-south-lake-union/"
+      ],
+      "writtenFor": {
+        "name": "Yale Avenue North Street End",
+        "lat": 47.6295,
+        "lng": -122.33143
+      },
+      "writtenOn": "2026-12-08"
+    },
     "yalla": {
       "text": "Chef Taylor Cheney, formerly of La Bête and Mistral Kitchen, ran Yalla as a pop-up before settling in 2019 into a walk-up window on Capitol Hill's E Olive Way, the former Tortas Condesa space. It serves Lebanese saj flatbread wraps and dishes inspired by Egypt, Palestine and Lebanon.",
       "descriptor": "Walk-up window for Middle Eastern saj wraps on E Olive Way",
@@ -28790,6 +30093,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "yesler-terrace-pocket-park": {
+      "text": "The first of three pocket parks the Seattle Housing Authority had to build as a public benefit of the Yesler Terrace redevelopment. The city required each one to be at least 12,000 square feet. Its design was reworked to run along the whole E Fir St frontage for more sun and an opening onto Broadway.",
+      "descriptor": "Pocket park on E Fir St between Broadway and 10th Ave in Yesler Terrace",
+      "sources": [
+        "https://www.seattle.gov/documents/Departments/OPCD/DesignCommission/YeslerTerracePocketPark/SeattleDesignCommission-2015.05.07YeslerTerracePocketParkminutes.pdf"
+      ],
+      "writtenFor": {
+        "name": "Yesler Terrace Pocket Park",
+        "lat": 47.60252,
+        "lng": -122.32007
+      },
+      "writtenOn": "2026-12-08"
+    },
     "yeti-bar": {
       "text": "The street-level sister bar to Annapurna Cafe, the Nepali restaurant in the basement below on Broadway. It pours alcoholic slushies alongside Nepali, Tibetan and Indian snacks.",
       "descriptor": "Bar upstairs from Annapurna Cafe on Broadway, Capitol Hill",
@@ -28812,6 +30128,28 @@
         "name": "Yoksod",
         "lat": 47.63592,
         "lng": -122.32599
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "york-park": {
+      "text": "The park sits on the former site of Seattle City Light's York Substation, named for the subdivision it served. The York in question was a lawyer who came to Seattle in 1871 and became King County probate judge. He later moved to California and served as a Los Angeles County district attorney and Superior Court judge.",
+      "descriptor": "Small neighborhood park with a lawn, picnic table and one big tree",
+      "sources": ["https://www.seattle.gov/parks/allparks/york-park"],
+      "writtenFor": {
+        "name": "York Park",
+        "lat": 47.57047,
+        "lng": -122.29557
+      },
+      "writtenOn": "2026-12-08"
+    },
+    "york-playground": {
+      "text": "The playground shares the campus of John Muir Elementary. The school opened in 1910 as York School, named for the surrounding York community in the Rainier Valley. It was renamed in 1921 when Principal Jessie Lockwood chose to honor naturalist John Muir.",
+      "descriptor": "Schoolyard park on the John Muir Elementary campus in Mount Baker",
+      "sources": ["https://www.historylink.org/file/10565"],
+      "writtenFor": {
+        "name": "York Playground",
+        "lat": 47.57287,
+        "lng": -122.29076
       },
       "writtenOn": "2026-12-08"
     },
