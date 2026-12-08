@@ -1845,7 +1845,7 @@
       "writtenOn": "2026-12-08"
     },
     "bean-espresso": {
-      "text": "Bean Espresso took over the tiny walk-up coffee window below the Casa Del Ray apartments on Broadway that was once Espresso Vivace's famed sidewalk bar. When it opened in 2025, it started out with some of the cheapest coffee on Capitol Hill.",
+      "text": "In 2025 Bean Espresso took over the tiny walk-up coffee window below the Casa Del Ray apartments on Broadway that was once Espresso Vivace's famed sidewalk bar.",
       "descriptor": "Grab-and-go espresso window at 321 Broadway E on Capitol Hill",
       "sources": [
         "https://www.capitolhillseattle.com/2025/06/that-nook-deserves-to-live-bean-espresso-revives-famed-broadway-coffee-bar"
@@ -2272,7 +2272,7 @@
       "writtenOn": "2026-09-09"
     },
     "bizarre-brewing": {
-      "text": "A brewery in Magnolia's industrial strip that The Infatuation named the best in Seattle, praising its pilsner and its fruity goses aged in cabernet franc barrels.",
+      "text": "A brewery in Magnolia's industrial strip, known for its pilsner and its fruity goses aged in cabernet franc barrels.",
       "descriptor": "Brewery taproom on 26th Ave W in Magnolia",
       "sources": ["https://theinfatuation.com/seattle/reviews/bizarre-brewing"],
       "writtenFor": {
@@ -2652,7 +2652,7 @@
       "writtenOn": "2026-12-07"
     },
     "bside-foods": {
-      "text": "A tiny corner kitchen and sister spot to neighboring Analog Coffee. Its breakfast sandwich (scallion-folded egg, Beecher's cheese, country ham and pickled daikon on an English muffin) has been called the greatest in town.",
+      "text": "A tiny corner kitchen and sister spot to neighboring Analog Coffee. Its breakfast sandwich layers scallion-folded egg, Beecher's cheese, country ham and pickled daikon on an English muffin.",
       "descriptor": "Breakfast-and-lunch counter beside Analog Coffee on E Thomas St",
       "sources": [
         "https://theinfatuation.com/seattle/reviews/b-side-foods",
@@ -5264,7 +5264,7 @@
     "dim-sum-house": {
       "text": "",
       "descriptor": "Casual Cantonese dim sum spot on Beacon Ave S in Beacon Hill",
-      "sources": ["https://www.tripadvisor.com/--d4642363.html"],
+      "sources": [],
       "writtenFor": {
         "name": "Dim Sum House",
         "lat": 47.55909,
