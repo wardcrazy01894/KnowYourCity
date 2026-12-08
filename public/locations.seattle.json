@@ -4972,20 +4972,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "cafe-three03",
-      "name": "Café Three03",
-      "lat": 47.598229,
-      "lng": -122.330076,
-      "category": "cafe",
-      "inPlay": false,
-      "fameScore": 14,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "cafe-turko",
       "name": "Café Turko",
       "lat": 47.649427,

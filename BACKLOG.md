@@ -13,16 +13,13 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       3 closures removed (Wheelie Pop Brewing, Luigi's, Great American Diner &
       Bar, which left its Junction address with a relocation announced). Batch 4
       (2026-12-07): 443 rows written, no closures confirmed. Batch 5
-      (2026-12-07): the last 110 rows written. 2452 of 2453 rows now have a
-      blurb (three hand-written after a Places lookup; Rotunda Espresso
-      collapsed into The Rotunda as a duplicate).
-- [ ] **Seattle: `cafe-three03` has no web trace and no Places listing.** Two
-      blurb research passes and a Places search around its pin (King Street
-      Station, 2026-12-07) found nothing, so it has probably closed. Confirm
-      and mark closed in the fame cache (pin the day first). The same lookup
-      found `wild-child-burger` and `gangnam-burger` at their pins but marked
-      temporarily closed, so recheck both on the next status pass;
-      `xing-long` is operating.
+      (2026-12-07): the last 110 rows written. All 2452 rows now have a blurb (three
+      hand-written after a Places lookup; Rotunda Espresso collapsed into The
+      Rotunda as a duplicate; Café Three03 removed as presumed closed).
+- [ ] **Seattle: recheck `wild-child-burger` and `gangnam-burger`.** A Places
+      lookup on 2026-12-07 found both at their pins but marked temporarily
+      closed. Recheck on the next status pass and mark closed in the fame
+      cache if they have not reopened (pin the day first).
 - [ ] **Seattle: status-check 78 benched rows the blurb research flagged.** A
       listing or the chain's own location list suggests each may be closed,
       renamed or moved; none was verified, so all stay in the dataset (benched,

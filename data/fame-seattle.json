@@ -3591,13 +3591,13 @@
   },
   {
     "id": "cafe-three03",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 14,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "open small cafe inside King Street Station, minimal local fame"
+    "statusNote": "CLOSED (presumed): two blurb research passes found no web trace and a Places search around its pin at King Street Station found no listing (2026-12-07); removed at the owner's direction"
   },
   {
     "id": "cafe-turko",
