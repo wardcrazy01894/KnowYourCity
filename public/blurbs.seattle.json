@@ -2685,7 +2685,7 @@
       "writtenOn": "2026-12-08"
     },
     "berry-much-downtown": {
-      "text": "A small Seattle-owned açaí shop that opened across from Roosevelt High School in November 2024 before adding downtown outposts. Its owners say all of their ingredients are organic.",
+      "text": "A downtown outpost of a small Seattle-owned açaí shop that first opened across from Roosevelt High School in November 2024. Its owners say all of their ingredients are organic.",
       "descriptor": "Açaí bowl and smoothie café on Western Ave near Pike Place",
       "sources": [
         "https://www.berrymuch.net/locations-1",
@@ -4149,8 +4149,8 @@
       "writtenOn": "2026-09-09"
     },
     "caffe-ladro-ballard": {
-      "text": "An outpost of Caffe Ladro, the local chain Jack Kelly and Bob Ohly started on Upper Queen Anne in 1994. 'Ladro' is Italian for 'coffee thief.' The company says the first cafe opened near a coffee giant and set out to steal hearts with better beans and pastries.",
-      "descriptor": "Caffe Ladro espresso cafe on California Ave SW in West Seattle",
+      "text": "Ballard outpost of Caffe Ladro, the local chain Jack Kelly and Bob Ohly started on Upper Queen Anne in 1994. 'Ladro' is Italian for 'coffee thief.' The company says the first cafe opened near a coffee giant and set out to steal hearts with better beans and pastries.",
+      "descriptor": "Caffe Ladro espresso cafe on NW Market St in Ballard",
       "sources": [
         "https://en.wikipedia.org/wiki/Caffe_Ladro",
         "https://caffeladro.com/pages/about-us"
@@ -20899,7 +20899,7 @@
     "ravenna-park-triangle": {
       "text": "",
       "descriptor": "Small triangular pocket of green in the Ravenna neighborhood",
-      "sources": ["https://www.wikipedia.org/wiki/Ravenna,_Seattle"],
+      "sources": [],
       "writtenFor": {
         "name": "Ravenna Park Triangle",
         "lat": 47.66817,
@@ -22191,7 +22191,7 @@
       "writtenOn": "2026-12-08"
     },
     "sbqwa-park-and-shoreline-habitat": {
-      "text": "Its Lushootseed name, sbəq̓ʷaʔ, means great blue heron. The site sits near c̓əqas, where the original Duwamish River split into two channels. It held a King County sewage plant (1940–68) and then a Port cargo terminal (1987–95). Today it has restored marsh and what the Port calls probably the best small-boat launch on the Lower Duwamish.",
+      "text": "Its Lushootseed name, sbəq̓ʷaʔ, means great blue heron. The site sits near c̓əqas, where the original Duwamish River split into two channels. It held a King County sewage plant (1940–68) and then a Port cargo terminal (1987–95). Today it has restored marsh and a small-boat launch on the Lower Duwamish.",
       "descriptor": "Port of Seattle Duwamish shoreline park and boat launch on Diagonal Ave S",
       "sources": [
         "https://www.portseattle.org/places/terminal-108-park-diagonal-avenue-public-access"

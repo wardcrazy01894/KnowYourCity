@@ -15,11 +15,6 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       (2026-12-07): 443 rows written, no closures confirmed. Batch 5
       (2026-12-07): the last 110 rows written. 2450 of 2454 rows now have a
       blurb.
-- [ ] **Seattle: `caffe-ladro-ballard` is named for the wrong neighborhood.**
-      The row is called "Caffe Ladro - Ballard" but its pin reverse-geocodes
-      to 2240 California Ave SW in West Seattle. The blurb describes the pin;
-      the display name still needs correcting (pin the day first). Benched, so
-      it cannot appear in a lineup meanwhile.
 - [ ] **Seattle: four benched rows with no web trace.** `xing-long`,
       `wild-child-burger`, `cafe-three03` and `gangnam-burger` came back empty
       from two blurb research passes: no listing, site or press mention was
