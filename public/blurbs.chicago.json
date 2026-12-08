@@ -1937,7 +1937,7 @@
     },
     "big-joes": {
       "text": "Big Joe's is best known for its Friday-night turtle races: a new heat starts about every 15 minutes, buying pitchers earns you race tickets, the winner's backer gets a T-shirt and the last-place turtle's backer gets a free beer.",
-      "descriptor": "Carpeted Ravenswood Manor dive bar with pool and darts, home of Friday turtle races",
+      "descriptor": "Carpeted dive bar on W Foster Ave with pool and darts, home of Friday turtle races",
       "sources": [
         "https://chibarproject.com/reviews/bigjoes/",
         "https://theinfatuation.com/chicago/reviews/big-joes"
@@ -5720,9 +5720,7 @@
     "cupitol-coffee-eatery": {
       "text": "",
       "descriptor": "All-day European-style café and bakery in Streeterville",
-      "sources": [
-        "https://www.chicagofoodmagazine.com/news/cupitol-coffee-eatery-opening-third-location-in-west-loop-in-june"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Cupitol - Streeterville",
         "lat": 41.89092,
@@ -6701,9 +6699,7 @@
     "east-of-edens": {
       "text": "",
       "descriptor": "Greek carry-out on N. Cicero Ave in Forest Glen: kebabs, gyros, lemon rice",
-      "sources": [
-        "https://overlookmaps.com/places/east-of-eden-carry-outs-chicago-5529822977766413"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "East of Edens",
         "lat": 41.99709,
@@ -9988,7 +9984,7 @@
       "writtenOn": "2026-12-08"
     },
     "healthy-substance": {
-      "text": "Patricia González, originally from Guadalajara, opened this all-vegan Mexican kitchen in 2018. Her husband, Don Camerino González, founded Taquería Los Comales. In 2020 Yelp ranked it No. 57 on its list of the top 100 U.S. restaurants.",
+      "text": "Patricia González, originally from Guadalajara, opened this all-vegan Mexican kitchen in 2018. Her husband, Don Camerino González, founded Taquería Los Comales.",
       "descriptor": "All-vegan Mexican restaurant on W Archer Ave in Garfield Ridge, since 2018",
       "sources": [
         "https://southsideweekly.com/best-mexican-vegan-restaurant-healthy-substance/"
@@ -11748,7 +11744,7 @@
       "writtenOn": "2026-12-08"
     },
     "kama-bistro": {
-      "text": "KAMA serves modern Indian food, putting traditional recipes into a contemporary setting. It was founded by Vikram, Agnes and Hall of Fame chef Manmohan Singh, also runs locations in Wicker Park and La Grange, and lists a Michelin Bib Gourmand.",
+      "text": "KAMA serves modern Indian food, putting traditional recipes into a contemporary setting. It was founded by Vikram, Agnes and chef Manmohan Singh, and also runs locations in Wicker Park and La Grange.",
       "descriptor": "Modern Indian restaurant on W Randolph St's West Loop restaurant row",
       "sources": [
         "https://www.kamabistro.com/",
@@ -12882,10 +12878,9 @@
       "writtenOn": "2026-12-08"
     },
     "las-mananitas": {
-      "text": "Jose Guzman and partner Elio Solis ran this Northalsted Mexican spot together for more than 40 years. It's best known for its margaritas.",
+      "text": "",
       "descriptor": "Longtime Mexican restaurant on N. Halsted in Northalsted, known for margaritas",
       "sources": [
-        "https://www.warrencemetery.com/obituaries/jose-guzman",
         "https://www.timeout.com/chicago/restaurants/las-mananitas-mexican-restaurant"
       ],
       "writtenFor": {
@@ -13315,9 +13310,7 @@
     "lindo-guadalajara": {
       "text": "",
       "descriptor": "Mexican restaurant on N. Clark St in Uptown",
-      "sources": [
-        "https://www.eatorbeat.com/chicago/lindo-guadalajara-1954568/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Lindo Guadalajara",
         "lat": 41.9688,
@@ -14561,9 +14554,7 @@
     "mayflower": {
       "text": "",
       "descriptor": "Chinese-American takeout and dine-in spot on N. Pulaski Rd in Mayfair",
-      "sources": [
-        "https://foodboss.com/chicago-il/mayflower-chinese-restaurant-5240-n-pulaski-rd-chicago-delivery"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Mayflower",
         "lat": 41.97682,
@@ -15418,7 +15409,7 @@
     "morse-gyros": {
       "text": "",
       "descriptor": "Late-night gyros and sandwich counter on W Morse Ave in Rogers Park",
-      "sources": ["https://www.eatorbeat.com/chicago/morse-gyros-2831495"],
+      "sources": [],
       "writtenFor": {
         "name": "Morse Gyros",
         "lat": 42.00804,
@@ -16347,9 +16338,7 @@
     "odges": {
       "text": "",
       "descriptor": "Cash-only hot dog and burger stand on N. Damen Ave since 1972",
-      "sources": [
-        "https://www.novacircle.com/spots/north-america/united-states/illinois/chicago/chicago-il/odges-17af6c"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Odge's",
         "lat": 41.89507,
@@ -17400,10 +17389,7 @@
     "pier-park-mini-golf": {
       "text": "",
       "descriptor": "Seasonal 9-hole mini-golf course in Navy Pier's Pier Park amusement area",
-      "sources": [
-        "https://navypier.org/venue/play-the-park-pier-park-rides",
-        "https://gocity.com/en/chicago/attractions/navy-pier-centennial-wheel-and-ride"
-      ],
+      "sources": ["https://navypier.org/venue/play-the-park-pier-park-rides"],
       "writtenFor": {
         "name": "Pier Park Mini-Golf",
         "lat": 41.89168,
@@ -17575,10 +17561,8 @@
     },
     "pizza-capri": {
       "text": "",
-      "descriptor": "Longtime Hyde Park pizzeria on 53rd St, the Pizza Capri chain's last location",
-      "sources": [
-        "https://www.cbsnews.com/chicago/news/schneider-deli-opens-old-pizza-capri-halsted-street"
-      ],
+      "descriptor": "Longtime Hyde Park pizzeria on 53rd St",
+      "sources": [],
       "writtenFor": {
         "name": "Pizza Capri - Hyde Park",
         "lat": 41.79938,
@@ -20759,7 +20743,6 @@
       "text": "Aaron Steingold and his wife Elizabeth Abowd opened the original Steingold's deli in Irving Park in 2017. This W Grand Ave spot is a takeout-only offshoot.",
       "descriptor": "Takeout outpost of a modern Jewish deli, W Grand Ave",
       "sources": [
-        "https://whatnow.com/chicago/restaurants/steingolds-deli-expands-with-a-new-location-inside-hotel-zachary/",
         "https://blockclubchicago.org/2024/03/18/steingolds-opens-takeout-only-cafe-and-deli-in-humboldt-park/"
       ],
       "writtenFor": {
@@ -21172,9 +21155,7 @@
     "sushi-world": {
       "text": "",
       "descriptor": "BYOB all-you-can-eat sushi spot on N McCormick Blvd near Devon",
-      "sources": [
-        "https://www.foodboss.com/chicago-il/sushi-world-6251-n-mccormick-blvd-chicago-delivery"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Sushi World",
         "lat": 41.99519,
@@ -21420,9 +21401,9 @@
       "writtenOn": "2026-12-08"
     },
     "taco-pros-west-ridge": {
-      "text": "Part of Taco Pros, a Chicagoland taqueria group that began in spring 2019 in a small Oak Park storefront under the name Taco Bros, then renamed itself Taco Pros as it grew.",
+      "text": "",
       "descriptor": "Taqueria near Howard & Western, part of the local Taco Pros chain",
-      "sources": ["https://northalsted.com/business-directory/taco-pros/"],
+      "sources": [],
       "writtenFor": {
         "name": "Taco Pro's - West Ridge",
         "lat": 42.01922,
@@ -21706,9 +21687,7 @@
     "taqueria-el-ranchito": {
       "text": "",
       "descriptor": "Neighborhood Mexican taqueria on N. Milwaukee Ave in Logan Square",
-      "sources": [
-        "https://www.novacircle.com/spots/north-america/united-states/illinois/chicago/chicago-il/taqueria-el-ranchito-61c762"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Taqueria El Ranchito",
         "lat": 41.93275,
@@ -22038,8 +22017,8 @@
       "writtenOn": "2026-12-08"
     },
     "thai-pastry-restaurant": {
-      "text": "On Broadway just south of Argyle, Thai Pastry backs up its curries and noodles with the big pastry case its name promises, including mini chocolate cakes and swan-shaped cream puffs.",
-      "descriptor": "Thai restaurant with a pastry case on Broadway near Argyle in Uptown",
+      "text": "Thai Pastry backs up its curries and noodles with the big pastry case its name promises, including mini chocolate cakes and swan-shaped cream puffs.",
+      "descriptor": "Thai restaurant with a pastry case in Uptown",
       "sources": [
         "https://www.timeout.com/chicago/restaurants/thai-pastry-restaurant",
         "https://windycitytimes.com/2003/09/03/taste-38/"
