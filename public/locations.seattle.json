@@ -4972,20 +4972,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "cafe-three03",
-      "name": "Café Three03",
-      "lat": 47.598229,
-      "lng": -122.330076,
-      "category": "cafe",
-      "inPlay": false,
-      "fameScore": 14,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "cafe-turko",
       "name": "Café Turko",
       "lat": 47.649427,
@@ -12641,20 +12627,6 @@
       "lastVerified": "2026-06-17"
     },
     {
-      "id": "great-american-diner-bar",
-      "name": "Great American Diner & Bar",
-      "lat": 47.559483,
-      "lng": -122.386608,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 24,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
       "id": "great-notion",
       "name": "Great Notion",
       "lat": 47.66586,
@@ -18832,20 +18804,6 @@
       "source": "overpass",
       "attribution": "OpenStreetMap ODbL",
       "lastVerified": "2026-06-16"
-    },
-    {
-      "id": "luigis",
-      "name": "Luigi’s",
-      "lat": 47.600401,
-      "lng": -122.334397,
-      "category": "restaurant",
-      "inPlay": false,
-      "fameScore": 24,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
     },
     {
       "id": "lula-coffee",
@@ -27607,20 +27565,6 @@
       "category": "attraction",
       "inPlay": false,
       "fameScore": 18,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
-      "id": "rotunda-espresso",
-      "name": "Rotunda Espresso",
-      "lat": 47.650955,
-      "lng": -122.310785,
-      "category": "cafe",
-      "inPlay": false,
-      "fameScore": 10,
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
@@ -37578,20 +37522,6 @@
       "category": "cafe",
       "inPlay": false,
       "fameScore": 26,
-      "clue": null,
-      "photoUrl": null,
-      "source": "overpass",
-      "attribution": "OpenStreetMap ODbL",
-      "lastVerified": "2026-06-17"
-    },
-    {
-      "id": "wheelie-pop-brewing",
-      "name": "Wheelie Pop Brewing",
-      "lat": 47.665229,
-      "lng": -122.371432,
-      "category": "bar",
-      "inPlay": false,
-      "fameScore": 28,
       "clue": null,
       "photoUrl": null,
       "source": "overpass",
