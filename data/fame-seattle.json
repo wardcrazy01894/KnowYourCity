@@ -971,13 +971,13 @@
   },
   {
     "id": "great-american-diner-bar",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 24,
     "reviewCount": 505,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "American diner and bar in West Seattle's California Ave corridor, opened 2017"
+    "statusNote": "CLOSED at this address: left 4752 California Ave SW on June 30, 2026 with a relocation announced but no new address found (Westside Seattle); found during blurb research 2026-12-07"
   },
   {
     "id": "great-notion",
@@ -3591,13 +3591,13 @@
   },
   {
     "id": "cafe-three03",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 14,
     "reviewCount": 30,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "open small cafe inside King Street Station, minimal local fame"
+    "statusNote": "CLOSED (presumed): two blurb research passes found no web trace and a Places search around its pin at King Street Station found no listing (2026-12-07); removed at the owner's direction"
   },
   {
     "id": "cafe-turko",
@@ -11351,13 +11351,13 @@
   },
   {
     "id": "luigis",
-    "status": "open",
+    "status": "closed",
     "currentName": "Luigi's Italian Eatery",
     "fameScore": 24,
     "reviewCount": 105,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "Pioneer Square Italian eatery at 211 1st Ave S currently open; other Luigi's locations in Seattle have closed"
+    "statusNote": "CLOSED: Luigi's Italian Eatery in Pioneer Square closed September 19, 2026 after a rent increase (MyNorthwest); found during blurb research 2026-12-07"
   },
   {
     "id": "lukes-lobster",
@@ -14631,13 +14631,13 @@
   },
   {
     "id": "rotunda-espresso",
-    "status": "open",
-    "currentName": "",
+    "status": "renamed",
+    "currentName": "The Rotunda",
     "fameScore": 10,
     "reviewCount": 22,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "UW Health Sciences cafeteria espresso bar (The Rotunda), not an independent cafe"
+    "statusNote": "duplicate of The Rotunda (the-rotunda): the espresso bar inside the same UW Health Sciences cafe, pinned about 8 m away; collapsed at the owner's direction 2026-12-07"
   },
   {
     "id": "rough-tumble",
@@ -26671,13 +26671,13 @@
   },
   {
     "id": "wheelie-pop-brewing",
-    "status": "open",
+    "status": "closed",
     "currentName": "",
     "fameScore": 28,
     "reviewCount": 50,
     "hasWikipedia": false,
     "isNationalChain": false,
-    "statusNote": "small independent brewery in Ballard Brewery District, open with taproom and second Mill Creek location"
+    "statusNote": "CLOSED: Ballard taproom closed June 14, 2026; Dirty Couch Brewing took over 1110 NW 50th St (My Ballard, Washington Beer Blog); found during blurb research 2026-12-07"
   },
   {
     "id": "white-horse-trading-co",
