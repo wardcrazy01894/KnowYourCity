@@ -38,6 +38,19 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       batch 3: `cafe-ibex`, `cafe-urban-bakery`, `home-espresso-repair-and-cafe`, `la-cocina-y-cantina`, `migoto`, `pinto-bistro-thai-sushi-bar`, `tenoch-mexican-grill`, `the-toledo`, `tuk-tuk-thai`, `underbelly`, `batch-baking-company`, `gyro-house`, `ikiiki`, `kanpai-sushi-wine-bar`, `m-cozy-fusion-cafe`, `thai-fusion`, `viviennes-bistro`, `soulful-dishes`, `evoke-cafe-bar`, `sunrise-restaurant`, `venture-coffee`, `basil-viet-kitchen`, `cafe-goldinblack`, `caffe-vita-pioneer-square-prefontaine-place-south`, `pizza-twist`. From batch 4: `sangamam`, `seattle-grind`, `spice-king`, `the-515`, `botecco-brasil`, `bowriders-grill`, `new-china-express`, `oh-yeah-banh-mi`, `yummy-teriyaki`, `always`, `bar-house`, `blazing-grill`, `jumpin-jimmys-java`, `meat-moot`, `retro-restaurant-lounge`, `roam`, `freedom-bar-lounge`, `bentoful`, `dds-house`, `espresso-caffe-dior`, `gearhouse-coffee-shop`. Verify, then mark closed in the fame cache
       and re-run `apply-difficulty` (pin the day first).
 
+- [ ] **Chicago: status-check the benched rows the blurb research flagged.** A
+      listing or a news report suggests each may be closed, renamed or
+      mis-identified; none was verified, so all stay in the dataset (benched,
+      so never in a daily lineup). From batch 1: `montrose-saloon` (Sun-Times,
+      2026-11-20: closing after New Year's Eve 2026), `hydrate` (may now be a
+      different bar), `blue-door-kitchen-garden` and `blue-door-farm-stand`
+      (row names do not match their ids or pins), `flacos-tacos-edgewater`,
+      `tatas-tacos`, `teamo-boba-bar-river-north`,
+      `breakfast-house-old-irving-park`, `corridor-brewery-and-provisions`,
+      `savanna-restaurant-lake-view-east`. Confirmed closures get marked
+      closed in the fame cache and re-run `apply-difficulty` (pin the day
+      first).
+
 - [x] **Richmond launch follow-ups — closed 2026-12-07.** 1022 rows, 400 in
       play, a blurb on every row, flagged closures and moves resolved, Stony
       Point swept, park/golf polygons 31 of 31. One

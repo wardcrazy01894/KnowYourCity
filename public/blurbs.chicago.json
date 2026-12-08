@@ -130,7 +130,7 @@
       "writtenOn": "2026-12-08"
     },
     "a-tavola": {
-      "text": "Easy to miss because it looks like an ordinary house, this Ukrainian Village Italian spot is in fact set in an old house, and its pillowy housemade gnocchi is the dish to order, served on the back patio in summer.",
+      "text": "Easy to miss because it is set in an old house that looks like any other on the block, this Ukrainian Village Italian spot is known for its pillowy housemade gnocchi, served on the back patio in summer.",
       "descriptor": "Italian restaurant in a converted house on W Chicago Ave",
       "sources": ["https://theinfatuation.com/chicago/reviews/a-tavola"],
       "writtenFor": {
@@ -1462,7 +1462,7 @@
     "breakfast-house-lake-view": {
       "text": "",
       "descriptor": "Latin-inspired brunch spot at Ashland and Wellington",
-      "sources": ["https://www.restaurantji.com/il/chicago/breakfast-house-2/"],
+      "sources": [],
       "writtenFor": {
         "name": "Breakfast House - Lake View",
         "lat": 41.93618,
@@ -1473,9 +1473,7 @@
     "breakfast-house-lake-view-east": {
       "text": "",
       "descriptor": "Breakfast and brunch spot on N. Sheridan Rd",
-      "sources": [
-        "https://www.mapquest.com/us/illinois/breakfast-house-429844071"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Breakfast House - Lake View East",
         "lat": 41.9536,
@@ -1486,7 +1484,7 @@
     "breakfast-house-old-irving-park": {
       "text": "",
       "descriptor": "Breakfast and brunch spot on Irving Park Rd in Old Irving Park",
-      "sources": ["https://frankiapp.com/business/breakfast-house-110702.md"],
+      "sources": [],
       "writtenFor": {
         "name": "Breakfast House - Old Irving Park",
         "lat": 41.95375,
@@ -3261,9 +3259,7 @@
     "dark-matter-coffee-meddle": {
       "text": "",
       "descriptor": "Dark Matter Coffee café on Western Ave with a Muddy Waters theme",
-      "sources": [
-        "https://joe.coffee/locations/il/chicago/dark-matter-coffee-electric-mud-coffee-bar-chicago"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Dark Matter Coffee - Electric Mud Coffee Bar",
         "lat": 41.91558,
@@ -3713,9 +3709,7 @@
     "el-famous-burrito": {
       "text": "",
       "descriptor": "Mexican restaurant on N. Clark St in Rogers Park",
-      "sources": [
-        "https://forkgrade.com/chicago/el-famous-burrito-rogers-park-chicago"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "El Famous Burrito",
         "lat": 42.01045,
@@ -4377,7 +4371,7 @@
     },
     "fontanos-subs": {
       "text": "A neighborhood sub shop on Polk Street in Little Italy where regulars flock for lunch. Its signature is the Blockbuster, an Italian sub stacked with ham, salami, capicola, provolone and Swiss, topped with lettuce, tomato, oil and vinegar and hot or mild giardiniera.",
-      "descriptor": "Little Italy sub shop on W. Polk St, famous for the Blockbuster Italian sub",
+      "descriptor": "Little Italy sub shop on W. Polk St, known for the Blockbuster Italian sub",
       "sources": ["https://www.timeout.com/chicago/restaurants/fontanos-subs"],
       "writtenFor": {
         "name": "Fontano's Subs",
@@ -5770,11 +5764,9 @@
       "writtenOn": "2026-09-09"
     },
     "ida-b-wells": {
-      "text": "Richard Hunt's abstract bronze 'Light of Truth', unveiled in 2021 and about 35 feet tall, honors journalist and anti-lynching crusader Ida B. Wells. It was the first monument of its scale in Chicago to honor a Black woman leader. It stands on the former site of the Ida B. Wells Homes housing project.",
-      "descriptor": "Richard Hunt's abstract bronze monument to Ida B. Wells at 37th & Langley",
-      "sources": [
-        "https://en.wikipedia.org/wiki/The_Light_of_Truth_Ida_B._Wells_National_Monument"
-      ],
+      "text": "",
+      "descriptor": "Grave of journalist and anti-lynching crusader Ida B. Wells, Oak Woods Cemetery",
+      "sources": ["https://en.wikipedia.org/wiki/Oak_Woods_Cemetery"],
       "writtenFor": {
         "name": "Ida B. Wells",
         "lat": 41.77017,
@@ -6100,7 +6092,7 @@
       "writtenOn": "2026-09-09"
     },
     "italo-balbo-monument": {
-      "text": "Mussolini sent this ancient Roman column, taken from the ruins at Ostia, to Chicago in 1934. It honored Italo Balbo's 1933 seaplane squadron flight to the Century of Progress World's Fair. The Italian pavilion is long gone, but the column has stayed, and its fascist ties have drawn protests and calls for its removal.",
+      "text": "Mussolini sent this ancient Roman column, taken from the ruins at Ostia, to Chicago in 1934. It honored Italo Balbo's 1933 seaplane squadron flight to the Century of Progress World's Fair. The Italian pavilion is long gone, but the column has stayed.",
       "descriptor": "Ancient Roman column on a travertine base by the lakefront trail, Burnham Park",
       "sources": [
         "https://en.wikipedia.org/wiki/Balbo_Monument",
@@ -6251,9 +6243,7 @@
     "jerky-jerk-tri-taylor": {
       "text": "",
       "descriptor": "Jamaican jerk takeout window on W. Taylor St with curry goat and festival",
-      "sources": [
-        "https://startpage.mapquest.com/us/illinois/jerky-jerk-424246152"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Jerky Jerk - Tri-Taylor",
         "lat": 41.86889,
@@ -6437,10 +6427,7 @@
     "juicerx-streeterville": {
       "text": "",
       "descriptor": "Plant-based organic juice bar on E. Ontario St with cold-pressed juices and açaí",
-      "sources": [
-        "https://www.doordash.com/en-US/store/juicerx-chicago-721622/",
-        "https://spinach.guide/venues/juicerx-streeterville-7230/"
-      ],
+      "sources": ["https://spinach.guide/venues/juicerx-streeterville-7230/"],
       "writtenFor": {
         "name": "JuiceRx - Streeterville",
         "lat": 41.89313,
@@ -6523,7 +6510,7 @@
       "writtenOn": "2026-12-08"
     },
     "kanela-breakfast-club-near-north-side": {
-      "text": "Part of a local breakfast chain owned by Chris Lardakis and former Illinois state treasurer Alexi Giannoulias, with Chris's brother Peter as operating partner. Kanela grew to six Chicago locations by 2017, and the menu leans Greek, with loukoumades (Greek honey doughnuts) next to the brunch standards.",
+      "text": "Part of a local breakfast chain owned by Chris Lardakis and Alexi Giannoulias, with Chris's brother Peter as operating partner. Kanela grew to six Chicago locations by 2017, and the menu leans Greek, with loukoumades (Greek honey doughnuts) next to the brunch standards.",
       "descriptor": "Greek-accented breakfast and brunch spot in Old Town",
       "sources": [
         "https://www.dnainfo.com/chicago/20170616/wicker-park/kanela-breakfact-club-opens-division-street-chris-lardakis-peter-alexi-giannoulias/slideshow/815669",
@@ -6957,8 +6944,7 @@
       "text": "A North Side branch of Lao Sze Chuan, the Chinatown Sichuan restaurant from celebrity chef Tony Hu. It opened in fall 2012 at 4832 N. Broadway, in the former Marigold space, bringing the spicy menu to Uptown.",
       "descriptor": "Sichuan restaurant on N. Broadway in Uptown, a branch of the Chinatown original",
       "sources": [
-        "https://www.uptownupdate.com/2012/08/lao-sze-chuan-coming-to-uptown.html",
-        "https://opentable.com/r/lao-sze-chuan-uptown"
+        "https://www.uptownupdate.com/2012/08/lao-sze-chuan-coming-to-uptown.html"
       ],
       "writtenFor": {
         "name": "Lao Sze Chuan - Uptown",
@@ -7292,10 +7278,7 @@
     "little-wok-lake-view-east": {
       "text": "",
       "descriptor": "Chinese and sushi spot on N. Broadway in Lakeview, one of a small local chain",
-      "sources": [
-        "https://www.timeout.com/chicago/restaurants/little-wok",
-        "https://www.opentable.com/r/little-wok-lakeview-chicago"
-      ],
+      "sources": ["https://www.timeout.com/chicago/restaurants/little-wok"],
       "writtenFor": {
         "name": "Little Wok - Lake View East",
         "lat": 41.93901,
@@ -7720,10 +7703,7 @@
     "lyra": {
       "text": "DineAmic Hospitality opened this Greek restaurant on Fulton Market on Jan. 29, 2022, working with Greek chefs Athinagoras Kostakos and Alexis Zopas. Its menu is built around a wood-and-charcoal hearth, and the decor borrows from rural Greek landscapes.",
       "descriptor": "Greek restaurant with a wood-fired hearth on Fulton Market, opened 2022",
-      "sources": [
-        "https://whatnow.com/?p=189503",
-        "https://www.opentable.com/r/lyra-chicago"
-      ],
+      "sources": ["https://whatnow.com/?p=189503"],
       "writtenFor": {
         "name": "LÝRA",
         "lat": 41.88659,
@@ -7800,9 +7780,7 @@
     "mango-mango-dessert": {
       "text": "",
       "descriptor": "Mango dessert shop in Chinatown, known for crepe cakes and mango pancakes",
-      "sources": [
-        "https://wanderlog.com/place/details/440659/mango-mango-dessert"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Mango Mango Dessert",
         "lat": 41.85369,
@@ -8606,7 +8584,7 @@
       "writtenOn": "2026-12-08"
     },
     "montrose-saloon": {
-      "text": "A long-running Albany Park tavern where live bands regularly play the stage. Its website says it opened in 1976, but a longtime bartender says it is older and points to a photo of a bartender behind the bar in 1945. In November 2026 the owners said it would close after New Year's Eve, and a reopening is uncertain.",
+      "text": "A long-running Albany Park tavern where live bands regularly play the stage. Its website says it opened in 1976, but a longtime bartender says it is older and points to a photo of a bartender behind the bar in 1945.",
       "descriptor": "Live-music neighborhood tavern on W Montrose Ave with a family-friendly patio",
       "sources": [
         "https://chicago.suntimes.com/news/2026/11/20/its-like-our-living-room-montrose-saloon-in-albany-park-set-to-close-after-decades-long-run"
@@ -8756,10 +8734,10 @@
       "writtenOn": "2026-12-08"
     },
     "mr-submarine-west-cermak-road": {
-      "text": "Mr. Submarine is a Chicagoland chain that opened its first shop in 1975 inside the Old Chicago mall and indoor amusement park in Bolingbrook. When the mall closed in 1980, the chain moved on to standalone shops, starting in Berwyn, and grew to about 32 locations at its peak. Its old TV ads included a 1989 spot with Scottie Pippen.",
+      "text": "Mr. Submarine is a family-run Chicagoland chain that Gus Tzoumas started in Berwyn in 1975. A 1989 TV spot starring the Bulls' Scottie Pippen was among the 50 commercials it brought back for its 50th birthday in 2025.",
       "descriptor": "Local sub chain outpost on W Cermak Rd in Cicero; Italian sub is the staple",
       "sources": [
-        "https://drloihjournal.blogspot.com/2021/02/mr-submarine-chicago-style-sub-sandwiches-for-over-45-years.html",
+        "https://patch.com/illinois/oakforest/mr-submarine-celebrates-40-years-chicago",
         "https://abc7chicago.com/post/chicagos-mr-submarine-celebrating-50-years-commercials-including-scottie-pippen-ad-99-cent-subs/18124921/"
       ],
       "writtenFor": {
@@ -9052,7 +9030,7 @@
     "nori": {
       "text": "",
       "descriptor": "Sushi spot on Milwaukee Ave in West Town",
-      "sources": ["https://www.opentable.com/nori-sushi-milwaukee-ave"],
+      "sources": [],
       "writtenFor": {
         "name": "Nori - West Town",
         "lat": 41.90724,
@@ -9211,7 +9189,7 @@
       "writtenOn": "2026-09-09"
     },
     "old-jerusalem": {
-      "text": "A Middle Eastern spot on Wells Street since 1976. Its falafel sandwich has been called one of the best in Chicago, and it has no liquor license, so diners can bring their own wine at no extra fee.",
+      "text": "A Middle Eastern spot on Wells Street since 1976. It has no liquor license, so diners can bring their own wine at no extra fee.",
       "descriptor": "Middle Eastern BYOB restaurant on N Wells St in Old Town since 1976",
       "sources": [
         "https://www.frommers.com/destinations/chicago/restaurants/old-jerusalem"
@@ -9339,7 +9317,7 @@
       "writtenOn": "2026-12-08"
     },
     "osteria-via-stato": {
-      "text": "Lettuce Entertain You opened it in River North in 2004, after chef David DiGregorio and company founder Rich Melman ate their way through Italy together. The trip shaped its Italian cooking. Time Out Chicago named it the city's best Italian restaurant, and it has been featured in Gourmet, Bon Appetit and Food & Wine.",
+      "text": "Lettuce Entertain You opened it in River North in 2004, after chef David DiGregorio and company founder Rich Melman ate their way through Italy together. The trip shaped its Italian cooking.",
       "descriptor": "Lettuce Entertain You Italian osteria in River North since 2004",
       "sources": ["https://www.lettuce.com/partners/david-digregorio/"],
       "writtenFor": {
@@ -9658,11 +9636,9 @@
       "writtenOn": "2026-12-08"
     },
     "pepes-mexican-restaurant-south-side": {
-      "text": "Pepe's is a homegrown Chicago chain founded in 1967 by Mario Dovalina and Edwin Ptak. It has grown to more than 30 locations across Chicagoland and Northwest Indiana.",
+      "text": "",
       "descriptor": "Family Mexican restaurant from the local Pepe's chain in Grand Crossing",
-      "sources": [
-        "https://www.seasoned.co/store/4bba55ef-8df9-4e6c-bed4-53b97652dc3c/profile"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Pepe's Mexican Restaurant - Grand Crossing",
         "lat": 41.74346,
@@ -9882,9 +9858,7 @@
     "pita-pita-tri-taylor": {
       "text": "",
       "descriptor": "Halal Middle Eastern grill on S Seeley Ave serving shawarma wraps and plates",
-      "sources": [
-        "https://www.zabihah.com/restaurants/15eb8464-82f1-4035-b6d6-e14c3818b10d/pita-pita-mediterranean-chicago-il"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Pita Pita - Tri-Taylor",
         "lat": 41.87308,
@@ -10369,7 +10343,7 @@
       "writtenOn": "2026-09-09"
     },
     "red-apple-polish-buffet": {
-      "text": "Near the Northwest Side's Milwaukee-Devon restaurant cluster for about three decades, this Polish all-you-can-eat buffet closed for a year in the pandemic. It reopened on Aug. 14, 2021, bringing back its famous buffet.",
+      "text": "Near the Northwest Side's Milwaukee-Devon restaurant cluster for about three decades, this Polish all-you-can-eat buffet closed for a year in the pandemic. It reopened on Aug. 14, 2021, bringing back its buffet.",
       "descriptor": "Polish all-you-can-eat buffet on N. Milwaukee Ave in Norwood Park",
       "sources": [
         "https://nadignewspapers.com/red-apple-restaurant-reopening-aug-14-serving-its-famous-buffet/"
@@ -11054,11 +11028,9 @@
       "writtenOn": "2026-09-09"
     },
     "sayat-nova": {
-      "text": "An Armenian restaurant just off Michigan Avenue since 1970, named for Sayat Nova, the 18th-century Armenian troubadour known as the \"King of Songs\" whose poems Armenians still sing.",
+      "text": "",
       "descriptor": "Armenian restaurant known for grilled meats on E. Ohio St in Streeterville",
-      "sources": [
-        "https://www.tagvenue.com/us/venues/chicago/15714/sayat-nova-armenian-restaurant"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Sayat Nova",
         "lat": 41.89242,
@@ -11149,10 +11121,8 @@
     },
     "sharks-fish-and-chicken": {
       "text": "",
-      "descriptor": "Shark's Fish & Chicken fried fish and chicken carryout on E. 75th St",
-      "sources": [
-        "https://www.getsauce.com/order/site/sharks-fish-and-chicken-119-e-75th/about-us/"
-      ],
+      "descriptor": "Fried fish and chicken carryout in Bronzeville",
+      "sources": [],
       "writtenFor": {
         "name": "Shark's Fish & Chicken - Bronzeville",
         "lat": 41.80257,
@@ -11174,9 +11144,7 @@
     "sharks-fish-chicken-bronzeville": {
       "text": "",
       "descriptor": "Fried fish and chicken carryout on E. 71st St in South Shore",
-      "sources": [
-        "https://menupages.com/sharks-fish-and-chicken/1734-e-71st-st-chicago"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Shark's Fish & Chicken - South Shore",
         "lat": 41.7663,
@@ -11187,9 +11155,7 @@
     "sharks-fish-chicken-near-south-side": {
       "text": "",
       "descriptor": "Fried fish and chicken carryout on N. Halsted St, part of a Chicago chain",
-      "sources": [
-        "https://forkgrade.com/chicago/sharks-fish-chicken-chicago-15/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Shark's Fish & Chicken - Goose Island",
         "lat": 41.90472,
@@ -12113,9 +12079,7 @@
     "sushi-plus-rotary-sushi-bar": {
       "text": "",
       "descriptor": "Conveyor-belt sushi with a mini delivery train near Chinatown",
-      "sources": [
-        "https://wanderlog.com/place/details/493782/sushi-plus-rotary-sushi-bar-chinatown"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Sushi Plus Rotary Sushi Bar - Armour Square",
         "lat": 41.85349,
@@ -12344,9 +12308,7 @@
     "taco-pros-tri-taylor": {
       "text": "",
       "descriptor": "Taco shop on W. Taylor St in Tri-Taylor, part of a local Taco Pros chain",
-      "sources": [
-        "https://www.ubereats.com/store/taco-pros-taylor-street/kbHbxKT1VMaDlKgrtvni4Q"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Taco Pro's - Tri-Taylor",
         "lat": 41.86924,
@@ -12357,9 +12319,7 @@
     "taco-pros-west-town": {
       "text": "",
       "descriptor": "Taqueria on W. Chicago Ave in West Town, part of the local Taco Pros chain",
-      "sources": [
-        "https://startpage.mapquest.com/us/illinois/taco-pros-790554793"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Taco Pro's - West Town",
         "lat": 41.89578,
@@ -12444,8 +12404,7 @@
       "text": "Owner Hossein Jamali moved Tapas Valencia from west suburban Bloomingdale to the South Loop around 2009. It is a sibling of Meson Sabika in Naperville, which is housed in a 19th-century mansion.",
       "descriptor": "Spanish tapas restaurant on S. State St in the South Loop",
       "sources": [
-        "https://www.nbcchicago.com/local/a-taste-of-spain-in-the-south-loop/1894005/",
-        "https://www.opentable.com/r/tapas-valencia-chicago"
+        "https://www.nbcchicago.com/local/a-taste-of-spain-in-the-south-loop/1894005/"
       ],
       "writtenFor": {
         "name": "Tapas Valencia",
@@ -12649,9 +12608,7 @@
     "teamo-boba-bar-armour-square": {
       "text": "",
       "descriptor": "Bubble tea and dessert shop off China Place in Chinatown",
-      "sources": [
-        "https://www.mapquest.com/us/illinois/teamo-boba-bar-702320165"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Te’amo Boba Bar - Armour Square",
         "lat": 41.85352,
@@ -13811,9 +13768,7 @@
     "uni-uni-armour-square": {
       "text": "",
       "descriptor": "Bubble tea shop (fruit teas, sylvanas) on China Place in Chinatown",
-      "sources": [
-        "https://frankiapp.com/business/uni-uni-boba-china-pl-111784.md"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Uni Uni - Armour Square",
         "lat": 41.85347,
@@ -13909,10 +13864,7 @@
     "vanille-patisserie-lincoln-park": {
       "text": "Sophie Evanoff bought Vanille as a fledgling bakery in 2011 and grew it into a macaron-focused patisserie. Its Lincoln Park shop on Clark Street is one of several around the city, alongside Lakeview, Hyde Park and the French Market.",
       "descriptor": "French patisserie known for macarons on N Clark St",
-      "sources": [
-        "https://www.chicagolandchamber.org/?p=1659",
-        "https://www.toasttab.com/local/order/vanille-patisserie-clark-street-2108-n-clark-st"
-      ],
+      "sources": ["https://www.chicagolandchamber.org/?p=1659"],
       "writtenFor": {
         "name": "Vanille Patisserie - Lincoln Park",
         "lat": 41.9205,
