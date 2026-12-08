@@ -436,8 +436,8 @@
       "writtenOn": "2026-12-08"
     },
     "ada-s-mckinley": {
-      "text": "Schoolteacher Ada S. McKinley started this agency in 1919 as a club for returning Black WWI servicemen. It became the South Side Settlement House in 1926 and grew into a social-services network with more than 70 sites. McKinley died in 1952, hours after laying the cornerstone of its new Bronzeville headquarters on 34th Street.",
-      "descriptor": "Community-services agency founded in 1919",
+      "text": "Schoolteacher Ada S. McKinley started her agency in 1919 as a club for returning Black WWI servicemen. It became the South Side Settlement House in 1926 and grew into a social-services network with more than 70 sites. McKinley died in 1952, hours after laying the cornerstone of its new Bronzeville headquarters on 34th Street.",
+      "descriptor": "Bronzeville Walk of Fame plaque on King Drive honoring settlement-house founder Ada S. McKinley",
       "sources": [
         "https://en.wikipedia.org/wiki/Ada_S._McKinley",
         "https://www.adasmckinley.org/history-mission/"
@@ -1590,10 +1590,7 @@
     "arts-of-the-americas": {
       "text": "This Art Institute department holds two of the most famous American paintings: Edward Hopper's Nighthawks (Gallery 262), which the museum bought in 1942 for $3,000, and Grant Wood's American Gothic (Gallery 263), which has been in the collection since it won a medal at the museum in 1930.",
       "descriptor": "Art Institute of Chicago's American art galleries, home of Nighthawks and American Gothic",
-      "sources": [
-        "https://api.artic.edu/api/v1/artworks/111628?fields=title,gallery_title,department_title",
-        "https://en.wikipedia.org/wiki/Art_Institute_of_Chicago"
-      ],
+      "sources": ["https://en.wikipedia.org/wiki/Art_Institute_of_Chicago"],
       "writtenFor": {
         "name": "Arts of the Americas",
         "lat": 41.87892,
@@ -1602,9 +1599,9 @@
       "writtenOn": "2026-12-08"
     },
     "arts-of-the-greek-roman-byzantine-worlds": {
-      "text": "The Mary and Michael Jaharis Galleries opened in November 2012, paid for by a $10 million gift, the largest the museum had received for ancient Mediterranean and Byzantine art. They surround McKinlock Court and hold marble sculpture, Greek pottery, jewelry and Roman silver.",
+      "text": "",
       "descriptor": "Art Institute's ancient Greek, Roman and Byzantine galleries around McKinlock Court",
-      "sources": ["https://artdaily.com/news/58884/images/close.gif"],
+      "sources": [],
       "writtenFor": {
         "name": "Arts of the Greek, Roman, Byzantine Worlds",
         "lat": 41.8796,
@@ -2045,9 +2042,9 @@
       "writtenOn": "2026-09-09"
     },
     "bacinos-italian-grill": {
-      "text": "Founder Dan Bacin sold a radio station and a magazine to go all in on this Lincoln Avenue pizza shop, which bills itself as \"America's 1st Heart Healthy Pizza.\" It's best known for its spinach supreme stuffed pie.",
-      "descriptor": "Chicago stuffed-pizza shop on Lincoln Ave at Webster in Lincoln Park",
-      "sources": ["https://www.timeout.com/chicago/restaurants/bacinos"],
+      "text": "",
+      "descriptor": "Stuffed-pizza and Italian restaurant in Lincoln Park",
+      "sources": [],
       "writtenFor": {
         "name": "Bacino's Italian Grill",
         "lat": 41.93356,
@@ -7569,9 +7566,7 @@
     "coffee-lab-roasters": {
       "text": "",
       "descriptor": "Coffee shop on N Lincoln Ave in Lakeview",
-      "sources": [
-        "https://whatnow.com/chicago/restaurants/coffee-lab-evanston-closed-shifting-to-josies-coffee-this-october/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Coffee Lab & Roasters",
         "lat": 41.93329,
@@ -8477,7 +8472,7 @@
       "writtenOn": "2026-12-08"
     },
     "daniel-sotomayor-stonewall-riot": {
-      "text": "A Legacy Walk plaque on North Halsted honors Daniel Sotomayor, a political cartoonist and co-founder of the activist group ACT UP. His hundreds of cartoons in gay newspapers attacked government inaction on AIDS. He died in 1992 at 33 and was inducted onto the walk in 2022.",
+      "text": "A Legacy Walk plaque on North Halsted honors Daniel Sotomayor, a political cartoonist and member of the activist group ACT UP. His hundreds of cartoons in gay newspapers attacked government inaction on AIDS. He died in 1992 at 33 and was inducted onto the walk in 2022.",
       "descriptor": "Legacy Walk rainbow pylon on North Halsted honoring LGBTQ history",
       "sources": [
         "https://windycitytimes.com/2022/10/17/legacy-walk-marks-10th-anniversary-with-newest-dedications-hart-sarria-and-sotomayor/"
@@ -9266,7 +9261,7 @@
       "writtenOn": "2026-09-09"
     },
     "douglass-boulevard": {
-      "text": "This stretch belongs to Chicago's park boulevard system, which William Le Baron Jenney planned in 1871 to link the West Side parks. The system was listed on the National Register in 2018. At 3500 W. Douglas Blvd stands the 1927 Jewish People's Institute, a community center from the days when the boulevard was the heart of the Jewish West Side.",
+      "text": "This stretch belongs to Chicago's park boulevard system, which William Le Baron Jenney planned in 1871 to link the West Side parks. The system was listed on the National Register in 2018. At 3500 W. Douglass Blvd stands the 1927 Jewish People's Institute, a community center from the days when the boulevard was the heart of the Jewish West Side.",
       "descriptor": "Landscaped historic boulevard in North Lawndale running west from Douglass Park",
       "sources": [
         "https://en.wikipedia.org/wiki/Chicago_boulevard_system",
@@ -10104,9 +10099,7 @@
     "el-jardin": {
       "text": "",
       "descriptor": "Mexican cantina with a garden patio on Clark St near Wrigley Field",
-      "sources": [
-        "https://www.timeout.com/chicago/restaurants/el-jardin-closed"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "El Jardin",
         "lat": 41.94272,
@@ -10985,7 +10978,7 @@
     "fancy-plants-cafe": {
       "text": "",
       "descriptor": "Vegan cafe in East Lakeview, opened 2019",
-      "sources": ["https://vegnews.com/chicago-fancy-plants-closing"],
+      "sources": [],
       "writtenFor": {
         "name": "Fancy Plants Cafe",
         "lat": 41.93903,
@@ -16593,7 +16586,7 @@
       "writtenOn": "2026-12-08"
     },
     "kimchi-pop": {
-      "text": "The original location of a small Korean mini-chain (there's a second shop in Uptown). It's known for bubbling soondubu and army stews, chewy tteokbokki, crispy kimchi pancakes and a self-serve banchan station.",
+      "text": "The original location of a small Korean mini-chain. It's known for bubbling soondubu and army stews, chewy tteokbokki, crispy kimchi pancakes and a self-serve banchan station.",
       "descriptor": "Korean stew and tteokbokki spot on N. Ashland Ave in West Town",
       "sources": ["https://theinfatuation.com/chicago/reviews/kimchi-pop"],
       "writtenFor": {
@@ -18371,7 +18364,7 @@
       "writtenOn": "2026-12-08"
     },
     "little-toasted": {
-      "text": "Little Toasted is the riverside sister of the West Loop cafe Slightly Toasted, both run by sibling chefs Brenda and Omar Garcia. It works as a coffee shop, kitchen and whiskey bar all in one, with all-day sweet and savory toasts and a Juicy Lucy burger that is its best-seller.",
+      "text": "Little Toasted is the riverside sister of the West Loop cafe Slightly Toasted, from the same owners. It works as a coffee shop, kitchen and whiskey bar all in one, with all-day sweet and savory toasts and a Juicy Lucy burger that is its best-seller.",
       "descriptor": "Coffee, toast and whiskey bar on Riverside Plaza overlooking the Chicago River",
       "sources": ["https://www.timeout.com/chicago/restaurants/little-toasted"],
       "writtenFor": {
@@ -19269,8 +19262,8 @@
       "writtenOn": "2026-12-08"
     },
     "major-robert-h-lawrence": {
-      "text": "Robert H. Lawrence Jr., a Chicagoan, was the first African American chosen as an astronaut by any national space program. He was picked for the Air Force's Manned Orbiting Laboratory in 1967 but died that December in an F-104 crash at Edwards Air Force Base, before he could fly in space. His name is inscribed on a panel of Bronzeville's Victory Monument at 35th and King Drive.",
-      "descriptor": "Bronzeville tribute to astronaut Robert H. Lawrence Jr. at 35th & King Dr",
+      "text": "Robert H. Lawrence Jr., a Chicagoan, was the first African American chosen as an astronaut by any national space program. He was picked for the Air Force's Manned Orbiting Laboratory in 1967 but died that December in an F-104 crash at Edwards Air Force Base, before he could fly in space. A Bronzeville Walk of Fame plaque beside the Victory Monument at 35th and King Drive honors him.",
+      "descriptor": "Bronzeville Walk of Fame plaque for astronaut Robert H. Lawrence Jr. at 35th & King Dr",
       "sources": [
         "https://www.nasa.gov/history/robert-lawrence-first-african-american-astronaut/",
         "https://chicagocrusader.com/?p=65180"
@@ -20515,8 +20508,8 @@
       "writtenOn": "2026-12-08"
     },
     "mojo-coffee": {
-      "text": "Mojo is a New Zealand coffee chain known for flat whites and long blacks. Its first U.S. shop opened at 200 S. Wacker Dr. in Chicago's Loop in June 2017. Owner Steve Gianoutsos started the company after buying a coffee roaster and a how-to book, and his father became its master roaster.",
-      "descriptor": "New Zealand coffee chain's Loop café serving flat whites and long blacks",
+      "text": "Mojo is a New Zealand coffee chain known for flat whites and long blacks. The chain's first U.S. shop opened nearby on Wacker Drive in June 2017. Owner Steve Gianoutsos started the company after buying a coffee roaster and a how-to book, and his father became its master roaster.",
+      "descriptor": "New Zealand coffee chain's café on LaSalle St in the Loop",
       "sources": [
         "https://www.dnainfo.com/chicago/20170612/loop/mojo-coffee-opens-steve-gianoutsos-wacker-new-zealand"
       ],
@@ -21960,7 +21953,7 @@
       "writtenOn": "2026-09-09"
     },
     "north-pond-nature-sanctuary": {
-      "text": "North Pond was dug in 1881, when landscape engineer Olaf Benson extended Lincoln Park south of Fullerton with \"lawns and a lake.\" Today its roughly 10 acres of open water are lined with native plantings that draw herons and other waterfowl, and the Peggy Notebaert Nature Museum opened on its southeast corner in 1999.",
+      "text": "North Pond was dug in 1881, when landscape engineer Olaf Benson extended Lincoln Park north of Fullerton with \"lawns and a lake.\" Today its roughly 10 acres of open water are lined with native plantings that draw herons and other waterfowl, and the Peggy Notebaert Nature Museum opened on its southeast corner in 1999.",
       "descriptor": "Lincoln Park pond and nature sanctuary beside the Notebaert Nature Museum",
       "sources": [
         "https://www.dnainfo.com/chicago/20160714/lincoln-park/130-year-old-north-pond-nature-sanctuary-surrounding-park-get-revamped",
@@ -22476,7 +22469,7 @@
       "writtenOn": "2026-12-08"
     },
     "one-north-kitchen": {
-      "text": "A Michelin-recommended American spot inside the One North Wacker tower, run by owner and executive chef Laura Piper. Among its most popular dishes is a BLT risotto made with Nueske's bacon.",
+      "text": "An American spot inside the One North Wacker tower, run by owner and executive chef Laura Piper. Among its most popular dishes is a BLT risotto made with Nueske's bacon.",
       "descriptor": "American kitchen and bar in the One North Wacker tower in the Loop",
       "sources": [
         "https://www.irvinecompanyoffice.com/newsandinsights/the-recipe-for-success-with-one-north-kitchen-bars-chef-laura-piper/",
@@ -26780,7 +26773,7 @@
       "writtenOn": "2026-09-09"
     },
     "seward-park": {
-      "text": "Seward Park opened on July 4, 1908, as one of the Lincoln Park Commission's first three neighborhood parks. It is named for William H. Seward, Abraham Lincoln's Secretary of State, and its fieldhouse was designed by Prairie School architect Dwight H. Perkins. Brandon Johnson announced his 2022 campaign for mayor here and went on to win.",
+      "text": "Seward Park opened on July 4, 1908, as one of the Lincoln Park Commission's first three neighborhood parks. It is named for William H. Seward, Abraham Lincoln's Secretary of State, and its fieldhouse was designed by Prairie School architect Dwight H. Perkins.",
       "descriptor": "1908 neighborhood park with a Perkins fieldhouse on W. Elm St, Near North",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/seward-william-park",
@@ -28509,7 +28502,7 @@
       "writtenOn": "2026-12-08"
     },
     "stellas-sports-bar": {
-      "text": "Stella's is the same 935 N. Western dive also listed as Stella's Tap, and a real Stella still owns it and often pours the drinks. Local lore says the Empty Bottle got its start in this building, after its future owner put on a live show in the space.",
+      "text": "A real Stella still owns this dive and often pours the drinks. Local lore says the Empty Bottle got its start in this building, after its future owner put on a live show in the space.",
       "descriptor": "Pool-table dive bar on N. Western Ave run by its namesake, Stella",
       "sources": [
         "https://scoundrelsfieldguide.com/stellas-tap-chicago-dive-bar-review",
@@ -29954,8 +29947,7 @@
       "text": "",
       "descriptor": "Coffee roaster and cafe on W North Ave, known for empanadas and Cuban sandwiches",
       "sources": [
-        "https://www.austinweeklynews.com/2022/10/04/she-makes-the-food-he-roasts-the-beans/",
-        "https://chicago.suntimes.com/food-drink/2026/11/24/tasa-coffee-roasters-west-humboldt-park-permanently-closed-ice"
+        "https://www.austinweeklynews.com/2022/10/04/she-makes-the-food-he-roasts-the-beans/"
       ],
       "writtenFor": {
         "name": "Tasa Coffee Roasters",
@@ -32809,9 +32801,7 @@
     "tsaocaa": {
       "text": "",
       "descriptor": "Bubble tea shop with fresh-brewed loose-leaf tea and Korean fried chicken",
-      "sources": [
-        "https://depauliaonline.com/55150/artslife/boba-culture-comes-closer-to-lincoln-park"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "TSAoCAA - South Loop",
         "lat": 41.85475,
@@ -33394,8 +33384,7 @@
       "text": "This 8-ton anchor came from the third warship named Chicago, a heavy cruiser commissioned in 1945 and later converted into the guided-missile cruiser CG-11. It served in Vietnam and was decommissioned in 1980. The anchor stands as a memorial to every ship named Chicago and the people who served on them.",
       "descriptor": "Memorial anchor from the cruiser USS Chicago at Navy Pier",
       "sources": [
-        "https://chicago-outdoor-sculptures.blogspot.com/2012/07/uss-chicago-anchor.html",
-        "https://www.waymarking.com/waymarks/WM8PDB_Anchor_USS_Chicago_at_Chicago_Navy_Pier"
+        "https://chicago-outdoor-sculptures.blogspot.com/2012/07/uss-chicago-anchor.html"
       ],
       "writtenFor": {
         "name": "USS Chicago Anchor",
@@ -34275,7 +34264,7 @@
       "writtenOn": "2026-12-08"
     },
     "william-rainey-harper": {
-      "text": "William Rainey Harper was the University of Chicago's first president, serving from 1891 until he died of cancer in 1906 at age 49. He and his wife are interred in the university's Rockefeller Chapel.",
+      "text": "William Rainey Harper was the University of Chicago's first president, serving from 1891 until he died of cancer in 1906 at age 49.",
       "descriptor": "Memorial to William Rainey Harper, UChicago's founding president",
       "sources": ["https://en.wikipedia.org/wiki/William_Rainey_Harper"],
       "writtenFor": {
