@@ -7277,7 +7277,7 @@
     },
     "china-cafe": {
       "text": "",
-      "descriptor": "Chinatown restaurant on Wentworth Ave at Cermak (may be closed)",
+      "descriptor": "Chinatown restaurant on Wentworth Ave at Cermak",
       "sources": [],
       "writtenFor": {
         "name": "China Cafe",
@@ -7511,9 +7511,7 @@
     "cielo-cantina": {
       "text": "",
       "descriptor": "Cantina-style restaurant and bar inside Midway International Airport",
-      "sources": [
-        "https://www.flychicago.com/midway/eatshopmore/pages/default.aspx"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Cielo Cantina",
         "lat": 41.78581,
@@ -8316,7 +8314,7 @@
     "copper-club": {
       "text": "",
       "descriptor": "Weekday café-brasserie with cocktails and bourbon at 70 W Madison in the Loop",
-      "sources": ["https://311southwacker.com/restaurants/copper-club/"],
+      "sources": [],
       "writtenFor": {
         "name": "Copper Club",
         "lat": 41.88221,
@@ -9019,7 +9017,7 @@
       "writtenOn": "2026-12-08"
     },
     "danke": {
-      "text": "A sandwich counter from Logan Square's Table, Donkey & Stick, Danke opened in 2016 as one of the original vendors of Revival Food Hall, on the ground floor of a Daniel Burnham-designed office tower at 125 S. Clark St. It brought the restaurant's charcuterie to the Loop.",
+      "text": "A sandwich counter from Logan Square's Table, Donkey & Stick, Danke opened in 2016 as one of the original vendors of Revival Food Hall (now the Sterling Food Hall), on the ground floor of a Daniel Burnham-designed office tower at 125 S. Clark St. It brought the restaurant's charcuterie to the Loop.",
       "descriptor": "Loop sandwich counter in a food hall at 125 S. Clark St.",
       "sources": [
         "https://www.insidehook.com/chicago/revival-food-hall-best-dishes/amp",
@@ -11059,9 +11057,7 @@
     "el-plan": {
       "text": "",
       "descriptor": "Mexican taqueria on W 51st St on the Southwest Side",
-      "sources": [
-        "https://www.chicago.gov/content/dam/city/depts/bacp/PlansofOperation/planofoperation2532w51ststreet09142018.pdf"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "El Plan",
         "lat": 41.80136,
@@ -11146,10 +11142,7 @@
     "elevate-coffee": {
       "text": "",
       "descriptor": "Family-owned cafe on W Wilson Ave in Uptown, sister to the Northalsted shop",
-      "sources": [
-        "https://elevatecoffee.us/",
-        "https://northalsted.com/business-directory/elevate-coffee/"
-      ],
+      "sources": ["https://elevatecoffee.us/"],
       "writtenFor": {
         "name": "Elevate Coffee - Sheridan Park",
         "lat": 41.9652,
@@ -12980,7 +12973,7 @@
       "writtenOn": "2026-12-08"
     },
     "fred-anderson-park": {
-      "text": "Named for Chicago tenor saxophonist Fred Anderson, who ran the Velvet Lounge jazz club a few blocks away on Wabash. Fans campaigned for the name after his death in 2010.",
+      "text": "Named for Chicago tenor saxophonist Fred Anderson, who ran the Velvet Lounge jazz club nearby. Fans campaigned for the name after his death in 2010.",
       "descriptor": "Small South Loop park with a performance stage at Wabash Ave and 16th St",
       "sources": [
         "https://www.dnainfo.com/chicago/20130911/south-loop/fred-anderson-park-host-first-jazz-concert",
@@ -15524,7 +15517,7 @@
       "writtenOn": "2026-12-08"
     },
     "hemmingways-bistro": {
-      "text": "Named for Oak Park's most famous son, Ernest Hemingway, whose birthplace is just up the street. The extra \"m\" is on purpose. It's a classic French bistro tucked into the 1920s-era Write Inn building, known for escargot, cassoulet and beef Wellington.",
+      "text": "",
       "descriptor": "French bistro in Oak Park's 1920s Write Inn on Oak Park Ave",
       "sources": [
         "https://www.timeout.com/chicago/restaurants/hemmingways-bistro"
@@ -19270,7 +19263,7 @@
       "writtenOn": "2026-12-08"
     },
     "la-malinche-coffee-tea-house": {
-      "text": "This Pilsen café opened in early 2021. Block Club Chicago called it a dream come true for an owner who is a DACA recipient and a cancer survivor. It is known for café de olla and fruit-and-flower teas, including a guava punch inspired by ponche.",
+      "text": "This Pilsen café opened in early 2021. Block Club Chicago called it a dream come true for its owner. It is known for café de olla and fruit-and-flower teas, including a guava punch inspired by ponche.",
       "descriptor": "Mexican-inspired coffee and tea house on S Halsted St in Pilsen since 2021",
       "sources": [
         "https://www.timeout.com/chicago/restaurants/la-malinche-coffee-tea-house",
@@ -19833,8 +19826,8 @@
       "writtenOn": "2026-09-10"
     },
     "lashuk": {
-      "text": "Yosi Alhadif ran LaShuk Street Food as a Sunday stall at the Wicker Park Farmers Market, saying Israeli food was what he liked to eat and missed from home. He prepped in a Highland Park commercial kitchen during the week and blended the tahini and chickpeas to order at the market.",
-      "descriptor": "Israeli street-food counter serving hummus",
+      "text": "Yosi Alhadif started LaShuk Street Food as a Sunday stall at the Wicker Park Farmers Market, saying Israeli food was what he liked to eat and missed from home. He prepped in a Highland Park commercial kitchen during the week and blended the tahini and chickpeas to order at the market.",
+      "descriptor": "Israeli street-food counter in the Loop food hall at 125 S. Clark St",
       "sources": [
         "https://abc7chicago.com/hummus-wicker-park-farmer's-market-la-shuk-street-food-homemade/3794848/",
         "https://starchefs.com/on-the-ground/yosi-alhadif"
@@ -20795,7 +20788,7 @@
     "loop-tavern": {
       "text": "",
       "descriptor": "Bar and liquor store with retro exterior cladding on W Chicago Ave",
-      "sources": ["https://www.eastvillagechicago.org/2019/01/"],
+      "sources": [],
       "writtenFor": {
         "name": "Loop Tavern",
         "lat": 41.89628,
@@ -21956,9 +21949,7 @@
     "market-creations": {
       "text": "",
       "descriptor": "Breakfast-and-lunch café with a barista bar, part of a Loop-area chain",
-      "sources": [
-        "https://www.timeout.com/chicago/restaurants/market-creations-cafe-civic-opera-house"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Market Creations - West Loop",
         "lat": 41.88608,
@@ -22406,9 +22397,7 @@
     "melatte-coffee-shop": {
       "text": "",
       "descriptor": "Coffee shop on W Fullerton Ave in Logan Square with empanadas and kolaches",
-      "sources": [
-        "https://www.pulled.coffee/shop/melatte-coffee-shop-osm7784740378"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "MeLatte Coffee Shop",
         "lat": 41.92484,
@@ -23011,9 +23000,9 @@
       "writtenOn": "2026-12-08"
     },
     "modern-grill": {
-      "text": "A family-run Lakeview burger-and-breakfast spot on Halsted since 1988. Its burgers are all beef with a house spice blend, and it serves house-made hash browns and ham cut from the bone.",
+      "text": "",
       "descriptor": "Family-run diner and burger spot on N. Halsted in Lakeview since 1988",
-      "sources": ["https://northalsted.com/business-directory/modern-grill/"],
+      "sources": [],
       "writtenFor": {
         "name": "Modern Grill",
         "lat": 41.93987,
@@ -23127,7 +23116,6 @@
       "text": "Tracy Powell and Nikki Bravo founded Momentum in May 2020. Their South Loop location at 2119 S. State started as a coworking space and became a coffee shop when they pivoted during the pandemic.",
       "descriptor": "Coffee shop and coworking space on S. State St. in the South Loop",
       "sources": [
-        "https://whatnow.com/chicago/restaurants/momentum-coffee-moving-south-loop-location-down-the-road-for-may-debut/",
         "https://choosechicago.com/listing/momentum-coffee-and-coworking"
       ],
       "writtenFor": {
@@ -23465,7 +23453,7 @@
       "writtenOn": "2026-09-09"
     },
     "moonbowls": {
-      "text": "Moonbowls is a Korean-inspired bowl brand that started around 2018 as a delivery-only virtual kitchen in Chicago, then opened its first brick-and-mortar restaurant in Lincoln Park in 2022. It is owned by the restaurant group Salted.",
+      "text": "Moonbowls is a Korean-inspired bowl brand that started around 2018 as a delivery-only virtual kitchen in Chicago. It is owned by the restaurant group Salted.",
       "descriptor": "Korean-inspired bowl spot on N. Rockwell St.",
       "sources": [
         "https://www.fastcasual.com/news/moonbowls-opening-flagship-in-chicagos-lincoln-park/"
@@ -24662,7 +24650,7 @@
       "descriptor": "Art Institute sculpture garden on Michigan Ave, home to Calder's Flying Dragon",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/flying-dragon-artwork",
-        "https://wikipedia.com/wiki/Flying_Dragon_(Calder)"
+        "https://en.wikipedia.org/wiki/Flying_Dragon_(Calder)"
       ],
       "writtenFor": {
         "name": "North Garden",
@@ -26249,9 +26237,7 @@
     "peking-chinese-food": {
       "text": "",
       "descriptor": "Cheap-eats American Chinese takeout on N. Halsted St in Lakeview",
-      "sources": [
-        "https://northalsted.com/business-directory/peking-chinese-kitchen"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Peking Chinese Food",
         "lat": 41.93974,
@@ -26840,7 +26826,7 @@
       "writtenOn": "2026-12-08"
     },
     "ping-tom-natural-area": {
-      "text": "More than three acres of native prairie and wetland run along the Chicago River's South Branch, with boardwalks and a river overlook. It sits inside Ping Tom Memorial Park, which opened in 1998. Chinatown had gone without parks for two generations after building the Dan Ryan Expressway wiped out its old ones.",
+      "text": "More than three acres of native prairie and wetland run along the Chicago River's South Branch, with boardwalks and a river overlook. It sits inside Ping Tom Memorial Park, which opened in 1999. Chinatown had gone without parks for two generations after building the Dan Ryan Expressway wiped out its old ones.",
       "descriptor": "Restored prairie and wetland with river boardwalks inside Chinatown's Ping Tom Park",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/ping-tom-natural-area",
@@ -27318,7 +27304,7 @@
     "pollo-express": {
       "text": "",
       "descriptor": "Charcoal-grilled chicken counter on W Lawrence Ave, with tortillas and salsas",
-      "sources": ["https://theinfatuation.com/chicago/reviews/pollo-express"],
+      "sources": [],
       "writtenFor": {
         "name": "Pollo Express - Lincoln Square",
         "lat": 41.96863,
@@ -27947,7 +27933,7 @@
       "writtenOn": "2026-12-08"
     },
     "r-public-house": {
-      "text": "Renee Labrana, a former partner at the Glenwood Bar, opened this pub with no announcement on August 27, 2013, in the old Gruppo di Amici space on Jarvis Square. Many former Glenwood patrons turned out for the opening after her split with the Glenwood's co-owner. Today it is an official pub partner of the Chicago Fire.",
+      "text": "Renee Labrana, a former partner at the Glenwood Bar, opened this pub with no announcement on August 27, 2013, in the old Gruppo di Amici space on Jarvis Square. Many former Glenwood patrons turned out for the opening. Today it is an official pub partner of the Chicago Fire.",
       "descriptor": "Neighborhood pub on Jarvis Ave in Rogers Park",
       "sources": [
         "https://www.dnainfo.com/chicago/20130828/rogers-park/r-public-houses-surprise-opening-draws-big-crowd/slideshow/432708",
@@ -29210,9 +29196,7 @@
     "rockwell-riverfront-marina": {
       "text": "",
       "descriptor": "North Branch riverfront dock and paddle launch off Rockwell St in Avondale",
-      "sources": [
-        "https://slipstreamboating.com/marinas/il/chicago/rockwell-on-the-river/"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Rockwell Riverfront Marina",
         "lat": 41.93733,
@@ -31091,7 +31075,7 @@
     },
     "site-of-the-sauganash-hotelwigwam": {
       "text": "Mark Beaubien turned his log tavern into the Sauganash Hotel in 1831, considered Chicago's first hotel. Its dining hall briefly became the city's first commercial theater in 1837. After the hotel burned in 1851, the Wigwam convention hall went up on the same spot, and Abraham Lincoln won the Republican presidential nomination there on May 18, 1860.",
-      "descriptor": "Chicago Landmark marker at Lake St. and Wacker Dr. on the river's Wolf Point",
+      "descriptor": "Chicago Landmark marker at Lake St. and Wacker Dr., near Wolf Point",
       "sources": [
         "https://en.wikipedia.org/wiki/Sauganash_Hotel",
         "https://www.cbsnews.com/chicago/news/city-officials-rededicate-historic-plaque-lost-in-city-hall-storage"
@@ -32440,7 +32424,7 @@
       "writtenOn": "2026-12-08"
     },
     "stony-sub": {
-      "text": "This 24-hour carryout counter is the best-known home of the Gym Shoe (or 'Jim Shoe'), a South Side sub piling roast beef, gyro meat and corned beef with giardiniera and tzatziki. In 2015 it made up about 45% of weekend sandwich orders. A former owner invented it. One tall tale says a man dropped one on his shoe and ate it anyway, though the owner admits 'Dad makes up stories.'",
+      "text": "This 24-hour carryout counter is the best-known home of the Gym Shoe (or 'Jim Shoe'), a South Side sub piling roast beef, gyro meat and corned beef with giardiniera and tzatziki. In 2015 it made up about 45% of weekend sandwich orders. The shop says a former owner invented it. One tall tale says a man dropped one on his shoe and ate it anyway, though the owner admits 'Dad makes up stories.'",
       "descriptor": "24-hour sub shop on S Stony Island Ave, home of the Gym Shoe",
       "sources": [
         "https://www.dnainfo.com/chicago/20150605/avalon-park/decadent-gym-shoe-at-stony-sub-might-be-south-sides-best-sandwich-ever"
@@ -33012,10 +32996,7 @@
     "sweet-hearts-bar": {
       "text": "A late-night bar attached to Lonesome Rose's Andersonville branch, in the former Bird Cage space. Its Lover's Lounge nights have guest DJs spinning rare 1960s soul, funk and country vinyl under a psychedelic light show, and the signature food is a chorizo smashburger called the Heartbreaker.",
       "descriptor": "Late-night vinyl DJ bar next to Lonesome Rose on N Clark St, Andersonville",
-      "sources": [
-        "https://ma.to/venue/sweetheartschicago",
-        "https://whatnow.com/?p=143791"
-      ],
+      "sources": ["https://whatnow.com/?p=143791"],
       "writtenFor": {
         "name": "Sweet Hearts Bar",
         "lat": 41.97844,
@@ -34019,7 +34000,7 @@
       "writtenOn": "2026-09-09"
     },
     "taste222": {
-      "text": "A Black- and women-owned restaurant and event venue in the West Loop, serving classic American favorites with a Southern twist and hosting events of up to 250 guests.",
+      "text": "",
       "descriptor": "Southern-tinged American restaurant and event space at 222 N Canal St",
       "sources": ["https://www.choosechicago.com/listing/taste-222/62221/"],
       "writtenFor": {
@@ -34131,8 +34112,7 @@
       "text": "A Hyde Park branch of Te'amo, an AAPI women-owned boba and dessert chain that started in Chicago in 2016. This 55th Street shop, with its velvety pink walls and booths, is a regular after-school study and hangout spot for students from the nearby University of Chicago Lab School.",
       "descriptor": "Boba tea and dessert cafe on E 55th St in Hyde Park",
       "sources": [
-        "https://uhighmidway.com/29000/chicagolife/teamo-offers-welcoming-space-for-student/",
-        "https://downtownevanston.org/te-amo-boba-dessert"
+        "https://uhighmidway.com/29000/chicagolife/teamo-offers-welcoming-space-for-student/"
       ],
       "writtenFor": {
         "name": "Te’amo Boba Bar - Hyde Park",
@@ -34432,11 +34412,9 @@
       "writtenOn": "2026-09-09"
     },
     "thats-a-burger": {
-      "text": "Started as a takeout counter at 2134 E 71st Street in South Shore, where orders were taken behind bulletproof glass. A 2008 Time Out roundup named it one of Chicago's homegrown burger joints worthy of going national, recommending a fried egg on top despite the 20-minute wait.",
+      "text": "",
       "descriptor": "South Side burger takeout on Stony Island Ave",
-      "sources": [
-        "https://www.timeout.com/chicago/food-drink/burger-chains-in-chicago"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "That's a Burger",
         "lat": 41.74407,
@@ -34790,7 +34768,7 @@
     "the-booze-hound": {
       "text": "",
       "descriptor": "Dog-friendly neighborhood tavern on Chicago's Northwest Side",
-      "sources": ["https://sidewalkdog.com/b/the-booze-hound"],
+      "sources": [],
       "writtenFor": {
         "name": "The Booze Hound",
         "lat": 41.94861,
@@ -37927,7 +37905,7 @@
       "writtenOn": "2026-12-08"
     },
     "urban-rivers-floating-garden": {
-      "text": "Part of the Wild Mile, billed as the world's first floating eco-park, built by the nonprofit Urban Rivers with SOM on the Chicago River by Goose Island. Its floating habitat gives pollinators, birds, fish and turtles a home in a once-industrial channel. A huge snapping turtle spotted near the Wild Mile in 2023 went viral as \"Chonkosaurus.\"",
+      "text": "Part of the Wild Mile, a floating eco-park built by the nonprofit Urban Rivers with SOM on the Chicago River by Goose Island. Its floating habitat gives pollinators, birds, fish and turtles a home in a once-industrial channel. A huge snapping turtle spotted near the Wild Mile in 2023 went viral as \"Chonkosaurus.\"",
       "descriptor": "Floating native-plant wetland on the river channel off Goose Island",
       "sources": ["https://en.wikipedia.org/wiki/Urban_Rivers"],
       "writtenFor": {
