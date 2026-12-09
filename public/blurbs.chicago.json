@@ -270,17 +270,6 @@
       },
       "writtenOn": "2026-09-09"
     },
-    "501-belizean-cuisine": {
-      "text": "",
-      "descriptor": "Belizean restaurant near Howard St in Rogers Park",
-      "sources": [],
-      "writtenFor": {
-        "name": "501 Belizean Cuisine",
-        "lat": 42.01953,
-        "lng": -87.67447
-      },
-      "writtenOn": "2026-12-09"
-    },
     "5411-empanadas-wicker-park": {
       "text": "The name is a phone number: 54 is Argentina's country code and 11 is the city code for Buenos Aires, hometown of the three Argentine founders. The business started as a food truck, and this North Ave storefront opened in July 2014.",
       "descriptor": "Argentine empanada shop on North Ave in Wicker Park, since 2014",
@@ -3874,11 +3863,9 @@
       "writtenOn": "2026-09-09"
     },
     "binas-place": {
-      "text": "Macedonian-born Asan Memedovski first opened it in 2014 as Bina's Cafe on Lunt Avenue, naming it after his young daughter Sabina. His wife Linda did the cooking.",
+      "text": "",
       "descriptor": "Family-run cafe in West Rogers Park",
-      "sources": [
-        "https://www.dnainfo.com/chicago/20140714/west-rogers-park/binas-cafe-serves-good-food-not-junk-on-lunt-avenue-owner-says"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Bina’s Place",
         "lat": 42.01244,
@@ -11515,7 +11502,7 @@
       "writtenOn": "2026-12-08"
     },
     "earl-fatha-hines": {
-      "text": "Bronzeville Walk of Fame marker for the jazz pianist. From 1928, Hines led the house band at the Grand Terrace Cafe, a club run by Al Capone, for 12 years. Its coast-to-coast radio broadcasts made it the most broadcast band in America. In the late 1920s he also recorded classics like \"West End Blues\" with Louis Armstrong.",
+      "text": "Bronzeville Walk of Fame marker for the jazz pianist. From 1928, Hines led the house band at the Grand Terrace Cafe, a club reportedly controlled by Al Capone, for 12 years. Its coast-to-coast radio broadcasts made it the most broadcast band in America. In the late 1920s he also recorded classics like \"West End Blues\" with Louis Armstrong.",
       "descriptor": "Bronzeville Walk of Fame plaque for the jazz pianist, on King Drive",
       "sources": ["https://en.wikipedia.org/wiki/Earl_Hines"],
       "writtenFor": {
@@ -19165,7 +19152,7 @@
     },
     "jefferson-park-grill": {
       "text": "",
-      "descriptor": "Hole-in-the-wall breakfast diner on W. Gale St in Jefferson Park",
+      "descriptor": "Breakfast diner in Jefferson Park",
       "sources": [],
       "writtenFor": {
         "name": "Jefferson Park Grill",
@@ -20333,7 +20320,7 @@
       "writtenOn": "2026-12-08"
     },
     "kettlestrings-tavern": {
-      "text": "Named for the Kettlestrings family, Oak Park's first permanent settlers, who arrived in 1833 and later ran an inn near Lake Street. The area was called Kettlestrings Grove, then Oak Ridge, before it became Oak Park.",
+      "text": "It shares its name with the Kettlestrings family, Oak Park's first permanent settlers, who arrived in 1833 and later ran an inn near Lake Street. The area was called Kettlestrings Grove, then Oak Ridge, before it became Oak Park.",
       "descriptor": "Pub-fare tavern on Oak Park Ave in Oak Park",
       "sources": [
         "https://oakparkandbeyond.org/eat-drink/kettlestrings-tavern",
@@ -22737,8 +22724,8 @@
     },
     "lizzano-focacceria": {
       "text": "",
-      "descriptor": "Italian focacceria sandwich shop, a branch of the local Lizzano chain",
-      "sources": ["https://whatnow.com/?p=373477"],
+      "descriptor": "Italian focaccia sandwich shop on N Milwaukee Ave in Bucktown",
+      "sources": [],
       "writtenFor": {
         "name": "Lizzano - Bucktown",
         "lat": 41.91646,
@@ -27073,7 +27060,7 @@
     },
     "noodleverse": {
       "text": "Noodleverse started as a stall in a basement food court in Chinatown, where it served spicy beef noodle soup, cold-broth noodles and tomato-and-egg noodles. It later grew into its own standalone restaurant on Broadway in Lakeview.",
-      "descriptor": "Chinese noodle stall in a Chinatown basement food court",
+      "descriptor": "Chinese noodle spot that began as a Chinatown basement food-court stall",
       "sources": ["https://www.theinfatuation.com/chicago/reviews/noodleverse"],
       "writtenFor": {
         "name": "Noodleverse",
@@ -28867,8 +28854,7 @@
       "text": "A rock garden from the early 1930s, possibly designed by Alfred Caldwell or Jens Jensen, sat on this lakefront spot near Buena Avenue. In 1986 Greenpeace named it a peace garden, and the Park District worked with Greenpeace Great Lakes and Uptown neighbors to restore it with native plants. Peace poles stand at either end.",
       "descriptor": "Lakefront Trail rock garden with a limestone fountain at Buena Ave",
       "sources": [
-        "https://www.chicagoparkdistrict.com/parks-facilities/lincoln-park-peace-garden",
-        "https://www.waymarking.com/waymarks/WM6R98_Peace_Garden_Chicago_IL_USA"
+        "https://www.chicagoparkdistrict.com/parks-facilities/lincoln-park-peace-garden"
       ],
       "writtenFor": {
         "name": "Peace Garden",
@@ -31862,9 +31848,9 @@
       "writtenOn": "2026-12-08"
     },
     "rivers-roads": {
-      "text": "A coffee shop on Devon Ave near Loyola with a national parks and forests theme, run by Mike and Janine Waszkowski.",
-      "descriptor": "National parks-themed coffee shop on Devon Ave near Loyola, Edgewater",
-      "sources": ["https://whatnow.com/?p=442803"],
+      "text": "",
+      "descriptor": "Coffee shop on Devon Ave near Loyola, Edgewater",
+      "sources": [],
       "writtenFor": {
         "name": "Rivers & Roads",
         "lat": 41.99804,
@@ -35687,7 +35673,7 @@
     },
     "su-taqueria-el-rey-del-taco-y-sus-mariscos": {
       "text": "",
-      "descriptor": "24-hour taqueria and seafood spot on N Clark St in Rogers Park",
+      "descriptor": "Taqueria and seafood spot on N Clark St in Rogers Park",
       "sources": [
         "https://eatingtheworld.net/2016/08/23/el-rey-del-taco-our-favorite-north-clark-street-haunt/"
       ],
@@ -36339,7 +36325,7 @@
     },
     "szechuan-bistro": {
       "text": "This spicy Sichuan spot began in the basement food court of Chinatown's Richland Center, and it later opened a standalone restaurant on Halsted in Bridgeport. Fans come for green peppercorn fish, mapo tofu and dan dan noodles.",
-      "descriptor": "Sichuan counter in the Richland Center basement food court, Chinatown",
+      "descriptor": "Sichuan spot that began in the Richland Center basement food court, Chinatown",
       "sources": [
         "https://www.theinfatuation.com/chicago/reviews/szechuan-bistro-bridgeport"
       ],
@@ -38513,7 +38499,7 @@
       "writtenOn": "2026-09-10"
     },
     "the-drop-in": {
-      "text": "A River West dive bar that's the Chicago home of NADC Burger, a Texas-wagyu smashburger created by Chicago-born pro skateboarder Neen Williams and Michelin-starred chef Phillip Frankland Lee. Time Out says the burger got so popular it took over the whole concept.",
+      "text": "A River West dive bar that's the Chicago home of NADC Burger, a Texas-wagyu smashburger co-created by Chicago-born pro skateboarder Neen Williams. Time Out says the burger got so popular it took over the whole concept.",
       "descriptor": "River West dive bar on Milwaukee Ave serving NADC smashburgers",
       "sources": [
         "https://www.chicagofoodmagazine.com/news/scratch-restaurant-group-opening-nadc-burger-in-chicago-on-february-4th",
@@ -39389,7 +39375,7 @@
     },
     "the-park-bar-and-grill": {
       "text": "Co-owners Maryann and Reginald Marsh, who also run the South Loop jazz lounge M Lounge, began building this Washington Park venue as The Park Supper Club in 2019, with a city Neighborhood Opportunity Fund grant behind the project. COVID-19 stalled the work.",
-      "descriptor": "Lounge with live music and dining on E Garfield Blvd in Washington Park",
+      "descriptor": "Bar and grill on E Garfield Blvd in Washington Park",
       "sources": [
         "https://citizennewspapergroup.com/news/2021/apr/21/park-supper-club-eyes-end-month-opening/"
       ],
