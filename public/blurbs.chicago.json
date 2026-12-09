@@ -1275,7 +1275,7 @@
     },
     "altar-cafe": {
       "text": "",
-      "descriptor": "Home-goods boutique and coffee café on W. Chicago Ave, open since 2018",
+      "descriptor": "Boutique and coffee café on W. Chicago Ave",
       "sources": [],
       "writtenFor": {
         "name": "Altar Cafe",
@@ -4862,7 +4862,7 @@
       "writtenOn": "2026-12-08"
     },
     "boler-park": {
-      "text": "This park was once part of the giant Sears, Roebuck complex on Homan Avenue. When Sears moved out in the early 1990s it gave nearly two acres for parkland. Locals called it Sears Park, but in 1997 it was named for Leo Roscoe Boler Sr., an educator and real estate broker who lived in North Lawndale for nearly 50 years.",
+      "text": "This park was once part of the giant Sears, Roebuck complex on Homan Avenue. In the early 1990s Sears gave nearly two acres for parkland. Locals called it Sears Park, but in 1997 it was named for Leo Roscoe Boler Sr., an educator and real estate broker who lived in North Lawndale for nearly 50 years.",
       "descriptor": "Small playground park on the old Sears campus at Homan Square",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/boler-leo-roscoe-sr-park"
@@ -7131,7 +7131,7 @@
       "writtenOn": "2026-09-09"
     },
     "carpenter-park": {
-      "text": "This tiny Englewood playlot is named for Carpenter Street. The street honors Philo Carpenter, a pharmacist who arrived in Chicago in 1832 and became an outspoken abolitionist. The city bought the corner in 1956, built a playground on it, and handed it to the Park District in 1957.",
+      "text": "This tiny Englewood playlot is named for Carpenter Street. The street honors Philo Carpenter, a pharmacist and outspoken abolitionist. The city bought the corner in 1956, built a playground on it, and handed it to the Park District in 1957.",
       "descriptor": "Small playground park at 62nd and Carpenter in Englewood",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/carpenter-philo-park"
@@ -8751,7 +8751,7 @@
     },
     "chinese-kitchen": {
       "text": "",
-      "descriptor": "Neighborhood Chinese takeout spot in Jefferson Park on the Northwest Side",
+      "descriptor": "Chinese restaurant on N Milwaukee Ave in Jefferson Park",
       "sources": [],
       "writtenFor": {
         "name": "Chinese Kitchen - Jefferson Park",
@@ -8985,7 +8985,7 @@
     },
     "cicero-park": {
       "text": "",
-      "descriptor": "Town of Cicero park with playground and splash pad, just west of Chicago limits",
+      "descriptor": "Town of Cicero park near 34th St",
       "sources": [],
       "writtenFor": {
         "name": "Cicero Park",
@@ -9236,7 +9236,7 @@
     },
     "clark-park": {
       "text": "Before 1900 this lot was a city water-pipe yard. It became a park in 1923 and in winter its field was flooded for ice skating. The park honors John S. Clark, who was elected 30th Ward alderman in 1917 at age 25 and later served 20 years as Cook County Assessor.",
-      "descriptor": "Austin neighborhood park with fieldhouse and pool on W. Jackson Blvd",
+      "descriptor": "Austin neighborhood park with a fieldhouse on W. Jackson Blvd",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/clark-john-park"
       ],
@@ -9919,7 +9919,7 @@
     },
     "confessions": {
       "text": "",
-      "descriptor": "Neighborhood bar near 35th St and Western Ave on the Southwest Side",
+      "descriptor": "Neighborhood bar on S Western Ave in Brighton Park",
       "sources": [],
       "writtenFor": {
         "name": "Confessions",
@@ -10327,7 +10327,7 @@
       "writtenOn": "2026-12-08"
     },
     "cpd-paralyzed-officers-memorial": {
-      "text": "Chicago's first memorial to police officers who were permanently injured on duty, added to the Gold Star Families Memorial Park in 2010. Artists Julie Rotblatt-Amrany and Omri Amrany made it from five life-size bronze figures. Its design committee included officers such as Jim Mullen, who was paralyzed by a gunshot in 1996. The city's five pro sports teams raised $50,000 toward its cost.",
+      "text": "Chicago's first memorial to police officers who were permanently injured on duty, added to the Gold Star Families Memorial Park in 2010. Artists Julie Rotblatt-Amrany and Omri Amrany made it from life-size bronze figures. Its design committee included officers such as Jim Mullen, who was paralyzed by a gunshot in 1996. The city's five pro sports teams raised $50,000 toward its cost.",
       "descriptor": "Bronze tribute to injured CPD officers in the lakefront park by Soldier Field",
       "sources": [
         "https://www.police1.com/police-heroes/articles/living-with-the-sacrifice-chicago-honors-injured-officers-2PlG8bUBQmLmin3T",
@@ -12091,7 +12091,7 @@
     },
     "dr-ida-gray-nelson-rollins": {
       "text": "Honors Ida Gray, widely reported as the first African American woman dentist in the US. She graduated from the University of Michigan's dental school in 1890, moved to Chicago in 1895, and practiced for more than 30 years, treating both Black and white patients. She inspired Olive Henderson to become Chicago's second Black woman dentist.",
-      "descriptor": "Bronzeville Walk of Fame plaque on King Drive near 29th St",
+      "descriptor": "Bronzeville Walk of Fame plaque on King Drive",
       "sources": ["https://en.wikipedia.org/wiki/Ida_Gray"],
       "writtenFor": {
         "name": "Dr. Ida Gray Nelson Rollins",
@@ -15191,7 +15191,7 @@
       "writtenOn": "2026-12-09"
     },
     "forest-glen-woods-preserve": {
-      "text": "Billy Caldwell (Sauganash), the Potawatomi leader, was granted land by the U.S. government that covered today's Forest Glen. These woods along the North Branch came from Captain Hazelton's property, part of which the government reclaimed in the early 1900s. That land became the Forest Glen, Billy Caldwell, LaBagh Woods, Indian Boundary and Gompers Park preserves.",
+      "text": "Billy Caldwell (Sauganash), the Potawatomi leader, was granted land by the U.S. government that covered today's Forest Glen. These woods along the North Branch came from Captain Hazelton's property, part of which the government reclaimed in the early 1900s.",
       "descriptor": "Cook County forest preserve on the North Branch off Forest Glen Ave",
       "sources": ["https://forestglenchicago.org/history"],
       "writtenFor": {
@@ -17446,7 +17446,7 @@
     },
     "great-chicago-food-beverage-company": {
       "text": "",
-      "descriptor": "Kosher American comfort-food restaurant and caterer on Devon Ave in West Rogers Park",
+      "descriptor": "American comfort-food restaurant and caterer on Devon Ave in West Rogers Park",
       "sources": [],
       "writtenFor": {
         "name": "Great Chicago Food & Beverage Company",
@@ -18862,7 +18862,7 @@
     },
     "holloways-bar": {
       "text": "",
-      "descriptor": "Second-floor hotel lounge at 410 N Dearborn with burgers and late happy hour",
+      "descriptor": "Hotel lounge on N Dearborn St in River North",
       "sources": [],
       "writtenFor": {
         "name": "Holloway’s Bar",
@@ -19913,7 +19913,7 @@
       "writtenOn": "2026-09-09"
     },
     "inkwell": {
-      "text": "The Chicago outpost of Inkwell, a literary-themed cocktail bar that Tyler Schaeffer opened in Omaha in 2017 with partners he had worked with at a Los Angeles bar. The Omaha original is known for a stuffed Kurt Vonnegut doll at a typewriter, and its bartenders make custom drinks based on the flavors a guest likes.",
+      "text": "",
       "descriptor": "Literary-themed cocktail bar on W. Lake St. in Fulton Market",
       "sources": ["https://whatnow.com/?p=190196"],
       "writtenFor": {
@@ -20098,10 +20098,7 @@
     "irene-c-hernandez-family-picnic-grove": {
       "text": "This Forest Preserves picnic grove is named for Irene Castillo Hernandez, born in Texas in 1915 to Mexican immigrant parents. Appointed in 1974, she became the first Latina on the Cook County Board of Commissioners.",
       "descriptor": "Forest Preserves picnic grove on W. Foster Ave. on the Northwest Side",
-      "sources": [
-        "https://www.womenslproject.com/blogs/news/irene-hernandez",
-        "https://en.wikipedia.org/wiki/Draft:Irene_C._Hernandez"
-      ],
+      "sources": ["https://www.womenslproject.com/blogs/news/irene-hernandez"],
       "writtenFor": {
         "name": "Irene C. Hernandez Family Picnic Grove",
         "lat": 41.97552,
@@ -21200,7 +21197,7 @@
     },
     "john-moutoussamy": {
       "text": "This Bronzeville Walk of Fame plaque honors architect John Moutoussamy (1922–1995), a student of Mies van der Rohe at IIT. He designed the 1971 Johnson Publishing building on Michigan Ave, home of Ebony and Jet, and it is said to be the only downtown Chicago high-rise designed by an African American. He was also the first Black architect to become a partner in a major firm.",
-      "descriptor": "Bronzeville Walk of Fame sidewalk plaque on King Drive near 26th St",
+      "descriptor": "Bronzeville Walk of Fame sidewalk plaque on King Drive",
       "sources": ["https://en.wikipedia.org/wiki/John_Moutoussamy"],
       "writtenFor": {
         "name": "John Moutoussamy",
@@ -22427,7 +22424,7 @@
     },
     "krasy-taco-stop": {
       "text": "",
-      "descriptor": "Late-night Mexican taqueria on Lawrence Ave at Paulina in Ravenswood",
+      "descriptor": "Mexican taqueria on Lawrence Ave at Paulina in Ravenswood",
       "sources": [],
       "writtenFor": {
         "name": "Krasy Taco Stop",
@@ -23746,7 +23743,7 @@
     },
     "le-petit-cafe": {
       "text": "",
-      "descriptor": "Coffee counter inside Go Grocer at 820 S. Michigan Ave, across from Grant Park",
+      "descriptor": "Coffee counter at 820 S. Michigan Ave, across from Grant Park",
       "sources": [],
       "writtenFor": {
         "name": "Le Petit Cafe",
@@ -23802,7 +23799,7 @@
       "writtenOn": "2026-12-08"
     },
     "leclaire-hearst-park": {
-      "text": "Built alongside LeClaire Courts, the 1950 complex that was Chicago's first integrated low-rise public housing, this park carries two names: fur trader Antoine Le Claire, who came to Chicago in 1809, and Phoebe Apperson Hearst, mother of William Randolph Hearst, for whom the bungalow area to the south is named.",
+      "text": "Built alongside LeClaire Courts, the 1950 complex that was Chicago's first integrated low-rise public housing, this park carries two names: fur trader Antoine Le Claire, who came to Chicago in 1809, and Phoebe Apperson Hearst, mother of William Randolph Hearst, for whom the neighborhood to the south is named.",
       "descriptor": "12.5-acre Garfield Ridge park with a fieldhouse and gym on W. 44th St",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/leclaire-hearst-park"
@@ -26867,7 +26864,7 @@
       "writtenOn": "2026-12-08"
     },
     "migos-fine-foods": {
-      "text": "Started in 2024 by chef Brian Jupiter, a partner in the Pioneer Tavern Group, and Frontier chef de cuisine Azazi Morsi. Morsi was born in Algeria, and that heritage shapes the menu. The tiny 12-seat spot serves halal fried chicken and tacos, plus beignet-style doughnuts, and sells cakes and cookies from Adry's Pastries.",
+      "text": "Started in 2024 by chef Brian Jupiter, a partner in the Pioneer Tavern Group, and Frontier chef de cuisine Azazi Morsi. Morsi was born in Algeria, and that heritage shapes the menu. It was planned as a tiny 12-seat spot serving halal fried chicken and tacos, plus beignet-style doughnuts, with cakes and cookies from Adry's Pastries.",
       "descriptor": "Halal fried chicken and taco counter on Montrose Ave in Portage Park",
       "sources": [
         "https://whatnow.com/chicago/restaurants/brian-jupiter-and-azazi-morsi-will-soon-open-migos-fine-foods/"
@@ -30792,7 +30789,7 @@
     },
     "pegasus-protein": {
       "text": "",
-      "descriptor": "Plant-based smoothie and protein juice bar on N Clybourn Ave in Lincoln Park",
+      "descriptor": "Smoothie and juice bar on N Clybourn Ave in Lincoln Park",
       "sources": [],
       "writtenFor": {
         "name": "Pegasus Protein",
@@ -31397,9 +31394,9 @@
       "writtenOn": "2026-12-08"
     },
     "pilsen-art-house": {
-      "text": "A nonprofit gallery and community center that grew out of Pilsen Outpost, a gallery and shop that ran from 2013 to 2020. Artists Teresa Magaña and Pablo Ramirez co-founded it and run exhibitions, art classes and mentorship for neighborhood artists.",
-      "descriptor": "Nonprofit community art gallery in Pilsen, born from Pilsen Outpost",
-      "sources": ["https://pach.squarespace.com/about"],
+      "text": "",
+      "descriptor": "Community art space in Pilsen",
+      "sources": [],
       "writtenFor": {
         "name": "Pilsen Art House",
         "lat": 41.85606,
@@ -31827,7 +31824,7 @@
       "writtenOn": "2026-12-09"
     },
     "play-book-ultra-sports-bar": {
-      "text": "Opened in June 2011 as a family-owned sports bar, it's known for about 30 flat-screens, a 100-inch display and self-pour table beer taps.",
+      "text": "Opened in June 2011 as a family-owned sports bar, it launched with about 30 flat-screens, a 100-inch display and self-pour table beer taps.",
       "descriptor": "Big-screen sports bar on N. Milwaukee Ave at the Chicago–Niles line, since 2011",
       "sources": [
         "https://patch.com/illinois/niles/playbook-has-raised-the-sports-bar"
@@ -32743,7 +32740,7 @@
       "writtenOn": "2026-12-08"
     },
     "rafael-restaurant": {
-      "text": "Rafael's is the restaurant inside the Congress Plaza Hotel, a Michigan Avenue landmark since 1893. Its windows look out on Grant Park.",
+      "text": "Rafael's is the restaurant inside the Congress Plaza Hotel, which has stood on Michigan Avenue since 1893. Its windows look out on Grant Park.",
       "descriptor": "American comfort-food restaurant in the Congress Plaza Hotel on S Michigan Ave",
       "sources": ["https://www.congressplazahotel.com/rafaels-restaurant"],
       "writtenFor": {
@@ -33797,10 +33794,7 @@
     "river-city-marina": {
       "text": "The marina belongs to River City, Bertrand Goldberg's curving 1986 complex. Goldberg also designed Marina City, and he first pictured River City as a \"city within a city\" of 72-story towers before the Plan Commission rejected the plan and it was scaled down.",
       "descriptor": "Marina at the River City complex on the South Branch, 800 S Wells St",
-      "sources": [
-        "https://en.wikipedia.org/wiki/River_City_(building)",
-        "https://marinas.com/view/marina/16cmnl_River_City_Marina_Chicago_IL_United_States"
-      ],
+      "sources": ["https://en.wikipedia.org/wiki/River_City_(building)"],
       "writtenFor": {
         "name": "River City Marina",
         "lat": 41.87135,
@@ -36066,7 +36060,7 @@
       "writtenOn": "2026-12-08"
     },
     "simons-park": {
-      "text": "The park is named for Almira Simons Winkleman, daughter of early settlers who farmed this land; her two daughters suggested the name. Its red-brick, Second Empire-style fieldhouse from 1928 was designed by W.W. Alschlager, much like his fieldhouses at nearby Kelvyn and Riis parks.",
+      "text": "The park is named for Almira Simons Winkleman, daughter of early settlers who farmed this land; her two daughters suggested the name. Its red-brick, Second Empire-style fieldhouse from 1928 was designed by W.W. Ahlschlager, much like his fieldhouses at nearby Kelvyn and Riis parks.",
       "descriptor": "Humboldt Park neighborhood park on N. Drake Ave with a 1928 fieldhouse",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/simons-almira-park"
@@ -43638,7 +43632,7 @@
     },
     "unity-park": {
       "text": "",
-      "descriptor": "Community-made pocket park on the West Side in North Lawndale",
+      "descriptor": "Pocket park on the West Side in North Lawndale",
       "sources": [
         "https://news.wttw.com/2019/06/21/yo-yo-ma-visits-west-side-park-play-bach-plant-trees"
       ],
@@ -44025,7 +44019,7 @@
       "writtenOn": "2026-09-10"
     },
     "vigo-coffee": {
-      "text": "Vigo opened this cafe in summer 2023 where Lincoln, Racine and Diversey meet. It is known for flavored lattes like horchata and café de olla, and its menu also has some Mexican dishes. Remote workers like it for the big windows and a semi-private conference room you can book for free.",
+      "text": "Vigo opened this cafe in summer 2023 where Lincoln, Racine and Diversey meet. It is known for flavored lattes like horchata and café de olla, and its menu also has some Mexican dishes. It has big windows and a semi-private conference room that can be booked for free.",
       "descriptor": "Coffee shop with Mexican-inspired lattes at Lincoln/Racine/Diversey",
       "sources": [
         "https://globalphile.com/coffee-in-chicago/",
@@ -45283,7 +45277,7 @@
       "writtenOn": "2026-09-09"
     },
     "world-war-one-memorial": {
-      "text": "This plaque stands in UIC's Memorial Grove. On November 11, 2018, UIC marked the 100th anniversary of the armistice that ended World War I with a minute of silence, a tree planting and a memorial dedication in the grove.",
+      "text": "UIC marked the 100th anniversary of the armistice that ended World War I on November 11, 2018, with a minute of silence, a tree planting and a memorial dedication in its Memorial Grove.",
       "descriptor": "WWI memorial plaque in UIC's Memorial Grove",
       "sources": [
         "https://today.uic.edu/the-war-that-made-today/",
