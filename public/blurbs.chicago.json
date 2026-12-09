@@ -178,6 +178,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "345-gallery": {
+      "text": "Chicago police officer and art collector Corry Williams saw potential in this abandoned church and turned it into an arts space a few blocks from where he grew up. It shows work by local and international artists, including emerging ones.",
+      "descriptor": "Community art gallery in a former church on N. Kedzie, East Garfield Park",
+      "sources": ["https://fox32chicago.com/news/345-art-gallery-draft"],
+      "writtenFor": {
+        "name": "345 Gallery",
+        "lat": 41.8878,
+        "lng": -87.7061
+      },
+      "writtenOn": "2026-12-09"
+    },
     "35-east-wacker": {
       "text": "Finished in 1927 as the Jewelers Building, it had a car elevator for its first 14 years. Jewelers drove in at Lower Wacker and their cars were lifted to parking floors, so valuables never had to cross the street. Legend says Al Capone ran a speakeasy in the dome, but the Stratosphere Club there opened in 1937, long after he went to prison.",
       "descriptor": "1927 domed Jewelers Building skyscraper on Wacker Drive",
@@ -2252,6 +2263,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "athletic-field-park": {
+      "text": "The independent Irving Park District built this park in 1923–26, and it takes its name from the recreational facilities it provides. Architect Clarence Hatzfeld designed its 1926 Spanish Revival fieldhouse. In the early 1960s its old locker and game-room building became a ceramics studio, and ceramics classes are still popular today.",
+      "descriptor": "Irving Park field park with a 1926 Spanish Revival fieldhouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/athletic-field-park"
+      ],
+      "writtenFor": {
+        "name": "Athletic Field Park",
+        "lat": 41.94743,
+        "lng": -87.71703
+      },
+      "writtenOn": "2026-12-09"
+    },
     "atkins-garden": {
       "text": "Called Chicago's only medicinal garden, it has been a UIC College of Pharmacy project since 1999. It is named for pharmacist Dorothy Bradley Atkins and was made possible by her husband, Dr. Robert A. Atkins. The garden grows more than 80 medicinal plant species, and it holds a garden walk every summer.",
       "descriptor": "UIC College of Pharmacy medicinal plant garden at Wood and Polk streets",
@@ -2350,6 +2374,19 @@
         "lng": -87.6716
       },
       "writtenOn": "2026-12-08"
+    },
+    "augusta-park": {
+      "text": "The City of Chicago bought this one-acre lot in 1932, and the Park District took it over in 1957. The park is named for nearby Augusta Boulevard, which honors Augusta Carpenter, daughter of Philo Carpenter, Chicago's first druggist.",
+      "descriptor": "One-acre neighborhood park with a small fieldhouse and ball field on W. Augusta Blvd",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/augusta-carpenter-park"
+      ],
+      "writtenFor": {
+        "name": "Augusta Park",
+        "lat": 41.89855,
+        "lng": -87.73783
+      },
+      "writtenOn": "2026-12-09"
     },
     "aura-by-uvae": {
       "text": "A seasonal beach café and bar at Osterman Beach, announced in 2023 by sommelier Lindsey Anderson-Perez. She also owns Uvae Kitchen & Wine Bar in Andersonville. The menu runs to tacos, burgers and seafood, with frozen cocktails.",
@@ -2758,6 +2795,20 @@
         "lng": -87.63148
       },
       "writtenOn": "2026-12-08"
+    },
+    "baker-dining-commons": {
+      "text": "This UChicago dining hall opened in 2016 inside Jeanne Gang's Campus North Residential Commons. It is named for alumnus Frank Baker and his wife Laura Day, whose $7 million gift endows scholarships and internships for lower-income students. Each residence house has its own table.",
+      "descriptor": "UChicago dining hall at 55th & University in Studio Gang's Campus North",
+      "sources": [
+        "https://news.uchicago.edu/article/2016/03/28/campus-north-dining-commons-named-college-alumnus-frank-baker-and-laura-day",
+        "https://dining.uchicago.edu/Locations-and-Hours/Dining-Commons-Folder/Baker-Dining-Commons"
+      ],
+      "writtenFor": {
+        "name": "Baker Dining Commons",
+        "lat": 41.79444,
+        "lng": -87.59923
+      },
+      "writtenOn": "2026-12-09"
     },
     "balzekas-museum-of-lithuanian-culture": {
       "text": "Stanley Balzekas Jr. founded the museum in 1966 in a two-story building next to his family's Archer Avenue car dealership. Its aims were to keep Lithuanian culture alive and to push for Lithuanian independence. In 1986 it moved into the former Von Solbrig Hospital on Pulaski Road. It is described as the largest Lithuanian museum in the US.",
@@ -3170,6 +3221,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "bauler-park": {
+      "text": "First called Ash Park, it was renamed in 1980 for Mathias \"Paddy\" Bauler, the colorful tavern-owning politician who served as 43rd Ward alderman from 1933 to 1967. The land came to the Park District in 1970 through the Lincoln Park Urban Renewal Project.",
+      "descriptor": "Small Lincoln Park neighborhood playlot on W. Wisconsin St.",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/bauler-mathias-park"
+      ],
+      "writtenFor": {
+        "name": "Bauler Park",
+        "lat": 41.91623,
+        "lng": -87.64178
+      },
+      "writtenOn": "2026-12-09"
+    },
     "bavettes-bar-boeuf": {
       "text": "Bavette's is Hogsalt's steakhouse at 218 W. Kinzie in River North, done up in jazz-era decor with music to match. Steak frites is the headline, but Time Out's line is that the fried and roasted chicken rival the beef, and the pies — lemon meringue, chocolate cream — have their own following. Reservations open 21 days ahead at 9am; walk-ins may have better odds.",
       "descriptor": "Jazz-era steakhouse at 218 W Kinzie in River North",
@@ -3308,6 +3372,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "beehive-park": {
+      "text": "",
+      "descriptor": "Pocket playground and spray pool on S. Dorchester Ave in Woodlawn",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/beehive-park"
+      ],
+      "writtenFor": {
+        "name": "Beehive Park",
+        "lat": 41.7826,
+        "lng": -87.59168
+      },
+      "writtenOn": "2026-12-09"
+    },
     "beermiscuous": {
       "text": "Beermiscuous was conceived as a craft beer cafe run like a coffee shop: free Wi-Fi, 'beer-istas', and around 300 rotating beers. Owner Paul Leamon chose the name because, as he put it, craft beer drinkers are 'very promiscuous' about what they drink.",
       "descriptor": "Craft beer cafe on Lincoln Ave in Lakeview with about 300 rotating beers",
@@ -3436,6 +3513,17 @@
         "lng": -87.72734
       },
       "writtenOn": "2026-12-08"
+    },
+    "bell-park": {
+      "text": "",
+      "descriptor": "Montclare neighborhood park at Oak Park & Wellington with ball fields and tennis",
+      "sources": ["https://www.timeout.com/chicago/things-to-do/bell-park"],
+      "writtenFor": {
+        "name": "Bell Park",
+        "lat": 41.93543,
+        "lng": -87.79622
+      },
+      "writtenOn": "2026-12-09"
     },
     "belmont-harbor": {
       "text": "Belmont Harbor provides about 730 moorings along with a fuel dock and a ship store, and the Chicago Yacht Club keeps a Belmont station here. Just inland is the Bill Jarvis Migratory Bird Sanctuary, first landscaped in the 1920s and nearly bulldozed for a golf course in 1968 until Lake View neighbors — including Bill Jarvis — led a successful campaign to save it; it now hosts more than 150 bird species.",
@@ -5482,6 +5570,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "bronzewood-gathering": {
+      "text": "",
+      "descriptor": "Gathering space in the Burnham Wildlife Corridor on the south lakefront",
+      "sources": [
+        "https://chicagoparksfoundation.org/seeinggreen/art-in-the-parks-the-burnham-wildlife-corridor-gathering-spaces",
+        "https://www.fieldmuseum.org/blog/cultural-trail-chicagos-south-lakefront"
+      ],
+      "writtenFor": {
+        "name": "Bronzewood Gathering",
+        "lat": 41.82354,
+        "lng": -87.60039
+      },
+      "writtenOn": "2026-12-09"
+    },
     "brown-bag-seafood": {
       "text": "This is the original Brown Bag Seafood Co., opened in May 2014 by Donna Lee as her first solo restaurant. It is a fast-casual take on a coastal fish shack seen from the Midwest, with barn wood salvaged in Illinois and fish chosen using Seafood Watch guidance.",
       "descriptor": "Fast-casual seafood counter on E. Randolph in the New Eastside since 2014",
@@ -6733,6 +6835,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "california-park-natural-area": {
+      "text": "",
+      "descriptor": "Native prairie planting at the north end of California Park, near Irving Park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/california-park-natural-area",
+        "https://www.chicagoparkdistrict.com/parks-facilities/california-park"
+      ],
+      "writtenFor": {
+        "name": "California Park Natural Area",
+        "lat": 41.95364,
+        "lng": -87.69504
+      },
+      "writtenOn": "2026-12-09"
+    },
     "calo-ristorante": {
       "text": "The Recchia family has run Calo on Clark Street since 1963, making it one of Andersonville's longest-running restaurants — six decades of stone-fired pizza, old-recipe pastas and the fall-off-the-bone ribs it is known for, served in a brick-walled room painted with Italian murals.",
       "descriptor": "Family-run Italian on N. Clark St in Andersonville since 1963",
@@ -6778,6 +6894,20 @@
         "lng": -87.61766
       },
       "writtenOn": "2026-12-08"
+    },
+    "canal-origins-park": {
+      "text": "This is where the Illinois & Michigan Canal began. Started in 1836 and opened in 1848, the 96-mile waterway linked the Chicago River at Bridgeport to the Illinois River at LaSalle-Peru. The city made the site a landmark in 1996, calling it its most important remaining piece of the canal, and the old brownfield is now a nature park planted with native species.",
+      "descriptor": "Riverside nature park on S. Ashland Ave marking the I&M Canal's start",
+      "sources": [
+        "https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=1332",
+        "https://en.wikipedia.org/wiki/Illinois_and_Michigan_Canal"
+      ],
+      "writtenFor": {
+        "name": "Canal Origins Park",
+        "lat": 41.843,
+        "lng": -87.66517
+      },
+      "writtenOn": "2026-12-09"
     },
     "canal-street-marina": {
       "text": "",
@@ -6986,6 +7116,20 @@
         "name": "Carl von Linné Monument",
         "lat": 41.78754,
         "lng": -87.59961
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "carlson-cottage": {
+      "text": "Built in 1888 to designs by J. L. Silsbee, this brick-and-stone cottage was Lincoln Park's first public restroom. It sits just south of Café Brauer, and today it holds Lincoln Park Zoo's volunteer gardening offices, surrounded by gardens recreated in a late-1800s picturesque style.",
+      "descriptor": "1888 Victorian comfort station by J. L. Silsbee, south of Café Brauer",
+      "sources": [
+        "https://interactivedesignarchitects.com/?p=10789",
+        "https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=1426"
+      ],
+      "writtenFor": {
+        "name": "Carlson Cottage",
+        "lat": 41.91858,
+        "lng": -87.63411
       },
       "writtenOn": "2026-12-09"
     },
@@ -8884,6 +9028,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "christiana-park": {
+      "text": "The park takes its name from Christiana Avenue, and Christiana is the old name of Oslo. Around 1900, Chicago was said to have more Norwegians than Christiana itself. The city built it as a small post-WWII playlot in 1952, and an added lot doubled its size in 2017.",
+      "descriptor": "Small North Lawndale playlot park on S. Christiana Ave.",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/christiana-park"
+      ],
+      "writtenFor": {
+        "name": "Christiana Park",
+        "lat": 41.85983,
+        "lng": -87.70878
+      },
+      "writtenOn": "2026-12-09"
+    },
     "christinas-place": {
       "text": "Time Out called it a dive whose windowless front door isn't exactly a welcome mat, with compact, cozy digs inside and cheap $2 Guinness.",
       "descriptor": "Dive bar on Kedzie at Grace known for cheap Guinness",
@@ -9172,6 +9329,17 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "cityfront-cafe": {
+      "text": "",
+      "descriptor": "Weekday grab-and-go cafe in the NBC Tower on Cityfront Plaza Drive",
+      "sources": [],
+      "writtenFor": {
+        "name": "Cityfront Cafe",
+        "lat": 41.89018,
+        "lng": -87.62109
+      },
+      "writtenOn": "2026-12-09"
+    },
     "citys-edge": {
       "text": "",
       "descriptor": "Edgebrook kitchen and tap on W Devon Ave known for brisket and BBQ",
@@ -9299,6 +9467,20 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "claude-mckay": {
+      "text": "A bronze sidewalk plaque on the Bronzeville Walk of Fame along King Drive honors Jamaican-born Harlem Renaissance poet Claude McKay, author of the 1919 sonnet \"If We Must Die\" and the bestselling novel Home to Harlem. He moved to Chicago in 1944, taught for a Catholic organization and died here in 1948.",
+      "descriptor": "Bronzeville Walk of Fame plaque on King Drive",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Claude_McKay",
+        "https://enjoyillinois.com/explore/listing/bronzeville-walk-of-fame"
+      ],
+      "writtenFor": {
+        "name": "Claude McKay",
+        "lat": 41.84388,
+        "lng": -87.61778
+      },
+      "writtenOn": "2026-12-09"
+    },
     "cleos": {
       "text": "",
       "descriptor": "Bar and grill on W. Chicago Ave with a back garden deck",
@@ -9360,6 +9542,19 @@
         "lng": -87.64683
       },
       "writtenOn": "2026-12-08"
+    },
+    "clover-park": {
+      "text": "The City bought this Southport Avenue lot in 1958 and later handed it to the Park District. It was named Clover Park in 1975, one of a group of small Chicago parks named for plants and trees. A 1992 rehab, with fundraising led by the Sheffield Neighborhood Association, added the playground, new trees and the iron fence along Southport.",
+      "descriptor": "Small Lincoln Park playlot park on N. Southport Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/clover-park"
+      ],
+      "writtenFor": {
+        "name": "Clover Park",
+        "lat": 41.92213,
+        "lng": -87.66357
+      },
+      "writtenOn": "2026-12-09"
     },
     "club-escape": {
       "text": "Time Out has called this Black-owned South Shore club the blue ribbon among South Side queer bars. It is known for drag shows hosted by Mz. Ruff 'n' Stuff, cheap strong drinks, and a crowd that comes in from the south suburbs.",
@@ -10402,6 +10597,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "crawford-park": {
+      "text": "This tiny 0.16-acre playlot, bought in 1970 with federal HUD money, was renamed in 1998 for the old Village of Crawford. That village was founded in 1863 on open prairie west of Chicago and named for early settler Peter Crawford, who built a house on the Southwestern Plank Road, now Ogden Avenue.",
+      "descriptor": "Pocket playlot with a spray feature on S. Karlov Ave in Lawndale",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/crawford-peter-park"
+      ],
+      "writtenFor": {
+        "name": "Crawford Park",
+        "lat": 41.86008,
+        "lng": -87.72779
+      },
+      "writtenOn": "2026-12-09"
+    },
     "credit-union-1-arena": {
       "text": "Opened in 1982 as the UIC Pavilion and renamed in 2018 under a Credit Union 1 naming-rights deal, the Skidmore, Owings and Merrill-designed arena seats about 8,000 for basketball and 10,300 for concerts. Home court for UIC Flames basketball, it also housed the WNBA's Chicago Sky from 2006 to 2009 — and in March 2016 a Donald Trump rally here was called off amid unrest between protesters and supporters.",
       "descriptor": "UIC's campus arena on S Racine, home of the Flames since 1982",
@@ -10620,6 +10828,19 @@
         "lng": -87.61557
       },
       "writtenOn": "2026-12-08"
+    },
+    "curie-park": {
+      "text": "",
+      "descriptor": "Archer Heights neighborhood park on S. Archer Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/archer-william-beatty-park"
+      ],
+      "writtenFor": {
+        "name": "Curie Park",
+        "lat": 41.80312,
+        "lng": -87.71945
+      },
+      "writtenOn": "2026-12-09"
     },
     "curry-on-fire": {
       "text": "",
@@ -10858,6 +11079,19 @@
         "name": "D'Angelo Dog Park",
         "lat": 41.87594,
         "lng": -87.63565
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "dangelo-park": {
+      "text": "A hidden pocket park near the Sears (Willis) Tower, closed in by expressway on-ramps and tall hedges. A plaque says Mayor Richard M. Daley dedicated it in 1990 to Oscar D'Angelo, a lifelong Near West Side resident credited with leading the neighborhood's renaissance.",
+      "descriptor": "Hidden pocket park among expressway on-ramps near Willis Tower",
+      "sources": [
+        "https://chicagoarchitecture.blogspot.com/2009/06/hidden-green-dangelo-park.html"
+      ],
+      "writtenFor": {
+        "name": "D'Angelo Park",
+        "lat": 41.87549,
+        "lng": -87.63494
       },
       "writtenOn": "2026-12-09"
     },
@@ -11156,6 +11390,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "deep-purpl-bucktown": {
+      "text": "Deep Purpl was founded in Chicago in 2020 by Brazilian native Gabriel Fleury, who wanted to bring Brazil's açaí bowl to the city.",
+      "descriptor": "Brazilian-owned açaí bowl and smoothie shop on N. Milwaukee Ave",
+      "sources": [
+        "https://deeppurplchicago.com/",
+        "https://whatnow.com/new-york/restaurants/chicagos-deep-purpl-acai-plans-first-ever-new-york-expansion/"
+      ],
+      "writtenFor": {
+        "name": "Deep Purpl - Bucktown",
+        "lat": 41.91644,
+        "lng": -87.68715
+      },
+      "writtenOn": "2026-12-09"
+    },
     "deep-purpl-near-north": {
       "text": "Part of a Chicago açaí chain that Brazilian native Gabriel Fleury founded in 2020. He wanted to bring the Brazilian superfood bowl, already more common on the coasts, to Chicago.",
       "descriptor": "Açaí bowl and smoothie shop on N. Clark St in the Near North Side",
@@ -11266,6 +11514,17 @@
         "name": "Demo Brewing Company",
         "lat": 41.95767,
         "lng": -87.67324
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "demonstration-garden": {
+      "text": "A working garden on the Garfield Park Conservatory grounds where visitors learn about community and organic gardening in Chicago, with space-saving and above-ground growing methods and composting bins. The flowers, herbs and vegetables raised here are donated to the Garfield Park Farmers Market and local food pantries.",
+      "descriptor": "Organic teaching garden on the Garfield Park Conservatory grounds",
+      "sources": ["https://garfieldconservatory.org/gardens/outdoor-gardens/"],
+      "writtenFor": {
+        "name": "Demonstration Garden",
+        "lat": 41.88598,
+        "lng": -87.71846
       },
       "writtenOn": "2026-12-09"
     },
@@ -11607,6 +11866,17 @@
         "lng": -87.65318
       },
       "writtenOn": "2026-12-08"
+    },
+    "diversey-natural-area": {
+      "text": "",
+      "descriptor": "Restored prairie and wetland near Wellington Ave and Lake Shore Drive",
+      "sources": [],
+      "writtenFor": {
+        "name": "Diversey Natural Area",
+        "lat": 41.93733,
+        "lng": -87.63526
+      },
+      "writtenOn": "2026-12-09"
     },
     "division-on-the-rocks": {
       "text": "Yes, it's a bar inside a grocery store. When Jewel-Osco opened its 58,000-square-foot Clark and Division store in 2017, the second floor came with a full bar with servers, Division on the Rocks, next to the liquor section and a walk-in wine cooler. It was the chain's first newly built Chicago store in more than a decade.",
@@ -12452,6 +12722,20 @@
         "name": "Dvorak Park",
         "lat": 41.8539,
         "lng": -87.65393
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "earl-b-dickerson": {
+      "text": "One of the Bronzeville Walk of Fame plaques along King Drive, this one honors Earl B. Dickerson, the first African American to earn a law degree from the University of Chicago (1920). As an attorney he helped win Hansberry v. Lee, the 1940 Supreme Court case that struck down a racially restrictive covenant in Woodlawn, and he went on to serve as an alderman and lead Supreme Life Insurance.",
+      "descriptor": "Bronzeville Walk of Fame plaque at 35th St & King Drive",
+      "sources": [
+        "https://www.hmdb.org/m.asp?m=312370",
+        "https://chicagodefender.com/first-african-american-university-of-chicago-j-d-graduate-honored"
+      ],
+      "writtenFor": {
+        "name": "Earl B. Dickerson",
+        "lat": 41.83129,
+        "lng": -87.61678
       },
       "writtenOn": "2026-12-09"
     },
@@ -13567,6 +13851,20 @@
       },
       "writtenOn": "2026-09-10"
     },
+    "elm-park": {
+      "text": "The Park District built this small playlot on land cleared under Hyde Park-Kenwood urban renewal in the early 1960s. Its name dates from a time when the city named parks after trees and plants, though it never actually had elm trees. Today it holds a community garden and a large gazebo.",
+      "descriptor": "Small Hyde Park playlot with a community garden behind Kimbark Plaza",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/elm-park",
+        "https://mail.hydepark.org/parks/elm.htm"
+      ],
+      "writtenFor": {
+        "name": "Elm Park",
+        "lat": 41.80041,
+        "lng": -87.59627
+      },
+      "writtenOn": "2026-12-09"
+    },
     "elske": {
       "text": "Chefs David and Anna Posey opened Elske on Randolph Street's restaurant row in December 2016. Bon Appétit ranked it the No. 2 best new restaurant in America in 2017, and it earned a Michelin star in the 2018 Chicago guide.",
       "descriptor": "Danish-inspired New American tasting menu on Randolph St, West Loop",
@@ -13634,6 +13932,19 @@
         "lng": -87.71812
       },
       "writtenOn": "2026-12-08"
+    },
+    "emmerson-park": {
+      "text": "",
+      "descriptor": "Two-acre West Ridge neighborhood park on Granville Ave with a fieldhouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/emmerson-louis-park"
+      ],
+      "writtenFor": {
+        "name": "Emmerson Park",
+        "lat": 41.99459,
+        "lng": -87.67697
+      },
+      "writtenOn": "2026-12-09"
     },
     "emmett-till-mamie-till-mobley-house": {
       "text": "This brick two-flat in West Woodlawn was home to Emmett Till and his mother Mamie Till-Mobley in the 1950s, before the 14-year-old's 1955 murder in Mississippi became one of the defining moments of the civil rights movement. It was named a Chicago Landmark in 2021 on the application of the nonprofit Blacks in Green, which now runs it as the Till House Museum.",
@@ -13812,6 +14123,19 @@
         "lng": -87.64154
       },
       "writtenOn": "2026-12-08"
+    },
+    "erhler-park": {
+      "text": "",
+      "descriptor": "Small Bucktown playlot park on Cortland St at Oakley",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/ehrler-william-park"
+      ],
+      "writtenFor": {
+        "name": "Erhler Park",
+        "lat": 41.91633,
+        "lng": -87.68372
+      },
+      "writtenOn": "2026-12-09"
     },
     "eris-brewery-and-cider-house": {
       "text": "Co-founder Michelle Foik built Eris inside a 107-year-old four-story Masonic temple that later became a Korean Presbyterian church: the old sanctuary is now the dining room, brewing and cider-making happen in the basement, and a pair of the Masons' safes are still in the building. It opened in February 2018 with a rare combination of house-made beer and cider.",
@@ -14048,6 +14372,20 @@
         "name": "Eugene Field Memorial",
         "lat": 41.92115,
         "lng": -87.63213
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "eugene-field-natural-area": {
+      "text": "Restored prairie, savanna and wetland line the North Branch of the Chicago River here. Starting in 2011, the U.S. Army Corps of Engineers ran a $1.5 million project to bring back wetland and oak savanna habitat on a stretch of river that WPA crews had dredged and lined with a concrete channel in 1940-41.",
+      "descriptor": "Riverside prairie and wetland along the North Branch in Eugene Field Park",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eugene_Field_Park",
+        "https://www.chicagoparkdistrict.com/parks-facilities/eugene-field-park-natural-area"
+      ],
+      "writtenFor": {
+        "name": "Eugene Field Natural Area",
+        "lat": 41.97509,
+        "lng": -87.72414
       },
       "writtenOn": "2026-12-09"
     },
@@ -16373,6 +16711,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "genes-bistro": {
+      "text": "",
+      "descriptor": "Sit-down restaurant in the Midway Airport terminal",
+      "sources": [],
+      "writtenFor": {
+        "name": "Gene's Bistro",
+        "lat": 41.78819,
+        "lng": -87.74243
+      },
+      "writtenOn": "2026-12-09"
+    },
     "geographic-center-of-chicago": {
       "text": "In 1979 Mayor Michael Bilandic declared 37th and Honore the city's geographic center, and a sign there calls Chicago the 'Greatest City in America.' The claim is out of date: annexing land for O'Hare in 1956 had already moved the true center about 1.5 miles northwest, to near 31st and Western in the Sanitary and Ship Canal.",
       "descriptor": "Street sign at 37th & Honore in McKinley Park marking the city's 'center'",
@@ -16647,6 +16996,19 @@
         "lng": -87.63534
       },
       "writtenOn": "2026-09-10"
+    },
+    "ginkgo-gardens": {
+      "text": "Volunteers have run Ginkgo Organic Gardens in Buena Park since 1994, making it one of Chicago's oldest community gardens. All of its produce goes to the Vital Bridges food pantry, which serves people living with HIV.",
+      "descriptor": "All-volunteer organic community garden in Chicago's Buena Park neighborhood",
+      "sources": [
+        "https://abc7chicago.com/chicago-community-garden-gingko-organic-gardens-buena-park-volunteer/13289747/"
+      ],
+      "writtenFor": {
+        "name": "Ginkgo Gardens",
+        "lat": 41.95616,
+        "lng": -87.6558
+      },
+      "writtenOn": "2026-12-09"
     },
     "ginos-east": {
       "text": "Three cab drivers — Sam Levine, Fred Bartoli and George Loverde — opened Gino's East on E. Superior Street in 1966. In the 1970s customers started carving their initials into the tables, so the staff handed out markers and pointed them at the walls instead; graffiti now covers nearly every inch of the flagship. It left the address in 2000 and returned to a new building on the same spot in 2006.",
@@ -17221,6 +17583,19 @@
         "lng": -87.65299
       },
       "writtenOn": "2026-09-10"
+    },
+    "gooseberry-park": {
+      "text": "This 0.2-acre lot sat vacant until the Park District bought it in 1971 with federal HUD money. It was named Gooseberry Park in 1974, one of a group of Chicago parks named for trees and plants.",
+      "descriptor": "Tiny Uptown playlot park on N. Malden St near Lawrence Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/gooseberry-park"
+      ],
+      "writtenFor": {
+        "name": "Gooseberry Park",
+        "lat": 41.96673,
+        "lng": -87.663
+      },
+      "writtenOn": "2026-12-09"
     },
     "gordon-ramsay-burger": {
       "text": "The celebrity chef's burger concept debuted in Las Vegas in December 2012 and expanded in the 2020s to Chicago, Boston, Seoul and Harrods in London. The Chicago room sits at Ontario and State on the Near North Side and takes walk-ins — the restaurant says they're \"always welcome and encouraged,\" seated first-come, first-served.",
@@ -18010,6 +18385,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "halsted-street-deli-chicago-loop": {
+      "text": "",
+      "descriptor": "Deli and bagel sandwich shop near Jackson & Wells in the Loop",
+      "sources": [],
+      "writtenFor": {
+        "name": "Halsted Street Deli - Chicago Loop",
+        "lat": 41.87725,
+        "lng": -87.63288
+      },
+      "writtenOn": "2026-12-09"
+    },
     "ham-tree-inn": {
       "text": "",
       "descriptor": "No-frills Jefferson Park tavern on Milwaukee Ave with a shady beer garden",
@@ -18447,6 +18833,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "hayes-park": {
+      "text": "",
+      "descriptor": "Ashburn park with a fieldhouse on W. 85th St.",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/hayes-francis-park"
+      ],
+      "writtenFor": {
+        "name": "Hayes Park",
+        "lat": 41.74062,
+        "lng": -87.69687
+      },
+      "writtenOn": "2026-12-09"
+    },
     "haymarket-memorial": {
       "text": "This is where a bomb thrown at police during an 1886 rally for the eight-hour workday set off the Haymarket affair, which killed seven officers and at least four civilians and ended with four anarchists hanged. Mary Brogger's bronze, dedicated in 2004, recreates the speakers' wagon labor leaders stood on; the site was made a Chicago Landmark in 1992.",
       "descriptor": "Bronze speakers'-wagon monument at Desplaines and Randolph, from 2004",
@@ -18551,6 +18950,19 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "hello-howard-garden": {
+      "text": "This one-acre lot at Howard and Ashland once held the Lerner Newspapers printing plant, then sat empty for years because of contamination. In 2013 the city leased it to the Peterson Garden Project for $1, and the group built a community garden with more than 130 raised beds.",
+      "descriptor": "Peterson Garden Project community garden at Howard St. & Ashland Ave.",
+      "sources": [
+        "https://www.dnainfo.com/chicago/20131017/rogers-park/peterson-garden-project-turning-abandoned-howard-lot-into-community-gardens"
+      ],
+      "writtenFor": {
+        "name": "Hello! Howard Garden",
+        "lat": 42.01872,
+        "lng": -87.67101
+      },
+      "writtenOn": "2026-12-09"
+    },
     "hello-jasmine": {
       "text": "",
       "descriptor": "Taiwanese bubble tea and popcorn chicken shop on S Clark St near Chinatown",
@@ -18624,6 +19036,33 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "henry-hamilton-honore": {
+      "text": "Kentucky-born Henry H. Honoré (1824–1916) came to Chicago in 1855 and invested heavily in land along Dearborn Street, which helped create the downtown office district. Honore Street is named for him. His daughter Bertha married Potter Palmer, and his daughter Ida married Ulysses S. Grant's son Frederick.",
+      "descriptor": "Honoré family tomb at Graceland Cemetery, resting place of a 19th-c. developer",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Henry_Honoré",
+        "https://www.loc.gov/item/il0941"
+      ],
+      "writtenFor": {
+        "name": "Henry Hamilton Honore",
+        "lat": 41.96044,
+        "lng": -87.65917
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "henry-proesel-park": {
+      "text": "",
+      "descriptor": "Lincolnwood village park with a family aquatic center on Lincoln Ave.",
+      "sources": [
+        "https://lincolnwoodil.org/Facilities/Facility/Details/Henry-A-Proesel-Park-2"
+      ],
+      "writtenFor": {
+        "name": "Henry Proesel Park",
+        "lat": 42.00818,
+        "lng": -87.73634
+      },
+      "writtenOn": "2026-12-09"
+    },
     "herb-n-kitchen": {
       "text": "",
       "descriptor": "Grab-and-go café and market in the Hilton Chicago lobby on Michigan Ave",
@@ -18663,6 +19102,20 @@
         "lng": -87.66285
       },
       "writtenOn": "2026-12-08"
+    },
+    "heritage-green-park": {
+      "text": "A small Park District park in the near West Loop that gives residents of the surrounding loft buildings a patch of green in a dense neighborhood.",
+      "descriptor": "Small West Loop park on Desplaines Street between Monroe and Adams",
+      "sources": [
+        "https://yochicago.com/?p=50767",
+        "https://www.chicagoparkdistrict.com/parks-facilities/heritage-green-park"
+      ],
+      "writtenFor": {
+        "name": "Heritage Green Park",
+        "lat": 41.87963,
+        "lng": -87.64352
+      },
+      "writtenOn": "2026-12-09"
     },
     "heritage-museum-of-asian-art": {
       "text": "Founded in 2014, the museum started in a small Chinatown storefront. In 2022 it moved into a converted industrial building in Bridgeport. Its collection runs from Neolithic pottery and archaic jades to imperial porcelain, snuff bottles and classical Chinese furniture.",
@@ -18897,6 +19350,19 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "holy-grounds": {
+      "text": "Opened in June 2021 in the basement of Pilsen's St. Paul Church. It is run by high school and college students, most of them current students or graduates of Cristo Rey Jesuit High School, who are paid through internships.",
+      "descriptor": "Student-run coffee shop in the basement of St. Paul Church, Pilsen",
+      "sources": [
+        "https://www.chicagocatholic.com/chicagoland/-/article/2022/01/19/pilsen-parish-opens-student-run-coffee-shop-holy-ground-1"
+      ],
+      "writtenFor": {
+        "name": "Holy Grounds",
+        "lat": 41.85104,
+        "lng": -87.67934
+      },
+      "writtenOn": "2026-12-09"
+    },
     "hom-mali-thai-and-sushi-on-north-ave": {
       "text": "",
       "descriptor": "Thai and sushi restaurant on W. North Ave in Old Town; pad thai and khao soi",
@@ -19097,6 +19563,20 @@
         "lng": -87.62936
       },
       "writtenOn": "2026-12-08"
+    },
+    "horner-natural-area": {
+      "text": "A riverbank restoration that took nearly two decades. It began as a 2000 study by the Horner Park Advisory Council and Friends of the Chicago River. The Army Corps of Engineers and the Park District then replaced invasive plants with native trees and shrubs and added a canoe landing, and it opened on September 15, 2018.",
+      "descriptor": "Restored savanna and prairie along the North Branch in Horner Park",
+      "sources": [
+        "https://chicagoriver.org/blog/2018/9/horner-park-restoration-celebration-one-to-grow-on",
+        "https://www.chicagoparkdistrict.com/parks-facilities/horner-park-natural-area"
+      ],
+      "writtenFor": {
+        "name": "Horner Natural Area",
+        "lat": 41.95766,
+        "lng": -87.69608
+      },
+      "writtenOn": "2026-12-09"
     },
     "horner-park": {
       "text": "This was once a brickyard: in the early 1900s a manufacturer dug clay here, and the abandoned pits later became a garbage dump. The Park District began buying the site in 1946 and named it for Henry Horner, Illinois' first Jewish governor. His 1948 art deco granite memorial was moved here from Grant Park in 1956.",
@@ -20133,6 +20613,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "irma-c-ruiz-park": {
+      "text": "Named for Chicago police officer Irma Ruiz, who was killed in the line of duty in 1988. She was one of the first female Chicago officers to die on duty. More than 100 people came to the dedication in 2018.",
+      "descriptor": "Small park in Archer Heights",
+      "sources": [
+        "https://www.police1.com/police-heroes/articles/laughter-fond-memories-fill-a-park-newly-named-for-chicago-officer-killed-in-school-shooting-bNAnMfCcYL829AsB/"
+      ],
+      "writtenFor": {
+        "name": "Irma C. Ruiz Park",
+        "lat": 41.81142,
+        "lng": -87.71908
+      },
+      "writtenOn": "2026-12-09"
+    },
     "iron-age-korean-steakhouse": {
       "text": "",
       "descriptor": "All-you-can-eat Korean BBQ on N. Milwaukee Ave in Wicker Park",
@@ -20388,6 +20881,20 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "jacob-a-riis-memorial": {
+      "text": "A carved boulder in the southwest corner of Riis Park, unveiled in 1929, honors Jacob Riis, the New York muckraking photographer whose work on slum poverty helped drive the playground and park movement. Its inscription begins \"Friend of the children, defender of the poor.\" The park itself was bought in 1916, partly inspired by that same movement.",
+      "descriptor": "1929 memorial boulder to reformer Jacob Riis in Riis Park, Belmont Cragin",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Riis_Park_(Chicago)",
+        "https://waymarking.com/waymarks/wm7G0A_Jacob_A_Riis_Chicago_IL"
+      ],
+      "writtenFor": {
+        "name": "Jacob A. Riis Memorial",
+        "lat": 41.92464,
+        "lng": -87.78437
+      },
+      "writtenOn": "2026-12-09"
+    },
     "jacqueliness": {
       "text": "",
       "descriptor": "Corner neighborhood dive bar on Broadway near Roscoe in Lakeview East",
@@ -20527,6 +21034,20 @@
         "lng": -87.6474
       },
       "writtenOn": "2026-09-09"
+    },
+    "jane-addams-memorial-natural-area": {
+      "text": "",
+      "descriptor": "Small native prairie in Jane Addams Memorial Park, by Ohio Street Beach",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/jane-addams-memorial-natural-area",
+        "https://www.chicagoparkdistrict.com/parks-facilities/addams-jane-memorial-park"
+      ],
+      "writtenFor": {
+        "name": "Jane Addams Memorial Natural Area",
+        "lat": 41.89296,
+        "lng": -87.61289
+      },
+      "writtenOn": "2026-12-09"
     },
     "jane-addams-memorial-park": {
       "text": "The park was built on lake landfill between 1914 and 1916 alongside the new Municipal Pier, and took the name Navy Pier Park when the pier was renamed in 1927. In 1996 it was renamed for social reformer Jane Addams, and Louise Bourgeois's \"Helping Hands\" sculpture was installed here. Vandals badly damaged the sculpture, and it was later restored and moved to Chicago Women's Park and Gardens.",
@@ -21918,6 +22439,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "kennicott-park": {
+      "text": "The fieldhouse here was once Judd Elementary School, handed to the Park District in 1991. The park is named for Dr. Jonathan A. Kennicott, a dentist who founded Kenwood in 1856. He named his estate after his mother's birthplace in Scotland, and the area went on to become known as the \"Lake Forest of the South Side.\"",
+      "descriptor": "2.9-acre park on S. Lake Park Ave with a fieldhouse in the old Judd school",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/kennicott-jonathan-park"
+      ],
+      "writtenFor": {
+        "name": "Kennicott Park",
+        "lat": 41.81396,
+        "lng": -87.59756
+      },
+      "writtenOn": "2026-12-09"
+    },
     "kenwood-united-church-of-christ": {
       "text": "Built in 1887 as Kenwood Evangelical Church, when Kenwood was a wealthy gaslight-era suburb. Architect William W. Boyington, whose Water Tower on Michigan Avenue is one of his few designs to survive the 1871 fire, designed this granite-and-sandstone Romanesque church with a seven-story bell tower. It became a Chicago Landmark in 2011.",
       "descriptor": "1887 Romanesque stone church at 46th and Greenwood in Kenwood",
@@ -22354,6 +22888,19 @@
         "lng": -87.66815
       },
       "writtenOn": "2026-12-08"
+    },
+    "korczak-park": {
+      "text": "The city bought this site in 1950 and opened it as Claremont Park. In 1974 it was renamed at the request of Skokie's Janusz Korczak Chapter of B'nai B'rith to honor Janusz Korczak, the Polish educator and pediatrician who ran orphanages and went with the Jewish orphans in his care from the Warsaw Ghetto to Treblinka, where they all died in 1942.",
+      "descriptor": "Tiny West Ridge playlot on N. Claremont Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/korczak-janusz-park"
+      ],
+      "writtenFor": {
+        "name": "Korczak Park",
+        "lat": 41.99394,
+        "lng": -87.68889
+      },
+      "writtenOn": "2026-12-09"
     },
     "kosciuszko-dog-park": {
       "text": "The off-leash area sits inside Kosciuszko Park, which was dedicated in 1916 and named for Thaddeus Kosciuszko, the Polish engineer who built fortifications at Saratoga during the American Revolution. A newly formed park advisory council pushed for the dog park in 2016. The project rose to the top of the ward's participatory-budget list, at an estimated cost of about $100,000.",
@@ -23889,6 +24436,19 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "legion-park-natural-area": {
+      "text": "Restored prairie and riverbank on the North Branch of the Chicago River. From 2020 the Army Corps of Engineers regraded and replanted the east bank between Foster and Bryn Mawr, restoring nearly 11 acres of natural area as part of a project that reconnected 20 miles of river for the first time since 1910.",
+      "descriptor": "Prairie and riverbank habitat on the North Branch near Bryn Mawr",
+      "sources": [
+        "https://40thward.org/2020/01/legion-park-chicago-river-restoration"
+      ],
+      "writtenFor": {
+        "name": "Legion Park Natural Area",
+        "lat": 41.98308,
+        "lng": -87.70669
+      },
+      "writtenOn": "2026-12-09"
+    },
     "lemmings-tavern": {
       "text": "Lemming's opened in 1992 in a Damen Avenue building that was first put up as a tavern in 1920. It keeps its stamped-tin ceiling and a back-wall nook of vintage Schlitz trays, mugs and signs, a nod to its dive-bar days.",
       "descriptor": "Bucktown neighborhood tavern on N Damen Ave with pool, pinball and tin ceiling",
@@ -23998,6 +24558,19 @@
         "lng": -87.68151
       },
       "writtenOn": "2026-12-08"
+    },
+    "levin-park": {
+      "text": "Set aside as parkland in 1882, this park was redesigned in 1906 by landscape architect Jens Jensen, who gave it two circular meadows. It is named for John \"Little Jack\" Levin, a Park District commissioner whose Little Jack's Restaurant was a popular spot for boxers, politicians and judges for 57 years.",
+      "descriptor": "7-acre Austin neighborhood park on W. Kinzie Pkwy with ballfield and fieldhouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/levin-john-park"
+      ],
+      "writtenFor": {
+        "name": "Levin Park",
+        "lat": 41.8883,
+        "lng": -87.76186
+      },
+      "writtenOn": "2026-12-09"
     },
     "lgbtq-veterans-memorial": {
       "text": "American Veterans for Equal Rights unveiled this granite monument on Memorial Day 2017. It was the first monument in the city to LGBT veterans and among the first in the U.S. It stands in front of the Town Hall senior apartments, on the site of the old Town Hall police station.",
@@ -24171,6 +24744,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "lily-gardens-park": {
+      "text": "Set aside as parkland in 1886 when developers platted part of the old Town of Lake, it was first called 72nd Street Park. By 1910 it had been renamed The Lily Gardens for its two basins of water lilies. The ponds proved hard to maintain, so the Park District later removed them and put in a playground.",
+      "descriptor": "Englewood playlot park on W. 72nd St, dedicated in 1886",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/lily-gardens-park"
+      ],
+      "writtenFor": {
+        "name": "Lily Gardens Park",
+        "lat": 41.76344,
+        "lng": -87.63976
+      },
+      "writtenOn": "2026-12-09"
+    },
     "lincoln-abraham-park": {
       "text": "At roughly 1,200 acres running seven miles up the North Side lakefront, this is Chicago's largest park and the second-most-visited city park in the country after Central Park. It began as the municipal burial ground in 1843; the city converted it to parkland by 1864, relocating an estimated 35,000 bodies, and renamed it in June 1865 for the newly assassinated Abraham Lincoln. Lincoln Park Zoo inside is still free.",
       "descriptor": "Chicago's largest park, seven miles of lakefront with a free zoo",
@@ -24181,6 +24767,19 @@
         "lng": -87.63301
       },
       "writtenOn": "2026-09-09"
+    },
+    "lincoln-common-playground": {
+      "text": "This playground is part of Lincoln Common, the development whose construction began in 2017 on the former site of Children's Memorial Hospital at Lincoln, Fullerton and Halsted. The project included about an acre of open space for the public.",
+      "descriptor": "Children's play area in Lincoln Common's public plaza at Lincoln/Fullerton",
+      "sources": [
+        "https://www.dnainfo.com/chicago/20170710/lincoln-park/lincoln-common-construction-begins-childrens-memorial-hospital-site-hines-mccaffrey-interests"
+      ],
+      "writtenFor": {
+        "name": "Lincoln Common Playground",
+        "lat": 41.92447,
+        "lng": -87.64657
+      },
+      "writtenOn": "2026-12-09"
     },
     "lincoln-hall": {
       "text": "The building opened in 1912 as the Fullerton Theatre and spent 1964 to 2006 as the 3-Penny Cinema, known for second-run and midnight movies. Chris and Mike Schuba converted it into Lincoln Hall, a 507-capacity music venue, in October 2009, then sold it and sister club Schubas Tavern to Audiotree in 2015.",
@@ -24279,6 +24878,19 @@
         "name": "Lincolnwood Centennial Park",
         "lat": 42.00461,
         "lng": -87.71112
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "lindblom-park": {
+      "text": "Built in the early 1950s under the Park District's post-WWII Ten Year Plan, the park honors Robert Lindblom, a Swedish immigrant grain trader who raised half a million dollars for the 1893 World's Columbian Exposition and was knighted by Sweden's King Oscar.",
+      "descriptor": "17-acre West Englewood park on S. Damen Ave with pool, track and fieldhouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/lindblom-robert-park"
+      ],
+      "writtenFor": {
+        "name": "Lindblom Park",
+        "lat": 41.78433,
+        "lng": -87.67502
       },
       "writtenOn": "2026-12-09"
     },
@@ -24493,6 +25105,19 @@
         "lng": -87.66366
       },
       "writtenOn": "2026-12-08"
+    },
+    "livingston-field-park": {
+      "text": "This field was born in the early 1990s, after the Near North Little League lost its field at Clybourn and Division. The Illinois Medical District leased a vacant lot and turned it into a ballfield. The site passed to the Park District in 2010 and got turf, lights and bocce courts. It honors David O. Livingston, a former executive director of the Illinois Medical District.",
+      "descriptor": "Near West Side turf ballfield park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/livingston-field-park"
+      ],
+      "writtenFor": {
+        "name": "Livingston Field Park",
+        "lat": 41.87185,
+        "lng": -87.68115
+      },
+      "writtenOn": "2026-12-09"
     },
     "lizzano": {
       "text": "",
@@ -24733,6 +25358,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "lorraine-hansberry-park": {
+      "text": "This small 1950s city playlot, first called Indiana & 56th Park, was renamed in 2004 for playwright Lorraine Hansberry as part of an effort to honor Chicago women. Hansberry wrote A Raisin in the Sun and lived about half a mile away as a teenager.",
+      "descriptor": "Small playlot park on S. Indiana Ave in Washington Park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/hansberry-lorraine-park"
+      ],
+      "writtenFor": {
+        "name": "Lorraine Hansberry Park",
+        "lat": 41.79192,
+        "lng": -87.62032
+      },
+      "writtenOn": "2026-12-09"
+    },
     "los-3-compadres-de-guerrero": {
       "text": "",
       "descriptor": "Mexican restaurant on N Western Ave",
@@ -24801,6 +25439,17 @@
         "lng": -87.71148
       },
       "writtenOn": "2026-12-08"
+    },
+    "los-pekes-ice-cream-coffee": {
+      "text": "",
+      "descriptor": "Mexican-style ice cream and coffee shop on W. 63rd St",
+      "sources": [],
+      "writtenFor": {
+        "name": "Los Pekes Ice Cream & Coffee",
+        "lat": 41.779,
+        "lng": -87.7171
+      },
+      "writtenOn": "2026-12-09"
     },
     "los-portales": {
       "text": "",
@@ -25052,6 +25701,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "louis-anderson-park": {
+      "text": "The city bought this lot from Olivet Baptist Church in 1926 and developed it as a park. It is named for attorney Louis B. Anderson, the 2nd Ward alderman from 1917 to 1933.",
+      "descriptor": "1-acre Douglas-area park on S. Prairie Ave with fieldhouse, spray pool and courts",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/anderson-louis-park"
+      ],
+      "writtenFor": {
+        "name": "Louis Anderson Park",
+        "lat": 41.82603,
+        "lng": -87.62016
+      },
+      "writtenOn": "2026-12-09"
+    },
     "louis-pasteur-monument": {
       "text": "This 28-foot Art Deco memorial to Louis Pasteur by French sculptor Léon Hermant was unveiled in Grant Park in 1928, and Hermant received France's Légion d'honneur for it. In 1946 it was moved to the lawn in front of Cook County Hospital, a fitting home for the father of germ theory.",
       "descriptor": "1928 Art Deco Pasteur memorial by Léon Hermant facing old Cook County Hospital",
@@ -25115,6 +25777,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "lowe-park": {
+      "text": "",
+      "descriptor": "Small neighborhood park on Lowe Avenue in New City",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/lowe-samuel-park"
+      ],
+      "writtenFor": {
+        "name": "Lowe Park",
+        "lat": 41.79894,
+        "lng": -87.64102
+      },
+      "writtenOn": "2026-12-09"
+    },
     "loyola-dunes": {
       "text": "Nearly seven acres of native dune grasses and wildflowers in Loyola Park, and like other lakefront natural areas it helps stabilize the shoreline against erosion. Volunteers plant natives, collect seed and monitor the shorebirds that nest here.",
       "descriptor": "Native dune natural area on Loyola Beach in East Rogers Park",
@@ -25168,6 +25843,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "lucky-dawgs": {
+      "text": "",
+      "descriptor": "Hot dog and fast-food counter on W. Addison St near Harlem Ave",
+      "sources": [],
+      "writtenFor": {
+        "name": "Lucky Dawgs",
+        "lat": 41.9439,
+        "lng": -87.79942
+      },
+      "writtenOn": "2026-12-09"
+    },
     "lucky-dorr": {
       "text": "Named for Bobby Dorr, the longtime Wrigley Field caretaker, whose horseshoe hangs at the bar. Opened in 2017 in The Park at Wrigley next to the ballpark by Matthias Merges's group (Yusho, Billy Sunday), it pours 20 rotating craft taps from local breweries alongside reworked ballpark snacks.",
       "descriptor": "Craft beer bar at The Park at Wrigley, beside Wrigley Field",
@@ -25194,6 +25880,30 @@
         "lng": -87.64909
       },
       "writtenOn": "2026-12-08"
+    },
+    "luckycat-cafe": {
+      "text": "",
+      "descriptor": "Asian-inspired coffee roaster and cafe on N. Clark St in Lakeview",
+      "sources": [],
+      "writtenFor": {
+        "name": "Luckycat Cafe",
+        "lat": 41.93307,
+        "lng": -87.6453
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "lucy-parsons-park": {
+      "text": "A tiny park named in 2004 for Lucy Parsons, the labor and women's-rights organizer whose husband Albert was executed after the Haymarket affair. She co-founded the IWW in 1905, was often called a \"dangerous woman,\" and lived a little more than a mile away on N. Troy until her death in 1942.",
+      "descriptor": "Third-acre playlot with a water spray feature at Belmont and Kilpatrick",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/parsons-lucy-park"
+      ],
+      "writtenFor": {
+        "name": "Lucy Parsons Park",
+        "lat": 41.93915,
+        "lng": -87.74459
+      },
+      "writtenOn": "2026-12-09"
     },
     "lucys": {
       "text": "Lucy's began as a food truck selling only pierogi, a nod to its owners' Polish roots, before switching to a retro American diner menu of burgers, fries, chicken sandwiches and shakes. This Uptown spot has a sister location near Humboldt Park.",
@@ -25363,6 +26073,17 @@
         "lng": -87.6691
       },
       "writtenOn": "2026-09-10"
+    },
+    "m-leblanc": {
+      "text": "This gallery opened in 2017 in a turn-of-the-century storefront on Fullerton Avenue. Its first show was a solo exhibition by Berlin artist Hans-Jörg Mayer titled \"Kristen Stewart.\" Since 2020 it has also published artists' books, writing and its own exhibition catalogs.",
+      "descriptor": "Contemporary art gallery in a Fullerton Ave storefront, Logan Square",
+      "sources": ["https://www.platformart.com/galleries/m-leblanc/"],
+      "writtenFor": {
+        "name": "M. LeBlanc",
+        "lat": 41.9248,
+        "lng": -87.71521
+      },
+      "writtenOn": "2026-12-09"
     },
     "m3-stuart-tank": {
       "text": "A World War II M3A3 Stuart light tank sits on static display in Smith Park at Grand and Campbell, with American Legion Post 628 as its custodian. The Stuart was designed by the U.S. Army Ordnance Department and built at the Detroit Arsenal Tank Plant in Warren, Michigan.",
@@ -25577,6 +26298,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "mambo-wings": {
+      "text": "",
+      "descriptor": "Asian-style chicken wing spot on N. Western Ave in West Ridge",
+      "sources": [],
+      "writtenFor": {
+        "name": "Mambo Wings",
+        "lat": 41.99469,
+        "lng": -87.69028
+      },
+      "writtenOn": "2026-12-09"
+    },
     "mamie-till-mobley-park": {
       "text": "Once plain '64th & Ellis Park', this Woodlawn playground was renamed in 2004 for Mamie Till-Mobley, whose decision to hold an open-casket funeral for her son Emmett Till in 1955 helped spark the civil rights movement. The city opened the small park in the 1950s, and a neighborhood block club pushed for an expansion that tripled its size by 1974.",
       "descriptor": "Small Woodlawn neighborhood park and playground at 64th and Ellis",
@@ -25634,6 +26366,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "mandrake-park": {
+      "text": "Named for Henry \"Mandrake\" Brown, who began whitewashing alcohol and tobacco billboards aimed at Black and Latino kids in 1990. His first target was at Oakwood Blvd and Pershing Rd. His campaign led to the removal of about 700 illegal billboards in Chicago and helped stop PowerMaster malt liquor from being marketed to African Americans.",
+      "descriptor": "10-acre Oakland park between Pershing Rd and Oakwood Blvd",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/mandrake-henry-brown-park"
+      ],
+      "writtenFor": {
+        "name": "Mandrake Park",
+        "lat": 41.82374,
+        "lng": -87.60684
+      },
+      "writtenOn": "2026-12-09"
+    },
     "mango-mango-dessert": {
       "text": "",
       "descriptor": "Mango dessert shop in Chinatown, known for crepe cakes and mango pancakes",
@@ -25685,6 +26430,17 @@
         "lng": -87.66706
       },
       "writtenOn": "2026-12-08"
+    },
+    "manor-park": {
+      "text": "",
+      "descriptor": "Neighborhood park on W Park Ave in Cicero",
+      "sources": [],
+      "writtenFor": {
+        "name": "Manor Park",
+        "lat": 41.8328,
+        "lng": -87.7695
+      },
+      "writtenOn": "2026-12-09"
     },
     "manuel-perez-jr": {
       "text": "Pfc. Manuel Pérez Jr. grew up in Chicago and was killed on Luzon in 1945. He received the Medal of Honor after his death for his attack at Fort William McKinley: after his company knocked out 11 of 12 Japanese pillboxes, he took the last one alone. American Legion Post 1017 and Mayor Jane Byrne dedicated this plaza in 1981. Today it hosts Little Village's December tree lighting and the start of the El Grito 5K.",
@@ -25740,6 +26496,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "maplewood-park": {
+      "text": "The Board of Education established the park in 1948, and in 1950 the city added a field house, a sandbox and a play field. The Chicago Park District took it over in 1959. By 2017 the tiny 1950 field house was beyond repair, and plans were made for a new building of about 3,000 square feet.",
+      "descriptor": "Humboldt Park neighborhood park at 1640 N. Maplewood Ave",
+      "sources": [
+        "https://www.dnainfo.com/chicago/20170719/humboldt-park/maplewood-park-new-field-house-humboldt-park-chicago-park-district"
+      ],
+      "writtenFor": {
+        "name": "Maplewood Park",
+        "lat": 41.91144,
+        "lng": -87.69127
+      },
+      "writtenOn": "2026-12-09"
+    },
     "maravillas": {
       "text": "",
       "descriptor": "Mexican restaurant on Lake Park Ave in Hyde Park",
@@ -25786,6 +26555,17 @@
         "name": "Margaret Donahue Park",
         "lat": 41.9419,
         "lng": -87.6602
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "margaret-hie-ding-lin-park": {
+      "text": "This tiny court under the L tracks is a basketball landmark the Park District calls a \"national urban basketball treasure.\" It has appeared in commercials featuring Michael Jordan and Derrick Rose and in TV's The Bear. It is named for Dr. Margaret Hie Ding Lin, a pioneering physician who served Chicago's Chinese community.",
+      "descriptor": "Pocket basketball park under the L tracks on S. State St, South Loop",
+      "sources": ["https://www.fox32chicago.com/news/lin-park-chicago-doctor"],
+      "writtenFor": {
+        "name": "Margaret Hie Ding Lin Park",
+        "lat": 41.85805,
+        "lng": -87.62678
       },
       "writtenOn": "2026-12-09"
     },
@@ -25890,6 +26670,20 @@
         "lng": -87.66154
       },
       "writtenOn": "2026-12-08"
+    },
+    "marion-mahony-griffin-beach-park": {
+      "text": "Formerly Jarvis Beach, renamed in 2015 after a campaign led by Australian supporters. Griffin worked for Frank Lloyd Wright and, with her husband Walter, designed Australia's capital, Canberra. She returned to Chicago in 1939 and spent her last years in Rogers Park.",
+      "descriptor": "Small Lake Michigan beach at the foot of Jarvis Ave in Rogers Park",
+      "sources": [
+        "https://www.dnainfo.com/chicago/20150506/rogers-park/jarvis-beach-be-dedicated-as-marion-mahony-griffin-beach-on-saturday",
+        "https://www.chicagoparkdistrict.com/parks-facilities/marion-mahony-griffin-beach"
+      ],
+      "writtenFor": {
+        "name": "Marion Mahony Griffin Beach Park",
+        "lat": 42.01589,
+        "lng": -87.66271
+      },
+      "writtenOn": "2026-12-09"
     },
     "marios-italian-lemonade": {
       "text": "Mario's has been scooping Italian lemonade, shaved ice shot through with lemon rind and zest, from a walk-up window on Taylor Street since 1954. It's open only for the warm months, roughly May into September, and the line down the sidewalk on a hot night is part of the ritual. Flavors run from cantaloupe with real melon chunks to chocolate and piña colada.",
@@ -26005,6 +26799,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "mark-twain-park": {
+      "text": "",
+      "descriptor": "Small South Loop pocket park off Indiana Avenue",
+      "sources": [],
+      "writtenFor": {
+        "name": "Mark Twain Park",
+        "lat": 41.86078,
+        "lng": -87.62092
+      },
+      "writtenOn": "2026-12-09"
+    },
     "market-creations": {
       "text": "",
       "descriptor": "Breakfast-and-lunch café with a barista bar, part of a Loop-area chain",
@@ -26062,6 +26867,20 @@
         "lng": -87.7029
       },
       "writtenOn": "2026-09-09"
+    },
+    "marraige-equality-friar-mychal-judge": {
+      "text": "These bronze plaques are part of the Legacy Walk, an outdoor museum of LGBT history mounted on North Halsted's rainbow pylons, which the city dedicated in 1998. One honors Fr. Mychal Judge, the FDNY chaplain who was the first certified fatality of 9/11 (inducted 2014). The other, \"The Road to Marriage Equality,\" was added in 2023.",
+      "descriptor": "Legacy Walk plaques on North Halsted's rainbow pylons in Lakeview",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Legacy_Walk",
+        "https://www.dignityusa.org/articles/chicagos-legacy-walk-honors-fr-mychal-judge"
+      ],
+      "writtenFor": {
+        "name": "Marraige Equality & Friar Mychal Judge",
+        "lat": 41.94669,
+        "lng": -87.64955
+      },
+      "writtenOn": "2026-12-09"
     },
     "marshall-field": {
       "text": "The department-store magnate's 1906 memorial pairs the two men who would later create the Lincoln Memorial: architect Henry Bacon and sculptor Daniel Chester French, whose seated bronze figure here is titled \"Memory.\" Field is in good company at Graceland, where Louis Sullivan, Daniel Burnham, Potter Palmer and Philip Armour are also buried.",
@@ -26193,6 +27012,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "mary-richardson-jones-park": {
+      "text": "Named for Mary Jane Richardson Jones (1819–1910), an abolitionist whose Near South Side home with her husband John Jones was a stop on the Underground Railroad. Susan B. Anthony stayed there on visits to Chicago. The site was donated in 1990 by the Dearborn Park Corporation, named Indigo Bird Park in 1998, and renamed for Jones in 2005.",
+      "descriptor": "Small South Loop playground and community garden on Plymouth Ct.",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/jones-mary-richardson-park"
+      ],
+      "writtenFor": {
+        "name": "Mary Richardson Jones Park",
+        "lat": 41.86609,
+        "lng": -87.62896
+      },
+      "writtenOn": "2026-12-09"
+    },
     "marz-community-brewing": {
       "text": "Marz began as a homebrewing club led by Ed Marszewski, whose family is also behind Maria's Community Bar and Kimski in Bridgeport. It started in a Halsted Street storefront in Bridgeport and later moved into this larger McKinley Park brewery and taproom.",
       "descriptor": "Craft brewery and taproom on Iron St in McKinley Park, known for hazy IPAs",
@@ -26235,6 +27067,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "mather-park": {
+      "text": "",
+      "descriptor": "West Ridge park beside Mather High School",
+      "sources": [],
+      "writtenFor": {
+        "name": "Mather Park",
+        "lat": 41.98946,
+        "lng": -87.7012
+      },
+      "writtenOn": "2026-12-09"
+    },
     "matilda": {
       "text": "Matilda took over the corner of Sheffield and Barry after the short-lived Chicago Draft House, and before that the space was the dance club Union. Its back pool-room area was once a dry cleaner. The bar says its namesake 'never existed', and the name has nothing to do with Goose Island's Matilda beer.",
       "descriptor": "Lakeview bar at Sheffield & Barry with a pool room and private party room",
@@ -26270,6 +27113,17 @@
         "lng": -87.64947
       },
       "writtenOn": "2026-12-08"
+    },
+    "mausoleum-of-norman-wait-harris": {
+      "text": "This is the tomb of Norman Wait Harris (1846–1916), who founded N.W. Harris & Co. in 1882, the forerunner of Chicago's Harris Bank. He was also a major donor to the University of Chicago, the Field Museum and Northwestern, where Harris Hall is named for him.",
+      "descriptor": "Family mausoleum of Harris Bank founder in Rosehill Cemetery",
+      "sources": ["https://en.wikipedia.org/wiki/Norman_Wait_Harris"],
+      "writtenFor": {
+        "name": "Mausoleum of Norman Wait Harris",
+        "lat": 41.98613,
+        "lng": -87.68146
+      },
+      "writtenOn": "2026-12-09"
     },
     "maxs-place": {
       "text": "Despite the name, \"Max\" was a woman: Maxine opened this zero-frills, cash-only dive in 1991. It still runs on cheap beer buckets, a CD jukebox and darts, and flies a pride flag as a queer-friendly neighborhood tavern.",
@@ -26629,6 +27483,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "metcalfe-park": {
+      "text": "This park was built on a former coal yard that had become a dump, after a fight to acquire the land that started in 1971. It opened in 1983 and was named in 1984 for Ralph Metcalfe, the Chicago sprinter who won Olympic medals in 1932 and 1936, including relay gold, and later served as an alderman and congressman.",
+      "descriptor": "Grand Boulevard park on State St. with ball fields and tennis courts",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/metcalfe-ralph-park"
+      ],
+      "writtenFor": {
+        "name": "Metcalfe Park",
+        "lat": 41.81784,
+        "lng": -87.62729
+      },
+      "writtenOn": "2026-12-09"
+    },
     "metric-coffee": {
       "text": "Founded by Xavier Alexander, formerly a head roaster at Intelligentsia, and Darko Arandjelovic. They roast on a 1961 German Probat that they bought sight unseen and repaired after it arrived badly damaged. Metric sold mostly wholesale for about three years before opening its Fulton Street cafe in 2016.",
       "descriptor": "Specialty coffee roastery and cafe on W. Fulton St near Damen",
@@ -26792,6 +27659,17 @@
         "lng": -87.65182
       },
       "writtenOn": "2026-12-08"
+    },
+    "michaels-sport-lounge": {
+      "text": "",
+      "descriptor": "Neighborhood sports lounge on S Archer Ave in Brighton Park",
+      "sources": [],
+      "writtenFor": {
+        "name": "Michael’s Sport Lounge",
+        "lat": 41.81148,
+        "lng": -87.70809
+      },
+      "writtenOn": "2026-12-09"
     },
     "michuu-ethiopian-restaurant": {
       "text": "",
@@ -27361,6 +28239,20 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "momento-taqueria": {
+      "text": "Two friends from Mexico City founded Momento, which puts a fast-casual taquería and a full-service cantina under one roof, steps from Symphony Center. It's known for quesabirria, fresh-made corn tortillas, a carajillo menu and an Abuelita chocolate cake.",
+      "descriptor": "Modern Mexican taquería and cantina on E. Monroe St in the Loop",
+      "sources": [
+        "https://www.choosechicago.com/listing/momento-cantina-taqueria",
+        "https://www.theinfatuation.com/chicago/guides/mexican-takeout-delivery-chicago"
+      ],
+      "writtenFor": {
+        "name": "Momento Taquería",
+        "lat": 41.88098,
+        "lng": -87.62639
+      },
+      "writtenOn": "2026-12-09"
+    },
     "momentum-coffee": {
       "text": "",
       "descriptor": "Coffee shop and coworking space on S. State St. in the South Loop",
@@ -27451,6 +28343,20 @@
         "lng": -87.61911
       },
       "writtenOn": "2026-12-08"
+    },
+    "monday-coffee-co": {
+      "text": "Monday Coffee was founded in 2020 by Amanda Christine Harth and Felton Kizer and began as a pop-up brand before opening this roastery café in November 2024. A 1994 Probat roaster sits in view at one end of the bar.",
+      "descriptor": "Roastery café in the Starling building on W. 16th St, North Lawndale",
+      "sources": [
+        "https://dailycoffeenews.com/2024/11/21/new-day-dawns-for-monday-coffee-with-flagship-roastery-cafe-in-chicago",
+        "https://www.austinweeklynews.com/2026/05/18/coffee-culture-grows-on-the-west-side/"
+      ],
+      "writtenFor": {
+        "name": "Monday Coffee Co.",
+        "lat": 41.8589,
+        "lng": -87.70693
+      },
+      "writtenOn": "2026-12-09"
     },
     "money-museum": {
       "text": "Inside the Chicago Fed on LaSalle Street, this free museum is best known for its giant cube of $1 bills showing what a million dollars looks like. Visitors can also try spotting counterfeit notes and take home a free souvenir bag of shredded money.",
@@ -27750,6 +28656,32 @@
         "lng": -87.68665
       },
       "writtenOn": "2026-12-08"
+    },
+    "moore-park": {
+      "text": "The park is named for Maurice T. Moore (1857–1928), an Irish immigrant who served about 40 years in the Chicago Police Department and lived a few blocks away. The land was school property until the park opened in 1929, and its first playfield was flooded each winter for ice skating.",
+      "descriptor": "3.7-acre Austin neighborhood park with a fieldhouse and gym on W. Adams St",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/moore-maurice-park-0"
+      ],
+      "writtenFor": {
+        "name": "Moore Park",
+        "lat": 41.87806,
+        "lng": -87.7524
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "moran-park": {
+      "text": "Chicago began building a small municipal playground here in 1926, and the Park District took it over in 1957. It is named for Terrance F. Moran, 16th Ward alderman from 1923 to 1937, who later served as the city's Commissioner of Steam Boilers, Unfired Pressure Vessels, and Cooling Plants.",
+      "descriptor": "Englewood neighborhood park on S. Racine Ave with fieldhouse and spray pool",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/moran-terrance-park"
+      ],
+      "writtenFor": {
+        "name": "Moran Park",
+        "lat": 41.78963,
+        "lng": -87.65441
+      },
+      "writtenOn": "2026-12-09"
     },
     "mordecai": {
       "text": "Named for Hall of Fame Cubs pitcher Mordecai Brown, this bilevel bar inside Hotel Zachary sits across Clark Street from Wrigley Field. It opened in 2018 with a rare-spirits library that Time Out reported held the nation's largest collection of Pappy Van Winkle bourbon.",
@@ -28172,6 +29104,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "music-court": {
+      "text": "Joseph Lyman Silsbee designed this 1897 bandstand in Garfield Park, a Middle Eastern Revival pavilion with a marble base, copper roof and mosaic dome.",
+      "descriptor": "Garfield Park's 1897 bandstand on Music Court Drive near Hamlin Ave",
+      "sources": [
+        "https://www.wbez.org/architecture/2026/07/26/a-victorian-bandstand-gets-ready-for-an-encore-while-jackson-parks-golden-lady-gets-new-clothes"
+      ],
+      "writtenFor": {
+        "name": "Music Court",
+        "lat": 41.87954,
+        "lng": -87.71867
+      },
+      "writtenOn": "2026-12-09"
+    },
     "my-buddys": {
       "text": "",
       "descriptor": "Casual pub and grill on N. Clark St with drag, trivia and comedy nights",
@@ -28520,6 +29465,39 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "new-best-sub": {
+      "text": "",
+      "descriptor": "Sub, wings and cheesesteak shop on W. Chicago Ave in Humboldt Park",
+      "sources": [],
+      "writtenFor": {
+        "name": "New Best Sub",
+        "lat": 41.89566,
+        "lng": -87.71029
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "new-china-2": {
+      "text": "",
+      "descriptor": "Chinese takeout spot on N. Western Ave near Lane Tech, North Center",
+      "sources": [],
+      "writtenFor": {
+        "name": "New China 2",
+        "lat": 41.94586,
+        "lng": -87.68779
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "new-china-restaurant": {
+      "text": "",
+      "descriptor": "Chinese takeout restaurant on W. Division St at Artesian, Ukrainian Village",
+      "sources": [],
+      "writtenFor": {
+        "name": "New China Restaurant",
+        "lat": 41.90325,
+        "lng": -87.68862
+      },
+      "writtenOn": "2026-12-09"
+    },
     "new-line-tavern": {
       "text": "The bar sits inside the Chicago & North Western Railway Power House, a 1911 Frost & Granger building that once powered the C&NW passenger terminal. It is now a Chicago Landmark that was converted to offices and shops. New owners who took over the tavern in 2016 hung old train photos as a nod to the building's railroad past.",
       "descriptor": "West Loop tavern at Clinton & Lake, in a 1911 railroad powerhouse",
@@ -28533,6 +29511,17 @@
         "lng": -87.64115
       },
       "writtenOn": "2026-12-08"
+    },
+    "new-sound-cafe": {
+      "text": "The building once held a gospel record store that opened in the 1970s. Andrew and Hannah Follett turned it into a coffee shop that roasts its beans on site, named it after the old store, and pledge all profits to West Side and Austin community groups.",
+      "descriptor": "Community cafe in a former gospel record shop building on W. Lake St in Austin",
+      "sources": ["https://www.austinweeklynews.com/?p=76520"],
+      "writtenFor": {
+        "name": "New Sound Cafe",
+        "lat": 41.88815,
+        "lng": -87.77438
+      },
+      "writtenOn": "2026-12-09"
     },
     "new-wave-coffee": {
       "text": "",
@@ -29096,6 +30085,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "north-presidents-court": {
+      "text": "The north half of Grant Park's Court of Presidents holds Augustus Saint-Gaudens' Seated Lincoln, paid for by John Crerar's will. It was ready for casting in 1906, but lawsuits over the lakefront held it up, so it was shown at the Met and in San Francisco before landing here in 1926. A Washington statue was meant to match it on the other side but was never built.",
+      "descriptor": "Grant Park garden at Columbus Dr & Congress Pkwy, home of the Seated Lincoln",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/abraham-lincoln-head-state-monument",
+        "https://www.chicagoparkdistrict.com/parks-facilities/north-presidents-court"
+      ],
+      "writtenFor": {
+        "name": "North President's Court",
+        "lat": 41.87713,
+        "lng": -87.6216
+      },
+      "writtenOn": "2026-12-09"
+    },
     "north-rose-garden": {
       "text": "A rose garden at the north end of Grant Park, beside Buckingham Fountain, the 1927 fountain at the center of the park. Visitors stroll between manicured rose bushes of many kinds, and it is a popular spot for weddings and proposals.",
       "descriptor": "Rose garden beside Buckingham Fountain in Grant Park",
@@ -29171,6 +30174,20 @@
         "lng": -87.79278
       },
       "writtenOn": "2026-12-08"
+    },
+    "norwood-park-dog-park": {
+      "text": "",
+      "descriptor": "Small fenced dog-friendly area on N. Avondale Ave in Norwood Park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/norwood-dog-friendly-area",
+        "https://www.chicagoparkdistrict.com/parks-facilities/norwood-park"
+      ],
+      "writtenFor": {
+        "name": "Norwood Park Dog Park",
+        "lat": 41.98791,
+        "lng": -87.79353
+      },
+      "writtenOn": "2026-12-09"
     },
     "norwood-park-historical-society": {
       "text": "The society's museum is the Noble-Seymour-Crippen House, whose southern wing was built by Mark Noble in 1833 and is widely considered the oldest existing building in Chicago. Thomas Seymour added the Italianate north wing in 1868. The society bought the house from the Crippen family in 1987, and it became a Chicago Landmark in 1988.",
@@ -29295,6 +30312,19 @@
         "lng": -87.7795
       },
       "writtenOn": "2026-12-08"
+    },
+    "oakley-park": {
+      "text": "This half-acre playlot started out on Board of Education land that the city was leasing by 1950. The Park District bought it in 1991 and enlarged it in 2007. The street it sits on is named for Charles Oakley, a canal trustee in the 1840s.",
+      "descriptor": "Half-acre neighborhood playlot on S. Oakley Ave in Chicago Lawn",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/oakley-park"
+      ],
+      "writtenFor": {
+        "name": "Oakley Park",
+        "lat": 41.77637,
+        "lng": -87.68065
+      },
+      "writtenOn": "2026-12-09"
     },
     "oakwood-83": {
       "text": "Opened in 1983 by Gus Gzamouranis, who came over from Aetos, Greece, in 1960. Another bar already had the name Oakwood, so he added the opening year. The Greek roots still show in the saganaki and spanakopita on the menu, and it stays open until 4 a.m. (5 a.m. on Saturdays).",
@@ -29535,6 +30565,17 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "ogilvie-pertl-gallery": {
+      "text": "",
+      "descriptor": "Contemporary art gallery on E. Illinois St in Streeterville",
+      "sources": [],
+      "writtenFor": {
+        "name": "Ogilvie Pertl Gallery",
+        "lat": 41.89094,
+        "lng": -87.61641
+      },
+      "writtenOn": "2026-12-09"
+    },
     "ohio-place-dog-park": {
       "text": "",
       "descriptor": "Fenced off-leash dog park on W Ohio St by the feeder ramp in River North",
@@ -29652,6 +30693,17 @@
         "lng": -87.63433
       },
       "writtenOn": "2026-12-08"
+    },
+    "old-treaty-elm-historic-marker": {
+      "text": "This marker stands a few feet from where a huge elm grew until 1934, in what is now the middle of Kilbourn Avenue. The tree marked the northern edge of the Fort Dearborn Reservation, and the 1836 survey of the 1,600-acre Billy Caldwell Reserve used it to split the land into two 800-acre tracts. Legend says Caldwell signed the 1833 Treaty of Chicago under its branches, but historians say he did not.",
+      "descriptor": "Marker for a famous elm at Kilbourn and Rogers Aves in Sauganash",
+      "sources": ["https://en.wikipedia.org/wiki/Old_Treaty_Elm"],
+      "writtenFor": {
+        "name": "Old Treaty Elm Historic Marker",
+        "lat": 41.98535,
+        "lng": -87.74082
+      },
+      "writtenOn": "2026-12-09"
     },
     "olearys-public-house": {
       "text": "A laid-back Irish pub at the base of a four-story walk-up next to Gilda's Club. Its best-known feature is a tiny crow's nest balcony above the entrance with room for three two-top tables.",
@@ -29886,6 +30938,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "orr-park": {
+      "text": "",
+      "descriptor": "Park beside Orr Academy High School on Pulaski Rd",
+      "sources": [],
+      "writtenFor": {
+        "name": "Orr Park",
+        "lat": 41.89433,
+        "lng": -87.72791
+      },
+      "writtenOn": "2026-12-09"
+    },
     "orsos": {
       "text": "One of the oldest restaurants in Old Town, this family-run Italian spot sits on Wells Street. It has an Old World atmosphere and a lush patio that hosts events from cocktail parties to weddings.",
       "descriptor": "Family-owned Italian restaurant on Wells St in Old Town",
@@ -30026,6 +31089,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "outdoor-cafe": {
+      "text": "",
+      "descriptor": "Dessert and bubble tea cafe at Bryn Mawr and Spaulding near NEIU, known for bingsu",
+      "sources": ["https://neiuindependent.org/?p=2288"],
+      "writtenFor": {
+        "name": "Outdoor Cafe",
+        "lat": 41.98292,
+        "lng": -87.71098
+      },
+      "writtenOn": "2026-12-09"
+    },
     "output-lounge-sports-bar": {
       "text": "Half sports bar, half lounge: the front room shows Bulls games, while the back lounge plays electronic music among house-music memorabilia. Its spicy, vinegary boneless wings are popular in both rooms.",
       "descriptor": "Sports bar and lounge on W Grand Ave at Wood St, known for its wings",
@@ -30113,6 +31187,19 @@
         "lng": -87.64491
       },
       "writtenOn": "2026-12-08"
+    },
+    "packingtown-park": {
+      "text": "This small Back of the Yards playlot took the name Packingtown in 1998, after the old nickname for the meatpacking district around the Union Stock Yards. That district became notorious through Upton Sinclair's 1905 novel The Jungle. The Park District bought the site in 1973, two years after the stockyards closed.",
+      "descriptor": "Neighborhood playlot on S. Laflin St in Back of the Yards (New City)",
+      "sources": [
+        "https://chicagoparkdistrict.com/parks-facilities/packingtown-park"
+      ],
+      "writtenFor": {
+        "name": "Packingtown Park",
+        "lat": 41.80515,
+        "lng": -87.6628
+      },
+      "writtenOn": "2026-12-09"
     },
     "paddy-macs": {
       "text": "",
@@ -30350,6 +31437,32 @@
         "lng": -87.71431
       },
       "writtenOn": "2026-12-08"
+    },
+    "park-no-538": {
+      "text": "This park has no name, only a number. It is about 30 acres of prairie and woodland along the North Shore Channel between Devon and Touhy, with over 3 miles of rustic trails. The Park District has leased the land from the Metropolitan Water Reclamation District since 2005, and its natural area is sometimes called \"Thillens.\"",
+      "descriptor": "Unnamed riverside nature area on the North Shore Channel along Kedzie Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/park-no-538"
+      ],
+      "writtenFor": {
+        "name": "Park No. 538",
+        "lat": 42.00462,
+        "lng": -87.70986
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "park-no-579-ridgeway-trailhead": {
+      "text": "This is the far western access point of the Bloomingdale Trail, better known as the 606, an elevated trail built on an old rail line.",
+      "descriptor": "Western trailhead of the 606 (Bloomingdale Trail) at Ridgeway Ave",
+      "sources": [
+        "https://chicagoparkdistrict.com/parks-facilities/park-no-579-ridgeway-trailhead"
+      ],
+      "writtenFor": {
+        "name": "Park No. 579 - Ridgeway Trailhead",
+        "lat": 41.91381,
+        "lng": -87.71981
+      },
+      "writtenOn": "2026-12-09"
     },
     "park-west": {
       "text": "Opened November 25, 1916 as the Lane Court Theatre, an Ascher Brothers vaudeville and movie house, it showed adult films and live burlesque from the late 1960s before reopening in 1977 as a concert hall holding up to 1,000. Talking Heads' 1982 live album was recorded here, and Elvis Costello, John Prine and Tori Amos all have live recordings or broadcasts from the room.",
@@ -30652,6 +31765,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "paul-cornell": {
+      "text": "Lawyer Paul Cornell founded Hyde Park in 1853 when he bought 300 acres between 51st and 55th streets and talked the Illinois Central into building a station there. His white-bronze (zinc) monument in Oak Woods Cemetery stands about 15 feet tall and is said to be the largest of its kind in the Chicago area.",
+      "descriptor": "Grave monument of Hyde Park's founder in Oak Woods Cemetery",
+      "sources": [
+        "https://graveyards.com/IL/Cook/oakwoods/cornell.html",
+        "https://www.chicagoparkdistrict.com/parks-facilities/cornell-paul-park"
+      ],
+      "writtenFor": {
+        "name": "Paul Cornell",
+        "lat": 41.77101,
+        "lng": -87.60213
+      },
+      "writtenOn": "2026-12-09"
+    },
     "paul-gabriella-rosenbaum-garden": {
       "text": "",
       "descriptor": "Small garden with a gazebo at the Oak Street lakefront path in the Gold Coast",
@@ -30746,6 +31873,17 @@
         "name": "Peace Garden",
         "lat": 41.95867,
         "lng": -87.64556
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "peanut-park": {
+      "text": "\"Peanut Park\" is the nickname for the far northeast corner of Maggie Daley Park. The old Daley Bicentennial Plaza had 12 tennis courts, and the six courts that replaced them sit here, along with pickleball courts, near the Cancer Survivors Garden.",
+      "descriptor": "Tennis and pickleball courts in Maggie Daley Park's northeast corner",
+      "sources": ["https://en.wikipedia.org/wiki/Maggie_Daley_Park"],
+      "writtenFor": {
+        "name": "Peanut Park",
+        "lat": 41.88343,
+        "lng": -87.6159
       },
       "writtenOn": "2026-12-09"
     },
@@ -30959,6 +32097,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "perkolator": {
+      "text": "Joe Basilone, who also runs the Thrift & Thrive resale shop across the street, opened Perkolator in 2014 in the empty storefront left by Regulus Coffee House. He named it after the old stovetop coffeemaker in his grandmother's kitchen, and local artists' work hangs on its brightly painted walls.",
+      "descriptor": "Retro Portage Park coffeehouse on Irving Park Rd, open since 2014",
+      "sources": [
+        "https://www.dnainfo.com/chicago/20140916/portage-park/perkolator-coffeehouse-opens-irving-austin-business-district/slideshow/552927",
+        "https://www.timeout.com/chicago/restaurants/perkolator"
+      ],
+      "writtenFor": {
+        "name": "Perkolator",
+        "lat": 41.95317,
+        "lng": -87.77826
+      },
+      "writtenOn": "2026-12-09"
+    },
     "peru-criollo": {
       "text": "",
       "descriptor": "Family-run Peruvian soul-food spot on N. Cicero Ave in Six Corners, since 2022",
@@ -31008,6 +32160,28 @@
         "lng": -87.77403
       },
       "writtenOn": "2026-12-08"
+    },
+    "petes-place": {
+      "text": "",
+      "descriptor": "Neighborhood bar on Irving Park Rd near California Ave",
+      "sources": [],
+      "writtenFor": {
+        "name": "Pete’s Place",
+        "lat": 41.95372,
+        "lng": -87.69927
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "peteys": {
+      "text": "",
+      "descriptor": "Fast-food gyros and burger counter on W 47th St",
+      "sources": [],
+      "writtenFor": {
+        "name": "Petey's",
+        "lat": 41.80934,
+        "lng": -87.63313
+      },
+      "writtenOn": "2026-12-09"
     },
     "petterinos": {
       "text": "Petterino's has been an old-school Italian-American room in the heart of Chicago's Loop and Theatre District for 25 years, and it plays the part: red leather booths and walls lined with caricatures of the politicians, celebrities and influential Chicagoans who have eaten there.",
@@ -32143,6 +33317,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "pottawattomie-dog-park": {
+      "text": "Pottawattomie Park was one of the original parks of the old Ridge Avenue Park District, which bought the land in 1931 at the Birchwood Improvement Association's urging. It is named for the Potawatomi people, who were forced out of the Chicago area after the Black Hawk War of 1832. A WPA mural in the fieldhouse shows Native Americans meeting settlers.",
+      "descriptor": "Dog-friendly area along the Metra tracks in Rogers Park's Pottawattomie Park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/pottawattomie-park"
+      ],
+      "writtenFor": {
+        "name": "Pottawattomie Dog Park",
+        "lat": 42.01706,
+        "lng": -87.67677
+      },
+      "writtenOn": "2026-12-09"
+    },
     "pottawattomie-park": {
       "text": "The Birchwood Improvement Association lobbied for this park. The old Ridge Avenue Park District bought the land in 1931, and it joined the Chicago Park District in 1934. It is named for the Potawatomi people, who were forced out of the Chicago region after the 1832 Black Hawk War. A large WPA-era painting in the fieldhouse shows Native Americans meeting white settlers.",
       "descriptor": "9.4-acre Rogers Park park and fieldhouse on N. Rogers Ave",
@@ -32199,6 +33386,19 @@
         "lng": -87.62069
       },
       "writtenOn": "2026-09-09"
+    },
+    "prairie-district-park": {
+      "text": "This half-acre pocket park opened in 2017 as part of the McCormick Square development. Its corner entry pillar at Prairie and 21st holds four limestone medallions saved from demolition during the McCormick Place expansion. Inside are a splash pad with basalt columns, a tree-house play structure and a dog run with its own wash-down system.",
+      "descriptor": "Half-acre pocket park with splash pad and dog run at Prairie Ave & 21st",
+      "sources": [
+        "https://landscapearchitect.com/landscape-articles/prairie-district-park-at-mccormick-square-chicagoprairie-district-park-at-mccormick-square-chicago-29962"
+      ],
+      "writtenFor": {
+        "name": "Prairie District Park",
+        "lat": 41.8546,
+        "lng": -87.62026
+      },
+      "writtenOn": "2026-12-09"
     },
     "prarie-district-dog-park": {
       "text": "Part of a pocket park planned for a vacant lot owned by McPier, the agency behind McCormick Place and Navy Pier, at 21st and Prairie. Chicago firm Site Design Group's 2015 plan split the roughly 20,800-sq-ft site into thirds: a playground with misters, a fenced artificial-turf dog run, and a seating plaza between them.",
@@ -32404,6 +33604,17 @@
         "lng": -87.64924
       },
       "writtenOn": "2026-12-08"
+    },
+    "proksa-park": {
+      "text": "",
+      "descriptor": "Berwyn park of about 17 acres with a pond",
+      "sources": ["https://franoi.com/columns/stop-and-smell-the-roses/"],
+      "writtenFor": {
+        "name": "Proksa Park",
+        "lat": 41.83724,
+        "lng": -87.79922
+      },
+      "writtenOn": "2026-12-09"
     },
     "promontory-apartments": {
       "text": "Finished in 1949, this 22-story Hyde Park co-op was Ludwig Mies van der Rohe's first skyscraper. It was also his first building with an exposed structural frame, an idea that went on to define his later towers.",
@@ -33195,6 +34406,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "red-river-hog": {
+      "text": "Red river hogs come from the swamplands of central and southern Africa. Lincoln Park Zoo got its first one in 2012, a female named Lilly, and its mammal curator called the species a dynamic pig that really likes to train.",
+      "descriptor": "Red river hog exhibit at Lincoln Park Zoo",
+      "sources": ["https://abc7chicago.com/archive/8662967/"],
+      "writtenFor": {
+        "name": "Red River Hog",
+        "lat": 41.92269,
+        "lng": -87.63376
+      },
+      "writtenOn": "2026-12-09"
+    },
     "red-snapper": {
       "text": "",
       "descriptor": "Counter-service fried fish carryout on E. 53rd St in Hyde Park",
@@ -33387,6 +34609,19 @@
         "lng": -87.61611
       },
       "writtenOn": "2026-12-08"
+    },
+    "renaissance-park": {
+      "text": "The City of Chicago handed this site to the Park District in 2000. Its centerpiece is a fountain by artist Jerzy Kenar, with the names of eleven significant figures carved into the stone, among them Martin Luther King Jr., Rosa Parks, Harold Washington and Maya Angelou. Mayor Daley dedicated it in 2002 and called the moment the start of 'a renaissance' for the once run-down area.",
+      "descriptor": "1.25-acre Auburn Gresham park at 1300 W. 79th St with a sculptural fountain",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/renaissance-park"
+      ],
+      "writtenFor": {
+        "name": "Renaissance Park",
+        "lat": 41.75073,
+        "lng": -87.65605
+      },
+      "writtenOn": "2026-12-09"
     },
     "reno": {
       "text": "A Logan Square spot that bakes chewy Montreal-style bagels in the same wood-fired oven it uses for its pizzas. It opened around 2013 with a chef and pastry chef who came from the team behind Telegraph.",
@@ -33656,6 +34891,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "richard-clark-park": {
+      "text": "This riverbank park sits on part of the site of Riverview, the amusement park that opened in 1904, was once called the world's largest, and was torn down in 1967. In 1986 it was named for Chicago police officer Richard Clark, killed that year while trying to rescue a person wounded by a barricaded gunman. Today it has Studio Gang's WMS Boathouse and Kerry Wood Cubs Field.",
+      "descriptor": "22-acre park on the Chicago River's east bank, home to the WMS Boathouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/clark-richard-park"
+      ],
+      "writtenFor": {
+        "name": "Richard Clark Park",
+        "lat": 41.9431,
+        "lng": -87.69393
+      },
+      "writtenOn": "2026-12-09"
+    },
     "richard-h-driehaus-museum": {
       "text": "Banker Samuel Nickerson took four years to build this 1883 house, reportedly the most expensive and elaborate private residence in Chicago when it was finished; 17 kinds of marble plus onyx and alabaster earned it the nickname the \"Marble Palace.\" Richard Driehaus bought it in 2003 and opened it as a museum in 2008 — Gilded Age rooms hung with Tiffany glass and European decorative arts.",
       "descriptor": "Gilded Age museum in the 1883 Nickerson mansion on E Erie St",
@@ -33828,6 +35076,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "river-park-natural-area": {
+      "text": "Volunteers care for more than six acres of native savanna, prairie and riverbank habitat where the Chicago River meets the North Shore Channel. It sits inside River Park, which opened on July 4, 1920. Northwest Side residents had formed their own River Park District in 1917 to build it.",
+      "descriptor": "Six-acre savanna and prairie where the Chicago River meets the North Shore Channel",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/river-park-natural-area",
+        "https://www.tclf.org/river-park-il"
+      ],
+      "writtenFor": {
+        "name": "River Park Natural Area",
+        "lat": 41.97378,
+        "lng": -87.70381
+      },
+      "writtenOn": "2026-12-09"
+    },
     "river-roast": {
       "text": "",
       "descriptor": "Riverfront tavern at 315 N. LaSalle with roasts carved tableside",
@@ -33839,6 +35101,17 @@
       },
       "writtenOn": "2026-09-10"
     },
+    "river-roux": {
+      "text": "",
+      "descriptor": "Coffee shop at 110 N Wacker Dr",
+      "sources": [],
+      "writtenFor": {
+        "name": "River Roux",
+        "lat": 41.88351,
+        "lng": -87.63752
+      },
+      "writtenOn": "2026-12-09"
+    },
     "river-shannon": {
       "text": "A Lincoln Park Irish pub going on six decades, with an antique wooden bar, about a dozen Irish whiskeys, theme nights, and photographs of the early-1900s South Side on the walls.",
       "descriptor": "Irish neighborhood pub on W Armitage in Lincoln Park",
@@ -33849,6 +35122,17 @@
         "lng": -87.63987
       },
       "writtenOn": "2026-09-09"
+    },
+    "riverbank-neighbors-park": {
+      "text": "",
+      "descriptor": "Volunteer-run natural area on the North Branch where Berteau Ave ends",
+      "sources": [],
+      "writtenFor": {
+        "name": "Riverbank Neighbors Park",
+        "lat": 41.95909,
+        "lng": -87.69394
+      },
+      "writtenOn": "2026-12-09"
     },
     "riverpoint": {
       "text": "This 1.5-acre plaza, which the city required as part of the 52-story River Point tower (opened 2017), sits on a deck over active railroad tracks where the Chicago River's North and South branches meet. Its owners call it downtown's largest riverfront park, with 560 feet of riverwalk.",
@@ -34160,6 +35444,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "rogers-park": {
+      "text": "Despite the name, this park is in West Ridge, not the Rogers Park neighborhood. It honors Phillip Rogers, an Irish settler who arrived in 1836 and built a cabin on the ridge that gives West Ridge its name. His son-in-law Patrick Touhy later developed Rogers Park. The park itself was created after World War II and finished in 1950.",
+      "descriptor": "22-acre West Ridge park on N. Washtenaw Ave, completed in 1950",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/rogers-phillip-park"
+      ],
+      "writtenFor": {
+        "name": "Rogers Park",
+        "lat": 42.0141,
+        "lng": -87.69494
+      },
+      "writtenOn": "2026-12-09"
+    },
     "rogers-park-social": {
       "text": "Rogers Park Social opened in May 2014 in the former Sidecar Bar space on Glenwood Avenue. Co-owner Erik Archambeault left a corporate job at AT&T to open it, furnishing it with vintage, garage-sale and handmade pieces and serving fresh-juice cocktails under $10.",
       "descriptor": "Cocktail lounge on N Glenwood Ave in Rogers Park, open since 2014",
@@ -34218,6 +35515,17 @@
         "lng": -87.6866
       },
       "writtenOn": "2026-12-08"
+    },
+    "roman-pucinski-preserve": {
+      "text": "",
+      "descriptor": "Cook County forest preserve on Chicago's Far Northwest Side",
+      "sources": [],
+      "writtenFor": {
+        "name": "Roman Pucinski Preserve",
+        "lat": 41.99236,
+        "lng": -87.77383
+      },
+      "writtenOn": "2026-12-09"
     },
     "ron-of-japan": {
       "text": "A Streeterville teppanyaki room in the Benihana mold: chefs cook filet mignon, lobster tail, chicken or tofu on a sizzling iron plate set into each table, so dinner doubles as a table-side performance. The shrimp kogane-yaki starter arrives under an egg-yolk sauce.",
@@ -34435,6 +35743,19 @@
         "lng": -87.62583
       },
       "writtenOn": "2026-09-10"
+    },
+    "rosedale-park": {
+      "text": "The old Jefferson Park District bought this land in 1930-32 for the fast-growing Northwest Side, and architect Clarence Hatzfeld designed its fieldhouse. The park joined the new Chicago Park District in 1934. It takes its name from Rosedale Avenue, which developer John Lewis Cochran named after his hometown of Rosedale, Pennsylvania. Cochran is the same developer who founded Edgewater.",
+      "descriptor": "Northwest Side park with a 1930s fieldhouse at 6312 W. Rosedale Ave",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/rosedale-park"
+      ],
+      "writtenFor": {
+        "name": "Rosedale Park",
+        "lat": 41.98906,
+        "lng": -87.7858
+      },
+      "writtenOn": "2026-12-09"
     },
     "rosenwald-courts": {
       "text": "Julius Rosenwald, then head of Sears, Roebuck, built these 421 apartments around a large landscaped courtyard in 1929 as privately funded housing for Black residents of Bronzeville, modeled on Harlem's Dunbar Apartments. Gwendolyn Brooks, Nat King Cole, Joe Louis and Quincy Jones all lived here. Emptied in 2000 and left to decay, it reopened in 2016 after a $109 million restoration as mixed-income housing.",
@@ -34844,6 +36165,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "salvadoran-martyrs-memorial": {
+      "text": "This short wall lists the names of eight people killed on November 16, 1989, at the Jesuits' Central American University in San Salvador: six Jesuit priests, their housekeeper and her daughter. Loyola built it in 2010 for the 20th anniversary of the massacre.",
+      "descriptor": "Memorial wall beside Madonna della Strada Chapel on Loyola's lakeshore campus",
+      "sources": [
+        "https://www.luc.edu/jesuitheritage/memorialtothesalvadoranmartyrs/"
+      ],
+      "writtenFor": {
+        "name": "Salvadoran Martyrs Memorial",
+        "lat": 41.99971,
+        "lng": -87.65661
+      },
+      "writtenOn": "2026-12-09"
+    },
     "sam-cooke": {
       "text": "A Bronzeville Walk of Fame plaque on King Drive honors Sam Cooke, the gospel-turned-soul star who grew up nearby. He went to Wendell Phillips High School, sang with the Highway Q.C.'s as a teen, and in 1950 became lead singer of the Soul Stirrers before hits like \"A Change Is Gonna Come.\"",
       "descriptor": "Bronzeville Walk of Fame plaque for the soul singer on King Drive",
@@ -34925,6 +36259,17 @@
         "lng": -87.76109
       },
       "writtenOn": "2026-12-08"
+    },
+    "sangs-kitchen": {
+      "text": "",
+      "descriptor": "Korean food-court counter in the West Loop H Mart: fried chicken, ramyeon, corn dogs",
+      "sources": [],
+      "writtenFor": {
+        "name": "Sang's Kitchen",
+        "lat": 41.87785,
+        "lng": -87.64457
+      },
+      "writtenOn": "2026-12-09"
     },
     "santa-baby-bar": {
       "text": "Every holiday season Bamboo Club on Clark Street in Wrigleyville turns into Santa Baby, a two-level Christmas pop-up with decorated bars, plenty of photo spots, oversized shareable holiday cocktails and an upstairs party space for ages 18 and over.",
@@ -35279,6 +36624,19 @@
         "lng": -87.62234
       },
       "writtenOn": "2026-12-08"
+    },
+    "senka-park": {
+      "text": "Senka Park was built in 1971 on an abandoned rail yard the city leased from the Grand Trunk Western Railroad. When the railroad moved to sell the land in 1990, neighbors protested, and the Park District and the Trust for Public Land bought it, tripling the park's size. The park is named for Edward \"Duke\" Senka, a longtime Park District employee who went from physical instructor to recreation supervisor.",
+      "descriptor": "17.5-acre Chicago Lawn park on S. St. Louis Ave with ball fields and a spray pool",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/senka-edward-duke-park"
+      ],
+      "writtenFor": {
+        "name": "Senka Park",
+        "lat": 41.79153,
+        "lng": -87.71203
+      },
+      "writtenOn": "2026-12-09"
     },
     "senn-park": {
       "text": "This land was once Nicholas Kranz's Seven Mile House, a homestead and inn. Kranz family lore says Abraham Lincoln attended a local farmers' caucus there during his 1860 campaign. A Young Lincoln statue by sculptor Charles Keck has stood in the park since 1997. The park and Senn High School next door are named for Nicholas Senn, a North Side physician and medical researcher who died in 1908.",
@@ -35676,6 +37034,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "sherwood-park": {
+      "text": "Sherwood Park opened in 1914 as one of seven neighborhood playgrounds created by Chicago's Special Park Commission. It began as an athletic field that was flooded each winter for ice skating. The park and the school next door are named for Jesse Sherwood, an early Englewood settler who ran a business at the Union Stock Yards and served on the Chicago Board of Education.",
+      "descriptor": "Englewood park at 57th and Shields with a fieldhouse, gym and spray pool, since 1914",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/sherwood-jesse-park"
+      ],
+      "writtenFor": {
+        "name": "Sherwood Park",
+        "lat": 41.79007,
+        "lng": -87.6341
+      },
+      "writtenOn": "2026-12-09"
+    },
     "shibam-coffee": {
       "text": "",
       "descriptor": "Yemeni coffeehouse on N Kedzie Ave in North Park",
@@ -35782,6 +37153,17 @@
         "lng": -87.62252
       },
       "writtenOn": "2026-09-09"
+    },
+    "shotzees-bar-grill": {
+      "text": "",
+      "descriptor": "Neighborhood bar and grill on Howard St in Niles serving burgers and wings",
+      "sources": [],
+      "writtenFor": {
+        "name": "Shotzee's Bar & Grill",
+        "lat": 42.01887,
+        "lng": -87.77922
+      },
+      "writtenOn": "2026-12-09"
     },
     "show-house": {
       "text": "The Show House is the main flower-show room of the Garfield Park Conservatory, which Jens Jensen designed. It hosts the Spring and Winter Holiday shows around a tiled central ellipse. After a 2011 hailstorm broke much of the glass, the room was restored to its original 1908 layout.",
@@ -35998,6 +37380,17 @@
         "lng": -87.68478
       },
       "writtenOn": "2026-12-08"
+    },
+    "silvana-bar": {
+      "text": "",
+      "descriptor": "Rogers Park bar and restaurant on N. Clark St",
+      "sources": [],
+      "writtenFor": {
+        "name": "Silvana Bar",
+        "lat": 42.00999,
+        "lng": -87.67456
+      },
+      "writtenOn": "2026-12-09"
     },
     "silver-seafood": {
       "text": "",
@@ -36545,6 +37938,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "smith-park": {
+      "text": "This 10-acre West Town park was built on part of a filled-in city dump, handed over to the parks bureau in 1929. It is named for Joseph Higgins Smith, the 32nd Ward alderman from 1914 to 1933. A World War II tank and artillery piece were placed here by the late 1950s.",
+      "descriptor": "West Town park with a fieldhouse, pool and ball fields on Grand Ave",
+      "sources": [
+        "https://chicagoparkdistrict.com/parks-facilities/smith-joseph-higgins-park"
+      ],
+      "writtenFor": {
+        "name": "Smith Park",
+        "lat": 41.89266,
+        "lng": -87.69045
+      },
+      "writtenOn": "2026-12-09"
+    },
     "smoke-filled-room": {
       "text": "",
       "descriptor": "Bar and grill on West 79th Street",
@@ -36692,6 +38098,17 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "solette": {
+      "text": "",
+      "descriptor": "Restaurant and bar at 225 W. Randolph St. in the Loop",
+      "sources": ["https://www.choosechicago.com/listing/solette/"],
+      "writtenFor": {
+        "name": "Solette",
+        "lat": 41.88405,
+        "lng": -87.6351
+      },
+      "writtenOn": "2026-12-09"
+    },
     "solidarity-monument": {
       "text": "",
       "descriptor": "1982 monument to Poland's Solidarity movement in a triangle park at Archer and 55th",
@@ -36831,6 +38248,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "south-lakeview-park": {
+      "text": "In the mid-1960s, South Lakeview residents pushed for a playground in their neighborhood. The Park District bought land at Lakewood and Wolfram in 1967, and in 1969 named the new park South Lakeview Park.",
+      "descriptor": "Small playground park at Wolfram St. and Lakewood Ave. with a community garden",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/south-lakeview-park"
+      ],
+      "writtenFor": {
+        "name": "South Lakeview Park",
+        "lat": 41.93368,
+        "lng": -87.66171
+      },
+      "writtenOn": "2026-12-09"
+    },
     "south-of-the-border-restaurant-bar": {
       "text": "",
       "descriptor": "Rogers Park Latin-American restaurant and bar on Morse Ave, known for brunch",
@@ -36855,6 +38285,20 @@
         "lng": -87.63258
       },
       "writtenOn": "2026-12-08"
+    },
+    "south-presidents-court": {
+      "text": "Grant Park's plan set aside a 'Court of Presidents' for presidential monuments. Saint-Gaudens's Seated Lincoln, unveiled in 1926, is the only one ever built.",
+      "descriptor": "Lawn in Grant Park, south of Congress Pkwy. at Columbus Dr.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Abraham_Lincoln:_The_Head_of_State",
+        "https://www.chicagoparkdistrict.com/parks-facilities/south-presidents-court"
+      ],
+      "writtenFor": {
+        "name": "South President's Court",
+        "lat": 41.87441,
+        "lng": -87.62153
+      },
+      "writtenOn": "2026-12-09"
     },
     "south-rose-garden": {
       "text": "The rose garden just south of Buckingham Fountain was laid out in 1964, when the Park District placed the 1908 Turtle Boy and Dove Girl statues in its fountains. A $1.25 million Tiffany & Co. Foundation grant in 2008 rebuilt it as a formal garden and event space designed by Douglas Hoerr, with nearly 12,000 plants.",
@@ -37165,6 +38609,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "st-vincents-circle": {
+      "text": "This landscaped area just off DePaul's Quad holds statues of St. Vincent de Paul, the university's namesake, talking with two students. It sits between the library and the Schmitt Academic Center.",
+      "descriptor": "Landscaped plaza with a St. Vincent de Paul statue on DePaul's Lincoln Park campus",
+      "sources": [
+        "https://offices.depaul.edu/student-affairs/resources/faculty-staff/Pages/campus-landmarks.aspx"
+      ],
+      "writtenFor": {
+        "name": "St. Vincent's Circle",
+        "lat": 41.92466,
+        "lng": -87.65555
+      },
+      "writtenOn": "2026-12-09"
+    },
     "standing-passengers": {
       "text": "Opened in 2016 in the former Ugly Mug Cafe space, it was started by documentary filmmaker Mark Rosengren, who named it after the independent film production company he founded in 2003. He planned it as a coffeehouse and gallery from the start, with walls for local artists' exhibits.",
       "descriptor": "Coffee lounge and art space on W Chicago Ave in Noble Square since 2016",
@@ -37409,6 +38866,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "stars-stripes-park": {
+      "text": "The Park District bought this site in 1971 because fast-growing Garfield Ridge was short on play space. The name came from a 1976 contest run by the 23rd Ward's Bicentennial Committee to honor the flag. Since 1984 a mobile trailer has served as the fieldhouse.",
+      "descriptor": "1.89-acre Garfield Ridge park with ball field and volleyball court",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/stars-stripes-park"
+      ],
+      "writtenFor": {
+        "name": "Stars & Stripes Park",
+        "lat": 41.79915,
+        "lng": -87.79765
+      },
+      "writtenOn": "2026-12-09"
+    },
     "state-and-lake-chicago-tavern": {
       "text": "State and Lake opened on May 28, 2009, with theWit hotel, on the ground floor at the Loop corner it's named for. It opened as an artisanal American restaurant serving upscale comfort food from breakfast through dinner.",
       "descriptor": "Restaurant on the ground floor of theWit hotel at State and Lake",
@@ -37485,6 +38955,19 @@
         "lng": -87.72657
       },
       "writtenOn": "2026-12-08"
+    },
+    "staytion-market-bar": {
+      "text": "",
+      "descriptor": "Renaissance Chicago Downtown hotel restaurant and bar on Wacker Drive",
+      "sources": [
+        "https://timeout.com/chicago/restaurants/staytion-market-bar"
+      ],
+      "writtenFor": {
+        "name": "Staytion Market & Bar",
+        "lat": 41.88638,
+        "lng": -87.62832
+      },
+      "writtenOn": "2026-12-09"
     },
     "steak-n-egger": {
       "text": "Steak 'n Egger has been open around the clock since 1955, when it started as a 20-seat counter in Douglas Park. Three generations of the founding family later it's still running under the motto 'We Doze But Never Close.'",
@@ -38121,6 +39604,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "superior-park": {
+      "text": "A quarter-acre playlot that the City built in 1950 as one of 42 playgrounds for post-WWII Chicago. It passed to the Park District in 1957. It takes its name from Superior Street, which is named for Lake Superior, the largest of the Great Lakes.",
+      "descriptor": "Pocket playground park on W. Superior St in West Town, built 1950",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/superior-park"
+      ],
+      "writtenFor": {
+        "name": "Superior Park",
+        "lat": 41.89469,
+        "lng": -87.67975
+      },
+      "writtenOn": "2026-12-09"
+    },
     "superkhana-international": {
       "text": "Chefs Yoshi Yamada and Zeeshan Shah run Superkhana as an Indian restaurant that refuses to be by-the-book — the calling card is a butter chicken calzone, backed up by chili-cheese naan and French fry Manchurian. Jason Hammel of Lula Cafe is a partner, and the cocktail list runs to things like ghee-washed bourbon.",
       "descriptor": "Playful modern Indian on W Diversey Ave in Logan Square",
@@ -38633,6 +40129,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "taco-nazo-express": {
+      "text": "",
+      "descriptor": "Mexican taqueria near Armitage and Kedzie in Logan Square",
+      "sources": [],
+      "writtenFor": {
+        "name": "Taco Nazo Express",
+        "lat": 41.91706,
+        "lng": -87.70674
+      },
+      "writtenOn": "2026-12-09"
+    },
     "taco-pros": {
       "text": "",
       "descriptor": "Taco Pros chain taqueria on E 47th St in Kenwood",
@@ -39014,6 +40521,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "tapicozza": {
+      "text": "",
+      "descriptor": "Mexican-and-pizza counter spot on W. Lake St in the West Loop",
+      "sources": [],
+      "writtenFor": {
+        "name": "Tapicozza",
+        "lat": 41.88571,
+        "lng": -87.65241
+      },
+      "writtenOn": "2026-12-09"
+    },
     "tapster-lincoln-park": {
       "text": "A bar with a wall of self-serve taps where you pour your own beer. It took over a Wrightwood Avenue corner tavern in 2018, at an address that had already been pouring beer for more than 75 years as the Wrightwood Tap and then Tavern 57.",
       "descriptor": "Self-pour tap wall bar on W Wrightwood Ave in Lincoln Park",
@@ -39349,6 +40867,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "tarkington-park": {
+      "text": "",
+      "descriptor": "Chicago Lawn park and fieldhouse on W. 71st St beside Tarkington School",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/tarkington-park"
+      ],
+      "writtenFor": {
+        "name": "Tarkington Park",
+        "lat": 41.76501,
+        "lng": -87.7069
+      },
+      "writtenOn": "2026-12-09"
+    },
     "tary": {
       "text": "A Kazakh café in River North, named for tary, a toasted millet grain it blends into its espresso and tea for a nutty flavor. Order the baursak, Kazakh fried dough puffs served with berry jam.",
       "descriptor": "Kazakh café and coffee house on W Illinois St in River North",
@@ -39680,6 +41211,17 @@
         "lng": -87.62809
       },
       "writtenOn": "2026-09-10"
+    },
+    "ten-cafe": {
+      "text": "",
+      "descriptor": "Bubble tea and rolled ice cream cafe on Western Ave in Roscoe Village",
+      "sources": [],
+      "writtenFor": {
+        "name": "Ten Cafe",
+        "lat": 41.94124,
+        "lng": -87.6887
+      },
+      "writtenOn": "2026-12-09"
     },
     "ten-cat-tavern": {
       "text": "Connie and Richard Vonachen opened Ten Cat in 1987 in a former vintage clothing store. They named it after the ten cats that once lived in the apartment upstairs. Regulars come for the two antique Brunswick pool tables, the fireplace lounge in back and the beer garden.",
@@ -40235,6 +41777,20 @@
         "lng": -87.63648
       },
       "writtenOn": "2026-12-08"
+    },
+    "the-bog": {
+      "text": "A student hangout under Illinois Tech's campus since 1962, with a free eight-lane bowling alley, billiards, arcade games, a bar and grill, and live bands, comedy and karaoke. The university says it sits on the former site of an actual bog.",
+      "descriptor": "Illinois Tech's underground student hangout with an eight-lane bowling alley",
+      "sources": [
+        "https://www.iit.edu/student-life/get-involved/bog",
+        "https://www.iit.edu/admissions-aid/visit-and-tour/virtual-tour/bog"
+      ],
+      "writtenFor": {
+        "name": "The BOG",
+        "lat": 41.83543,
+        "lng": -87.62828
+      },
+      "writtenOn": "2026-12-09"
     },
     "the-boil-seafood": {
       "text": "",
@@ -40830,6 +42386,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "the-foodies-spot": {
+      "text": "",
+      "descriptor": "Comfort food spot on Stony Island Ave in South Shore",
+      "sources": [],
+      "writtenFor": {
+        "name": "The Foodie’s Spot",
+        "lat": 41.76091,
+        "lng": -87.58663
+      },
+      "writtenOn": "2026-12-09"
+    },
     "the-forum": {
       "text": "Alderman William Kent and his father had the Forum built in 1897. It became a hub of Black Chicago social life: Nat King Cole played there, the Freedom Riders met there, and it became headquarters of the Black Elks lodge. It was added to the National Register of Historic Places in 2019 and is being restored.",
       "descriptor": "1897 meeting and dance hall on 43rd Street in Bronzeville, NRHP-listed",
@@ -40941,6 +42508,17 @@
         "lng": -87.67343
       },
       "writtenOn": "2026-12-08"
+    },
+    "the-good-eating-company": {
+      "text": "",
+      "descriptor": "Chef-driven sustainable cafe with coffee and cocktails at 77 W Wacker",
+      "sources": ["https://loopchicago.com/es/?p=6339"],
+      "writtenFor": {
+        "name": "The Good Eating Company",
+        "lat": 41.8864,
+        "lng": -87.6307
+      },
+      "writtenOn": "2026-12-09"
     },
     "the-graystone-tavern": {
       "text": "Opened in December 2015 on Sheffield a block from Wrigley Field, after three bars had come and gone in the space in about three years. The owners got the name by joining co-owner Kyle Bagley's son Grayson with co-owner Sam Stone's last name. It also happens that the building is made of greystone.",
@@ -41454,6 +43032,17 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "the-nook": {
+      "text": "",
+      "descriptor": "Cozy Andersonville cocktail bar on Balmoral Ave with a patio",
+      "sources": [],
+      "writtenFor": {
+        "name": "The Nook",
+        "lat": 41.97973,
+        "lng": -87.66874
+      },
+      "writtenOn": "2026-12-09"
+    },
     "the-northman-beer-cider-garden": {
       "text": "An outdoor spin-off of The Northman, which Time Out calls a pioneering Chicago cider bar. It pours ciders and local craft beers alongside sausages and bar snacks on the Riverwalk near Columbus Drive. The original North Center cider bar closed in early 2020, but the riverside garden stayed open, and it welcomes dogs and kids.",
       "descriptor": "Beer and cider garden on the east end of the Chicago Riverwalk",
@@ -41505,6 +43094,19 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "the-orange-line": {
+      "text": "Named after the CTA 'L' line that runs to Midway, this airport restaurant near Gate B21 opened in April 2023 as part of a $75 million overhaul of Midway's concessions.",
+      "descriptor": "Midway Airport restaurant by Gate B21 serving tacos, burgers and mac and cheese",
+      "sources": [
+        "https://www.cbsnews.com/amp/chicago/news/mayor-lightfoot-orange-line-restaurant-midway-airport/"
+      ],
+      "writtenFor": {
+        "name": "The Orange Line",
+        "lat": 41.78693,
+        "lng": -87.7455
+      },
+      "writtenOn": "2026-12-09"
+    },
     "the-other-side-bar": {
       "text": "",
       "descriptor": "Cheap-drinks college dive on N. Clark St, attached to the Pasta Bowl",
@@ -41539,6 +43141,20 @@
         "lng": -87.70409
       },
       "writtenOn": "2026-12-08"
+    },
+    "the-park-at-nta": {
+      "text": "This Park District campus park runs its programs in partnership with Chicago Public Schools on the grounds of National Teachers Academy, which Mayor Richard M. Daley opened in September 2002. The school's indoor pool makes the park a popular spot for swim lessons, lap swim and open swim.",
+      "descriptor": "Park District campus park and pool at National Teachers Academy",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/park-nta",
+        "https://pbcchicago.com/projects/national-teachers-academy/"
+      ],
+      "writtenFor": {
+        "name": "The Park at NTA",
+        "lat": 41.85238,
+        "lng": -87.62877
+      },
+      "writtenOn": "2026-12-09"
     },
     "the-park-bar-and-grill": {
       "text": "Co-owners Maryann and Reginald Marsh, who also run the South Loop jazz lounge M Lounge, began building this Washington Park venue as The Park Supper Club in 2019, with a city Neighborhood Opportunity Fund grant behind the project. COVID-19 stalled the work.",
@@ -42417,6 +44033,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "theodore-k-lawless": {
+      "text": "Honors Theodore K. Lawless (1892–1971), a Bronzeville dermatologist known worldwide for his syphilis and leprosy research. He won the NAACP's Spingarn Medal in 1954 and was the first Black member of Chicago's Board of Health. His practice at 43rd and King Drive could see up to 100 patients a day.",
+      "descriptor": "Bronzeville Walk of Fame marker on King Drive",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Theodore_K._Lawless",
+        "https://www.buildbronzeville.com/blog/2023/9/11/did-you-know-theodore-k-lawless"
+      ],
+      "writtenFor": {
+        "name": "Theodore K. Lawless",
+        "lat": 41.83521,
+        "lng": -87.61755
+      },
+      "writtenOn": "2026-12-09"
+    },
     "theory": {
       "text": "An upscale sports bar with dozens of TVs across two floors, known as a gathering spot for Formula 1 and University of Iowa fans. On F1 race days it opens as early as 7am.",
       "descriptor": "Two-level sports bar on W. Hubbard St in River North",
@@ -43017,6 +44647,17 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "trumpeter-swan": {
+      "text": "Lincoln Park Zoo keeps trumpeter swans at its Hope B. McCormick Swan Pond. North America's largest native waterfowl was nearly hunted out of existence for its meat, skin and feathers, and only 69 were left in 1935 before conservation brought it back.",
+      "descriptor": "Trumpeter swan habitat at Lincoln Park Zoo's Hope B. McCormick Swan Pond",
+      "sources": ["https://go.lpzoo.org/animals/trumpeter-swan/"],
+      "writtenFor": {
+        "name": "Trumpeter Swan",
+        "lat": 41.9208,
+        "lng": -87.63386
+      },
+      "writtenOn": "2026-12-09"
+    },
     "truth-be-told": {
       "text": "This British-inspired tavern is on the ground floor of The Study, a hotel on the University of Chicago campus. It serves pub classics like Welsh rarebit, fish and chips and chicken pot pie.",
       "descriptor": "British-style gastropub in The Study hotel on UChicago's campus",
@@ -43148,6 +44789,17 @@
         "lng": -87.68268
       },
       "writtenOn": "2026-09-10"
+    },
+    "turtle-park-community-garden": {
+      "text": "",
+      "descriptor": "NeighborSpace community park and garden at 4900 N Troy St in Albany Park",
+      "sources": [],
+      "writtenFor": {
+        "name": "Turtle Park Community Garden",
+        "lat": 41.97042,
+        "lng": -87.70766
+      },
+      "writtenOn": "2026-12-09"
     },
     "turtles-bar-and-grill": {
       "text": "",
@@ -43363,6 +45015,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "ulysses-s-grant-boulder": {
+      "text": "The boulder reads 'Tree Planted by Ulysses Grant, December Sixth 1879': Grant planted an American elm here during his triumphant Chicago visit. The carvers first put the wrong month and had to fix it after a letter writer complained. The elm died, unnoticed, sometime in the 1930s, so the tree beside it now is far too young to be Grant's.",
+      "descriptor": "Inscribed boulder marking Grant's 1879 tree planting in NE Washington Park",
+      "sources": [
+        "https://www.hydeparkhistory.org/blog/hyde-park-stories-boulder-memorial-to-ulysses-s-grants-tree",
+        "https://atlasobscura.com/places/ulysses-s-grant-boulder"
+      ],
+      "writtenFor": {
+        "name": "Ulysses S. Grant Boulder",
+        "lat": 41.80116,
+        "lng": -87.60872
+      },
+      "writtenOn": "2026-12-09"
+    },
     "ulysses-s-grant-monument": {
       "text": "After Grant died in 1885, tens of thousands of people donated coins and dollar bills to pay for this equestrian bronze by Louis Rebisso, set on a Romanesque arch. When it was dedicated in 1891, more than 200,000 people turned out, with a procession of carriages from the Auditorium Building up Michigan Avenue.",
       "descriptor": "1891 equestrian statue of Ulysses S. Grant atop a stone arch in Lincoln Park",
@@ -43567,6 +45233,17 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "union-dumpling-house": {
+      "text": "",
+      "descriptor": "Dumpling counter on Lincoln Ave in Lincoln Square",
+      "sources": [],
+      "writtenFor": {
+        "name": "Union Dumpling House",
+        "lat": 41.96428,
+        "lng": -87.68556
+      },
+      "writtenOn": "2026-12-09"
+    },
     "union-park": {
       "text": "Created in 1853 and named for the federal union, Union Park sits in the middle of Chicago's labor-union office district. It was the starting point for the city's huge 2006 immigration-reform marches, and it has long hosted music festivals like Pitchfork.",
       "descriptor": "13-acre Near West Side park with a pool and fieldhouse, by Ashland/Lake",
@@ -43730,6 +45407,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "urban-tables": {
+      "text": "",
+      "descriptor": "Rogers Park café and caterer on N. Clark St",
+      "sources": [],
+      "writtenFor": {
+        "name": "Urban Tables",
+        "lat": 42.00832,
+        "lng": -87.67394
+      },
+      "writtenOn": "2026-12-09"
+    },
     "urban-vegan": {
       "text": "An all-vegan Thai kitchen at Montrose and Ashland that began mainly as a carryout spot and grew into a full sit-down restaurant. Dishes include soy chicken with peanut sauce, tofu satay and a range of curries.",
       "descriptor": "All-vegan Thai restaurant on Montrose Ave in Ravenswood",
@@ -43839,6 +45527,19 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "valley-forge-park": {
+      "text": "Named in 1976 for the nation's Bicentennial, the park honors Washington's Revolutionary War winter camp at Valley Forge. The Park District bought the land along the Indiana Belt Railroad in 1972 with federal HUD funds, after picking the Clearing neighborhood as a priority for new parks. Its fieldhouse was a double-wide trailer until the park grew past 8 acres in 1998 and a new building replaced it.",
+      "descriptor": "8-acre Clearing neighborhood park on W. 59th St with fieldhouse and soccer field",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/valley-forge-park"
+      ],
+      "writtenFor": {
+        "name": "Valley Forge Park",
+        "lat": 41.78427,
+        "lng": -87.79772
+      },
+      "writtenOn": "2026-12-09"
+    },
     "valois": {
       "text": "Started in 1921 by French Canadian William Valois, this cafeteria-line diner carries the motto \"See Your Food\" — you point down the steam table and watch your plate get built. It calls itself one of the oldest cafeteria-style restaurants in the country, and it is a well-known Barack Obama haunt.",
       "descriptor": "Hyde Park cafeteria-line diner on E 53rd St, founded 1921",
@@ -43909,6 +45610,17 @@
         "lng": -87.77761
       },
       "writtenOn": "2026-12-08"
+    },
+    "vegan-now-2-go": {
+      "text": "",
+      "descriptor": "All-vegan fast-casual spot on E. 75th St: burgers, soul food, mac and cheese",
+      "sources": [],
+      "writtenFor": {
+        "name": "Vegan Now 2 Go",
+        "lat": 41.75899,
+        "lng": -87.58689
+      },
+      "writtenOn": "2026-12-09"
     },
     "vegan-plate": {
       "text": "",
@@ -44125,6 +45837,19 @@
         "lng": -87.71878
       },
       "writtenOn": "2026-12-08"
+    },
+    "vitology": {
+      "text": "The owners spent three years turning the ground floor of a 19th-century Printer's Row brick building into an 18-seat bar. They named it after a 1916 health encyclopedia called \"Vitalogy\" that they found while researching the building's past, and it now sits on a shelf with other vintage books.",
+      "descriptor": "18-seat Printer's Row cocktail bar with small plates",
+      "sources": [
+        "https://sloopintestblog.blogspot.com/2025/07/vitalogy-bar-brings-new-life-to.html"
+      ],
+      "writtenFor": {
+        "name": "Vitology",
+        "lat": 41.87287,
+        "lng": -87.62896
+      },
+      "writtenOn": "2026-12-09"
     },
     "vittum-park": {
       "text": "The Park District started this park in the late 1940s under its postwar Ten Year Plan, buying the land between 1947 and 1953. It is named for Harriet Vittum, the 'First Lady of the needy,' who ran the Northwestern University Settlement House for about 40 years. It went without a proper fieldhouse until 1981.",
@@ -44378,6 +46103,20 @@
       },
       "writtenOn": "2026-12-09"
     },
+    "waters-school-garden": {
+      "text": "In 1991 this 3.5-acre ecology garden at Waters Elementary was concrete and asphalt. Ecology director Pete Leki helped start it, and students removed the asphalt themselves.",
+      "descriptor": "Schoolyard ecology garden at Waters Elementary in Lincoln Square",
+      "sources": [
+        "https://www.nbcchicago.com/local/chicago-school-popular-community-garden-demolition/171393/",
+        "https://blockclubchicago.org/2018/10/21/after-community-outrage-cps-wont-bulldoze-lincoln-square-schools-garden-to-build-24-million-annex/"
+      ],
+      "writtenFor": {
+        "name": "Waters School Garden",
+        "lat": 41.96349,
+        "lng": -87.6918
+      },
+      "writtenOn": "2026-12-09"
+    },
     "watra-night-club": {
       "text": "",
       "descriptor": "Latin and house dance club on S. Pulaski Rd in Archer Heights",
@@ -44569,6 +46308,20 @@
       },
       "writtenOn": "2026-09-09"
     },
+    "wentworth-gardens-park": {
+      "text": "This ground was once ballpark land: the White Sox built a field at Pershing and Wentworth around 1900, and by 1913 the Chicago American Giants were playing there in front of a 9,000-seat grandstand. By 1946 the field was gone, and the CHA built the Wentworth Gardens housing development on the site. The Park District has run programs at its community center since 1964.",
+      "descriptor": "Armour Square park and fieldhouse at the Wentworth Gardens CHA homes",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/wentworth-john-gardens-park",
+        "https://en.wikipedia.org/wiki/Wentworth_Gardens"
+      ],
+      "writtenFor": {
+        "name": "Wentworth Gardens Park",
+        "lat": 41.82547,
+        "lng": -87.63213
+      },
+      "writtenOn": "2026-12-09"
+    },
     "werewolf-coffee-bar": {
       "text": "The espresso bar is built inside a rescued Wonder Bread delivery truck parked in the middle of the room. It was DMK Restaurants' first coffee shop, opened in 2017 as a clubhouse for the group's staff that is also open to the public. The name nods to a werewolf's shape-shifting, since the owners planned for the shop to keep changing.",
       "descriptor": "Coffee bar on N. Elston Ave with a Wonder Bread truck as its espresso bar",
@@ -44593,6 +46346,32 @@
         "lng": -87.65739
       },
       "writtenOn": "2026-09-09"
+    },
+    "west-chatham-park": {
+      "text": "This park was built under the Park District's postwar Ten Year Plan to bring parks to fast-growing neighborhoods, and it got its name in 1953. It sits next to Simeon Career Academy; the two shared recreation programs from 1967 to 1975, and in 2017 ground was broken here on new athletic facilities for Simeon.",
+      "descriptor": "14-acre Chatham park beside Simeon Career Academy with athletic fields",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/west-chatham-park"
+      ],
+      "writtenFor": {
+        "name": "West Chatham Park",
+        "lat": 41.74463,
+        "lng": -87.63165
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "west-lawn-park": {
+      "text": "Neighbors pushed for a park at 65th and Keeler, but the landowners wanted to build homes, which held up the Park District's purchase until 1948. The park got its name in 1953. A small rec building went up in 1957, and the current larger fieldhouse followed in 1972.",
+      "descriptor": "15.9-acre neighborhood park at 65th St & Keeler Ave with a 1972 fieldhouse",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/west-lawn-park"
+      ],
+      "writtenFor": {
+        "name": "West Lawn Park",
+        "lat": 41.77313,
+        "lng": -87.72869
+      },
+      "writtenOn": "2026-12-09"
     },
     "west-ridge-nature-preserve": {
       "text": "This preserve was once a corner of Rosehill Cemetery that was never used for burials and had turned into marsh. The city and Park District converted it, and it opened in September 2015 with a lagoon stocked for fishing.",
@@ -45096,6 +46875,17 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "winners-sports-bar-grill": {
+      "text": "",
+      "descriptor": "Neighborhood sports bar and grill on W. Madison St in Austin",
+      "sources": [],
+      "writtenFor": {
+        "name": "Winners Sports Bar & Grill",
+        "lat": 41.8804,
+        "lng": -87.77246
+      },
+      "writtenOn": "2026-12-09"
+    },
     "winters-jazz-club": {
       "text": "",
       "descriptor": "Intimate jazz club on McClurg Ct in Streeterville",
@@ -45109,6 +46899,20 @@
         "lng": -87.6166
       },
       "writtenOn": "2026-12-08"
+    },
+    "winthrop-family-historical-garden": {
+      "text": "Before World War II, racial covenants made the 4600 block of N. Winthrop the only block in Uptown where Black families could legally live, and the families there came to call themselves the \"Winthrop Avenue Family.\" The garden began on vacant lots in 2009 and was redesigned as a memorial to them, reopening in October 2022 with interpretive signs and a mural.",
+      "descriptor": "Community garden and memorial plaza on N. Winthrop Ave in Uptown",
+      "sources": [
+        "https://mkskstudios.com/dialogue/winthrop-family-historical-garden-pays-tribute-to-uptown-chicagos-historic-roots",
+        "https://www.cnu.org/node/10357"
+      ],
+      "writtenFor": {
+        "name": "Winthrop Family Historical Garden",
+        "lat": 41.9662,
+        "lng": -87.65729
+      },
+      "writtenOn": "2026-12-09"
     },
     "wintrust-arena": {
       "text": "Opened in October 2017 across Cermak Road from McCormick Place, the $173 million arena seats about 10,400 and doubles as an events center for the convention campus. DePaul's men's and women's basketball teams play here, and the WNBA's Chicago Sky moved in from suburban Allstate Arena in 2018.",
@@ -45265,6 +47069,20 @@
       },
       "writtenOn": "2026-12-08"
     },
+    "woodlawn-dining-commons": {
+      "text": "The dining hall of UChicago's Woodlawn Residential Commons, which opened in 2020 and houses about 1,300 students in 11 houses. The dining room seats 650.",
+      "descriptor": "University of Chicago dining hall on E. 61st St, opened 2020",
+      "sources": [
+        "https://housing.uchicago.edu/residence-life/residential-commons/woodlawn-commons",
+        "https://www.elkus-manfredi.com/project/university-of-chicago-woodlawn-residential-and-dining-commons/"
+      ],
+      "writtenFor": {
+        "name": "Woodlawn Dining Commons",
+        "lat": 41.78495,
+        "lng": -87.59664
+      },
+      "writtenOn": "2026-12-09"
+    },
     "woodlawn-tap": {
       "text": "Opened in 1948 by Jimmy Wilson and still called \"Jimmy's,\" this cash-only tavern has served as the University of Chicago's unofficial common room — the guest book logs Dylan Thomas on March 16, 1950, plus Saul Bellow, Mike Royko and the Compass Players. Wilson refused to stock Budweiser after a pricing dispute with the distributor, and the bar never has since.",
       "descriptor": "Cash-only Hyde Park dive known as Jimmy's, on E 55th St since 1948",
@@ -45275,6 +47093,20 @@
         "lng": -87.59685
       },
       "writtenOn": "2026-09-09"
+    },
+    "woof-lawn-dog-park": {
+      "text": "",
+      "descriptor": "Fenced dog-friendly area by the field house in West Lawn Park",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/west-lawn-park-dog-friendly-area",
+        "https://southwestregionalpublishing.com/2023/08/16/use-our-dog-park-but-responsibly/page/2"
+      ],
+      "writtenFor": {
+        "name": "Woof Lawn Dog Park",
+        "lat": 41.77478,
+        "lng": -87.7292
+      },
+      "writtenOn": "2026-12-09"
     },
     "world-war-one-memorial": {
       "text": "UIC marked the 100th anniversary of the armistice that ended World War I on November 11, 2018, with a minute of silence, a tree planting and a memorial dedication in its Memorial Grove.",
@@ -45383,6 +47215,19 @@
         "lng": -87.65466
       },
       "writtenOn": "2026-12-08"
+    },
+    "wwii-memorial-fountain": {
+      "text": "Area residents paid for this octagonal drinking fountain of polished red granite, partly with money from a carnival held in Ogden Park. It was dedicated on July 4, 1945, to local men and women who served in World War II. It is the work of South Side sculptor Frederick C. Hibbard, who made a larger memorial fountain for Trumbull Park two years later.",
+      "descriptor": "1945 granite WWII memorial drinking fountain in Ogden Park, Englewood",
+      "sources": [
+        "https://www.chicagoparkdistrict.com/parks-facilities/ogden-world-war-ii-memorial-drinking-fountain"
+      ],
+      "writtenFor": {
+        "name": "WWII Memorial Fountain",
+        "lat": 41.77503,
+        "lng": -87.65583
+      },
+      "writtenOn": "2026-12-09"
     },
     "xavier-players-club": {
       "text": "",
@@ -45853,6 +47698,17 @@
         "name": "Zenwich Edgewater",
         "lat": 41.99016,
         "lng": -87.65922
+      },
+      "writtenOn": "2026-12-09"
+    },
+    "zero-degrees": {
+      "text": "",
+      "descriptor": "Second-floor karaoke bar with private rooms on W. 24th St in Chinatown",
+      "sources": [],
+      "writtenFor": {
+        "name": "Zero Degrees",
+        "lat": 41.8489,
+        "lng": -87.63872
       },
       "writtenOn": "2026-12-09"
     },
