@@ -5573,10 +5573,7 @@
     "bronzewood-gathering": {
       "text": "",
       "descriptor": "Gathering space in the Burnham Wildlife Corridor on the south lakefront",
-      "sources": [
-        "https://chicagoparksfoundation.org/seeinggreen/art-in-the-parks-the-burnham-wildlife-corridor-gathering-spaces",
-        "https://www.fieldmuseum.org/blog/cultural-trail-chicagos-south-lakefront"
-      ],
+      "sources": [],
       "writtenFor": {
         "name": "Bronzewood Gathering",
         "lat": 41.82354,
@@ -10831,10 +10828,8 @@
     },
     "curie-park": {
       "text": "",
-      "descriptor": "Archer Heights neighborhood park on S. Archer Ave",
-      "sources": [
-        "https://www.chicagoparkdistrict.com/parks-facilities/archer-william-beatty-park"
-      ],
+      "descriptor": "Neighborhood park in Archer Heights",
+      "sources": [],
       "writtenFor": {
         "name": "Curie Park",
         "lat": 41.80312,
@@ -22890,7 +22885,7 @@
       "writtenOn": "2026-12-08"
     },
     "korczak-park": {
-      "text": "The city bought this site in 1950 and opened it as Claremont Park. In 1974 it was renamed at the request of Skokie's Janusz Korczak Chapter of B'nai B'rith to honor Janusz Korczak, the Polish educator and pediatrician who ran orphanages and went with the Jewish orphans in his care from the Warsaw Ghetto to Treblinka, where they all died in 1942.",
+      "text": "The city bought this site in 1950 and opened it as Claremont Park. In 1974 it was renamed at the request of the Janusz Korczak Chapter of B'nai B'rith to honor Janusz Korczak, the Polish educator and pediatrician who ran orphanages and went with the Jewish orphans in his care from the Warsaw Ghetto to Treblinka, where they all died in 1942.",
       "descriptor": "Tiny West Ridge playlot on N. Claremont Ave",
       "sources": [
         "https://www.chicagoparkdistrict.com/parks-facilities/korczak-janusz-park"
@@ -24769,7 +24764,7 @@
       "writtenOn": "2026-09-09"
     },
     "lincoln-common-playground": {
-      "text": "This playground is part of Lincoln Common, the development whose construction began in 2017 on the former site of Children's Memorial Hospital at Lincoln, Fullerton and Halsted. The project included about an acre of open space for the public.",
+      "text": "Lincoln Common is the development whose construction began in 2017 on the former site of Children's Memorial Hospital at Lincoln, Fullerton and Halsted. The project included about an acre of open space for the public.",
       "descriptor": "Children's play area in Lincoln Common's public plaza at Lincoln/Fullerton",
       "sources": [
         "https://www.dnainfo.com/chicago/20170710/lincoln-park/lincoln-common-construction-begins-childrens-memorial-hospital-site-hines-mccaffrey-interests"
@@ -26801,7 +26796,7 @@
     },
     "mark-twain-park": {
       "text": "",
-      "descriptor": "Small South Loop pocket park off Indiana Avenue",
+      "descriptor": "Small South Loop pocket park",
       "sources": [],
       "writtenFor": {
         "name": "Mark Twain Park",
@@ -27069,7 +27064,7 @@
     },
     "mather-park": {
       "text": "",
-      "descriptor": "West Ridge park beside Mather High School",
+      "descriptor": "West Ridge park on N Lincoln Ave",
       "sources": [],
       "writtenFor": {
         "name": "Mather Park",
@@ -28348,8 +28343,7 @@
       "text": "Monday Coffee was founded in 2020 by Amanda Christine Harth and Felton Kizer and began as a pop-up brand before opening this roastery café in November 2024. A 1994 Probat roaster sits in view at one end of the bar.",
       "descriptor": "Roastery café in the Starling building on W. 16th St, North Lawndale",
       "sources": [
-        "https://dailycoffeenews.com/2024/11/21/new-day-dawns-for-monday-coffee-with-flagship-roastery-cafe-in-chicago",
-        "https://www.austinweeklynews.com/2026/05/18/coffee-culture-grows-on-the-west-side/"
+        "https://dailycoffeenews.com/2024/11/21/new-day-dawns-for-monday-coffee-with-flagship-roastery-cafe-in-chicago"
       ],
       "writtenFor": {
         "name": "Monday Coffee Co.",
@@ -31091,7 +31085,7 @@
     },
     "outdoor-cafe": {
       "text": "",
-      "descriptor": "Dessert and bubble tea cafe at Bryn Mawr and Spaulding near NEIU, known for bingsu",
+      "descriptor": "Dessert and bubble tea cafe at Bryn Mawr and Spaulding near NEIU",
       "sources": ["https://neiuindependent.org/?p=2288"],
       "writtenFor": {
         "name": "Outdoor Cafe",
@@ -31768,10 +31762,7 @@
     "paul-cornell": {
       "text": "Lawyer Paul Cornell founded Hyde Park in 1853 when he bought 300 acres between 51st and 55th streets and talked the Illinois Central into building a station there. His white-bronze (zinc) monument in Oak Woods Cemetery stands about 15 feet tall and is said to be the largest of its kind in the Chicago area.",
       "descriptor": "Grave monument of Hyde Park's founder in Oak Woods Cemetery",
-      "sources": [
-        "https://graveyards.com/IL/Cook/oakwoods/cornell.html",
-        "https://www.chicagoparkdistrict.com/parks-facilities/cornell-paul-park"
-      ],
+      "sources": ["https://graveyards.com/IL/Cook/oakwoods/cornell.html"],
       "writtenFor": {
         "name": "Paul Cornell",
         "lat": 41.77101,
@@ -32099,10 +32090,9 @@
     },
     "perkolator": {
       "text": "Joe Basilone, who also runs the Thrift & Thrive resale shop across the street, opened Perkolator in 2014 in the empty storefront left by Regulus Coffee House. He named it after the old stovetop coffeemaker in his grandmother's kitchen, and local artists' work hangs on its brightly painted walls.",
-      "descriptor": "Retro Portage Park coffeehouse on Irving Park Rd, open since 2014",
+      "descriptor": "Retro Portage Park coffeehouse on Irving Park Rd",
       "sources": [
-        "https://www.dnainfo.com/chicago/20140916/portage-park/perkolator-coffeehouse-opens-irving-austin-business-district/slideshow/552927",
-        "https://www.timeout.com/chicago/restaurants/perkolator"
+        "https://www.dnainfo.com/chicago/20140916/portage-park/perkolator-coffeehouse-opens-irving-austin-business-district/slideshow/552927"
       ],
       "writtenFor": {
         "name": "Perkolator",
@@ -35125,7 +35115,7 @@
     },
     "riverbank-neighbors-park": {
       "text": "",
-      "descriptor": "Volunteer-run natural area on the North Branch where Berteau Ave ends",
+      "descriptor": "Riverbank park in Ravenswood Gardens",
       "sources": [],
       "writtenFor": {
         "name": "Riverbank Neighbors Park",
@@ -37156,7 +37146,7 @@
     },
     "shotzees-bar-grill": {
       "text": "",
-      "descriptor": "Neighborhood bar and grill on Howard St in Niles serving burgers and wings",
+      "descriptor": "Neighborhood bar and grill on Howard St in Niles",
       "sources": [],
       "writtenFor": {
         "name": "Shotzee's Bar & Grill",
@@ -46107,8 +46097,7 @@
       "text": "In 1991 this 3.5-acre ecology garden at Waters Elementary was concrete and asphalt. Ecology director Pete Leki helped start it, and students removed the asphalt themselves.",
       "descriptor": "Schoolyard ecology garden at Waters Elementary in Lincoln Square",
       "sources": [
-        "https://www.nbcchicago.com/local/chicago-school-popular-community-garden-demolition/171393/",
-        "https://blockclubchicago.org/2018/10/21/after-community-outrage-cps-wont-bulldoze-lincoln-square-schools-garden-to-build-24-million-annex/"
+        "https://www.nbcchicago.com/local/chicago-school-popular-community-garden-demolition/171393/"
       ],
       "writtenFor": {
         "name": "Waters School Garden",
