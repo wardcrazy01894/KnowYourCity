@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest'
 import { StrictMode } from 'react'
-import { render, cleanup } from '@testing-library/react'
+import { render, cleanup, waitFor } from '@testing-library/react'
 import { MapGuess } from './MapGuess'
 import type { Location } from '../types'
 
@@ -64,7 +64,7 @@ describe('MapGuess Leaflet lifecycle', () => {
     expect(container.querySelectorAll('.leaflet-map-pane')).toHaveLength(1)
   })
 
-  it('does not leak reveal layers across rounds', () => {
+  it('does not leak reveal layers across rounds', async () => {
     const { container, rerender } = render(
       <StrictMode>
         <MapGuess
@@ -100,7 +100,13 @@ describe('MapGuess Leaflet lifecycle', () => {
     expect(
       container.querySelectorAll('.leaflet-overlay-pane path'),
     ).toHaveLength(0)
-    expect(container.querySelectorAll('.leaflet-tooltip')).toHaveLength(0)
+    // Leaflet fades a closing tooltip out and detaches it 200ms later whenever
+    // it detects CSS 3D support, as every real browser has. jsdom >= 31.1 ships
+    // WebKitCSSMatrix, so the test env now takes that path too: wait for the
+    // removal instead of asserting it synchronously.
+    await waitFor(() =>
+      expect(container.querySelectorAll('.leaflet-tooltip')).toHaveLength(0),
+    )
     expect(container.querySelectorAll('.leaflet-map-pane')).toHaveLength(1)
   })
 })
