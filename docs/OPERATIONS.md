@@ -137,6 +137,11 @@ deploy, the new city plays normally but has no leaderboard, no server-side
 streak and no cross-device sync of its results, and its board reads "No scores
 yet today". No migration is needed: `city` is just a key in the existing tables.
 
+**Round scores on the board.** Tapping a leaderboard row to see a player's
+per-round scores needs only a worker **deploy** (the command above) — no
+migration: it reads the existing `scores.rounds`. Until the deploy the site
+works as before; rows just do not open.
+
 **Apply D1 migrations** (`worker/migrations/*.sql`, run in order; idempotent
 `CREATE … IF NOT EXISTS`):
 

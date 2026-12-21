@@ -660,18 +660,35 @@ scores(city, date, client_id, lineup, score, rounds NULL, user_id NULL,
   changed-lineup replay still appends its stored row.
 - Two routes on the one worker: **POST** submits a score → `{rank, total}`;
   **GET** `?city=&date=` views the board → `{total, scores[], names[],
-streaks[]}` (top 100, desc, equal scores in a stable order so the three
+streaks[], rounds[]}` (top 100, desc, equal scores in a stable order so the
   lists stay paired; **never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to the username); `names[i]` is a
   signed-in player's display name, `''` for an anonymous device — §11.7;
   `streaks[i]` is that player's current streak when `date` is the latest day
-  they played, else 0, and a row shows it as 🔥N from 2 days up). The account
+  they played, else 0, and a row shows it as 🔥N from 2 days up;
+  `rounds[i]` is the points that player scored on each of the five rounds —
+  see "Round scores" below). The account
   routes (`POST /register`, `/login`, `/logout`, `/me`, `/history`, `/name`,
   `/password`)
   are on the same worker — §11.7. The "🏆 View leaderboard" button on the
   results screen opens it, and a "🏆 Leaderboards" link on the city picker and
   in the game header opens the same board for **any city** without a finished
   game (`LeaderboardBrowser`: a city chooser over the read-only `Leaderboard`,
-  each city on its own calendar day). The client assigns display ranks (ties
+  each city on its own calendar day).
+- **Round scores — what everyone got on each round.** A board row whose
+  round detail the server holds is a toggle: tapping it opens that player's
+  five round scores under the row (one row open at a time; a row with none
+  stored stays plain). The board serves **points only**: `roundPoints`
+  (`worker/leaderboard-lib.mjs`) reads the stored `scores.rounds` of the
+  player's **best** row, re-validates it (five in-range whole numbers adding
+  up to the row's score — else `null`) and drops the guess coordinates, which
+  never leave the server on a board read. Deliberately **not gated** on having
+  played: the board is already readable before playing, and five numbers name
+  no place (unlike a pin on a map, which is why other players' guesses are not
+  drawn). The rounds are positional, so for a player who finished a different
+  lineup that day (a replay after a dataset change) "round 3" was a different
+  place than the viewer's. The client re-checks the same shape
+  (`parseRoundScores`), and a worker that predates this sends no `rounds`, so
+  every row just stays plain. The client assigns display ranks (ties
   share a rank). **The viewer's own row is flagged by the server**: the client
   reads the board with `POST /board { city, date, clientId, token? }` (a POST
   so neither id travels in a URL), the worker resolves the viewer — the account

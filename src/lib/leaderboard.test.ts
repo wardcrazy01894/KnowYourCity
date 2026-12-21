@@ -252,10 +252,10 @@ describe('submitDailyScore', () => {
 describe('buildLeaderboardRows', () => {
   it('ranks highest-first with ties sharing a rank (competition ranking)', () => {
     expect(buildLeaderboardRows([420, 480, 480, 300])).toEqual([
-      { rank: 1, score: 480, name: '', streak: 0, you: false },
-      { rank: 1, score: 480, name: '', streak: 0, you: false },
-      { rank: 3, score: 420, name: '', streak: 0, you: false },
-      { rank: 4, score: 300, name: '', streak: 0, you: false },
+      { rank: 1, score: 480, name: '', streak: 0, rounds: null, you: false },
+      { rank: 1, score: 480, name: '', streak: 0, rounds: null, you: false },
+      { rank: 3, score: 420, name: '', streak: 0, rounds: null, you: false },
+      { rank: 4, score: 300, name: '', streak: 0, rounds: null, you: false },
     ])
   })
 
@@ -485,6 +485,7 @@ describe('fetchLeaderboard', () => {
       scores: [500, 480],
       names: ['', ''],
       streaks: [0, 0],
+      rounds: [null, null],
     })
     // …and it says nothing about who the viewer is.
     expect(data && 'you' in data).toBe(false)
@@ -510,6 +511,7 @@ describe('fetchLeaderboard', () => {
       scores: [500, 480, 460, 440, 420],
       names: ['', '', '', '', ''],
       streaks: [12, 3, 0, 0, 0],
+      rounds: [null, null, null, null, null],
     })
   })
 
@@ -532,6 +534,7 @@ describe('fetchLeaderboard', () => {
       scores: [500, 480],
       names: ['Spicy Al', ''],
       streaks: [12, 3],
+      rounds: [null, null],
     })
   })
 
@@ -609,8 +612,22 @@ describe('buildLeaderboardRows with names', () => {
     expect(
       buildLeaderboardRows([420, 480], [], [3, 12], ['Late Larry', 'Spicy Al']),
     ).toEqual([
-      { rank: 1, score: 480, name: 'Spicy Al', streak: 12, you: false },
-      { rank: 2, score: 420, name: 'Late Larry', streak: 3, you: false },
+      {
+        rank: 1,
+        score: 480,
+        name: 'Spicy Al',
+        streak: 12,
+        rounds: null,
+        you: false,
+      },
+      {
+        rank: 2,
+        score: 420,
+        name: 'Late Larry',
+        streak: 3,
+        rounds: null,
+        you: false,
+      },
     ])
   })
   it('among tied scores, highlights the row with the viewer’s own name', () => {
@@ -665,5 +682,75 @@ describe('mergeStreak (the streak a signed-in player is shown)', () => {
       current: 3,
       best: 4,
     })
+  })
+})
+
+describe('per-round scores on the board', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+  })
+  const board = (extra: object) => ({
+    ok: true,
+    total: 2,
+    scores: [400, 300],
+    names: ['Al', ''],
+    streaks: [0, 0],
+    you: null,
+    ...extra,
+  })
+  const serve = (body: unknown) => {
+    vi.stubEnv('VITE_LEADERBOARD_ENDPOINT', 'https://lb.example')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })),
+    )
+  }
+
+  it('fetchLeaderboard keeps each row’s round scores paired with its score', async () => {
+    serve(
+      board({
+        rounds: [
+          [100, 100, 100, 60, 40],
+          [80, 70, 60, 50, 40],
+        ],
+      }),
+    )
+    expect((await fetchLeaderboard('stpete', '2026-06-15'))?.rounds).toEqual([
+      [100, 100, 100, 60, 40],
+      [80, 70, 60, 50, 40],
+    ])
+  })
+
+  it('drops round scores that are malformed or do not add up to the row’s score', async () => {
+    serve(
+      board({
+        rounds: [
+          [100, 100, 100, 100, 100],
+          [80, 70, 60, 50, '40'],
+        ],
+      }),
+    )
+    expect((await fetchLeaderboard('stpete', '2026-06-15'))?.rounds).toEqual([
+      null,
+      null,
+    ])
+  })
+
+  it('an older worker (no rounds) reads as none for every row', async () => {
+    serve(board({}))
+    expect((await fetchLeaderboard('stpete', '2026-06-15'))?.rounds).toEqual([
+      null,
+      null,
+    ])
+  })
+
+  it('buildLeaderboardRows carries each row’s rounds through the sort', () => {
+    const rows = buildLeaderboardRows([300, 400], [], [], [], '', null, [
+      [80, 70, 60, 50, 40],
+      null,
+    ])
+    expect(rows.map((r) => r.rounds)).toEqual([null, [80, 70, 60, 50, 40]])
+    expect(buildLeaderboardRows([300])[0].rounds).toBeNull()
   })
 })

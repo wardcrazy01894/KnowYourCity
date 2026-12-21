@@ -119,6 +119,8 @@ describe('topScores board (deduped to per-device best)', () => {
       // Anonymous devices have no name ('' → the board shows none).
       names: ['', '', '', ''],
       streaks: [2, 1, 0, 0],
+      // Stored without round detail → none to show.
+      rounds: [null, null, null, null],
       total: 4,
     })
   })
@@ -194,5 +196,53 @@ describe('topScores flags the viewer’s own row (server-side "you")', () => {
       (await topScores(db, 'stpete', '2026-07-08', 100, 'device-Z')).you,
     ).toBeNull()
     expect('you' in (await topScores(db, 'stpete', '2026-07-08'))).toBe(false)
+  })
+})
+
+describe('topScores carries each row’s per-round scores (points only)', () => {
+  const R = (pts) =>
+    JSON.stringify(pts.map((p, i) => [27.7 + i / 100, -82.6, p]))
+  const submitRounds = (clientId, score, lineup, rounds) =>
+    upsertAndRank(
+      db,
+      { city: 'stpete', date: '2026-07-08', clientId, score, lineup, rounds },
+      NOW,
+    )
+
+  it('returns the five round scores parallel to `scores`, and never a coordinate', async () => {
+    await submitRounds('device-A', 400, 'aaaa', R([100, 100, 100, 60, 40]))
+    await submitRounds('device-B', 300, 'aaaa', R([80, 70, 60, 50, 40]))
+    const board = await topScores(db, 'stpete', '2026-07-08')
+    expect(board.scores).toEqual([400, 300])
+    expect(board.rounds).toEqual([
+      [100, 100, 100, 60, 40],
+      [80, 70, 60, 50, 40],
+    ])
+    expect(JSON.stringify(board)).not.toContain('27.7')
+    expect(JSON.stringify(board)).not.toContain('-82.6')
+  })
+
+  it('is null for a row stored without rounds', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submitRounds('device-B', 300, 'aaaa', R([80, 70, 60, 50, 40]))
+    const { rounds } = await topScores(db, 'stpete', '2026-07-08')
+    expect(rounds).toEqual([null, [80, 70, 60, 50, 40]])
+  })
+
+  it('takes the rounds of the player’s BEST row, not a lower replay’s', async () => {
+    await submitRounds('device-A', 350, 'aaaa', R([70, 70, 70, 70, 70]))
+    await submitRounds('device-A', 400, 'bbbb', R([100, 100, 100, 60, 40]))
+    await submitRounds('device-A', 200, 'cccc', R([40, 40, 40, 40, 40]))
+    const { scores, rounds } = await topScores(db, 'stpete', '2026-07-08')
+    expect(scores).toEqual([400])
+    expect(rounds).toEqual([[100, 100, 100, 60, 40]])
+  })
+
+  it('serves a stored value that is corrupt, or does not add up to the score, as none', async () => {
+    await submitRounds('device-A', 400, 'aaaa', 'not json')
+    await submitRounds('device-B', 300, 'aaaa', R([100, 100, 100, 100, 100]))
+    await submitRounds('device-C', 200, 'aaaa', JSON.stringify([[1, 2, 200]]))
+    const { rounds } = await topScores(db, 'stpete', '2026-07-08')
+    expect(rounds).toEqual([null, null, null])
   })
 })

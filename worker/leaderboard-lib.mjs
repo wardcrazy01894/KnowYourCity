@@ -104,6 +104,27 @@ export function validateRounds(raw, score) {
   return { ok: true, value: JSON.stringify(out) }
 }
 
+/**
+ * The points a player scored on each round, read back from a stored `rounds`
+ * text for the PUBLIC board: `[pts, …]`, one per round — the guess
+ * coordinates are dropped here and never leave the server on a board read.
+ * A stored value is re-checked on the way out (not trusted because it was
+ * valid on the way in): anything malformed, or that does not add up to the
+ * row's `score`, reads as null and the row simply shows no detail.
+ */
+export function roundPoints(text, score) {
+  if (typeof text !== 'string') return null
+  let raw
+  try {
+    raw = JSON.parse(text)
+  } catch {
+    return null
+  }
+  const v = validateRounds(raw, score)
+  if (!v.ok || v.value === null) return null
+  return JSON.parse(v.value).map((r) => r[2])
+}
+
 /** True if `key` is a REAL calendar date in YYYY-MM-DD form (mirrors the
  *  client's isValidDateKey — rejects 2026-99-99 etc. via a UTC round-trip). */
 export function isValidDateKey(key) {
@@ -394,7 +415,10 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * player's current streak, but only on the latest day they played — an older
  * day's board, or a player with no streak row, gets 0, since streak history
  * is not kept. Equal scores keep a stable order (earlier finisher first), so
- * the three lists stay paired the same way on every read.
+ * the lists stay paired the same way on every read. `rounds` runs parallel
+ * as well: the points the player scored on each round of their BEST row
+ * (`[pts × 5]`), or null when that row has none stored — points only, never
+ * the guess coordinates (see roundPoints).
  */
 export async function topScores(
   db,
@@ -409,7 +433,14 @@ export async function topScores(
       `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
          COALESCE(MAX(CASE WHEN st.last_played_date = s.date
                            THEN st.current END), 0) AS streak,
-         s.client_id AS cid
+         s.client_id AS cid,
+         -- The rounds of the row the MAX came from, picked explicitly: a
+         -- player who replayed a changed lineup holds several rows.
+         (SELECT r.rounds FROM scores r
+            WHERE r.city = s.city AND r.date = s.date
+              AND r.client_id = s.client_id
+            ORDER BY r.score DESC, r.rounds IS NULL, r.created_at
+            LIMIT 1) AS rounds
        FROM scores s LEFT JOIN accounts a
            ON s.client_id LIKE 'acct:%'
           AND a.id = CAST(substr(s.client_id, 6) AS INTEGER)
@@ -434,6 +465,7 @@ export async function topScores(
       typeof r.name === 'string' ? r.name : '',
     ),
     streaks: listRes.results.map((r) => Number(r.streak) || 0),
+    rounds: listRes.results.map((r) => roundPoints(r.rounds, Number(r.score))),
   }
   if (!viewerKey) return board
   return {
