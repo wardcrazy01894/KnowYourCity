@@ -6,7 +6,9 @@
  * them (ties share a rank), show a current streak of 2+ days as 🔥N next to
  * the rank, and highlight the viewer's own score. If the viewer placed
  * outside the shown top-N, their standing is shown as a separate line so they can
- * always see where they landed. Read-only and best-effort: a load failure shows a
+ * always see where they landed. A row whose per-round scores the server holds
+ * is a toggle: tapping it opens what that player scored on each round (points
+ * only — never where they guessed), one row at a time. Read-only and best-effort: a load failure shows a
  * friendly empty state, never an error that blocks the results screen.
  */
 
@@ -62,6 +64,8 @@ export function Leaderboard({
   onClose,
 }: LeaderboardProps) {
   const [state, setState] = useState<LoadState>({ phase: 'loading' })
+  /** The row whose round scores are open, if any (one at a time). */
+  const [opened, setOpened] = useState<number | null>(null)
   const maxTotal = ROUNDS_PER_DAY * MAX_ROUND_SCORE
 
   useEffect(() => {
@@ -89,6 +93,7 @@ export function Leaderboard({
             data.names,
             '',
             data.you?.index ?? null,
+            data.rounds,
           ),
           total: data.total,
           you: data.you ? { rank: data.you.rank, total: data.total } : null,
@@ -113,6 +118,8 @@ export function Leaderboard({
           data.names,
           // Signed in: among tied scores, the row with our own name is ours.
           loadAccount()?.name,
+          undefined,
+          data.rounds,
         ),
         total: data.total,
         you,
@@ -175,42 +182,103 @@ export function Leaderboard({
       {state.phase === 'ready' && (
         <>
           <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
-            {state.rows.map((r, i) => (
-              <li
-                key={i}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '6px 10px',
-                  borderRadius: 6,
-                  marginBottom: 2,
-                  background: r.you ? 'rgba(127,178,255,0.18)' : 'transparent',
-                  fontWeight: r.you ? 700 : 400,
-                }}
-              >
-                <span style={{ opacity: 0.85 }}>
-                  {medal(r.rank)} {ordinal(r.rank)}
-                  {/* A first day is not a streak yet: shown from 2 up. */}
-                  {r.streak > 1 && (
-                    <span
-                      style={{ whiteSpace: 'nowrap' }}
-                      title={`${r.streak}-day streak`}
-                    >
-                      {' '}
-                      🔥{r.streak}
-                    </span>
-                  )}
-                  {r.name && <span> · {r.name}</span>}
-                  {r.you && <span style={{ color: '#7fb2ff' }}> · you</span>}
-                </span>
-                <span>
-                  {r.score.toLocaleString('en-US')}{' '}
-                  <span style={{ opacity: 0.5 }}>
-                    / {maxTotal.toLocaleString('en-US')}
+            {state.rows.map((r, i) => {
+              const open = opened === i
+              const summary = (
+                <>
+                  <span style={{ opacity: 0.85 }}>
+                    {medal(r.rank)} {ordinal(r.rank)}
+                    {/* A first day is not a streak yet: shown from 2 up. */}
+                    {r.streak > 1 && (
+                      <span
+                        style={{ whiteSpace: 'nowrap' }}
+                        title={`${r.streak}-day streak`}
+                      >
+                        {' '}
+                        🔥{r.streak}
+                      </span>
+                    )}
+                    {r.name && <span> · {r.name}</span>}
+                    {r.you && <span style={{ color: '#7fb2ff' }}> · you</span>}
                   </span>
-                </span>
-              </li>
-            ))}
+                  <span>
+                    {r.score.toLocaleString('en-US')}{' '}
+                    <span style={{ opacity: 0.5 }}>
+                      / {maxTotal.toLocaleString('en-US')}
+                    </span>
+                    {r.rounds && (
+                      <span aria-hidden style={{ opacity: 0.5 }}>
+                        {' '}
+                        {open ? '▾' : '▸'}
+                      </span>
+                    )}
+                  </span>
+                </>
+              )
+              return (
+                <li
+                  key={i}
+                  style={{
+                    borderRadius: 6,
+                    marginBottom: 2,
+                    background: r.you
+                      ? 'rgba(127,178,255,0.18)'
+                      : 'transparent',
+                    fontWeight: r.you ? 700 : 400,
+                  }}
+                >
+                  {r.rounds ? (
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-label={`${ordinal(r.rank)}${r.name ? `, ${r.name}` : ''}, ${r.score} points — ${open ? 'hide' : 'show'} round scores`}
+                      onClick={() => setOpened(open ? null : i)}
+                      style={{ ...rowStyle, ...rowButtonStyle }}
+                    >
+                      {summary}
+                    </button>
+                  ) : (
+                    <div style={rowStyle}>{summary}</div>
+                  )}
+                  {open && r.rounds && (
+                    <div
+                      data-testid="round-scores"
+                      style={{
+                        display: 'flex',
+                        gap: 6,
+                        padding: '2px 10px 8px',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {r.rounds.map((pts, n) => (
+                        <span
+                          key={n}
+                          title={`Round ${n + 1}: ${pts} points`}
+                          style={{
+                            flex: 1,
+                            textAlign: 'center',
+                            padding: '4px 0',
+                            borderRadius: 6,
+                            background: 'rgba(255,255,255,0.07)',
+                          }}
+                        >
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: 11,
+                              opacity: 0.6,
+                            }}
+                          >
+                            {n + 1}
+                          </span>{' '}
+                          {pts}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
           </ol>
           {state.total > state.rows.length && (
             <p style={{ opacity: 0.55, fontSize: 12, marginTop: 8 }}>
@@ -230,6 +298,23 @@ export function Leaderboard({
       )}
     </section>
   )
+}
+
+const rowStyle: React.CSSProperties = {
+  display: 'flex',
+  justifyContent: 'space-between',
+  padding: '6px 10px',
+}
+
+/** A row that opens: a button that still reads as a plain row. */
+const rowButtonStyle: React.CSSProperties = {
+  width: '100%',
+  background: 'transparent',
+  border: 'none',
+  color: 'inherit',
+  font: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
 }
 
 /** A medal for the podium, a bullet otherwise. */

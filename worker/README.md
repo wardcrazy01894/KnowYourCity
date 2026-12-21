@@ -161,11 +161,14 @@ Request/response shape:
   or sent no identity. A dead token is not an error for this read. The id is
   matched server-side only and never returned. This is what the app calls; the
   GET stays for older clients.
-- **View:** `GET ?city=&date=` → `{ ok, total, scores[], names[], streaks[] }` —
+- **View:** `GET ?city=&date=` → `{ ok, total, scores[], names[], streaks[], rounds[] }` —
   the day's top 100 scores (desc; equal scores in a stable order). `names[i]`
   is a signed-in player's display name, `''` for an anonymous one;
   `streaks[i]` is that player's current streak when `date` is the latest day
-  they played, else `0`. **Never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to it). Powers the "🏆 View
+  they played, else `0`; `rounds[i]` is the points that player scored on
+  each round of their best row (`[pts × 5]`, adding up to `scores[i]`), or
+  `null` when none is stored — **points only, never the guess coordinates**
+  held in `scores.rounds`. **Never ids or tokens** (nor a username, unless the player left the display name blank — it then defaults to it). Powers the "🏆 View
   leaderboard" button; rate-limited and city/date-validated like the POST.
 - **Accounts** (all `POST`, JSON; the last path segment is the route; a token
   never travels in a URL):

@@ -19,6 +19,8 @@
  */
 
 import { log } from './log'
+import { MAX_ROUND_SCORE } from './scoring'
+import { ROUNDS_PER_DAY } from './daily'
 import { STANDING_PREFIX } from './storage'
 // Type-only (erased at build), so no import cycle with account.ts.
 import type { RoundTuple, ServerStreak } from './account'
@@ -285,6 +287,11 @@ export interface LeaderboardData {
   /** Parallel to `scores`: the player's current streak as of this day, 0
    *  when they have none to show. Absent from a worker that predates it. */
   streaks?: number[]
+  /** Parallel to `scores`: the points the player scored on each round
+   *  (`[pts × ROUNDS_PER_DAY]`), or null when the server holds none for that
+   *  row. Points only — never where they guessed. All null from a worker
+   *  that predates it. */
+  rounds?: (number[] | null)[]
   /**
    * Where the VIEWER stands, as the server sees it (it knows whose row is
    * whose; the client only ever sees scores and names): null when they have
@@ -375,12 +382,14 @@ function parseBoard(raw: unknown): LeaderboardData | null {
   // and carry the server's "this row is you" mark through the same filter.
   const names = Array.isArray(data.names) ? data.names : []
   const streaks = Array.isArray(data.streaks) ? data.streaks : []
+  const rounds: unknown[] = Array.isArray(data.rounds) ? data.rounds : []
   const you = parseYou(data.you)
   const rows = data.scores
     .map((score, i) => ({
       score,
       name: names[i],
       streak: streaks[i],
+      rounds: parseRoundScores(rounds[i], score),
       mine: you?.index === i,
     }))
     .filter((r) => typeof r.score === 'number')
@@ -393,12 +402,25 @@ function parseBoard(raw: unknown): LeaderboardData | null {
         ? r.streak
         : 0,
     ),
+    rounds: rows.map((r) => r.rounds),
   }
   if (you !== undefined) {
     const at = rows.findIndex((r) => r.mine)
     out.you = you && { ...you, index: at >= 0 ? at : null }
   }
   return out
+}
+
+/** One row's per-round points, or null unless it is exactly one whole-number
+ *  score per round, each in range, adding up to the row's total. */
+function parseRoundScores(raw: unknown, score: unknown): number[] | null {
+  if (!Array.isArray(raw) || raw.length !== ROUNDS_PER_DAY) return null
+  let sum = 0
+  for (const p of raw) {
+    if (!Number.isInteger(p) || p < 0 || p > MAX_ROUND_SCORE) return null
+    sum += p
+  }
+  return sum === score ? (raw as number[]) : null
 }
 
 /** The server's `you`: a standing, null (not on the board), or undefined when
@@ -461,6 +483,8 @@ export interface LeaderboardRow {
   name: string
   /** The player's current streak in days; 0 when there is none to show. */
   streak: number
+  /** The points scored on each round, or null when there are none to show. */
+  rounds: number[] | null
   /** True for the viewer's own row. */
   you: boolean
 }
@@ -491,6 +515,8 @@ export function buildLeaderboardRows(
    * matching below is skipped. Undefined = the server did not say.
    */
   youIndex?: number | null,
+  /** Parallel to `scores`: each row's per-round points (null = none). */
+  rounds: (number[] | null)[] = [],
 ): LeaderboardRow[] {
   // Stable sort: each score keeps its own name and streak, and ties keep the
   // server's order (earlier finisher first).
@@ -499,17 +525,18 @@ export function buildLeaderboardRows(
       score,
       name: names[i] ?? '',
       streak: streaks[i] ?? 0,
+      rounds: rounds[i] ?? null,
       mine: youIndex === i,
     }))
     .sort((a, b) => b.score - a.score)
   let prevScore: number | null = null
   let prevRank = 0
   const rows: LeaderboardRow[] = sorted.map(
-    ({ score, name, streak, mine }, i) => {
+    ({ score, name, streak, rounds, mine }, i) => {
       const rank = prevScore !== null && score === prevScore ? prevRank : i + 1
       prevScore = score
       prevRank = rank
-      return { rank, score, name, streak, you: mine }
+      return { rank, score, name, streak, rounds, you: mine }
     },
   )
   if (youIndex !== undefined) return rows

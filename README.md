@@ -43,7 +43,8 @@ close you got. Share your result Wordle-style.
   main picker; they play, score and sync exactly like the main ones.
 - 🏆 **Daily leaderboard** — finish the official daily and see "you placed Xth
   of Y today", per city. A "🏆 Leaderboards" link shows today's board for any
-  city, whether or not you have played. Anonymous by default; optional (a Cloudflare D1-backed
+  city, whether or not you have played. Tap a row to see what that player
+  scored on each round. Anonymous by default; optional (a Cloudflare D1-backed
   Worker). See [`worker/`](worker/).
 - 👤 **Optional accounts** — a username, a password and a display name (no
   email). Signing in keeps your streaks and today's result in step across your
