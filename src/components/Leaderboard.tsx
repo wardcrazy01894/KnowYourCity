@@ -231,7 +231,8 @@ export function Leaderboard({
                     <button
                       type="button"
                       aria-expanded={open}
-                      aria-label={`${ordinal(r.rank)}${r.name ? `, ${r.name}` : ''}, ${r.score} points — ${open ? 'hide' : 'show'} round scores`}
+                      aria-label={`${ordinal(r.rank)}${r.streak > 1 ? `, ${r.streak}-day streak` : ''}${r.name ? `, ${r.name}` : ''}${r.you ? ', you' : ''}, ${r.score} points — ${open ? 'hide' : 'show'} round scores`}
+                      aria-controls={open ? `round-scores-${i}` : undefined}
                       onClick={() => setOpened(open ? null : i)}
                       style={{ ...rowStyle, ...rowButtonStyle }}
                     >
@@ -242,6 +243,7 @@ export function Leaderboard({
                   )}
                   {open && r.rounds && (
                     <div
+                      id={`round-scores-${i}`}
                       data-testid="round-scores"
                       style={{
                         display: 'flex',

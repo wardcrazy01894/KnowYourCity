@@ -120,6 +120,11 @@ it('a row with round scores opens to show them — one row at a time — and a r
 
   fireEvent.click(toggles[0])
   expect(toggles[0].getAttribute('aria-expanded')).toBe('true')
+  // The label still says whose row it is, and points at the opened panel.
+  expect(toggles[0].getAttribute('aria-label')).toContain('1st, Al, 400')
+  expect(toggles[0].getAttribute('aria-controls')).toBe(
+    screen.getByTestId('round-scores').id,
+  )
   expect(screen.getByTestId('round-scores').textContent).toMatch(
     /1\s*100.*2\s*100.*3\s*100.*4\s*60.*5\s*40/,
   )
