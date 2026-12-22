@@ -10,6 +10,7 @@ vi.mock('../lib/account', async (importActual) => ({
 
 import { Stats } from './Stats'
 import { saveState, defaultState } from '../lib/storage'
+import { WAIT_MS } from '../test/setup'
 
 beforeEach(() => localStorage.clear())
 afterEach(() => {
@@ -191,7 +192,9 @@ it('uploads the days only this device remembers — and never another account’
     })
   render(<Stats now={now} onClose={() => {}} />)
   await screen.findByText(/your whole history, from every device/)
-  await vi.waitFor(() => expect(fetchHistory).toHaveBeenCalledTimes(2))
+  await vi.waitFor(() => expect(fetchHistory).toHaveBeenCalledTimes(2), {
+    timeout: WAIT_MS,
+  })
   expect(fetchHistory.mock.calls[0]).toEqual(['f'.repeat(48)])
   expect(fetchHistory.mock.calls[1]).toEqual([
     'f'.repeat(48),
