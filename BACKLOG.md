@@ -360,8 +360,11 @@ flow (CI green → squash-merge → branch auto-deleted). See `CLAUDE.md`.
       `src/vite-env.d.ts`. `tsconfig.worker.json` already sets
       `types: ["node"]` itself. With that line, both typecheck passes, all
       tests and the build were verified clean (2026-08-24).
-      **When `typescript-eslint` ships TS 7 support: remove the ignore entry,
-      add the `types` line, done.**
+      **Now on TypeScript 6.0.3 (2026-12-22), the newest major the peer
+      range admits, and the `types` line is already in. When
+      `typescript-eslint` ships TS 7 support
+      (`npm view typescript-eslint peerDependencies.typescript`): remove the
+      ignore entry, done.**
 - [ ] **Persistence / stats UI** — surface a stats panel + an "already played
       today" view (resume mid-day + streaks already work under the hood).
 - [x] **Deploy to GitHub Pages** — DONE 2026-06-07 via

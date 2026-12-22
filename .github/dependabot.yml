@@ -53,8 +53,8 @@ updates:
       # so a TS 7 PR can never go green. Ignored so it doesn't reopen every
       # Monday with the same blocker.
       #
-      # TS 7 itself works here — it needs one line, `"types": ["node"]` in
-      # tsconfig.json, since it no longer auto-includes @types/node.
+      # TS 7 itself works here: the one line it needed, `"types": ["node"]` in
+      # tsconfig.json, went in with the move to TypeScript 6.0 (2026-12-22).
       #
       # REMOVE THIS ENTRY once typescript-eslint supports TS 7. See BACKLOG.md.
       - dependency-name: typescript
