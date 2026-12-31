@@ -64,6 +64,7 @@ import {
   boardSnapshot,
   boardView,
   viewerStanding,
+  dayStanding,
   dropSnapshotIfListed,
   isValidClientId,
   cutoffDateKey,
@@ -312,14 +313,20 @@ export default {
       const vv = validateView({ city: q.get('city'), date: q.get('date') })
       if (!vv.ok) return json({ error: vv.error }, vv.status, headers)
       try {
-        // From the stored snapshot (one row), not an exact read of the day.
+        // The list from the stored snapshot (one row), not an exact read of
+        // the day; the field size from the day's live counts (one row).
         const snap = await boardSnapshot(
           env.DB,
           vv.value.city,
           vv.value.date,
           Date.now(),
         )
-        return json({ ok: true, ...boardView(snap) }, 200, headers)
+        const { counts } = await dayStanding(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+        )
+        return json({ ok: true, ...boardView(snap, counts) }, 200, headers)
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,
@@ -370,24 +377,27 @@ export default {
           : isValidClientId(body.clientId)
             ? body.clientId
             : null
-        // The same snapshot as the GET; the viewer's own row is found in it,
-        // or (below the list) from one keyed lookup of their own score.
+        // The same snapshot as the GET for the list. The field size, and
+        // the viewer's own score and rank, are live: the day's counts and
+        // their best, two keyed rows — exact however old the list is.
         const snap = await boardSnapshot(
           env.DB,
           vv.value.city,
           vv.value.date,
           Date.now(),
         )
-        const you = viewerKey
-          ? await viewerStanding(
-              env.DB,
-              vv.value.city,
-              vv.value.date,
-              viewerKey,
-              snap,
-            )
-          : null
-        return json({ ok: true, ...boardView(snap, you), you }, 200, headers)
+        const standing = await dayStanding(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+          viewerKey,
+        )
+        const you = viewerKey ? viewerStanding(snap, viewerKey, standing) : null
+        return json(
+          { ok: true, ...boardView(snap, standing.counts), you },
+          200,
+          headers,
+        )
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,

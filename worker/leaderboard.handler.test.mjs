@@ -15,47 +15,52 @@ const ORIGIN = 'https://knowyourcity.gg'
 const TODAY = dateKeyFor(new Date(), 'America/New_York')
 const CLIENT = '3f1a9c2e-7b4d-4e1a-9c2e-7b4d4e1a9c2e'
 
+// The standing row the submit reads back (STANDING_SQL): the day's running
+// counts and the player's own best. `better` players sit above the 420 that
+// goodBody() submits, the rest of `total` tie it.
+const standingRow = ({ better, total }) => ({
+  counts: JSON.stringify({
+    ...(better ? { s500: better } : {}),
+    s420: total - better,
+  }),
+  best: 420,
+})
+
 // Fake D1: batch() returns [upsertResult, standingResult]; the standing row is
 // configurable so we can assert rank = better + 1. run() serves the board
 // snapshot drop that follows a submit.
-const fakeDB = (rankRow = { better: 2, total: 10 }) => {
+const fakeDB = (rank = { better: 2, total: 10 }) => {
   const stmt = {
     bind: () => stmt,
     run: async () => ({ meta: { changes: 0 } }),
   }
   return {
     prepare: vi.fn(() => stmt),
-    batch: vi.fn(async () => [{ results: [] }, { results: [rankRow] }]),
+    batch: vi.fn(async () => [
+      { results: [] },
+      { results: [standingRow(rank)] },
+    ]),
   }
 }
 
-// Fake D1 for the GET view path: no stored snapshot (first() → null), so the
-// board is rebuilt — batch() returns [listResult, bestsResult], the second
-// being one best score per player on the day (`total` of them) — and run()
-// takes the snapshot write.
+// Fake D1 for the GET view path: no stored snapshot, so the list is rebuilt
+// (all() → the list rows) and stored (run()); first() answers the snapshot
+// read (no `payload` → rebuild) and the day's running counts, `total`
+// players.
 const fakeViewDB = (scores = [480, 455, 420], total = scores.length) => {
   const stmt = {
     bind: () => stmt,
-    first: async () => null,
+    first: async () => ({ counts: JSON.stringify({ s100: total }) }),
+    all: async () => ({ results: scores.map((s) => ({ score: s })) }),
     run: async () => ({ meta: { changes: 1 } }),
   }
-  return {
-    prepare: vi.fn(() => stmt),
-    batch: vi.fn(async () => [
-      { results: scores.map((s) => ({ score: s })) },
-      {
-        results: Array.from({ length: total }, (_, i) => ({
-          score: scores[i] ?? 0,
-        })),
-      },
-    ]),
-  }
+  return { prepare: vi.fn(() => stmt) }
 }
 
 // Fake D1 that also serves the streak read/write (first/run), so the POST path
 // returns a streak. `prevStreak` is the stored row (or null for first play).
 const fakeDBWithStreak = (
-  rankRow = { better: 2, total: 7 },
+  rank = { better: 2, total: 7 },
   prevStreak = null,
 ) => {
   const stmt = {
@@ -65,7 +70,10 @@ const fakeDBWithStreak = (
   }
   return {
     prepare: vi.fn(() => stmt),
-    batch: vi.fn(async () => [{ results: [] }, { results: [rankRow] }]),
+    batch: vi.fn(async () => [
+      { results: [] },
+      { results: [standingRow(rank)] },
+    ]),
   }
 }
 
@@ -314,7 +322,7 @@ describe('leaderboard worker handler', () => {
     // Restore batch for the score path.
     db.batch = vi.fn(async () => [
       { results: [] },
-      { results: [{ better: 2, total: 7 }] },
+      { results: [standingRow({ better: 2, total: 7 })] },
     ])
     const spy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const res = await handler.fetch(post(goodBody()), makeEnv({ DB: db }))
@@ -353,7 +361,7 @@ describe('leaderboard worker handler', () => {
 
   it('logs the failure when the GET board read throws', async () => {
     const broken = fakeViewDB()
-    broken.batch = vi.fn(async () => {
+    broken.prepare = vi.fn(() => {
       throw new Error('READ_D1_ERROR')
     })
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -391,7 +399,7 @@ describe('leaderboard worker lazy prune (no cron slot on the free plan)', () => 
       prepare: vi.fn((sql) => (/meta/.test(sql) ? metaStmt : ok)),
       batch: vi.fn(async () => [
         { results: [] },
-        { results: [{ better: 0, total: 1 }] },
+        { results: [standingRow({ better: 0, total: 1 })] },
       ]),
     }
   }

@@ -231,6 +231,34 @@ describe('board — the day’s leaderboard with the viewer’s own row flagged'
     expect(b.you).toMatchObject({ rank: 1, score: 400 })
   })
 
+  it('the total and the viewer’s rank are live, even while the list is the stored one', async () => {
+    await submit({ clientId: COMPUTER })
+    await view({}) // stores the snapshot: one listed score
+    // Two results the stored list has not seen (as when they land below a
+    // full list, which keeps the snapshot).
+    for (const [id, score] of [
+      ['device-late-000004', 300],
+      ['device-late-000005', 200],
+    ])
+      env.DB.prepare(
+        `INSERT INTO scores (city, date, client_id, lineup, score, created_at, updated_at)
+         VALUES ('stpete', ?1, ?2, 'aaaa', ?3, 1, 1)`,
+      )
+        .bind(TODAY, id, score)
+        .run()
+    const b = await view({ clientId: 'device-late-000005' })
+    expect(b.scores).toEqual([400]) // the stored list
+    expect(b.total).toBe(3)
+    expect(b.you).toEqual({ index: null, rank: 3, score: 200 })
+    const get = await call(`/?city=stpete&date=${TODAY}`, null, 'GET')
+    expect(get).toMatchObject({ total: 3, scores: [400] })
+    // And a submit's own standing is exact too.
+    expect(await submit({ clientId: 'device-late-000006' })).toMatchObject({
+      rank: 1,
+      total: 4,
+    })
+  })
+
   it('validates city and date like the GET', async () => {
     expect((await view({ city: 'atlantis' })).status).toBe(400)
     expect((await view({ date: '2026-99-99' })).status).toBe(400)
