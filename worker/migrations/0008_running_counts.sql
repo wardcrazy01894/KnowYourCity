@@ -164,7 +164,10 @@ END;
 -- result that arrives between two of them cannot leave a wrong count:
 --   1 and 2 make day_best equal to the score rows (from then on the triggers
 --     keep every player's row exact, whatever day_hist says)
---   3 rebuilds every day's counts from day_best in one statement
+--   3 rebuilds every day's counts from day_best in one statement, and in
+--     that same statement blanks the row of a day nobody is on - left for
+--     statement 4 alone, a result arriving in between would be added on top
+--     of that stale row and then kept
 --   4 drops the counts row of a day nobody is on any more
 -- These are top-level statements, not trigger bodies, so OR REPLACE is safe
 -- here. Safe to run again at any time - it is also the repair if the check
@@ -182,7 +185,10 @@ INSERT OR REPLACE INTO day_hist (city, date, counts)
   SELECT city, date, json_group_object('s' || score, n) FROM (
     SELECT city, date, score, COUNT(*) AS n FROM day_best
     GROUP BY city, date, score
-  ) GROUP BY city, date;
+  ) GROUP BY city, date
+  UNION ALL
+  SELECT city, date, '{}' FROM day_hist h WHERE NOT EXISTS (
+    SELECT 1 FROM day_best b WHERE b.city = h.city AND b.date = h.date);
 
 DELETE FROM day_hist WHERE NOT EXISTS (
   SELECT 1 FROM day_best b
