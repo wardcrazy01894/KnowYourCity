@@ -230,7 +230,7 @@ Request/response shape:
 > board read, so deployed ahead of the migration submits answer 503 **and the
 > score is not recorded**. The migration creates triggers, which D1's remote
 > apply has mishandled before: `docs/OPERATIONS.md` has the one-line check
-> (must print `3, 0, 0, 0`), the fallback and the rollback. The migration
+> (must print `3, 0, 0, 0, 0`), the fallback and the rollback. The migration
 > alone is harmless to the old worker.
 
 > ⚠️ **Migration `0007_read_budget.sql`: migrate FIRST, then deploy.** The

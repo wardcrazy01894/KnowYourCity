@@ -768,13 +768,21 @@ describe('running counts (migration 0008): the standing never re-reads the day',
     // The old worker stays deployed during the migration, so a write can land
     // between any two of its statements. Run it one statement at a time, with
     // every kind of write in each gap.
-    const [setup, backfill] = migrationSql().split(/^-- Backfill\b.*$/m)
+    const parts = migrationSql().split(/^-- Backfill\b.*$/m)
+    // ONE backfill block (a second, table-emptying one once sat above it and
+    // was the only one this test exercised).
+    expect(parts).toHaveLength(2)
+    const [setup, backfill] = parts
     const steps = backfill
       .replace(/--.*$/gm, '')
       .split(';')
       .map((q) => q.trim())
       .filter(Boolean)
-    expect(steps.length).toBeGreaterThanOrEqual(2)
+    expect(steps).toHaveLength(4)
+    // No statement empties a table: a re-run as a repair, with the new
+    // worker live, must never leave a day's counts empty mid-way.
+    for (const q of steps)
+      expect(q).not.toMatch(/^DELETE FROM day_(best|hist)\s*$/)
     for (let gap = 0; gap <= steps.length; gap++) {
       db = freshDb({ before: '0008' })
       insertRaw('device-01', 400, 'aaaa')

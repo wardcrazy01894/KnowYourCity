@@ -155,7 +155,7 @@ check it, THEN deploy** — in that order, from the repo root:
 
 ```bash
 wrangler d1 migrations apply kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml
-# …the check below must print 3, 0, 0, 0…
+# …the check below must print 3, 0, 0, 0, 0…
 wrangler deploy -c worker/wrangler.leaderboard.toml
 ```
 
@@ -170,12 +170,12 @@ backfill is written so that a result submitted while it runs is still counted.
 **It creates triggers — check it took before deploying.** D1's remote
 migration path splits statements itself and has mishandled trigger bodies;
 the file is written the way that path needs (a test pins it), but only the
-real apply proves it. This must return `3, 0, 0, 0` (triggers present; every
+real apply proves it. This must return `3, 0, 0, 0, 0` (triggers present; every
 player's best recorded; none stale; the day counts equal the bests):
 
 ```bash
 wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command \
-  "SELECT (SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'scores_counts_%') AS triggers, (SELECT COUNT(*) FROM (SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3 EXCEPT SELECT city, date, client_id, score FROM day_best)) AS missing, (SELECT COUNT(*) FROM (SELECT city, date, client_id, score FROM day_best EXCEPT SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3)) AS stale, (SELECT COUNT(*) FROM (SELECT city, date, 's' || score, COUNT(*) FROM day_best GROUP BY 1,2,3 EXCEPT SELECT h.city, h.date, j.key, j.value FROM day_hist h, json_each(h.counts) j)) AS hist_wrong"
+  "SELECT (SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'scores_counts_%') AS triggers, (SELECT COUNT(*) FROM (SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3 EXCEPT SELECT city, date, client_id, score FROM day_best)) AS missing, (SELECT COUNT(*) FROM (SELECT city, date, client_id, score FROM day_best EXCEPT SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3)) AS stale, (SELECT COUNT(*) FROM (SELECT city, date, 's' || score, COUNT(*) FROM day_best GROUP BY 1,2,3 EXCEPT SELECT h.city, h.date, j.key, j.value FROM day_hist h, json_each(h.counts) j)) AS hist_wrong, (SELECT COUNT(*) FROM (SELECT h.city, h.date, j.key, j.value FROM day_hist h, json_each(h.counts) j WHERE j.value <> 0 EXCEPT SELECT city, date, 's' || score, COUNT(*) FROM day_best GROUP BY 1,2,3)) AS hist_extra"
 ```
 
 (It reads the `scores` table a few times — nothing at this size. A result
@@ -201,7 +201,7 @@ run it again before concluding anything.)
   board read (503, "No scores yet today"). Never do it; if it happened, apply
   the migration.
 - **If the counts are ever doubted** (the check prints anything but
-  `3, 0, 0, 0` twice in a row): run the file again with the `--file` command
+  `3, 0, 0, 0, 0` twice in a row): run the file again with the `--file` command
   above. `migrations apply` will not re-run an applied file. The backfill
   rebuilds both tables from `scores`.
 - **Rollback.** First redeploy the previous worker (the new one cannot run

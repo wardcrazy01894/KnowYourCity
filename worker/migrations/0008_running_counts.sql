@@ -155,25 +155,11 @@ BEGIN
       AND EXISTS (SELECT 1 FROM day_best WHERE city = NEW.city AND date = NEW.date AND client_id = NEW.client_id);
 END;
 
--- Backfill from the rows already stored, AFTER the triggers exist: the old
--- worker keeps taking results while this file runs, and a result that lands
--- between a backfill and the triggers would be missed for good. OR REPLACE
--- because a trigger may already have written a row for a player or a day by
--- the time each statement runs. Safe to run again, and running it again is
--- also the repair if the counts are ever doubted.
-DELETE FROM day_best;
-INSERT OR REPLACE INTO day_best (city, date, client_id, score)
-  SELECT city, date, client_id, MAX(score) FROM scores
-  GROUP BY city, date, client_id;
-
-DELETE FROM day_hist;
-INSERT OR REPLACE INTO day_hist (city, date, counts)
-  SELECT city, date, json_group_object('s' || score, n) FROM (
-    SELECT city, date, score, COUNT(*) AS n FROM day_best
-    GROUP BY city, date, score
-  ) GROUP BY city, date;
-
--- Backfill from the rows already stored. Four statements, each one atomic
+-- Backfill from the rows already stored, AFTER the triggers exist (the old
+-- worker keeps taking results while this file runs, and a result landing
+-- between a backfill and the triggers would be missed for good). Never
+-- empties a table, so the counts are usable at every moment of a re-run.
+-- Four statements, each one atomic
 -- and each one correct on its own whatever was written just before it, so a
 -- result that arrives between two of them cannot leave a wrong count:
 --   1 and 2 make day_best equal to the score rows (from then on the triggers
