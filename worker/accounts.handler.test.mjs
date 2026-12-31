@@ -212,6 +212,25 @@ describe('board — the day’s leaderboard with the viewer’s own row flagged'
     expect((await view({ token: 'f'.repeat(48) })).status).toBe(200)
   })
 
+  it('is served from the stored snapshot, and a new score on the list shows at once', async () => {
+    await submit({ clientId: COMPUTER })
+    expect((await view({})).total).toBe(1)
+    const cached = () =>
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM board_cache`).first().n
+    expect(cached()).toBe(1)
+    // The GET reads the same stored row.
+    const get = await call(`/?city=stpete&date=${TODAY}`, null, 'GET')
+    expect(get).toMatchObject({ status: 200, total: 1, scores: [400] })
+    expect('you' in get).toBe(false)
+    // A submit that belongs on the list drops it…
+    await submit({ clientId: 'device-phone-00002' })
+    expect(cached()).toBe(0)
+    // …so the next read has both, and flags the newcomer.
+    const b = await view({ clientId: 'device-phone-00002' })
+    expect(b).toMatchObject({ total: 2, scores: [400, 400] })
+    expect(b.you).toMatchObject({ rank: 1, score: 400 })
+  })
+
   it('validates city and date like the GET', async () => {
     expect((await view({ city: 'atlantis' })).status).toBe(400)
     expect((await view({ date: '2026-99-99' })).status).toBe(400)

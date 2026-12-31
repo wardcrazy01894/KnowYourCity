@@ -124,6 +124,20 @@ score — one human = one competitor.)
   `Y`. The rate limit bounds it; turn on Turnstile (below) if abuse appears.
 - Behind `VITE_LEADERBOARD_ENDPOINT` — unset means the app just omits the
   standing line, so this is **optional**.
+- **Board reads come from a snapshot.** D1 bills rows read against a daily
+  cap the whole Cloudflare account shares, and an exact board read walks every
+  score of the day — so both board routes serve one stored row per
+  `(city, date)` instead (`board_cache`, migration `0007`;
+  `boardSnapshot` in `leaderboard-lib.mjs`). It is rebuilt when older than
+  `SNAPSHOT_TTL_MS` (10 minutes), and dropped at once by a submit that belongs
+  on the shown list (`dropSnapshotIfListed`), by a sign-in that moves a
+  device's rows to an account, and by a display-name change — so a total, a
+  streak or a rank below the top 100 can be up to ten minutes old, while a
+  player who makes the list sees themselves immediately. The submit's own
+  `{ rank, total }` is always exact. The payload also holds, server-side
+  only, the player key behind each listed row and every player's best score
+  (how the viewer's row and any rank are found without re-reading the day).
+  Budget and per-route costs: `docs/OPERATIONS.md` §D1 read budget.
 - **Bounded storage.** `scores` older than 90 days are pruned **lazily**: on a
   submit, at most once per UTC day (`pruneIfDue`, marker in the `meta` table,
   migration `0004`). There is no Cron Trigger any more — the account's Workers
@@ -202,6 +216,11 @@ Request/response shape:
   `/register`, `/login` and `/password` sit behind `LOGIN_LIMITER` (5/min) and
   answer `503 accounts disabled` without that binding.
 
+> ⚠️ **Migration `0007_read_budget.sql`: migrate FIRST, then deploy.** The
+> worker reads `board_cache` on every board read, so deployed ahead of the
+> migration both board routes answer 503 (submits still record). The migration
+> alone is harmless to the old worker.
+
 > ⚠️ **Shipping accounts: migrate FIRST, then deploy.** The worker code reads
 > `scores.rounds` and joins `accounts` on every submit and every board read,
 > so deployed ahead of migration `0005_accounts.sql` it answers 503 to
@@ -210,7 +229,7 @@ Request/response shape:
 > old worker. Commands: `docs/OPERATIONS.md` §Leaderboard worker.
 
 Tests: `leaderboard.test.mjs` (pure validation), `leaderboard-db.test.mjs`
-(board/standing SQL), `accounts.test.mjs` (validation, the streak merge, the
+(board/standing SQL, the board snapshot, and the pinned query plans), `accounts.test.mjs` (validation, the streak merge, the
 account SQL) and `accounts.handler.test.mjs` (the account routes end to end) —
 the last three run against real SQLite with the real migrations
 (`d1-test-helper.mjs`); `leaderboard.handler.test.mjs` covers the abuse

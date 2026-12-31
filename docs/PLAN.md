@@ -704,6 +704,22 @@ streaks[], rounds[]}` (top 100, desc, equal scores in a stable order so the
   submit still in flight, or failed). The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
+- **Board reads are served from a snapshot** (`board_cache`, migration
+  `0007`; `boardSnapshot`). D1 bills rows read against a daily cap shared by
+  every game on the Cloudflare account, and an exact read walks the whole
+  day — per request, so the square of the day's players over a day. Both
+  board routes read one stored row per `(city, date)` instead: the top list,
+  plus (server-side only) the player key behind each listed row and every
+  player's best score, from which the viewer's row, the field size and any
+  rank are answered. It is rebuilt after `SNAPSHOT_TTL_MS` (10 minutes) and
+  dropped at once when a submit belongs on the shown list, when a sign-in
+  moves a device's rows to an account, and on a display-name change. So a
+  total, a streak or a rank **below** the top 100 may be up to ten minutes
+  old (a viewer not yet counted in the snapshot is never ranked past the
+  field: `total` is raised to their rank); a player who makes the list sees
+  themselves at once, and the submit's own `{rank, total}` stays exact — one
+  pass over the day. Costs per route and the runbook: OPERATIONS §D1 read
+  budget.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
   `batch()` is atomic, and the relational shape is the natural home for the
   accounts tables (§11.7). KV can't rank without scanning; a DO-per-day is overkill

@@ -16,23 +16,38 @@ const TODAY = dateKeyFor(new Date(), 'America/New_York')
 const CLIENT = '3f1a9c2e-7b4d-4e1a-9c2e-7b4d4e1a9c2e'
 
 // Fake D1: batch() returns [upsertResult, standingResult]; the standing row is
-// configurable so we can assert rank = better + 1.
+// configurable so we can assert rank = better + 1. run() serves the board
+// snapshot drop that follows a submit.
 const fakeDB = (rankRow = { better: 2, total: 10 }) => {
-  const stmt = { bind: () => stmt }
+  const stmt = {
+    bind: () => stmt,
+    run: async () => ({ meta: { changes: 0 } }),
+  }
   return {
     prepare: vi.fn(() => stmt),
     batch: vi.fn(async () => [{ results: [] }, { results: [rankRow] }]),
   }
 }
 
-// Fake D1 for the GET view path: batch() returns [scoresResult, countResult].
+// Fake D1 for the GET view path: no stored snapshot (first() → null), so the
+// board is rebuilt — batch() returns [listResult, bestsResult], the second
+// being one best score per player on the day (`total` of them) — and run()
+// takes the snapshot write.
 const fakeViewDB = (scores = [480, 455, 420], total = scores.length) => {
-  const stmt = { bind: () => stmt }
+  const stmt = {
+    bind: () => stmt,
+    first: async () => null,
+    run: async () => ({ meta: { changes: 1 } }),
+  }
   return {
     prepare: vi.fn(() => stmt),
     batch: vi.fn(async () => [
       { results: scores.map((s) => ({ score: s })) },
-      { results: [{ total }] },
+      {
+        results: Array.from({ length: total }, (_, i) => ({
+          score: scores[i] ?? 0,
+        })),
+      },
     ]),
   }
 }

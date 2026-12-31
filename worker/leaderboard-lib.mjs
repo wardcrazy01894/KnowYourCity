@@ -189,6 +189,38 @@ export function validateSubmission(body, now = new Date()) {
 }
 
 /**
+ * A player's best score on a day's board (?1 city, ?2 date, ?3 player key),
+ * NULL when they have none. `MAX(+score)`: the `+` keeps SQLite from answering
+ * MAX() off idx_scores_rank (city, date, score), which walks the day's scores
+ * from the top until it meets this player — the primary-key prefix
+ * (city, date, client_id) reads only the player's own rows.
+ * leaderboard-db.test.mjs pins the plan.
+ */
+export const PLAYER_BEST_SQL = `
+  SELECT MAX(+score) AS score FROM scores
+  WHERE city = ?1 AND date = ?2 AND client_id = ?3`
+
+/**
+ * The standing right after a submit (?1 city, ?2 date, ?3 player key):
+ * `total` players and how many have a `better` best than this player's.
+ *
+ * ONE pass over the day's rows (D1 bills rows read; this runs on every
+ * submit) — it used to materialise the per-player bests and walk them three
+ * times. The player's own best is a scalar lookup on the primary-key prefix
+ * (PLAYER_BEST_SQL's shape). leaderboard-db.test.mjs pins the plan.
+ */
+export const STANDING_SQL = `
+  SELECT COUNT(*) AS total,
+    COALESCE(SUM(score > (SELECT MAX(+score) FROM scores
+                          WHERE city = ?1 AND date = ?2 AND client_id = ?3)), 0)
+      AS better
+  FROM (
+    SELECT MAX(score) AS score FROM scores
+    WHERE city = ?1 AND date = ?2
+    GROUP BY client_id
+  )`
+
+/**
  * UPSERT the player's score for a (city, date, client_id, LINEUP) and read back
  * the standing in one atomic D1 batch. Keying on `lineup` means a replay against
  * a CHANGED official set inserts its OWN row (a device can hold more than one
@@ -226,20 +258,7 @@ export async function upsertAndRank(
          updated_at = excluded.updated_at`,
     )
     .bind(city, date, clientId, lineup, score, now, rounds)
-  const standing = db
-    .prepare(
-      `WITH best AS (
-         SELECT client_id, MAX(score) AS score FROM scores
-         WHERE city = ?1 AND date = ?2
-         GROUP BY client_id
-       )
-       SELECT
-         (SELECT COUNT(*) FROM best
-            WHERE score > (SELECT score FROM best WHERE client_id = ?3)
-         ) AS better,
-         (SELECT COUNT(*) FROM best) AS total`,
-    )
-    .bind(city, date, clientId)
+  const standing = db.prepare(STANDING_SQL).bind(city, date, clientId)
   const results = await db.batch([upsert, standing])
   const row = results[1].results[0]
   return { rank: Number(row.better) + 1, total: Number(row.total) }
@@ -264,15 +283,33 @@ export function cutoffDateKey(now, days = RETENTION_DAYS) {
   return new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10)
 }
 
-/** Delete daily scores older than `cutoff` (YYYY-MM-DD). Returns rows removed. */
 /**
  * Copy accounts' days from `scores` into `day_scores` (migration 0006), one row
  * per account, city and date at the day's best total; a day already there
- * keeps the higher score. `clientId` limits it to one account's player key;
- * `before` to days older than a date key. Idempotent. Anonymous devices are
- * never archived — their history lives on the device.
+ * keeps the higher score. With `clientId` it copies ONE account's days (every
+ * /history read does this) — its own statement, ARCHIVE_ACCOUNT_SQL, because
+ * a shared one filtering on `?1 IS NULL OR client_id = ?1` cannot use an
+ * index and scanned the whole `scores` table per read. Without it, every
+ * account's days older than `before` (the once-a-day prune). Idempotent.
+ * Anonymous devices are never archived — their history lives on the device.
  */
+export const ARCHIVE_ACCOUNT_SQL = `
+  INSERT INTO day_scores (client_id, city, date, score)
+  SELECT client_id, city, date, MAX(score) FROM scores
+  WHERE client_id = ?1
+  GROUP BY city, date
+  ON CONFLICT(client_id, city, date) DO UPDATE SET
+    score = excluded.score
+  -- Only a BETTER score writes. An unchanged day is skipped outright, so
+  -- re-reading a history costs no row writes (D1's free tier meters them).
+  WHERE excluded.score > day_scores.score`
+
 export async function archiveDayScores(db, { clientId = null, before = null }) {
+  if (clientId !== null) {
+    if (!clientId.startsWith('acct:')) return
+    await db.prepare(ARCHIVE_ACCOUNT_SQL).bind(clientId).run()
+    return
+  }
   await db
     .prepare(
       `INSERT INTO day_scores (client_id, city, date, score)
@@ -284,13 +321,15 @@ export async function archiveDayScores(db, { clientId = null, before = null }) {
        ON CONFLICT(client_id, city, date) DO UPDATE SET
          score = excluded.score
        -- Only a BETTER score writes. An unchanged day is skipped outright, so
-       -- re-reading a history costs no row writes (D1's free tier meters them).
+       -- re-archiving costs no row writes (D1's free tier meters them).
        WHERE excluded.score > day_scores.score`,
     )
-    .bind(clientId, before)
+    .bind(null, before)
     .run()
 }
 
+/** Delete daily scores (and board snapshots) older than `cutoff`
+ *  (YYYY-MM-DD). Returns score rows removed. */
 export async function pruneOldScores(db, cutoff) {
   // Before anything is deleted, every ACCOUNT's days go into day_scores (one
   // slim row per city-day, the best total) — the lifetime history the stats
@@ -301,6 +340,8 @@ export async function pruneOldScores(db, cutoff) {
     .prepare(`DELETE FROM scores WHERE date < ?1`)
     .bind(cutoff)
     .run()
+  // Their board snapshots go with them (one row per city-day).
+  await db.prepare(`DELETE FROM board_cache WHERE date < ?1`).bind(cutoff).run()
   return res?.meta?.changes ?? 0
 }
 
@@ -409,9 +450,10 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * share a rank) and highlights the player's own row. `names` runs parallel to
  * `scores`: the display name of a signed-in player, '' for an anonymous
  * device (an account created without one shows its username — the player's
- * choice). Never ids or tokens. The join resolves the account id FROM the
- * score row (a primary-key lookup per row); joining on `'acct:' || a.id`
- * would scan every account for every score. `streaks` runs parallel too: the
+ * choice). Never ids or tokens: `cid` is read only to find the viewer's row
+ * and is never returned. The name lookup resolves the account id FROM the
+ * score row (a primary-key lookup); matching on `'acct:' || a.id` would scan
+ * every account for every score. `streaks` runs parallel too: the
  * player's current streak, but only on the latest day they played — an older
  * day's board, or a player with no streak row, gets 0, since streak history
  * is not kept. Equal scores keep a stable order (earlier finisher first), so
@@ -419,7 +461,176 @@ export async function updateStreak(db, { city, clientId, date }, now) {
  * as well: the points the player scored on each round of their BEST row
  * (`[pts × 5]`), or null when that row has none stored — points only, never
  * the guess coordinates (see roundPoints).
+ *
+ * Shape matters for cost — D1 bills rows READ:
+ *   1. `top` makes ONE pass over the day's rows to find each player's best
+ *      and keeps the first ?3.
+ *   2. Everything else is looked up BY KEY for those ?3 players only: the
+ *      account name (integer primary key), the streak (primary key) and the
+ *      best row's rounds (the scores primary-key prefix city, date,
+ *      client_id). The joined form did all three for EVERY player of the day.
+ * The `+` in `ORDER BY +r.score` is deliberate: without it SQLite may pick
+ * idx_scores_rank (city, date, score) to satisfy the ORDER BY and walk the
+ * whole day's scores for every listed player. leaderboard-db.test.mjs pins
+ * the query plan.
  */
+export const TOP_SCORES_SQL = `
+  WITH top AS (
+    SELECT s.client_id AS client_id, MAX(s.score) AS score,
+           MIN(s.created_at) AS first_at
+    FROM scores s
+    WHERE s.city = ?1 AND s.date = ?2
+    GROUP BY s.client_id
+    ORDER BY score DESC, first_at, s.client_id LIMIT ?3
+  )
+  SELECT t.score AS score, t.client_id AS cid,
+    COALESCE((SELECT a.name FROM accounts a
+              WHERE t.client_id LIKE 'acct:%'
+                AND a.id = CAST(substr(t.client_id, 6) AS INTEGER)), '') AS name,
+    COALESCE((SELECT st.current FROM streaks st
+              WHERE st.city = ?1 AND st.client_id = t.client_id
+                AND st.last_played_date = ?2), 0) AS streak,
+    (SELECT r.rounds FROM scores r
+       WHERE r.city = ?1 AND r.date = ?2 AND r.client_id = t.client_id
+       ORDER BY +r.score DESC, r.rounds IS NULL, r.created_at LIMIT 1) AS rounds
+  FROM top t
+  ORDER BY t.score DESC, t.first_at, t.client_id`
+
+/** Every player's best score of the day, one row each (?1 city, ?2 date). */
+const BESTS_SQL = `
+  SELECT MAX(score) AS score FROM scores
+  WHERE city = ?1 AND date = ?2
+  GROUP BY client_id`
+
+/**
+ * An EXACT read of a day's board, as a snapshot: the parallel lists of
+ * TOP_SCORES_SQL, plus two things that never leave the server as they are —
+ * `cids` (the player key behind each listed row, to flag the viewer's own)
+ * and `bests` (every player's best score, descending: the field size and the
+ * rank of any score). Two passes over the day's rows.
+ */
+async function readBoard(db, city, date, limit) {
+  const [listRes, bestsRes] = await db.batch([
+    db.prepare(TOP_SCORES_SQL).bind(city, date, limit),
+    db.prepare(BESTS_SQL).bind(city, date),
+  ])
+  const rows = listRes.results
+  return {
+    scores: rows.map((r) => Number(r.score)),
+    names: rows.map((r) => (typeof r.name === 'string' ? r.name : '')),
+    streaks: rows.map((r) => Number(r.streak) || 0),
+    rounds: rows.map((r) => roundPoints(r.rounds, Number(r.score))),
+    cids: rows.map((r) => (typeof r.cid === 'string' ? r.cid : '')),
+    bests: bestsRes.results.map((r) => Number(r.score)).sort((a, b) => b - a),
+  }
+}
+
+/** How long a stored board snapshot is served before it is rebuilt. Ten
+ *  minutes: a rebuild costs a few rows per player on the board, so at one a
+ *  minute the rebuilds alone could spend the daily D1 allowance. */
+export const SNAPSHOT_TTL_MS = 10 * 60_000
+
+/**
+ * The day's board from the `board_cache` snapshot (migration 0007) — rebuilt
+ * from the scores when it is missing, unreadable or older than
+ * SNAPSHOT_TTL_MS. This is what both board routes use: a fresh snapshot costs
+ * ONE row, where an exact read (topScores) walks every score of the day. D1
+ * bills rows read against a daily cap shared by the whole Cloudflare account,
+ * and with an exact read per request the cost grew with the SQUARE of a
+ * day's player count (see the migration).
+ *
+ * So a board can trail reality by up to the TTL: a total, a rank below the
+ * list, a streak or a display name may be ten minutes old. What must be
+ * immediate drops the snapshot instead: a submit that belongs on the list
+ * (dropSnapshotIfListed), and a sign-in or rename that changes whose row is
+ * whose (accounts-lib.mjs: DROP_PLAYER_SNAPSHOTS_SQL).
+ *
+ * Two requests racing on an expired snapshot may both rebuild it — harmless.
+ * A failed write is logged and ignored: the board is still served.
+ */
+export async function boardSnapshot(db, city, date, now, limit = TOP_LIMIT) {
+  const row = await db
+    .prepare(
+      `SELECT updated_at, payload FROM board_cache WHERE city = ?1 AND date = ?2`,
+    )
+    .bind(city, date)
+    .first()
+  const age = row ? now - Number(row.updated_at) : Infinity
+  if (age >= 0 && age < SNAPSHOT_TTL_MS) {
+    try {
+      const snap = JSON.parse(row.payload)
+      if (
+        Array.isArray(snap?.bests) &&
+        Array.isArray(snap?.scores) &&
+        Array.isArray(snap?.cids)
+      )
+        return snap
+    } catch {
+      // unreadable → rebuild below
+    }
+  }
+  const snap = await readBoard(db, city, date, limit)
+  // An empty day is not stored: it costs nothing to rebuild, and a public
+  // read for any date must not be able to mint rows.
+  if (snap.bests.length === 0) return snap
+  // The lowest listed score once the list is full; -1 while there is room.
+  const floor = snap.scores.length >= limit ? snap.scores.at(-1) : -1
+  try {
+    await db
+      .prepare(
+        `INSERT INTO board_cache (city, date, updated_at, floor, payload)
+         VALUES (?1, ?2, ?3, ?4, ?5)
+         ON CONFLICT(city, date) DO UPDATE SET
+           updated_at = excluded.updated_at,
+           floor = excluded.floor,
+           payload = excluded.payload`,
+      )
+      .bind(city, date, now, floor, JSON.stringify(snap))
+      .run()
+  } catch (e) {
+    console.warn('leaderboard snapshot write failed', {
+      city,
+      error: String(e),
+    })
+  }
+  return snap
+}
+
+/**
+ * What a board read returns, from a snapshot: the lists and the field size.
+ * The player keys and the full list of bests stay behind. Pure.
+ *
+ * `you` (viewerStanding's answer) only keeps the two numbers consistent: a
+ * viewer who finished after the snapshot was taken, below the list, is not
+ * counted in it yet, and must never read "151st of 150".
+ */
+export function boardView(snap, you = null) {
+  return {
+    total: Math.max(snap.bests.length, you?.rank ?? 0),
+    scores: snap.scores,
+    names: snap.names,
+    streaks: snap.streaks,
+    rounds: snap.rounds,
+  }
+}
+
+/**
+ * After a submit: drop the day's snapshot if `score` beats the lowest listed
+ * score (or the list still has room), so the next read shows the new entry
+ * straight away. Everything else waits out the TTL. One keyed row.
+ */
+export async function dropSnapshotIfListed(db, city, date, score) {
+  await db
+    .prepare(
+      `DELETE FROM board_cache WHERE city = ?1 AND date = ?2 AND floor < ?3`,
+    )
+    .bind(city, date, score)
+    .run()
+}
+
+/** The EXACT board, read straight from the scores (see the comment above
+ *  TOP_SCORES_SQL). The worker serves boardSnapshot instead; this is what a
+ *  snapshot is checked against in the tests. */
 export async function topScores(
   db,
   city,
@@ -427,85 +638,38 @@ export async function topScores(
   limit = TOP_LIMIT,
   viewerKey = null,
 ) {
-  // `cid` is read only to find the viewer's row below; it is never returned.
-  const list = db
-    .prepare(
-      `SELECT MAX(s.score) AS score, COALESCE(a.name, '') AS name,
-         COALESCE(MAX(CASE WHEN st.last_played_date = s.date
-                           THEN st.current END), 0) AS streak,
-         s.client_id AS cid,
-         -- The rounds of the row the MAX came from, picked explicitly: a
-         -- player who replayed a changed lineup holds several rows.
-         (SELECT r.rounds FROM scores r
-            WHERE r.city = s.city AND r.date = s.date
-              AND r.client_id = s.client_id
-            ORDER BY r.score DESC, r.rounds IS NULL, r.created_at
-            LIMIT 1) AS rounds
-       FROM scores s LEFT JOIN accounts a
-           ON s.client_id LIKE 'acct:%'
-          AND a.id = CAST(substr(s.client_id, 6) AS INTEGER)
-         LEFT JOIN streaks st
-           ON st.city = s.city AND st.client_id = s.client_id
-       WHERE s.city = ?1 AND s.date = ?2
-       GROUP BY s.client_id
-       ORDER BY score DESC, MIN(s.created_at), s.client_id LIMIT ?3`,
-    )
-    .bind(city, date, limit)
-  const count = db
-    .prepare(
-      `SELECT COUNT(DISTINCT client_id) AS total FROM scores
-       WHERE city = ?1 AND date = ?2`,
-    )
-    .bind(city, date)
-  const [listRes, countRes] = await db.batch([list, count])
-  const board = {
-    total: Number(countRes.results[0].total) || 0,
-    scores: listRes.results.map((r) => Number(r.score)),
-    names: listRes.results.map((r) =>
-      typeof r.name === 'string' ? r.name : '',
-    ),
-    streaks: listRes.results.map((r) => Number(r.streak) || 0),
-    rounds: listRes.results.map((r) => roundPoints(r.rounds, Number(r.score))),
-  }
+  const snap = await readBoard(db, city, date, limit)
+  const board = boardView(snap)
   if (!viewerKey) return board
   return {
     ...board,
-    you: await viewerStanding(db, city, date, viewerKey, listRes.results),
+    you: await viewerStanding(db, city, date, viewerKey, snap),
   }
 }
 
 /**
- * Where the viewer stands on a day's board: `{ index, rank, score }`, or null
- * if they have no score that day. `index` is their position in the shown list
- * (so the client can flag exactly that row, even among tied scores) or null
- * when they placed below it; `rank` is the competition rank over each player's
- * best score (ties share a rank). The key itself never leaves the server.
+ * Where the viewer stands on a day's board (`snap`: an exact read or a stored
+ * snapshot): `{ index, rank, score }`, or null if they have no score that
+ * day. `index` is their position in the shown list (so the client can flag
+ * exactly that row, even among tied scores) or null when they placed below
+ * it; `rank` is the competition rank over each player's best score (ties
+ * share a rank). The key itself never leaves the server. Costs nothing when
+ * the viewer is on the list, and one keyed lookup of their own rows when not.
  */
-async function viewerStanding(db, city, date, viewerKey, shown) {
-  const index = shown.findIndex((r) => r.cid === viewerKey)
+export async function viewerStanding(db, city, date, viewerKey, snap) {
+  const index = snap.cids.indexOf(viewerKey)
   if (index >= 0) {
-    const score = Number(shown[index].score)
+    const score = snap.scores[index]
     // The list is complete above the viewer, so the rank can be read off it.
-    const rank = shown.filter((r) => Number(r.score) > score).length + 1
+    const rank = snap.scores.filter((s) => s > score).length + 1
     return { index, rank, score }
   }
   const mine = await db
-    .prepare(
-      `SELECT MAX(score) AS score FROM scores
-       WHERE city = ?1 AND date = ?2 AND client_id = ?3`,
-    )
+    .prepare(PLAYER_BEST_SQL)
     .bind(city, date, viewerKey)
     .first()
   if (mine?.score == null) return null
   const score = Number(mine.score)
-  const above = await db
-    .prepare(
-      `SELECT COUNT(*) AS n FROM (
-         SELECT MAX(score) AS best FROM scores
-         WHERE city = ?1 AND date = ?2 GROUP BY client_id
-       ) WHERE best > ?3`,
-    )
-    .bind(city, date, score)
-    .first()
-  return { index: null, rank: Number(above?.n || 0) + 1, score }
+  const rank = snap.bests.filter((b) => b > score).length + 1
+  return { index: null, rank, score }
 }

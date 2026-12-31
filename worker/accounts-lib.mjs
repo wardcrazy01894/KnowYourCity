@@ -351,11 +351,24 @@ export async function changeAccountPassword(db, accountId, pass, keepToken) {
   ])
 }
 
+/**
+ * Drop the stored board snapshots (leaderboard-lib.mjs: boardSnapshot) of
+ * every city-day player `?1` has a score on, so a change to WHO a row belongs
+ * to — a new display name, a device's rows moving to an account — shows on
+ * the next read instead of after the snapshot's TTL. Reads only that
+ * player's own score rows (idx_scores_client_date).
+ */
+export const DROP_PLAYER_SNAPSHOTS_SQL = `
+  DELETE FROM board_cache WHERE (city, date) IN (
+    SELECT city, date FROM scores WHERE client_id = ?1)`
+
 export async function renameAccount(db, accountId, name) {
-  await db
-    .prepare(`UPDATE accounts SET name = ?1 WHERE id = ?2`)
-    .bind(name, accountId)
-    .run()
+  await db.batch([
+    db
+      .prepare(`UPDATE accounts SET name = ?1 WHERE id = ?2`)
+      .bind(name, accountId),
+    db.prepare(DROP_PLAYER_SNAPSHOTS_SQL).bind(accountKey(accountId)),
+  ])
 }
 
 // ---- Inheriting a device's progress -------------------------------------------
@@ -432,13 +445,17 @@ export async function absorbStreak(db, city, key, incoming, now) {
   return { current: next.current, best: next.best }
 }
 
-const streakRows = (db, clientId) =>
-  db
-    .prepare(
-      `SELECT city, current, best, last_played_date
-       FROM streaks WHERE client_id = ?1 ORDER BY city`,
-    )
-    .bind(clientId)
+/**
+ * One player's streak in every city. By player alone, which the streaks
+ * primary key (city, client_id) cannot serve: idx_streaks_client (migration
+ * 0007) does — without it this scanned the whole, never-pruned table on every
+ * signed-in app load. accounts.test.mjs pins the plan.
+ */
+export const STREAK_ROWS_SQL = `
+  SELECT city, current, best, last_played_date
+  FROM streaks WHERE client_id = ?1 ORDER BY city`
+
+const streakRows = (db, clientId) => db.prepare(STREAK_ROWS_SQL).bind(clientId)
 
 /**
  * Fold what a device already has into account `accountId`, across every city:
@@ -464,6 +481,9 @@ export async function foldIntoAccount(db, accountId, from, now) {
   if (isValidClientId(from.clientId)) {
     const device = from.clientId
     await db.batch([
+      // The boards these rows are on change hands: drop their snapshots
+      // (before the rows move — it finds them by the device's id).
+      db.prepare(DROP_PLAYER_SNAPSHOTS_SQL).bind(device),
       db
         .prepare(
           `INSERT INTO scores (city, date, client_id, lineup, score, rounds, created_at, updated_at)
@@ -623,19 +643,25 @@ export async function readHistory(db, accountId) {
   }
 }
 
+/**
+ * An account's results from date ?2 on (the days still inside a submission
+ * window). idx_scores_client_date (client_id, date — migration 0007) makes
+ * this read only those few days; on client_id alone it walked every row the
+ * account had in the last 90 days, on every signed-in app load.
+ * accounts.test.mjs pins the plan.
+ */
+export const PROGRESS_DAYS_SQL = `
+  SELECT city, date, lineup, score, rounds FROM scores
+  WHERE client_id = ?1 AND date >= ?2
+  ORDER BY city, date, score DESC, lineup`
+
 export async function readProgress(db, accountId, now) {
   const key = accountKey(accountId)
   // The earliest day any city still accepts.
   const since = Object.values(CITY_TZ)
     .flatMap((timeZone) => [...validDateKeys(now, timeZone)])
     .sort()[0]
-  const days = db
-    .prepare(
-      `SELECT city, date, lineup, score, rounds FROM scores
-       WHERE client_id = ?1 AND date >= ?2
-       ORDER BY city, date, score DESC, lineup`,
-    )
-    .bind(key, since)
+  const days = db.prepare(PROGRESS_DAYS_SQL).bind(key, since)
   const [st, sc] = await db.batch([streakRows(db, key), days])
   return {
     streaks: st.results.map((s) => ({

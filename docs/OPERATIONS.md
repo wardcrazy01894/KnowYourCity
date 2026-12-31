@@ -150,6 +150,16 @@ wrangler d1 migrations apply kyc-leaderboard --local    # local dev
 wrangler d1 migrations apply kyc-leaderboard --remote   # production
 ```
 
+**Board snapshot + read indexes (migration `0007_read_budget.sql`).** Same
+two commands, **migration first, then deploy**. The migration creates the
+empty `board_cache` table, adds `idx_streaks_client` and
+`idx_scores_client_date`, and drops `idx_scores_client` (the new index covers
+it) — all harmless to the old worker, which keeps working on the migrated
+database. A worker deployed **ahead** of the migration answers 503 to every
+board read (the game hides the board and carries on); submits still record,
+logging a `snapshot drop failed` warning each time. Why it exists: §D1 read
+budget below.
+
 **Lifetime account history (migration `0006_day_scores.sql`).** Same two
 commands, **migration first, then deploy**. The migration only creates the
 empty `day_scores` table (no backfill — the worker copies each account's days
@@ -208,6 +218,59 @@ The first deploy also needs the D1 database created once
 header) — leave it unset unless you also wire an invisible Turnstile execute on
 the client. The bug worker (`kyc-bug`) deploys the same way with
 `wrangler deploy` from `worker/` (its config is the default `wrangler.toml`).
+
+### D1 read budget
+
+D1 bills **rows read**, and the Workers Free plan allows **5,000,000 a day
+(resets 00:00 UTC) across the whole Cloudflare account** — every game's
+database shares it. Past the cap, D1 queries fail until the reset: here the
+board, standings, sign-in and cross-device sync stop (the game itself still
+plays), and the sibling games' backends fail with it.
+
+On 2026-12-30 a sibling game ported from this worker (CampusPin Showdown,
+~800 players that day) read ~6M rows in 24 h, because every board read and
+every submit re-read the whole day's scores. This worker had the same shape
+at a traffic level where it did not show (a handful of players per city). It
+now reads (N = players on one city's board that day):
+
+| What                             | Rows read each time                                         | When                                                              |
+| -------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| board read (`GET`, `/board`)     | 1 (the `board_cache` row; +2 for a session token)           | every board open                                                  |
+| …viewer placed below the top 100 | + that viewer's own rows of the day (1–2)                   | same                                                              |
+| snapshot rebuild                 | about 4 × N, + ~5 per listed player (at most 100)           | at most every 10 min per city-day read, + each submit on the list |
+| submit                           | about 2 × N (one pass over the day)                         | every finished game                                               |
+| `/me` (signed-in app load)       | the account's streak rows + its last ~3 days of scores      | every signed-in app load                                          |
+| `/history` (stats page)          | the account's own score rows of the last 90 days, + history | each stats open, signed in                                        |
+| sign-in / register               | the device's own score + streak rows                        | each sign-in                                                      |
+| retention prune                  | the whole `scores` table, twice                             | once per UTC day                                                  |
+
+Before migration `0007` a board read cost about 8 × N (11 × N for a viewer
+below the list), a submit about 5 × N, `/me` the whole `streaks` table plus
+all the account's rows of the last 90 days, and `/history` the whole `scores`
+table. Tests pin the query plans (`worker/leaderboard-db.test.mjs`,
+`worker/accounts.test.mjs` — "query plans (rows read)").
+
+The price is freshness: a board is served from its snapshot for up to
+`SNAPSHOT_TTL_MS` (10 minutes), so a total, a streak, or a rank below the
+top 100 can be that old. What must be immediate drops the snapshot instead: a
+submit that belongs on the shown list, a sign-in that moves a device's rows
+to an account, and a display-name change.
+
+What still grows: the submit (and the rebuild) walk the day's rows for one
+city, so a day costs about N² × 2 rows per city in submits — 1.3M at 800
+players in one city. If a city ever gets there, the next step is to answer
+the submit's standing from the snapshot too, or the Workers Paid plan
+($5/month, 25 billion rows read a month). The once-a-day prune scans all 90
+days of `scores`; it is cheap until the table is millions of rows.
+
+To see what is spending the budget (read-only):
+
+```bash
+npx wrangler d1 insights kyc-leaderboard --timePeriod 7d --sort-type sum \
+  --sort-by reads --limit 15 --json -c worker/wrangler.leaderboard.toml
+```
+
+A query whose `avgRowsRead` is far above the rows it returns is scanning.
 
 ## New-deploy refresh (stale-tab busting)
 

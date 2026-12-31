@@ -23,6 +23,9 @@ import {
   validateHistoryDays,
   MAX_SESSIONS_PER_ACCOUNT,
   EPOCH_DATE_KEY,
+  STREAK_ROWS_SQL,
+  PROGRESS_DAYS_SQL,
+  DROP_PLAYER_SNAPSHOTS_SQL,
 } from './accounts-lib.mjs'
 import {
   isValidClientId,
@@ -32,6 +35,8 @@ import {
   updateStreak,
   topScores,
   pruneOldScores,
+  boardSnapshot,
+  boardView,
 } from './leaderboard-lib.mjs'
 
 /**
@@ -708,5 +713,86 @@ describe('upsertAndRank keeps rounds in step with the stored score', () => {
     await put(400, null)
     await put(400, 'A')
     expect(await stored()).toEqual({ score: 400, rounds: 'A' })
+  })
+})
+
+/**
+ * D1 bills rows READ against a daily cap shared by the whole Cloudflare
+ * account (docs/OPERATIONS.md §D1 read budget): the by-player reads behind a
+ * signed-in app load must stay keyed, not scan a table.
+ */
+describe('query plans (rows read) — account reads', () => {
+  let db
+  beforeEach(() => {
+    db = freshDb()
+  })
+  const plan = (sql, ...args) =>
+    db
+      .prepare('EXPLAIN QUERY PLAN ' + sql)
+      .bind(...args)
+      .all()
+      .results.map((r) => r.detail)
+
+  it('a player’s streaks across cities are an index lookup, already in city order', () => {
+    expect(plan(STREAK_ROWS_SQL, 'acct:1')).toEqual([
+      'SEARCH streaks USING INDEX idx_streaks_client (client_id=?)',
+    ])
+    expect(
+      plan(`DELETE FROM streaks WHERE client_id = ?1`, 'device-A'),
+    ).toEqual(['SEARCH streaks USING INDEX idx_streaks_client (client_id=?)'])
+  })
+
+  it('/me reads only the account’s days inside the window', () => {
+    const p = plan(PROGRESS_DAYS_SQL, 'acct:1', '2026-11-11')
+    expect(p[0]).toBe(
+      'SEARCH scores USING INDEX idx_scores_client_date (client_id=? AND date>?)',
+    )
+    expect(p.filter((d) => d.startsWith('SCAN'))).toEqual([])
+  })
+
+  it('dropping a player’s board snapshots is keyed on both tables', () => {
+    const p = plan(DROP_PLAYER_SNAPSHOTS_SQL, 'acct:1').join('\n')
+    expect(p).toContain('idx_scores_client_date (client_id=?)')
+    expect(p).not.toMatch(/SCAN (board_cache|scores)/)
+  })
+})
+
+describe('board snapshots follow who a row belongs to', () => {
+  const DAY = '2026-11-12'
+  let db
+  beforeEach(() => {
+    db = freshDb()
+  })
+  const submit = (clientId, score, date = DAY, city = 'stpete') =>
+    upsertAndRank(db, { city, date, clientId, score }, MS)
+  const names = async (city = 'stpete', date = DAY) =>
+    boardView(await boardSnapshot(db, city, date, MS)).names
+
+  it('a rename shows on the account’s boards at once, and leaves other boards’ snapshots alone', async () => {
+    const { value: acct } = await createAccount(
+      db,
+      { username: 'spicy_al', name: 'Al', pass: PASS },
+      MS,
+    )
+    await submit(accountKey(acct.id), 400)
+    await submit('device-other', 300, DAY, 'seattle')
+    expect(await names()).toEqual(['Al'])
+    await names('seattle')
+    await renameAccount(db, acct.id, 'Big Al')
+    expect(await names()).toEqual(['Big Al'])
+    const left = db.prepare(`SELECT city FROM board_cache ORDER BY city`).all()
+    expect(left.results.map((r) => r.city)).toEqual(['seattle', 'stpete'])
+  })
+
+  it('signing in after playing turns the anonymous row into the account’s at once', async () => {
+    const { value: acct } = await createAccount(
+      db,
+      { username: 'spicy_al', name: 'Al', pass: PASS },
+      MS,
+    )
+    await submit('device-comp', 400)
+    expect(await names()).toEqual([''])
+    await foldIntoAccount(db, acct.id, { clientId: 'device-comp' }, MS)
+    expect(await names()).toEqual(['Al'])
   })
 })

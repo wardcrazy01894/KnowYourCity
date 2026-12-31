@@ -61,7 +61,10 @@ import {
   validateSubmission,
   upsertAndRank,
   validateView,
-  topScores,
+  boardSnapshot,
+  boardView,
+  viewerStanding,
+  dropSnapshotIfListed,
   isValidClientId,
   cutoffDateKey,
   pruneOldScores,
@@ -309,8 +312,14 @@ export default {
       const vv = validateView({ city: q.get('city'), date: q.get('date') })
       if (!vv.ok) return json({ error: vv.error }, vv.status, headers)
       try {
-        const board = await topScores(env.DB, vv.value.city, vv.value.date)
-        return json({ ok: true, ...board }, 200, headers)
+        // From the stored snapshot (one row), not an exact read of the day.
+        const snap = await boardSnapshot(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+          Date.now(),
+        )
+        return json({ ok: true, ...boardView(snap) }, 200, headers)
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,
@@ -361,14 +370,24 @@ export default {
           : isValidClientId(body.clientId)
             ? body.clientId
             : null
-        const board = await topScores(
+        // The same snapshot as the GET; the viewer's own row is found in it,
+        // or (below the list) from one keyed lookup of their own score.
+        const snap = await boardSnapshot(
           env.DB,
           vv.value.city,
           vv.value.date,
-          undefined,
-          viewerKey,
+          Date.now(),
         )
-        return json({ ok: true, you: null, ...board }, 200, headers)
+        const you = viewerKey
+          ? await viewerStanding(
+              env.DB,
+              vv.value.city,
+              vv.value.date,
+              viewerKey,
+              snap,
+            )
+          : null
+        return json({ ok: true, ...boardView(snap, you), you }, 200, headers)
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,
@@ -413,6 +432,21 @@ export default {
         : null
       if (account) v.value.clientId = accountKey(account.id)
       const standing = await upsertAndRank(env.DB, v.value, now)
+      // A score that belongs on the top list drops the board snapshot so the
+      // player sees themselves at once. Best-effort.
+      try {
+        await dropSnapshotIfListed(
+          env.DB,
+          v.value.city,
+          v.value.date,
+          v.value.score,
+        )
+      } catch (e) {
+        console.warn('leaderboard snapshot drop failed', {
+          city: v.value.city,
+          error: String(e),
+        })
+      }
       // Advance the per-player streak. Best-effort: a streak failure must not
       // fail the score submission, so it's caught independently.
       let streak

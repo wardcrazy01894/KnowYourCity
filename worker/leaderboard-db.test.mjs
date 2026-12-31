@@ -1,10 +1,20 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { freshDb } from './d1-test-helper.mjs'
 import {
   upsertAndRank,
   topScores,
   pruneIfDue,
   updateStreak,
+  boardSnapshot,
+  boardView,
+  viewerStanding,
+  dropSnapshotIfListed,
+  archiveDayScores,
+  SNAPSHOT_TTL_MS,
+  TOP_SCORES_SQL,
+  STANDING_SQL,
+  PLAYER_BEST_SQL,
+  ARCHIVE_ACCOUNT_SQL,
 } from './leaderboard-lib.mjs'
 
 /**
@@ -244,5 +254,253 @@ describe('topScores carries each row’s per-round scores (points only)', () => 
     await submitRounds('device-C', 200, 'aaaa', JSON.stringify([[1, 2, 200]]))
     const { rounds } = await topScores(db, 'stpete', '2026-07-08')
     expect(rounds).toEqual([null, null, null])
+  })
+})
+
+/**
+ * D1 bills rows READ, against a daily cap the whole Cloudflare account shares
+ * (docs/OPERATIONS.md §D1 read budget). These pin the QUERY PLANS of the hot
+ * statements, so a later edit cannot quietly turn a keyed lookup back into a
+ * walk of the day (or of the table).
+ */
+const plan = (sql, ...args) =>
+  db
+    .prepare('EXPLAIN QUERY PLAN ' + sql)
+    .bind(...args)
+    .all()
+    .results.map((r) => r.detail)
+
+describe('query plans (rows read)', () => {
+  const DAY_ROWS = '(city=? AND date=?)'
+  const PLAYER_ROWS = '(city=? AND date=? AND client_id=?)'
+
+  it('the board list walks the day ONCE; names, streaks and rounds are keyed lookups', () => {
+    const p = plan(TOP_SCORES_SQL, 'stpete', '2026-07-08', 100)
+    expect(p.filter((d) => d.includes(DAY_ROWS))).toEqual([
+      `SEARCH s USING INDEX sqlite_autoindex_scores_1 ${DAY_ROWS}`,
+    ])
+    expect(p).toContain('SEARCH a USING INTEGER PRIMARY KEY (rowid=?)')
+    expect(p).toContain(
+      'SEARCH st USING INDEX sqlite_autoindex_streaks_1 (city=? AND client_id=?)',
+    )
+    expect(p).toContain(
+      `SEARCH r USING INDEX sqlite_autoindex_scores_1 ${PLAYER_ROWS}`,
+    )
+    // The only table-less scan is of the (at most TOP_LIMIT) listed players.
+    expect(p.filter((d) => d.startsWith('SCAN'))).toEqual(['SCAN t'])
+    expect(p.join('\n')).not.toContain('idx_scores_rank')
+  })
+
+  it('the submit standing walks the day ONCE and finds the player by key', () => {
+    const p = plan(STANDING_SQL, 'stpete', '2026-07-08', 'device-A')
+    expect(p.filter((d) => d.includes(DAY_ROWS))).toHaveLength(1)
+    expect(p.join('\n')).toContain(PLAYER_ROWS)
+    expect(p.join('\n')).not.toContain('idx_scores_rank')
+    expect(p.join('\n')).not.toContain('MATERIALIZE')
+  })
+
+  it('a player’s own best reads only that player’s rows', () => {
+    expect(plan(PLAYER_BEST_SQL, 'stpete', '2026-07-08', 'device-A')).toEqual([
+      `SEARCH scores USING INDEX sqlite_autoindex_scores_1 ${PLAYER_ROWS}`,
+    ])
+  })
+
+  it('archiving one account’s days reads only that account’s rows, not the table', () => {
+    const p = plan(ARCHIVE_ACCOUNT_SQL, 'acct:1')
+    expect(p).toContain(
+      'SEARCH scores USING INDEX idx_scores_client_date (client_id=?)',
+    )
+    expect(p.filter((d) => d.startsWith('SCAN'))).toEqual([])
+  })
+})
+
+describe('archiveDayScores for one account', () => {
+  it('copies that account’s best per city-day and nobody else’s; never a device', async () => {
+    await submit('acct:1', 300, 'aaaa')
+    await submit('acct:1', 450, 'bbbb')
+    await submit('acct:2', 400, 'aaaa')
+    await submit('device-A', 500, 'aaaa')
+    await archiveDayScores(db, { clientId: 'acct:1' })
+    await archiveDayScores(db, { clientId: 'device-A' })
+    const { results } = db
+      .prepare(`SELECT client_id, city, date, score FROM day_scores`)
+      .all()
+    expect(results).toEqual([
+      { client_id: 'acct:1', city: 'stpete', date: '2026-07-08', score: 450 },
+    ])
+  })
+})
+
+describe('board snapshot (one row per board read)', () => {
+  const DAY = '2026-07-08'
+  const T0 = 1_780_000_000_000
+  const stored = () =>
+    db.prepare(`SELECT city, date, floor FROM board_cache`).all().results
+  const exact = async (limit) => {
+    const { you: _you, ...board } = await topScores(db, 'stpete', DAY, limit)
+    return board
+  }
+
+  it('is the exact board when first built, and stores one row for the day', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-A', 350, 'bbbb')
+    await submit('device-B', 300, 'aaaa')
+    const snap = await boardSnapshot(db, 'stpete', DAY, T0)
+    expect(boardView(snap)).toEqual(await exact())
+    // A list with room has no floor yet: any submit belongs on it.
+    expect(stored()).toEqual([{ city: 'stpete', date: DAY, floor: -1 }])
+  })
+
+  it('the view never carries a player key or the list of bests', async () => {
+    await submit('device-A', 400, 'aaaa')
+    const view = boardView(await boardSnapshot(db, 'stpete', DAY, T0))
+    expect(Object.keys(view).sort()).toEqual([
+      'names',
+      'rounds',
+      'scores',
+      'streaks',
+      'total',
+    ])
+    expect(JSON.stringify(view)).not.toContain('device-')
+  })
+
+  it('serves the stored snapshot until the TTL, then rebuilds', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 300, 'aaaa')
+    await boardSnapshot(db, 'stpete', DAY, T0, 2)
+    // Written straight to the table: a score the snapshot has not seen.
+    await submit('device-C', 100, 'aaaa')
+    const late = T0 + SNAPSHOT_TTL_MS - 1
+    expect(boardView(await boardSnapshot(db, 'stpete', DAY, late, 2))).toEqual({
+      ...(await exact(2)),
+      total: 2,
+    })
+    const after = await boardSnapshot(
+      db,
+      'stpete',
+      DAY,
+      T0 + SNAPSHOT_TTL_MS,
+      2,
+    )
+    expect(boardView(after)).toEqual(await exact(2))
+    expect(boardView(after).total).toBe(3)
+  })
+
+  it('a served snapshot reads no score rows at all', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await boardSnapshot(db, 'stpete', DAY, T0)
+    const seen = []
+    const spy = {
+      prepare: (sql) => (seen.push(sql), db.prepare(sql)),
+      batch: (stmts) => (seen.push('batch'), db.batch(stmts)),
+    }
+    await boardSnapshot(spy, 'stpete', DAY, T0 + 1)
+    expect(seen).toHaveLength(1)
+    expect(seen[0]).toMatch(/FROM board_cache WHERE city = \?1 AND date = \?2/)
+  })
+
+  it('a submit that belongs on the list drops the snapshot; one below a full list does not', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 300, 'aaaa')
+    await boardSnapshot(db, 'stpete', DAY, T0, 2)
+    expect(stored()).toEqual([{ city: 'stpete', date: DAY, floor: 300 }])
+    // 300 ties the floor but finished later: it would not be listed.
+    await dropSnapshotIfListed(db, 'stpete', DAY, 300)
+    await dropSnapshotIfListed(db, 'stpete', DAY, 120)
+    expect(stored()).toHaveLength(1)
+    // Another city's or day's submit is not this board's business.
+    await dropSnapshotIfListed(db, 'seattle', DAY, 500)
+    await dropSnapshotIfListed(db, 'stpete', '2026-07-09', 500)
+    expect(stored()).toHaveLength(1)
+    await dropSnapshotIfListed(db, 'stpete', DAY, 301)
+    expect(stored()).toEqual([])
+  })
+
+  it('does not store an empty day (a public read cannot mint rows)', async () => {
+    const snap = await boardSnapshot(db, 'stpete', '2020-01-01', T0)
+    expect(boardView(snap)).toEqual({
+      total: 0,
+      scores: [],
+      names: [],
+      streaks: [],
+      rounds: [],
+    })
+    expect(stored()).toEqual([])
+  })
+
+  it('rebuilds over an unreadable or foreign-shaped stored row', async () => {
+    await submit('device-A', 400, 'aaaa')
+    for (const payload of ['not json', '{"scores":[1]}']) {
+      db.prepare(
+        `INSERT OR REPLACE INTO board_cache (city, date, updated_at, floor, payload)
+         VALUES ('stpete', ?1, ?2, -1, ?3)`,
+      )
+        .bind(DAY, T0, payload)
+        .run()
+      const snap = await boardSnapshot(db, 'stpete', DAY, T0 + 1)
+      expect(boardView(snap)).toEqual(await exact())
+    }
+  })
+
+  it('still serves the board when the snapshot cannot be written', async () => {
+    await submit('device-A', 400, 'aaaa')
+    const readOnly = {
+      batch: (stmts) => db.batch(stmts),
+      prepare: (sql) => {
+        if (/INSERT INTO board_cache/.test(sql)) throw new Error('D1 write')
+        return db.prepare(sql)
+      },
+    }
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const snap = await boardSnapshot(readOnly, 'stpete', DAY, T0)
+    expect(boardView(snap).scores).toEqual([400])
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it('flags the viewer from the snapshot: on the list by key, below it by their own score', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 400, 'aaaa')
+    await submit('device-C', 300, 'aaaa')
+    await submit('device-D', 200, 'aaaa')
+    const snap = await boardSnapshot(db, 'stpete', DAY, T0, 2)
+    const you = (key) => viewerStanding(db, 'stpete', DAY, key, snap)
+    expect(await you('device-B')).toEqual({ index: 1, rank: 1, score: 400 })
+    expect(await you('device-D')).toEqual({ index: null, rank: 4, score: 200 })
+    expect(await you('device-Z')).toBeNull()
+    // The same answers as the exact read.
+    for (const key of ['device-A', 'device-C', 'device-D'])
+      expect(await you(key)).toEqual(
+        (await topScores(db, 'stpete', DAY, 2, key)).you,
+      )
+  })
+
+  it('a viewer who finished after the snapshot, below the list, is never ranked past the field', async () => {
+    await submit('device-A', 400, 'aaaa')
+    await submit('device-B', 300, 'aaaa')
+    const snap = await boardSnapshot(db, 'stpete', DAY, T0, 2)
+    await submit('device-C', 100, 'aaaa') // below a full list: snapshot kept
+    const you = await viewerStanding(db, 'stpete', DAY, 'device-C', snap)
+    expect(you).toEqual({ index: null, rank: 3, score: 100 })
+    expect(boardView(snap).total).toBe(2)
+    expect(boardView(snap, you).total).toBe(3)
+    // A viewer already counted changes nothing.
+    const a = await viewerStanding(db, 'stpete', DAY, 'device-A', snap)
+    expect(boardView(snap, a).total).toBe(2)
+  })
+
+  it('the retention prune takes old snapshots with the scores', async () => {
+    const at = (date) =>
+      upsertAndRank(
+        db,
+        { city: 'stpete', date, clientId: 'device-A', score: 400 },
+        NOW,
+      )
+    await at('2026-01-01')
+    await at(DAY)
+    await boardSnapshot(db, 'stpete', '2026-01-01', T0)
+    await boardSnapshot(db, 'stpete', DAY, T0)
+    await pruneIfDue(db, new Date('2026-07-08T12:00:00Z'))
+    expect(stored().map((r) => r.date)).toEqual([DAY])
   })
 })
