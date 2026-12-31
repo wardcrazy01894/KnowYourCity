@@ -150,6 +150,99 @@ wrangler d1 migrations apply kyc-leaderboard --local    # local dev
 wrangler d1 migrations apply kyc-leaderboard --remote   # production
 ```
 
+**Running counts (migration `0008_running_counts.sql`).** **Migration first,
+check it, THEN deploy** — in that order, from the repo root:
+
+```bash
+wrangler d1 migrations apply kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml
+# …the check below must print 3, 0, 0, 0, 0…
+wrangler deploy -c worker/wrangler.leaderboard.toml
+```
+
+The migration adds two small tables — `day_best` (each player's best total
+per city-day) and `day_hist` (ONE row per city-day: how many players have each
+best total) — three triggers on `scores` that keep them exact on every write,
+and a backfill from the rows already stored. It is harmless to the old worker,
+which keeps working on the migrated database (its submits fire the triggers;
+it reads neither table). The triggers are created BEFORE the backfill and the
+backfill is written so that a result submitted while it runs is still counted.
+
+**It creates triggers — check it took before deploying.** D1's remote
+migration path splits statements itself and has mishandled trigger bodies;
+the file is written the way that path needs (a test pins it), but only the
+real apply proves it. This must return `3, 0, 0, 0, 0` (triggers present; every
+player's best recorded; none stale; the day counts equal the bests):
+
+```bash
+wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command \
+  "SELECT (SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'scores_counts_%') AS triggers, (SELECT COUNT(*) FROM (SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3 EXCEPT SELECT city, date, client_id, score FROM day_best)) AS missing, (SELECT COUNT(*) FROM (SELECT city, date, client_id, score FROM day_best EXCEPT SELECT city, date, client_id, MAX(score) FROM scores GROUP BY 1,2,3)) AS stale, (SELECT COUNT(*) FROM (SELECT city, date, 's' || score, COUNT(*) FROM day_best GROUP BY 1,2,3 EXCEPT SELECT h.city, h.date, j.key, j.value FROM day_hist h, json_each(h.counts) j)) AS hist_wrong, (SELECT COUNT(*) FROM (SELECT h.city, h.date, j.key, j.value FROM day_hist h, json_each(h.counts) j WHERE j.value <> 0 EXCEPT SELECT city, date, 's' || score, COUNT(*) FROM day_best GROUP BY 1,2,3)) AS hist_extra"
+```
+
+(It reads the `scores` table a few times — nothing at this size. A result
+landing between its sub-selects can make one number non-zero for that run;
+run it again before concluding anything.)
+
+- **If the apply fails** (for instance `incomplete input`), do NOT deploy —
+  the current worker keeps working, it does not use these tables. Apply the
+  file through the import path instead, then record it so the next
+  `migrations apply` does not retry it, and run the check again:
+
+  ```bash
+  wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --file worker/migrations/0008_running_counts.sql
+  wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command "INSERT INTO d1_migrations (name) VALUES ('0008_running_counts.sql')"
+  ```
+
+  (Wrangler warns that the database is unavailable while a file import runs —
+  a few seconds at this size. Every statement in the file is safe to run
+  twice.)
+
+- **A worker deployed AHEAD of the migration** fails every submit (503, the
+  score is NOT recorded — the upsert and the standing are one batch) and every
+  board read (503, "No scores yet today"). Never do it; if it happened, apply
+  the migration.
+- **If the counts are ever doubted** (the check prints anything but
+  `3, 0, 0, 0, 0` twice in a row): run the file again with the `--file` command
+  above. `migrations apply` will not re-run an applied file. The backfill
+  rebuilds both tables from `scores`.
+- **Rollback.** First redeploy the previous worker (the new one cannot run
+  without the tables). Then, only if the tables must go, drop the three
+  triggers BEFORE the tables — with a trigger left behind and its table gone,
+  every new result fails:
+
+  ```bash
+  wrangler d1 execute kyc-leaderboard --remote -c worker/wrangler.leaderboard.toml --command "DROP TRIGGER IF EXISTS scores_counts_insert; DROP TRIGGER IF EXISTS scores_counts_update; DROP TRIGGER IF EXISTS scores_counts_delete; DROP TABLE IF EXISTS day_best; DROP TABLE IF EXISTS day_hist; DELETE FROM d1_migrations WHERE name = '0008_running_counts.sql'"
+  ```
+
+  Leaving the tables and triggers in place under the old worker is also fine:
+  they only cost a few row writes per result.
+
+Deleting a player's rows by hand (the moderation commands below) needs
+nothing extra: the triggers follow any write to `scores`. Why it exists: §D1
+read budget below.
+
+**Board snapshot + read indexes (migration `0007_read_budget.sql`).** Same
+two commands, **migration first, then deploy**. The migration creates the
+empty `board_cache` table, adds `idx_streaks_client` and
+`idx_scores_client_date`, and drops `idx_scores_client` (the new index covers
+it) — all harmless to the old worker, which keeps working on the migrated
+database. A worker deployed **ahead** of the migration breaks more than the
+board, so never do it:
+
+- every board read answers 503 (the player sees "No scores yet today");
+- `/name` answers 503 (its batch touches `board_cache`);
+- a sign-in or register from a device that has played signs the player in
+  but does NOT adopt that device's scores and streaks (the fold batch fails
+  and is caught) until a later sign-in;
+- the daily prune deletes scores, then throws on `board_cache`, so
+  `last_prune` is never written and EVERY submit re-runs the full-table
+  prune — burning the read budget this change protects;
+- submits still record, logging a `snapshot drop failed` warning each time.
+
+For moderation by hand (`UPDATE accounts SET name …`, deleting an account),
+also run `DELETE FROM board_cache` so the board shows it at once instead of
+within ten minutes. Why it exists: §D1 read
+budget below.
+
 **Lifetime account history (migration `0006_day_scores.sql`).** Same two
 commands, **migration first, then deploy**. The migration only creates the
 empty `day_scores` table (no backfill — the worker copies each account's days
@@ -208,6 +301,82 @@ The first deploy also needs the D1 database created once
 header) — leave it unset unless you also wire an invisible Turnstile execute on
 the client. The bug worker (`kyc-bug`) deploys the same way with
 `wrangler deploy` from `worker/` (its config is the default `wrangler.toml`).
+
+### D1 read budget
+
+D1 bills **rows read**, and the Workers Free plan allows **5,000,000 a day
+(resets 00:00 UTC) across the whole Cloudflare account** — every game's
+database shares it. Past the cap, D1 queries fail until the reset: here the
+board, standings, sign-in and cross-device sync stop (the game itself still
+plays), and the sibling games' backends fail with it.
+
+On 2026-12-30 a sibling game ported from this worker (CampusPin Showdown,
+~800 players that day) read ~6M rows in 24 h, because every board read and
+every submit re-read the whole day's scores. This worker had the same shape
+at a traffic level where it did not show (a handful of players per city).
+Two changes took the player count out of the cost:
+
+- **rank and field size come from running counts** (`day_best`, `day_hist`,
+  migration `0008`), kept exact by triggers on `scores`: a submit and a board
+  read each look at two keyed rows, however many people have played;
+- the board's top-100 **list** comes from a snapshot row (`board_cache`,
+  migration `0007`), rebuilt at most once every ten minutes per city-day
+  (`SNAPSHOT_TTL_MS`) and when a submit makes the list.
+
+What each thing costs now (N = players on one city's board that day; the
+submit and board numbers were measured on a local D1 with 205 players on the
+board, and are the same at 5):
+
+| What                          | Rows read each time                                         | Rows written         | When                                                              |
+| ----------------------------- | ----------------------------------------------------------- | -------------------- | ----------------------------------------------------------------- |
+| submit, a player's first      | 13 (the upsert, the triggers' keyed lookups, the standing)  | 6                    | every finished game                                               |
+| submit, the same result again | 3                                                           | 2                    | a retry or a second tab                                           |
+| submit, a replay / new best   | 18–33                                                       | 8–10                 | a replay on a changed lineup                                      |
+| board read (`GET`, `/board`)  | 2 (the `board_cache` row + the counts row)                  | 0                    | every board open                                                  |
+| …with a viewer                | + 1 (their best), + 2 for a session token                   | 0                    | same                                                              |
+| list rebuild                  | about N, + ~5 per listed player (at most 100)               | 2                    | at most every 10 min per city-day read, + each submit on the list |
+| `/me` (signed-in app load)    | the account's streak rows + its last ~3 days of scores      | 0                    | every signed-in app load                                          |
+| `/history` (stats page)       | the account's own score rows of the last 90 days, + history | only new/better days | each stats open, signed in                                        |
+| sign-in / register            | the device's own score + streak rows, ~30 per row it moves  | ~12 per row it moves | each sign-in                                                      |
+| retention prune               | the whole `scores` table, twice, + ~10 per pruned score     | ~3 per pruned score  | once per UTC day                                                  |
+
+A finished game therefore costs about 20 rows read and 10 written in all
+(the submit, its streak, the board read that follows) whether it is the 5th
+or the 5,000th of the day. Before migration `0008` the submit's standing
+alone read one row per player on the board (213 rows at 205 players — a day
+cost about N²/2 rows per city), and before `0007` a board read cost about
+8 × N (11 × N for a viewer below the list), a submit about 5 × N, `/me` the
+whole `streaks` table plus all the account's rows of the last 90 days, and
+`/history` the whole `scores` table. Tests pin the query plans and check the
+counts against the rows through every kind of write
+(`worker/leaderboard-db.test.mjs`, `worker/accounts.test.mjs`).
+
+Freshness: `total` and every rank (the submit's, and the viewer's on a board
+read) are exact — they are read live. Only the LIST is served from its
+snapshot for up to `SNAPSHOT_TTL_MS` (10 minutes), so a streak on it can be
+that old. What must be immediate drops the snapshot instead: a submit that
+belongs on the shown list, a sign-in that moves a device's rows to an account,
+and a display-name change.
+
+What still grows with N: the list rebuilds — at most 144 timed rebuilds a day
+per city-day that is being read, plus one per submit that makes the list
+(every submit while the board has fewer than 100 players). That is on the
+order of 200 rows per player per day: about 0.16M at 800 players in one city,
+2M at 10,000. On the Free plan the limit that bites first is then **rows
+written** (100,000 a day across the account, so roughly 10,000 finished
+games) and worker requests (100,000 a day), not rows read; past that it is
+the Workers Paid plan ($5/month, 25 billion rows read and 50 million written
+a month). The once-a-day prune scans all 90 days of `scores`; it is cheap
+until the table is millions of rows.
+
+To see what is spending the budget (read-only):
+
+```bash
+npx wrangler d1 insights kyc-leaderboard --timePeriod 7d --sort-type sum \
+  --sort-by reads --limit 15 --json -c worker/wrangler.leaderboard.toml
+```
+
+A query whose `avgRowsRead` is far above the rows it returns is scanning.
 
 ## New-deploy refresh (stale-tab busting)
 

@@ -212,6 +212,53 @@ describe('board — the day’s leaderboard with the viewer’s own row flagged'
     expect((await view({ token: 'f'.repeat(48) })).status).toBe(200)
   })
 
+  it('is served from the stored snapshot, and a new score on the list shows at once', async () => {
+    await submit({ clientId: COMPUTER })
+    expect((await view({})).total).toBe(1)
+    const cached = () =>
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM board_cache`).first().n
+    expect(cached()).toBe(1)
+    // The GET reads the same stored row.
+    const get = await call(`/?city=stpete&date=${TODAY}`, null, 'GET')
+    expect(get).toMatchObject({ status: 200, total: 1, scores: [400] })
+    expect('you' in get).toBe(false)
+    // A submit that belongs on the list drops it…
+    await submit({ clientId: 'device-phone-00002' })
+    expect(cached()).toBe(0)
+    // …so the next read has both, and flags the newcomer.
+    const b = await view({ clientId: 'device-phone-00002' })
+    expect(b).toMatchObject({ total: 2, scores: [400, 400] })
+    expect(b.you).toMatchObject({ rank: 1, score: 400 })
+  })
+
+  it('the total and the viewer’s rank are live, even while the list is the stored one', async () => {
+    await submit({ clientId: COMPUTER })
+    await view({}) // stores the snapshot: one listed score
+    // Two results the stored list has not seen (as when they land below a
+    // full list, which keeps the snapshot).
+    for (const [id, score] of [
+      ['device-late-000004', 300],
+      ['device-late-000005', 200],
+    ])
+      env.DB.prepare(
+        `INSERT INTO scores (city, date, client_id, lineup, score, created_at, updated_at)
+         VALUES ('stpete', ?1, ?2, 'aaaa', ?3, 1, 1)`,
+      )
+        .bind(TODAY, id, score)
+        .run()
+    const b = await view({ clientId: 'device-late-000005' })
+    expect(b.scores).toEqual([400]) // the stored list
+    expect(b.total).toBe(3)
+    expect(b.you).toEqual({ index: null, rank: 3, score: 200 })
+    const get = await call(`/?city=stpete&date=${TODAY}`, null, 'GET')
+    expect(get).toMatchObject({ total: 3, scores: [400] })
+    // And a submit's own standing is exact too.
+    expect(await submit({ clientId: 'device-late-000006' })).toMatchObject({
+      rank: 1,
+      total: 4,
+    })
+  })
+
   it('validates city and date like the GET', async () => {
     expect((await view({ city: 'atlantis' })).status).toBe(400)
     expect((await view({ date: '2026-99-99' })).status).toBe(400)

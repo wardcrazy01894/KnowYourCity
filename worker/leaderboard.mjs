@@ -61,7 +61,11 @@ import {
   validateSubmission,
   upsertAndRank,
   validateView,
-  topScores,
+  boardSnapshot,
+  boardView,
+  viewerStanding,
+  dayStanding,
+  dropSnapshotIfListed,
   isValidClientId,
   cutoffDateKey,
   pruneOldScores,
@@ -309,8 +313,20 @@ export default {
       const vv = validateView({ city: q.get('city'), date: q.get('date') })
       if (!vv.ok) return json({ error: vv.error }, vv.status, headers)
       try {
-        const board = await topScores(env.DB, vv.value.city, vv.value.date)
-        return json({ ok: true, ...board }, 200, headers)
+        // The list from the stored snapshot (one row), not an exact read of
+        // the day; the field size from the day's live counts (one row).
+        const snap = await boardSnapshot(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+          Date.now(),
+        )
+        const { counts } = await dayStanding(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
+        )
+        return json({ ok: true, ...boardView(snap, counts) }, 200, headers)
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,
@@ -361,14 +377,27 @@ export default {
           : isValidClientId(body.clientId)
             ? body.clientId
             : null
-        const board = await topScores(
+        // The same snapshot as the GET for the list. The field size, and
+        // the viewer's own score and rank, are live: the day's counts and
+        // their best, two keyed rows — exact however old the list is.
+        const snap = await boardSnapshot(
           env.DB,
           vv.value.city,
           vv.value.date,
-          undefined,
+          Date.now(),
+        )
+        const standing = await dayStanding(
+          env.DB,
+          vv.value.city,
+          vv.value.date,
           viewerKey,
         )
-        return json({ ok: true, you: null, ...board }, 200, headers)
+        const you = viewerKey ? viewerStanding(snap, viewerKey, standing) : null
+        return json(
+          { ok: true, ...boardView(snap, standing.counts), you },
+          200,
+          headers,
+        )
       } catch (e) {
         console.error('leaderboard read failed', {
           city: vv.value.city,
@@ -453,6 +482,22 @@ export default {
           error: String(e),
         })
         streak = undefined
+      }
+      // A score that belongs on the top list drops the board snapshot so the
+      // player sees themselves at once. Best-effort. AFTER the streak is written:
+      // a rebuild in between would cache this player's row with no streak.
+      try {
+        await dropSnapshotIfListed(
+          env.DB,
+          v.value.city,
+          v.value.date,
+          v.value.score,
+        )
+      } catch (e) {
+        console.warn('leaderboard snapshot drop failed', {
+          city: v.value.city,
+          error: String(e),
+        })
       }
       // Lazy retention prune (at most once per UTC day; see pruneIfDue). Runs
       // after the response is built and never affects it.

@@ -311,6 +311,22 @@ describe('refreshStanding', () => {
     expect(r).toEqual({ rank: 3, total: 5 })
   })
 
+  it('never shows a rank beyond the field, or a field that shrank', () => {
+    // The board read comes from a snapshot up to ten minutes old. I finished
+    // 161st of 161; the snapshot still says 141 players.
+    expect(
+      refreshStanding(
+        { rank: 161, total: 161 },
+        { total: 141, scores: [500, 490, 480] },
+        10,
+      ),
+    ).toEqual({ rank: 161, total: 161 })
+    // And never below the rank, whatever the cached total was.
+    expect(
+      refreshStanding({ rank: 9, total: 3 }, { total: 5, scores: [500] }, 10),
+    ).toEqual({ rank: 9, total: 9 })
+  })
+
   it('keeps the cached streak while refreshing the numbers', () => {
     const r = refreshStanding(
       { rank: 1, total: 1, streak: { current: 4, best: 7 } },

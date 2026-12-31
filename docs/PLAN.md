@@ -704,6 +704,35 @@ streaks[], rounds[]}` (top 100, desc, equal scores in a stable order so the
   submit still in flight, or failed). The GET is rate-limited like the POST and
   city/date-validated; the row cap keeps the anonymous list from being scraped
   wholesale.
+- **Running counts.** "You placed Nth of Y" never re-reads the day. Two
+  small tables, kept exact by triggers on `scores` in the same transaction as
+  every change (migration `0008`): `day_best` holds each player's best total
+  for a `(city, date)` (a player counts once, at their best, however many
+  lineups they replayed), and `day_hist` holds, in ONE row per `(city, date)`,
+  how many players have each best total. The field size is the sum of that
+  row; the rank of a score is one more than the count of higher totals. A
+  submit reads those two keyed rows (`STANDING_SQL`) in the same batch as its
+  upsert, and so do both board routes (`dayStanding`) — so `total`, the
+  submit's rank and the viewer's `you.rank` are always exact and cost the
+  same at 10 players or 10,000. The triggers follow every writer: the
+  keep-max upsert, a sign-in folding a device into an account, the retention
+  prune, an edit by hand. Before this, each submit walked one row per player
+  already on the board, so a day cost about players²/2 rows per city
+  (OPERATIONS §D1 read budget).
+- **The board's list is served from a snapshot** (`board_cache`, migration
+  `0007`; `boardSnapshot`). D1 bills rows read against a daily cap shared by
+  every game on the Cloudflare account, and an exact read walks the whole
+  day — per request, so the square of the day's players over a day. Both
+  board routes read one stored row per `(city, date)` instead: the top list,
+  plus (server-side only) the player key behind each listed row, by which
+  the viewer's row is flagged. It is rebuilt after `SNAPSHOT_TTL_MS`
+  (10 minutes) and dropped at once when a submit belongs on the shown list,
+  when a sign-in moves a device's rows to an account, and on a display-name
+  change — so a player who makes the list sees themselves at once. Only the
+  list can be stale (a streak on it); the numbers come from the running
+  counts. The client still never lets the shown total fall below the one its
+  own submit returned, or below its rank (`refreshStanding`). Costs per route
+  and the runbook: OPERATIONS §D1 read budget.
 - **D1 over KV/Durable Objects:** the rank query is a one-line indexed `COUNT`,
   `batch()` is atomic, and the relational shape is the natural home for the
   accounts tables (§11.7). KV can't rank without scanning; a DO-per-day is overkill
