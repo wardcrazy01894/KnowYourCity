@@ -432,21 +432,6 @@ export default {
         : null
       if (account) v.value.clientId = accountKey(account.id)
       const standing = await upsertAndRank(env.DB, v.value, now)
-      // A score that belongs on the top list drops the board snapshot so the
-      // player sees themselves at once. Best-effort.
-      try {
-        await dropSnapshotIfListed(
-          env.DB,
-          v.value.city,
-          v.value.date,
-          v.value.score,
-        )
-      } catch (e) {
-        console.warn('leaderboard snapshot drop failed', {
-          city: v.value.city,
-          error: String(e),
-        })
-      }
       // Advance the per-player streak. Best-effort: a streak failure must not
       // fail the score submission, so it's caught independently.
       let streak
@@ -487,6 +472,22 @@ export default {
           error: String(e),
         })
         streak = undefined
+      }
+      // A score that belongs on the top list drops the board snapshot so the
+      // player sees themselves at once. Best-effort. AFTER the streak is written:
+      // a rebuild in between would cache this player's row with no streak.
+      try {
+        await dropSnapshotIfListed(
+          env.DB,
+          v.value.city,
+          v.value.date,
+          v.value.score,
+        )
+      } catch (e) {
+        console.warn('leaderboard snapshot drop failed', {
+          city: v.value.city,
+          error: String(e),
+        })
       }
       // Lazy retention prune (at most once per UTC day; see pruneIfDue). Runs
       // after the response is built and never affects it.

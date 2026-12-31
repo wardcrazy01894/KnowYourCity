@@ -155,9 +155,22 @@ two commands, **migration first, then deploy**. The migration creates the
 empty `board_cache` table, adds `idx_streaks_client` and
 `idx_scores_client_date`, and drops `idx_scores_client` (the new index covers
 it) — all harmless to the old worker, which keeps working on the migrated
-database. A worker deployed **ahead** of the migration answers 503 to every
-board read (the game hides the board and carries on); submits still record,
-logging a `snapshot drop failed` warning each time. Why it exists: §D1 read
+database. A worker deployed **ahead** of the migration breaks more than the
+board, so never do it:
+
+- every board read answers 503 (the player sees "No scores yet today");
+- `/name` answers 503 (its batch touches `board_cache`);
+- a sign-in or register from a device that has played signs the player in
+  but does NOT adopt that device's scores and streaks (the fold batch fails
+  and is caught) until a later sign-in;
+- the daily prune deletes scores, then throws on `board_cache`, so
+  `last_prune` is never written and EVERY submit re-runs the full-table
+  prune — burning the read budget this change protects;
+- submits still record, logging a `snapshot drop failed` warning each time.
+
+For moderation by hand (`UPDATE accounts SET name …`, deleting an account),
+also run `DELETE FROM board_cache` so the board shows it at once instead of
+within ten minutes. Why it exists: §D1 read
 budget below.
 
 **Lifetime account history (migration `0006_day_scores.sql`).** Same two

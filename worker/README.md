@@ -218,8 +218,9 @@ Request/response shape:
 
 > ⚠️ **Migration `0007_read_budget.sql`: migrate FIRST, then deploy.** The
 > worker reads `board_cache` on every board read, so deployed ahead of the
-> migration both board routes answer 503 (submits still record). The migration
-> alone is harmless to the old worker.
+> migration both board routes answer 503, `/name` fails, sign-in stops adopting
+> a device's scores, and the daily prune re-runs on every submit (details in
+> `docs/OPERATIONS.md`). The migration alone is harmless to the old worker.
 
 > ⚠️ **Shipping accounts: migrate FIRST, then deploy.** The worker code reads
 > `scores.rounds` and joins `accounts` on every submit and every board read,

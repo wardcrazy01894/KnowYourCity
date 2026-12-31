@@ -446,7 +446,8 @@ function parseYou(raw: unknown): ViewerStanding | null | undefined {
  * player finished — stale by evening once hundreds more have played. This keeps
  * the cached submit (and its server streak) but refreshes the numbers:
  *
- *  - `total` is always taken from the fresh read.
+ *  - `total` is the larger of the fresh read and the cached submit total,
+ *    and never below the rank (the read can trail by up to ten minutes).
  *  - `rank` is recomputed EXACTLY when the player's score still falls within the
  *    returned top-N window (always true when they placed in the top N): every
  *    score above theirs is then guaranteed to be in the window, so
@@ -462,7 +463,6 @@ export function refreshStanding(
   fresh: LeaderboardData,
   yourScore: number,
 ): Standing {
-  const total = Math.max(fresh.total, 1)
   const returned = fresh.scores.length
   const greater = fresh.scores.filter((s) => s > yourScore).length
   // Capped iff the server returned fewer rows than the true total.
@@ -470,6 +470,10 @@ export function refreshStanding(
   const smallestReturned = returned > 0 ? Math.min(...fresh.scores) : Infinity
   const inWindow = !capped || yourScore >= smallestReturned
   const rank = inWindow ? greater + 1 : Math.max(cached.rank, returned + 1)
+  // The read comes from a snapshot up to ten minutes old, so its total can
+  // trail the one the submit returned, or miss the viewer: a day's field only
+  // grows and the viewer is part of it, so it is never below either.
+  const total = Math.max(fresh.total, cached.total, rank, 1)
   const out: Standing = { rank, total }
   if (cached.streak) out.streak = cached.streak
   return out
