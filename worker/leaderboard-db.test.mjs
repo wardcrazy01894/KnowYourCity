@@ -783,12 +783,14 @@ describe('running counts (migration 0008): the standing never re-reads the day',
       await submit('device-0C', 300, 'aaaa', OTHER)
       await submit('device-0D', 250, 'aaaa', DAY, 'annarbor')
       // Corrupt everything a repair is for: a missing best, a stale best for
-      // a player with no rows, wrong and extra buckets, a day with players
+      // a player with no rows, a WRONG best for a player who has rows, wrong
+      // and extra buckets, a day with players
       // and no counts row, and a counts row for a day nobody is on.
       db.exec(`
         DELETE FROM day_best WHERE client_id = 'device-0A';
         INSERT INTO day_best (city, date, client_id, score)
           VALUES ('stpete', '${DAY}', 'ghost', 500);
+        UPDATE day_best SET score = 100 WHERE client_id = 'device-0C';
         UPDATE day_hist SET counts = '{"s300":7,"s450":2}'
           WHERE city = 'stpete' AND date = '${DAY}';
         DELETE FROM day_hist WHERE date = '${OTHER}';
