@@ -764,6 +764,56 @@ describe('running counts (migration 0008): the standing never re-reads the day',
     expect(stored()).toEqual(truth())
   })
 
+  it('re-running the file REPAIRS wrong counts, with results arriving meanwhile', async () => {
+    // The four backfill statements at the end of the file.
+    const sql = migrationSql()
+    const backfill = sql
+      .slice(sql.lastIndexOf('END;') + 4)
+      .replace(/--.*$/gm, '')
+      .split(';')
+      .map((q) => q.trim())
+      .filter(Boolean)
+    expect(backfill).toHaveLength(4)
+    const OTHER = '2026-07-09'
+    const EMPTY_DAY = '2026-07-10'
+    for (let gap = 0; gap <= backfill.length; gap++) {
+      db = freshDb()
+      await submit('device-0A', 400, 'aaaa')
+      await submit('device-0B', 300, 'aaaa')
+      await submit('device-0C', 300, 'aaaa', OTHER)
+      await submit('device-0D', 250, 'aaaa', DAY, 'annarbor')
+      // Corrupt everything a repair is for: a missing best, a stale best for
+      // a player with no rows, a WRONG best for a player who has rows, wrong
+      // and extra buckets, a day with players
+      // and no counts row, and a counts row for a day nobody is on.
+      db.exec(`
+        DELETE FROM day_best WHERE client_id = 'device-0A';
+        INSERT INTO day_best (city, date, client_id, score)
+          VALUES ('stpete', '${DAY}', 'ghost', 500);
+        UPDATE day_best SET score = 100 WHERE client_id = 'device-0C';
+        UPDATE day_hist SET counts = '{"s300":7,"s450":2}'
+          WHERE city = 'stpete' AND date = '${DAY}';
+        DELETE FROM day_hist WHERE date = '${OTHER}';
+        INSERT INTO day_hist (city, date, counts)
+          VALUES ('stpete', '${EMPTY_DAY}', '{"s400":3}');
+      `)
+      for (let i = 0; i <= backfill.length; i++) {
+        if (i === gap) {
+          // Results land mid-repair — one of them on the day whose stale
+          // counts row has nobody behind it.
+          await submit('device-0E', 300, 'aaaa', EMPTY_DAY)
+          await submit('device-0B', 450, 'bbbb')
+          await submit('device-0F', 125, 'aaaa', OTHER)
+        }
+        if (i < backfill.length) db.exec(backfill[i])
+      }
+      // ONE pass must be enough, wherever the results landed.
+      expect(stored(), `results before repair statement ${gap}`).toEqual(
+        truth(),
+      )
+    }
+  })
+
   it('the backfill is right even when results arrive while it runs', async () => {
     // The old worker stays deployed during the migration, so a write can land
     // between any two of its statements. Run it one statement at a time, with
